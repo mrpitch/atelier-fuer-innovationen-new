@@ -6,6 +6,7 @@ import type * as React from 'react'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import { HeaderMenu } from '@/components/layout/header-menu'
+import { Werkzeugleiste } from '@/components/layout/werkzeugleiste'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import type { MenuLink } from '@/lib/content'
@@ -17,9 +18,10 @@ interface MobileHeaderProps extends React.ComponentProps<'header'> {
 }
 
 // Xenia / Site / Header (Mobile) (Figma 36622:8752): a 64px navbar with the
-// Wortmarke and a menu button; the open panel (36622:10621) drops down under
-// it with the header Menu, the current area marked as on desktop. Takes
-// the current path from the router and hands it to HeaderMenu.
+// Wortmarke, the Werkzeugleiste (issue #163) and a menu button; the open
+// panel (36622:10621) drops down under it with the header Menu, the current
+// area marked as on desktop. Takes the current path from the router and
+// hands it to HeaderMenu.
 //
 // The panel stays in the markup and is hidden while closed, so the button's
 // aria-controls always resolves. The panel is open only for the path it was
@@ -56,17 +58,20 @@ function MobileHeader({ wortmarke, menu, className, ...props }: MobileHeaderProp
 		>
 			<div className="flex h-16 items-center justify-between gap-4 px-6">
 				{wortmarke}
-				<Button
-					ref={buttonRef}
-					variant="ghost"
-					size="icon"
-					aria-expanded={open}
-					aria-controls={panelId}
-					aria-label={open ? t('layout.closeMenu') : t('layout.openMenu')}
-					onClick={handleToggle}
-				>
-					<Icon iconName={open ? 'x' : 'menu'} />
-				</Button>
+				<div className="flex items-center gap-2">
+					<Werkzeugleiste />
+					<Button
+						ref={buttonRef}
+						variant="ghost"
+						size="icon"
+						aria-expanded={open}
+						aria-controls={panelId}
+						aria-label={open ? t('layout.closeMenu') : t('layout.openMenu')}
+						onClick={handleToggle}
+					>
+						<Icon iconName={open ? 'x' : 'menu'} />
+					</Button>
+				</div>
 			</div>
 			<div
 				id={panelId}

@@ -7,6 +7,7 @@ const iconNames: IconType[] = [
 	'arrowDown',
 	'arrowLeft',
 	'arrowRight',
+	'check',
 	'chevronRight',
 	'computer',
 	'github',
