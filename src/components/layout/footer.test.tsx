@@ -25,6 +25,7 @@ describe('Footer', () => {
 			<Footer
 				wortmarke={<Wortmarke site={graph.site} homeUrl={graph.navigation.url} />}
 				copyright={graph.site.copyright}
+				repositoryUrl={graph.site.repository}
 				groups={groups}
 				legalMenu={legalMenu}
 			/>,
@@ -63,5 +64,26 @@ describe('Footer', () => {
 		expect(html).toContain('data-slot="footer-menu-group"')
 		expect(html).toContain('data-slot="footer-legal-menu"')
 		expect(html).toContain(graph.site.copyright)
+	})
+
+	it('links to the repository address, naming it "GitHub" and opening it in a new tab', () => {
+		const graph = buildFixtureGraph()
+
+		const html = renderToStaticMarkup(
+			<Footer
+				wortmarke={<Wortmarke site={graph.site} homeUrl={graph.navigation.url} />}
+				copyright={graph.site.copyright}
+				repositoryUrl={graph.site.repository}
+				groups={graph.getMenu('footer')}
+				legalMenu={graph.getMenu('footer-legal')}
+			/>,
+		)
+
+		const match = html.match(
+			new RegExp(`<a[^>]*href="${graph.site.repository}"[^>]*>GitHub</a>`),
+		)?.[0]
+		expect(match).toBeDefined()
+		expect(match).toContain('target="_blank"')
+		expect(match).toContain('rel="noopener noreferrer"')
 	})
 })

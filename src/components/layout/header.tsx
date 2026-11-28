@@ -11,6 +11,7 @@ import type { MenuLink } from '@/lib/content'
 interface HeaderProps extends React.ComponentProps<'header'> {
 	wortmarke: React.ReactNode
 	menu: readonly MenuLink[]
+	repositoryUrl: string
 }
 
 // Xenia / Site / Header (Figma 36577:16643): the Wortmarke, the header Menu
@@ -18,7 +19,7 @@ interface HeaderProps extends React.ComponentProps<'header'> {
 // #163). Stays a Server Component — HeaderNav and the Werkzeugleiste's
 // Darstellung control are the only parts that need the browser. From 1024px
 // up (`lg`); below it the mobile header takes over.
-function Header({ wortmarke, menu, className, ...props }: HeaderProps) {
+function Header({ wortmarke, menu, repositoryUrl, className, ...props }: HeaderProps) {
 	return (
 		<>
 			<header
@@ -31,11 +32,16 @@ function Header({ wortmarke, menu, className, ...props }: HeaderProps) {
 					<div className="flex items-center gap-4">
 						<HeaderNav menu={menu} />
 						<Separator orientation="vertical" role="presentation" />
-						<Werkzeugleiste />
+						<Werkzeugleiste repositoryUrl={repositoryUrl} />
 					</div>
 				</Container>
 			</header>
-			<MobileHeader wortmarke={wortmarke} menu={menu} className="lg:hidden" />
+			<MobileHeader
+				wortmarke={wortmarke}
+				menu={menu}
+				repositoryUrl={repositoryUrl}
+				className="lg:hidden"
+			/>
 		</>
 	)
 }
