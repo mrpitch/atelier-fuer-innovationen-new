@@ -4,7 +4,7 @@ title: shadcn setup
 description: The components.json settings (base-nova style on Base UI, aliases, the @shadcndesign Pro Blocks registry), the packages behind them, and where the Pro Blocks license key lives.
 tags: [shadcn, components, pro-blocks, base-ui, configuration, license]
 status: stable
-last_reviewed: 2026-11-21
+last_reviewed: 2026-11-28
 authoritative: true
 ---
 
@@ -16,7 +16,7 @@ authoritative: true
 | --------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `style`         | `base-nova`                  | Base UI primitives at the Kartei control sizes: 32px buttons and inputs, 24px `xs` buttons ([Kartei design system](../design/kartei-design-system.md), Buttons) |
 | `tailwind.css`  | `src/lib/styles/globals.css` | The CLI writes CSS here; move what it adds into the right file in `src/lib/styles/`                                                                             |
-| `iconLibrary`   | `lucide`                     | Installed files import lucide; the imports get swapped for `<Icon>`: [Icon registry](./icon-registry.md)                                                        |
+| `iconLibrary`   | `hugeicons`                  | Installed files import Hugeicons; the imports get swapped for `<Icon>`: [Icon registry](./icon-registry.md)                                                     |
 | `rtl`           | `false`                      | German only                                                                                                                                                     |
 | `aliases.ui`    | `@/components/ui`            | Primitives land in `src/components/ui/`                                                                                                                         |
 | `aliases.hooks` | `@/lib/hooks`                | Hooks from the registry land with the project's hooks                                                                                                           |
@@ -27,15 +27,15 @@ authoritative: true
 
 ## Packages
 
-| Package                    | Role                                                                                                                                      |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `shadcn`                   | The CLI, and `shadcn/tailwind.css`: accordion keyframes and the `data-*` variants base-nova uses                                          |
-| `@base-ui/react`           | The primitives, one subpath each (`import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'`), plus `useRender` and `mergeProps` |
-| `cn`                       | Class merging, the shadcn replacement for `clsx` plus `tailwind-merge`                                                                    |
-| `class-variance-authority` | `cva()` variants                                                                                                                          |
-| `lucide-react`             | Icons, imported only by `src/components/ui/icons.tsx`                                                                                     |
-| `tw-animate-css`           | Enter and exit animations                                                                                                                 |
-| `next-themes`              | Dark mode through the `dark` class                                                                                                        |
+| Package                                          | Role                                                                                                                                      |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `shadcn`                                         | The CLI, and `shadcn/tailwind.css`: accordion keyframes and the `data-*` variants base-nova uses                                          |
+| `@base-ui/react`                                 | The primitives, one subpath each (`import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'`), plus `useRender` and `mergeProps` |
+| `cn`                                             | Class merging, the shadcn replacement for `clsx` plus `tailwind-merge`                                                                    |
+| `class-variance-authority`                       | `cva()` variants                                                                                                                          |
+| `@hugeicons/react`, `@hugeicons/core-free-icons` | Icons, imported only by `src/components/ui/icons.tsx`                                                                                     |
+| `tw-animate-css`                                 | Enter and exit animations                                                                                                                 |
+| `next-themes`                                    | Dark mode through the `dark` class                                                                                                        |
 
 ## Pro Blocks registry
 
