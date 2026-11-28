@@ -9,6 +9,7 @@ const site: Site = {
 	name: 'Xenia',
 	tagline: 'Ein Stadtführer',
 	baseUrl: 'https://example.com',
+	repository: 'https://github.com/example/example',
 	copyright: '© Xenia',
 }
 
