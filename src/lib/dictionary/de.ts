@@ -17,6 +17,8 @@ export const de = {
 	'layout.darstellung.hell': 'Hell',
 	'layout.darstellung.dunkel': 'Dunkel',
 	'layout.darstellung.system': 'System',
+	'layout.github.label': 'GitHub',
+	'layout.github.ariaLabel': 'Projekt auf GitHub ansehen',
 	'navigation.sitemap': 'Sitemap',
 	'stadt.navigation': 'Viertel und Zentrum der Wissensstadt',
 	'viertel.numberedTitle': '{number} {title}',
