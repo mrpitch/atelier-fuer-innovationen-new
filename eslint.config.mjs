@@ -144,6 +144,7 @@ const appImportsMessage =
 	'Nothing imports from src/app/, because routes are entry points. Move what you share into src/components/ or src/lib/ and import it from there.'
 const uiLayerMessage = `A shadcn primitive doesn't import a Pro Block or a feature component. Move what both need into src/components/ui/, or pass it in as props or children. See ${DOC.aboutArchitecture}.`
 const proBlocksLayerMessage = `A Pro Block doesn't import a feature component. Move what both need into src/components/ui/ or src/components/pro-blocks/, or pass it in as props or children. See ${DOC.aboutArchitecture}.`
+const iconRegistryMessage = `Render icons with <Icon iconName="..." /> from @/components/ui/icons. See ${DOC.iconRegistry}.`
 
 // Content-graph boundaries (issue #55): only src/lib/content/ reads content (About the
 // architecture, ADR-0003) — everywhere else in src/ asks the graph instead of touching the file
@@ -189,15 +190,13 @@ const eslintConfig = defineConfig([
 			'simple-import-sort/exports': 'error',
 
 			// Icon registry (icon-registry.md): shadcn and Pro Blocks installs import
-			// lucide-react directly; swap those imports for the registry as part of each install.
+			// @hugeicons/* directly; swap those imports for the registry as part of each install.
 			'restrictions/icon-registry-imports': [
 				'error',
 				{
 					paths: [
-						{
-							name: 'lucide-react',
-							message: `Render icons with <Icon iconName="..." /> from @/components/ui/icons. See ${DOC.iconRegistry}.`,
-						},
+						{ name: '@hugeicons/react', message: iconRegistryMessage },
+						{ name: '@hugeicons/core-free-icons', message: iconRegistryMessage },
 					],
 				},
 			],
