@@ -35,4 +35,15 @@ describe('SiteShell', () => {
 		expect(contentIndex).toBeGreaterThan(headerIndex)
 		expect(footerIndex).toBeGreaterThan(contentIndex)
 	})
+
+	it('shows the Werkzeugleiste and its Darstellung trigger in both the desktop and the mobile header', () => {
+		const html = renderToStaticMarkup(
+			<SiteShell>
+				<main>content</main>
+			</SiteShell>,
+		)
+
+		expect(html.match(/data-slot="werkzeugleiste"/g)).toHaveLength(2)
+		expect(html.match(/aria-label="Darstellung wählen"/g)).toHaveLength(2)
+	})
 })
