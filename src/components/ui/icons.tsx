@@ -9,6 +9,7 @@ import {
 	Menu01Icon,
 	Moon02Icon,
 	Sun02Icon,
+	Tick02Icon,
 } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon, type HugeiconsIconProps, type IconSvgElement } from '@hugeicons/react'
 
@@ -18,6 +19,7 @@ const icons = {
 	arrowDown: ArrowDown02Icon,
 	arrowLeft: ArrowLeft02Icon,
 	arrowRight: ArrowRight02Icon,
+	check: Tick02Icon,
 	chevronRight: ArrowRight01Icon,
 	computer: ComputerIcon,
 	github: GithubIcon,

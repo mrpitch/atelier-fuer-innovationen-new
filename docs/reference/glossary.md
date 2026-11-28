@@ -24,6 +24,14 @@ _Avoid_: navigation, nav
 A labelled, ordered set of Menu entries inside a Menu, such as a footer column. A Menu holds either entries or groups, never both.
 _Avoid_: column, section
 
+**Werkzeugleiste**
+The icon buttons in the header that call a site service — such as choosing the Darstellung — rather than lead to content. Not a Menu, which points at content or external addresses, and not Navigation.
+_Avoid_: toolbar, actions
+
+**Darstellung**
+The colour variant a visitor chose for the site: Hell, Dunkel or System. The choice is remembered on the visitor's device.
+_Avoid_: theme, mode, colour scheme
+
 **Short title**
 An optional shorter name a document carries for places where space is tight: Menus, breadcrumbs, previous/next links. The document owns it; links never rename their target.
 _Avoid_: nav title, menu label
