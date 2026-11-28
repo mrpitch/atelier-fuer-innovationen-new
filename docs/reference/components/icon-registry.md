@@ -1,16 +1,16 @@
 ---
 type: reference
 title: Icon registry
-description: Icons render through the typed <Icon iconName="..." /> wrapper in src/components/ui/icons.tsx; lucide-react is imported nowhere else, and ESLint enforces it.
-tags: [icons, components, lucide-react, eslint]
+description: Icons render through the typed <Icon iconName="..." /> wrapper in src/components/ui/icons.tsx; @hugeicons/react and @hugeicons/core-free-icons are imported nowhere else, and ESLint enforces it.
+tags: [icons, components, hugeicons, eslint]
 status: stable
-last_reviewed: 2026-11-21
+last_reviewed: 2026-11-28
 authoritative: true
 ---
 
 # Icon registry
 
-`src/components/ui/icons.tsx` is the only file that imports `lucide-react`. Everything else renders icons through `Icon`:
+`src/components/ui/icons.tsx` is the only file that imports `@hugeicons/react` and `@hugeicons/core-free-icons`. Everything else renders icons through `Icon`:
 
 ```tsx
 import { Icon } from '@/components/ui/icons'
@@ -18,42 +18,42 @@ import { Icon } from '@/components/ui/icons'
 ;<Icon iconName="arrowRight" className="size-4" />
 ```
 
-`iconName` is typed as `IconType`, the keys of the registry, so an unknown name is a type error. All other props are lucide's `LucideProps` (`className`, `size`, `strokeWidth`, `aria-*` …).
+`iconName` is typed as `IconType`, the keys of the registry, so an unknown name is a type error. All other props are Hugeicons' `HugeiconsIconProps` minus `icon` (`className`, `size`, `strokeWidth`, `aria-*` …). `Icon` defaults `strokeWidth` to `2` and sets `aria-hidden="true"` unless the props carry an accessible name (`aria-*`, `role` or `title`), matching Lucide's old defaults so nothing changes visibly.
 
 ## Registering an icon
 
-Two lines in `icons.tsx`: the lucide import and an entry in `icons`.
+Two lines in `icons.tsx`: the `@hugeicons/core-free-icons` import and an entry in `icons`.
 
 ```tsx
 import {
-	ArrowDown,
-	ArrowLeft,
-	ArrowRight,
-	Check,
-	type LucideIcon,
-	type LucideProps,
-} from 'lucide-react'
+	ArrowDown02Icon,
+	ArrowLeft02Icon,
+	ArrowRight02Icon,
+	CheckIcon,
+	type IconSvgElement,
+} from '@hugeicons/core-free-icons'
 
 const icons = {
-	arrowDown: ArrowDown,
-	arrowLeft: ArrowLeft,
-	arrowRight: ArrowRight,
-	check: Check,
-} satisfies Record<string, LucideIcon>
+	arrowDown: ArrowDown02Icon,
+	arrowLeft: ArrowLeft02Icon,
+	arrowRight: ArrowRight02Icon,
+	check: CheckIcon,
+} satisfies Record<string, IconSvgElement>
 ```
 
-| Lucide name    | Registry key  | Rule                                          |
-| -------------- | ------------- | --------------------------------------------- |
-| `ArrowRight`   | `arrowRight`  | camelCase of the lucide name                  |
-| `Trash2`       | `trash`       | Drop a number suffix                          |
-| `CheckCircle2` | `checkCircle` | Drop a number suffix                          |
-| `SunMedium`    | `sun`         | A plain alias when the lucide name is awkward |
+| Hugeicons name     | Registry key | Rule                                                                                                         |
+| ------------------ | ------------ | ------------------------------------------------------------------------------------------------------------ |
+| `ArrowRight02Icon` | `arrowRight` | camelCase of the Hugeicons name, dropping the `Icon` suffix and its numeric style variant                    |
+| `GithubIcon`       | `github`     | camelCase of the Hugeicons name, dropping the `Icon` suffix                                                  |
+| `Sun02Icon`        | `sun`        | A plain alias when picking among style variants (`01`/`02`/…); keep whichever looks like the old Lucide icon |
+
+Hugeicons ships several stroke variants per concept (`ArrowRight01Icon` is a bare chevron, `ArrowRight02Icon` is a stemmed arrow with a head). Pick the variant that matches the icon's previous Lucide look; the registry's own choices in `icons.tsx` are the precedent.
 
 ## Enforcement
 
-`restrictions/icon-registry-imports` in `eslint.config.mjs` rejects `lucide-react` everywhere except `src/components/ui/icons.tsx`. `pnpm lint` and the pre-commit hook fail on a direct import.
+`restrictions/icon-registry-imports` in `eslint.config.mjs` rejects `@hugeicons/react` and `@hugeicons/core-free-icons` everywhere except `src/components/ui/icons.tsx`. `pnpm lint` and the pre-commit hook fail on a direct import.
 
-The shadcn CLI and the Pro Blocks registry always write `import { XIcon } from 'lucide-react'` into the files they install; that is the CLI's template, not a setting. Swapping those imports for `<Icon>` is part of every install: [How to add a shadcn component or Pro Block](../../how-to/how-to-add-a-shadcn-component.md).
+The shadcn CLI and the Pro Blocks registry always write `import { HugeiconsIcon } from '@hugeicons/react'` and `import { ICON } from '@hugeicons/core-free-icons'` into the files they install; that is the CLI's template, not a setting. Swapping those imports for `<Icon>` is part of every install: [How to add a shadcn component or Pro Block](../../how-to/how-to-add-a-shadcn-component.md).
 
 ## Icons inside controls
 
@@ -66,7 +66,7 @@ base-nova buttons adjust their padding for an icon marked with `data-icon`:
 </Button>
 ```
 
-An icon without visible text next to it needs an accessible name on its control (`aria-label` on the button). A decorative icon next to text needs nothing; lucide sets `aria-hidden="true"`.
+An icon without visible text next to it needs an accessible name on its control (`aria-label` on the button). A decorative icon next to text needs nothing; `Icon` sets `aria-hidden="true"` by default.
 
 ## Related
 
