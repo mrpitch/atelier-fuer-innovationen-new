@@ -1,30 +1,50 @@
 import {
-	ArrowDown,
-	ArrowLeft,
-	ArrowRight,
-	ChevronRight,
-	type LucideIcon,
-	type LucideProps,
-	Menu,
-	X,
-} from 'lucide-react'
+	ArrowDown02Icon,
+	ArrowLeft02Icon,
+	ArrowRight01Icon,
+	ArrowRight02Icon,
+	Cancel01Icon,
+	ComputerIcon,
+	GithubIcon,
+	Menu01Icon,
+	Moon02Icon,
+	Sun02Icon,
+} from '@hugeicons/core-free-icons'
+import { HugeiconsIcon, type HugeiconsIconProps, type IconSvgElement } from '@hugeicons/react'
 
-// The only file that imports lucide-react: docs/reference/components/icon-registry.md.
-// The arrows mark movement on buttons and links (Kartei design system, Buttons).
+// The only file that imports @hugeicons/*. The arrows mark movement on
+// buttons and links (Kartei design system, Buttons).
 const icons = {
-	arrowDown: ArrowDown,
-	arrowLeft: ArrowLeft,
-	arrowRight: ArrowRight,
-	chevronRight: ChevronRight,
-	menu: Menu,
-	x: X,
-} satisfies Record<string, LucideIcon>
+	arrowDown: ArrowDown02Icon,
+	arrowLeft: ArrowLeft02Icon,
+	arrowRight: ArrowRight02Icon,
+	chevronRight: ArrowRight01Icon,
+	computer: ComputerIcon,
+	github: GithubIcon,
+	menu: Menu01Icon,
+	moon: Moon02Icon,
+	sun: Sun02Icon,
+	x: Cancel01Icon,
+} satisfies Record<string, IconSvgElement>
 
 type IconType = keyof typeof icons
 
-function Icon({ iconName, ...props }: LucideProps & { iconName: IconType }) {
-	const LucideComponent = icons[iconName]
-	return <LucideComponent {...props} />
+function Icon({
+	iconName,
+	strokeWidth = 2,
+	...props
+}: Omit<HugeiconsIconProps, 'icon'> & { iconName: IconType }) {
+	const hasAccessibleName = Object.keys(props).some(
+		(key) => key.startsWith('aria-') || key === 'role' || key === 'title',
+	)
+	return (
+		<HugeiconsIcon
+			icon={icons[iconName]}
+			strokeWidth={strokeWidth}
+			{...(hasAccessibleName ? {} : { 'aria-hidden': true })}
+			{...props}
+		/>
+	)
 }
 
 export { Icon, type IconType }

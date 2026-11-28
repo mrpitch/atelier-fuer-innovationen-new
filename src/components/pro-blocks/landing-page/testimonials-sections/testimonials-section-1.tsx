@@ -12,7 +12,7 @@ interface TestimonialsSection1Props extends React.ComponentProps<'section'> {
 // issue #126), adapted to Kartei: the registry item centres a quote above an
 // Avatar and a "Name • Role" line; the Leitthema's Zitat (issue #124) has no
 // avatar field, so this drops the Avatar entirely and keeps only the
-// quelle/zusatz attribution, in the same centred column. No lucide import to
+// quelle/zusatz attribution, in the same centred column. No icon import to
 // swap here — the registry item itself imports none. The quote reuses
 // Bild-Hero's own serif Zitat size (bild-hero.tsx) instead of the registry's
 // own smaller one, matching Figma's larger testimonial quote (T09a
