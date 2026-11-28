@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import type * as React from 'react'
 import { useEffect, useId, useRef, useState } from 'react'
 
+import { GithubLink } from '@/components/layout/github-link'
 import { HeaderMenu } from '@/components/layout/header-menu'
 import { Werkzeugleiste } from '@/components/layout/werkzeugleiste'
 import { Button } from '@/components/ui/button'
@@ -15,6 +16,7 @@ import { t } from '@/lib/dictionary'
 interface MobileHeaderProps extends React.ComponentProps<'header'> {
 	wortmarke: React.ReactNode
 	menu: readonly MenuLink[]
+	repositoryUrl: string
 }
 
 // Xenia / Site / Header (Mobile) (Figma 36622:8752): a 64px navbar with the
@@ -26,7 +28,12 @@ interface MobileHeaderProps extends React.ComponentProps<'header'> {
 // The panel stays in the markup and is hidden while closed, so the button's
 // aria-controls always resolves. The panel is open only for the path it was
 // opened on: following a link changes the path and closes it, with no effect.
-function MobileHeader({ wortmarke, menu, className, ...props }: MobileHeaderProps) {
+//
+// The panel also carries its own GitHub link (issue #164), as a floor under
+// the Wortmarke, the Werkzeugleiste and the burger's combined navbar row:
+// the Werkzeugleiste's own GitHub link hides below that width, this one
+// shows instead — the two share one breakpoint, 428px (werkzeugleiste.tsx).
+function MobileHeader({ wortmarke, menu, repositoryUrl, className, ...props }: MobileHeaderProps) {
 	const currentPath = usePathname()
 	const [openedAt, setOpenedAt] = useState<string | null>(null)
 	const open = openedAt === currentPath
@@ -59,7 +66,7 @@ function MobileHeader({ wortmarke, menu, className, ...props }: MobileHeaderProp
 			<div className="flex h-16 items-center justify-between gap-4 px-6">
 				{wortmarke}
 				<div className="flex items-center gap-2">
-					<Werkzeugleiste />
+					<Werkzeugleiste repositoryUrl={repositoryUrl} />
 					<Button
 						ref={buttonRef}
 						variant="ghost"
@@ -78,6 +85,7 @@ function MobileHeader({ wortmarke, menu, className, ...props }: MobileHeaderProp
 				hidden={!open}
 				className="absolute inset-x-0 top-full z-50 border-b border-border bg-background px-6 pb-4"
 			>
+				<GithubLink url={repositoryUrl} className="mb-4 min-[428px]:hidden" />
 				<HeaderMenu
 					menu={menu}
 					currentPath={currentPath}
