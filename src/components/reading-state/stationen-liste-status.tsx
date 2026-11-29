@@ -3,11 +3,7 @@
 import { StationenListe, type StationenRowStatus } from '@/components/rundgang/stationen-liste'
 import type { Rundgang, Station } from '@/lib/content'
 import { useStorageSync } from '@/lib/hooks/use-storage-sync'
-import {
-	isGelesen,
-	rundgangFortsetzenStation,
-	rundgangLesezeichen,
-} from '@/lib/reading-state'
+import { isGelesen, rundgangFortsetzenStation, rundgangLesezeichen } from '@/lib/reading-state'
 
 interface StationenListeStatusProps {
 	rundgang: Rundgang
