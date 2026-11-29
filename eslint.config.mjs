@@ -198,6 +198,12 @@ const eslintConfig = defineConfig([
 						{ name: '@hugeicons/react', message: iconRegistryMessage },
 						{ name: '@hugeicons/core-free-icons', message: iconRegistryMessage },
 					],
+					patterns: [
+						{
+							group: ['@hugeicons/react/*', '@hugeicons/core-free-icons/*'],
+							message: iconRegistryMessage,
+						},
+					],
 				},
 			],
 
