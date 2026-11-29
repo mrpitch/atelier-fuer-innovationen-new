@@ -40,4 +40,8 @@ describe('pages:check', () => {
 		expect(stderr).toContain('/stadt has no og:url')
 		expect(stderr).not.toContain('pages:check: / has')
 	})
+
+	it('exempts /vorschau/* dev-preview fixtures, which carry no sitemap entry or Open Graph tags (issue #181)', () => {
+		expect(() => runPagesCheck(path.join(fixturesDir, 'vorschau-exempt'))).not.toThrow()
+	})
 })
