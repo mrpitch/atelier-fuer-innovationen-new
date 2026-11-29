@@ -41,7 +41,11 @@ function RailHeading({ children }: { children: React.ReactNode }) {
 // and Randspalte (ReadingLayout, issues #99, #109), not restated here as an
 // arbitrary one-off. At `lg` (1024) the right rail drops below the main
 // column (its own aside keeps `lg:col-start-2`, overridden to the third
-// column at `xl`); below `lg` the left rail collapses into a `<details>`
+// column at `xl`). When `rightRail` is unset, the grid drops that third
+// `240px` track at `xl` too, instead of reserving it for a rail that never
+// renders (epic #180's "sections and rails left out when empty leave no
+// gap" criterion) — the main column grows into the freed space instead.
+// Below `lg` the left rail collapses into a `<details>`
 // disclosure labelled `leftRailLabel`, since Figma draws only that closed
 // bar at 768 and 390, not the full list — `<details>` keeps it reachable
 // without a Client Component (the Kartei "flat paper" rule also has no
@@ -64,7 +68,10 @@ function InhaltsseiteLayout({
 		<div
 			data-slot="inhaltsseite-layout"
 			className={cn(
-				'flex flex-col gap-10 px-5 py-10 md:px-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-x-12 lg:gap-y-10 lg:px-12 lg:py-14 xl:grid-cols-[240px_minmax(0,1fr)_240px]',
+				'flex flex-col gap-10 px-5 py-10 md:px-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-x-12 lg:gap-y-10 lg:px-12 lg:py-14',
+				rightRail
+					? 'xl:grid-cols-[240px_minmax(0,1fr)_240px]'
+					: 'xl:grid-cols-[240px_minmax(0,1fr)]',
 				className,
 			)}
 			{...props}

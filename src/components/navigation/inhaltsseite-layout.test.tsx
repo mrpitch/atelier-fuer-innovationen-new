@@ -18,6 +18,10 @@ function render(props: Partial<React.ComponentProps<typeof InhaltsseiteLayout>> 
 	)
 }
 
+function layoutClassName(html: string) {
+	return /<div data-slot="inhaltsseite-layout"[^>]*class="([^"]*)"/.exec(html)?.[1]
+}
+
 describe('InhaltsseiteLayout', () => {
 	it('shows the eyebrow, title and the main column (epic #180, template B)', () => {
 		const html = render()
@@ -42,6 +46,21 @@ describe('InhaltsseiteLayout', () => {
 
 		expect(html).not.toContain('data-slot="lead"')
 		expect(html).not.toContain('data-slot="inhaltsseite-right-rail"')
+	})
+
+	it('drops the right rail grid track at xl when rightRail is unset, so no gap is reserved for it', () => {
+		const className = layoutClassName(render())
+
+		expect(className).toContain('xl:grid-cols-[240px_minmax(0,1fr)]')
+		expect(className).not.toContain('xl:grid-cols-[240px_minmax(0,1fr)_240px]')
+	})
+
+	it('reserves the third xl grid track only once a right rail is set', () => {
+		const className = layoutClassName(
+			render({ rightRailLabel: 'Zum Dossier', rightRail: <p>Verwandte Orte</p> }),
+		)
+
+		expect(className).toContain('xl:grid-cols-[240px_minmax(0,1fr)_240px]')
 	})
 
 	it('shows the Lead and meta row when set', () => {
