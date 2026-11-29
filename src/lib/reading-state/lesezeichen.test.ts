@@ -1,0 +1,69 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { buildContentGraph } from '@/lib/content'
+
+import { createFakeStorage } from './fake-storage'
+import { rundgangLesezeichen, themenWegLesezeichen } from './lesezeichen'
+import { recordVisit } from './visits'
+
+const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
+const graph = buildContentGraph(path.join(fixturesDir, 'valid'))
+
+const kapitel = graph.getKapitel('leitthema/mein-kapitel')
+if (!kapitel) throw new Error('fixture: no Kapitel "leitthema/mein-kapitel"')
+const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
+if (!rundgang) throw new Error('fixture: no Rundgang "rundgaenge/besuch-im-zentrum"')
+const stationen = graph.getStationenByRundgang(rundgang.id)
+const [ersteStation, zweiteStation] = stationen
+if (!ersteStation || !zweiteStation) throw new Error('fixture: expected two Stationen')
+
+beforeEach(() => {
+	vi.useFakeTimers()
+})
+
+afterEach(() => {
+	vi.useRealTimers()
+})
+
+describe('rundgangLesezeichen', () => {
+	it('is undefined before any Station has been opened', () => {
+		const storage = createFakeStorage()
+		expect(rundgangLesezeichen(storage, stationen)).toBeUndefined()
+	})
+
+	it('is the most recently opened Station, moving on each new visit', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, ersteStation.id)
+		expect(rundgangLesezeichen(storage, stationen)?.id).toBe(ersteStation.id)
+
+		vi.advanceTimersByTime(1000)
+		recordVisit(storage, zweiteStation.id)
+		expect(rundgangLesezeichen(storage, stationen)?.id).toBe(zweiteStation.id)
+
+		vi.advanceTimersByTime(1000)
+		recordVisit(storage, ersteStation.id)
+		expect(rundgangLesezeichen(storage, stationen)?.id).toBe(ersteStation.id)
+	})
+})
+
+describe('themenWegLesezeichen', () => {
+	it('is undefined before any Kapitel has been opened', () => {
+		const storage = createFakeStorage()
+		expect(themenWegLesezeichen(storage, graph.kapitel)).toBeUndefined()
+	})
+
+	it('is the most recently opened Kapitel', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, kapitel.id)
+		expect(themenWegLesezeichen(storage, graph.kapitel)?.id).toBe(kapitel.id)
+	})
+
+	it('does not move when only a Station is visited', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, ersteStation.id)
+		expect(themenWegLesezeichen(storage, graph.kapitel)).toBeUndefined()
+	})
+})
