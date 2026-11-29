@@ -2,23 +2,17 @@ import Link from 'next/link'
 import type * as React from 'react'
 
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
+import { RundgangAktionenStatus } from '@/components/reading-state/rundgang-aktionen-status'
+import { RundgangBadgeStatus } from '@/components/reading-state/rundgang-badge-status'
+import { RundgangFortschrittHinweisStatus } from '@/components/reading-state/rundgang-fortschritt-hinweis-status'
+import { StationenListeStatus } from '@/components/reading-state/stationen-liste-status'
 import { WegLeisteStatus } from '@/components/reading-state/weg-leiste-status'
-import { stationIllustrationId } from '@/components/rundgang/station-stopp'
 import { PageSection } from '@/components/stadt/page-section'
 import { BildHero } from '@/components/ui/bild-hero'
-import { buttonVariants } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
-import {
-	decorativeCta,
-	Item,
-	ItemContent,
-	ItemDescription,
-	ItemMedia,
-	ItemTitle,
-} from '@/components/ui/item'
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import type { Rundgang } from '@/lib/content'
-import { contentGraph, shortTitleOrTitle } from '@/lib/content'
+import { contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 import { bodyImageComponents } from '@/mdx-components'
@@ -28,7 +22,8 @@ interface RundgangDetailProps extends React.ComponentProps<'div'> {
 	locale?: string
 }
 
-// A Rundgang's own page content (Figma T05, issue #118): Bild-Hero, "Die
+// A Rundgang's own page content (Figma T05, issue #118; Fortschritt,
+// "✓ Besucht" and "Rundgang neu beginnen" issue #200): Bild-Hero, "Die
 // Route" (the Weg-Leiste's own Rundgang mode), "Stationen im Detail" and
 // "Nach dem Rundgang" — shared between its dedicated German route and the
 // catch-all route's localized rendering (issue #36). Its Stationen are the
@@ -38,6 +33,10 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 	const Body = await graph.getBody(rundgang.id, locale)
 	const stationen = graph.getStationenByRundgang(rundgang.id)
 	const [firstStation] = stationen
+	// The route's last Station number — Fortschritt's own segment count
+	// (fortschritt.tsx), the same total the Bild-Hero's "Begonnen" Badge
+	// counts its fraction against.
+	const total = firstStation?.lastNumber ?? 0
 	const next = graph.getNext(rundgang.id)
 	const thema = rundgang.themaId ? graph.getThema(rundgang.themaId) : undefined
 	// "Nach dem Rundgang" names no Bibliothek item (unlike the Viertel's own
@@ -61,6 +60,7 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 					bis: firstStation?.lastNumber ?? 0,
 					minuten: rundgang.durationMinutes,
 				})}
+				badge={<RundgangBadgeStatus total={total} stationen={stationen} />}
 				title={rundgang.title}
 				zitat={rundgang.leitsatz}
 				illustration={
@@ -72,14 +72,8 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 						className="size-[420px]"
 					/>
 				}
-				actions={
-					firstStation && (
-						<Link href={firstStation.url} className={buttonVariants({ variant: 'default' })}>
-							{t('rundgang.heroStarten')}
-							<Icon iconName="arrowRight" data-icon="inline-end" />
-						</Link>
-					)
-				}
+				fortschritt={<RundgangFortschrittHinweisStatus total={total} stationen={stationen} />}
+				actions={<RundgangAktionenStatus stationen={stationen} firstStation={firstStation} />}
 			>
 				<Body components={bodyImageComponents(rundgang.id)} />
 			</BildHero>
@@ -106,40 +100,7 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 					<h2 className="heading-sm text-foreground">{t('rundgang.stationenHeading')}</h2>
 					<p className="text-sm text-muted-foreground">{t('rundgang.stationenHinweis')}</p>
 				</div>
-				<ol className="flex flex-col gap-3">
-					{stationen.map((station) => (
-						<li key={station.id}>
-							<Item render={<Link href={station.url} />} variant="outline" size="xs">
-								<span
-									aria-hidden="true"
-									className="w-8 shrink-0 text-center font-mono text-base text-muted-foreground"
-								>
-									{formatTwoDigits(station.number)}
-								</span>
-								<ItemMedia>
-									<Illustration
-										id={stationIllustrationId(station, rundgang)}
-										label={shortTitleOrTitle(station)}
-									/>
-								</ItemMedia>
-								<ItemContent>
-									<ItemTitle>{shortTitleOrTitle(station)}</ItemTitle>
-									<ItemDescription>{station.description}</ItemDescription>
-								</ItemContent>
-								{decorativeCta(
-									'outline',
-									t('station.hierEinsteigen'),
-									// Figma's own Item drops the "ca." StationDetail's heading already
-									// carries ("station.readingTime"); reused as-is here for one phrasing
-									// sitewide rather than a second, Figma-only reading-time key.
-									<span className="text-sm text-muted-foreground">
-										{t('station.readingTime', { n: station.readingTimeMinutes })}
-									</span>,
-								)}
-							</Item>
-						</li>
-					))}
-				</ol>
+				<StationenListeStatus rundgang={rundgang} stationen={stationen} />
 			</PageSection>
 
 			{hasNachDemRundgang && (

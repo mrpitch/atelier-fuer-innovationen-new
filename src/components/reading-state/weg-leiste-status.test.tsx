@@ -88,4 +88,35 @@ describe('WegLeisteStatus', () => {
 			expect(result.props.statuses[station.id]).toBe('offen')
 		}
 	})
+
+	it('passes WegLeiste no Hinweis before the effect runs — the Erstbesuch default', () => {
+		stubWindow(createFakeStorage())
+		stateBox.initialized = false
+
+		const firstRender = WegLeisteStatus({ rundgang, stationen })
+
+		expect(firstRender.props.hinweis).toBeUndefined()
+	})
+
+	it('shows "Weiter bei Station n" for the Station right after the Lesezeichen', () => {
+		const storage = createFakeStorage()
+		const [first, second] = stationen
+		if (!first || !second) throw new Error('fixture missing at least two Stationen')
+		recordVisit(storage, first.id)
+
+		const result = render(storage)
+
+		expect(result.props.hinweis).toBe(`Weiter bei Station ${second.number}`)
+	})
+
+	it("omits the Hinweis once the Lesezeichen is already the route's own last Station", () => {
+		const storage = createFakeStorage()
+		const [last] = [...stationen].slice(-1)
+		if (!last) throw new Error('fixture missing a last Station')
+		recordVisit(storage, last.id)
+
+		const result = render(storage)
+
+		expect(result.props.hinweis).toBeUndefined()
+	})
 })
