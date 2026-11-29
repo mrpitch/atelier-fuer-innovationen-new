@@ -245,6 +245,20 @@ function AufsatzVariant() {
 					<p key={paragraph}>{paragraph}</p>
 				))}
 			</RichText>
+			<Demo heading={demoListenEintraegeHeading}>
+				<ul>
+					{listenEintraege.map((eintrag) => (
+						<BibliothekListenEintrag key={eintrag.nummer} {...eintrag} />
+					))}
+				</ul>
+			</Demo>
+			<Demo heading={demoEintraegeHeading}>
+				<div className="flex flex-col gap-3">
+					{eintraege.map((eintrag) => (
+						<BibliothekEintrag key={eintrag.title} {...eintrag} />
+					))}
+				</div>
+			</Demo>
 		</InhaltsseiteLayout>
 	)
 }
