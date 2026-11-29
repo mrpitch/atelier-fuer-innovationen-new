@@ -11,8 +11,13 @@ const planFeldVariants = cva('flex items-center justify-center rounded-none font
 		// component set 36585:8629); it binds the fill to the chart-4 token
 		// (Schieferblau) and the text to secondary-foreground (Tiefpetrol),
 		// both read from the component's own variables, not restated here.
+		// Figma's own fill is a hue swap only: chart-4 and primary sit at the
+		// same lightness in both themes (variables-kartei.css), so "gelesen"
+		// also gets a Haarlinie border — not in Figma, but a shape a reader who
+		// can't tell the two hues apart still sees (issue #197: "status is not
+		// conveyed by colour alone").
 		status: {
-			gelesen: 'bg-chart-4 text-secondary-foreground',
+			gelesen: 'border border-border bg-chart-4 text-secondary-foreground',
 			aktuell: 'bg-primary text-primary-foreground',
 			offen: 'bg-card text-card-foreground',
 		},
