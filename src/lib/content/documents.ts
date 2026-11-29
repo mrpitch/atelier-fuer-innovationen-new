@@ -12,6 +12,9 @@ export const CONTENT_KINDS = [
 	'thema',
 	'rundgang',
 	'station',
+	'dossier',
+	'mosaikBaustein',
+	'ereignis',
 ] as const satisfies readonly ContentKind[]
 
 // Every document of a set as one list of tagged documents, kind by kind.

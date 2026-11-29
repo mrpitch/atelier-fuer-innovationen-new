@@ -60,7 +60,13 @@ const ZENTRUM_SLUG = 'zentrum'
 const STADT_CHILD_PATTERN = /^stadt\/([^/]+)$/
 
 // Aufsatz (issue #29): directly inside src/content/bibliothek/aufsaetze/<slug>/.
+// Dossier and Mosaik-Baustein (issue #190) sit the same way, in their own
+// Bibliothek subfolder — a location detail only, since their URL rule
+// (ADR-0005) drops the subfolder and uses the Bibliothek area plus their own
+// slug, the same as Aufsatz's.
 const AUFSATZ_CHILD_PATTERN = /^bibliothek\/aufsaetze\/[^/]+$/
+const DOSSIER_CHILD_PATTERN = /^bibliothek\/dossiers\/[^/]+$/
+const MOSAIK_BAUSTEIN_CHILD_PATTERN = /^bibliothek\/mosaik-bausteine\/[^/]+$/
 
 // Kapitel and Abschnitt (issue #30): a Kapitel belongs to the Leitthema, not
 // to the Viertel it's set in, so it sits directly inside
@@ -81,17 +87,26 @@ const STATION_CHILD_PATTERN = /^rundgaenge\/[^/]+\/[^/]+$/
 // further location rule.
 const THEMA_CHILD_PATTERN = /^themen\/[^/]+$/
 
+// Ereignis (issue #190): directly inside src/content/chronik/<slug>/. The
+// Chronik area's own landing Seite is chronik/index.mdx, with no further
+// segment, so it falls through to 'seite' below, the same way stadt/index.mdx
+// does for the Stadt area.
+const EREIGNIS_CHILD_PATTERN = /^chronik\/[^/]+$/
+
 // The content type a (non-translation) file under src/content belongs to.
 export function kindOfPath(relativePath: string): ContentKind {
 	const dir = relativeDir(relativePath)
 	const stadtSlug = STADT_CHILD_PATTERN.exec(dir)?.[1]
 	if (stadtSlug !== undefined) return stadtSlug === ZENTRUM_SLUG ? 'zentrum' : 'viertel'
 	if (AUFSATZ_CHILD_PATTERN.test(dir)) return 'aufsatz'
+	if (DOSSIER_CHILD_PATTERN.test(dir)) return 'dossier'
+	if (MOSAIK_BAUSTEIN_CHILD_PATTERN.test(dir)) return 'mosaikBaustein'
 	if (KAPITEL_CHILD_PATTERN.test(dir)) return 'kapitel'
 	if (ABSCHNITT_CHILD_PATTERN.test(dir)) return 'abschnitt'
 	if (RUNDGANG_CHILD_PATTERN.test(dir)) return 'rundgang'
 	if (STATION_CHILD_PATTERN.test(dir)) return 'station'
 	if (THEMA_CHILD_PATTERN.test(dir)) return 'thema'
+	if (EREIGNIS_CHILD_PATTERN.test(dir)) return 'ereignis'
 	return 'seite'
 }
 
