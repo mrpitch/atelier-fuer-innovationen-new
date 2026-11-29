@@ -1,7 +1,7 @@
 import { RoutenStopp } from '@/components/navigation/routen-stopp'
 import { Stopp, type StoppStatus } from '@/components/navigation/stopp'
 import type { Rundgang, Station } from '@/lib/content'
-import { shortTitleOrTitle } from '@/lib/content'
+import { shortTitleOrTitle } from '@/lib/utils/short-title-or-title'
 
 // The one rule for a Station without an Ort (issue #116: some stand at
 // none): wherever a Station shows an illustration it shows its Ort's, and
@@ -17,9 +17,9 @@ function stationIllustrationId(station: Station, rundgang: Pick<Rundgang, 'id'>)
 // way, so it does not fall back to the Rundgang's illustration like
 // stationIllustrationId). The accessible label is the Station's own name, not
 // the Ort's — the link goes to the Station, not the Ort page. Shared by the
-// Weg-Leiste's Rundgang mode, the Rundgang-Eintrag's route row (every Stopp
-// "offen": neither tracks a current position) and the Stationsnavigation,
-// which passes the Station's actual "gesehen"/"aktuell"/"offen" status.
+// Weg-Leiste's Rundgang mode and the Stationsnavigation, which pass the
+// Station's actual "gelesen"/"aktuell"/"offen" status (issue #196; "offen"
+// when neither tracks one, e.g. the Rundgang-Eintrag's route row).
 function stationStopp(station: Station, status: StoppStatus = 'offen') {
 	const name = shortTitleOrTitle(station)
 	return station.ortId ? (
