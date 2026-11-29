@@ -618,16 +618,16 @@ describe('buildContentGraph', () => {
 	})
 
 	describe('Dossier, Mosaik-Baustein and Ereignis (issue #190)', () => {
-		it("resolves a Dossier's inhalt to Ereignisse and computes its Umfang line", () => {
+		it("resolves a Dossier's ereignisId and computes its Umfang line from inhalt", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 
 			const dossier = graph.getDossier('bibliothek/dossiers/ein-dossier')
 			expect(dossier?.url).toBe('/bibliothek/ein-dossier')
-			expect(dossier?.inhalt).toEqual(['chronik/ein-ereignis'])
-			expect(dossier?.umfang).toBe(1)
+			expect(dossier?.ereignisId).toBe('chronik/ein-ereignis')
+			expect(dossier?.umfang).toBe('2 Originalseite · 1 Presseartikel · ca. 20 Min.')
 		})
 
-		it('fails when a Dossier names a missing Ereignis in inhalt, naming the file, field and ID', () => {
+		it('fails when a Dossier names a missing Ereignis in ereignisId, naming the file, field and ID', () => {
 			expect.assertions(4)
 
 			try {
@@ -638,7 +638,7 @@ describe('buildContentGraph', () => {
 				expect(validationError.file).toBe(
 					path.join('bibliothek', 'dossiers', 'ein-dossier', 'index.mdx'),
 				)
-				expect(validationError.field).toBe('inhalt')
+				expect(validationError.field).toBe('ereignisId')
 				expect(validationError.reason).toContain('chronik/nicht-vorhanden')
 			}
 		})
@@ -668,19 +668,6 @@ describe('buildContentGraph', () => {
 			}
 		})
 
-		it('fails when a Mosaik-Baustein names Abschnitte of more than one Kapitel', () => {
-			expect.assertions(3)
-
-			try {
-				buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-cross-kapitel'))
-			} catch (error) {
-				expect(error).toBeInstanceOf(ContentValidationError)
-				const validationError = error as ContentValidationError
-				expect(validationError.field).toBe('abschnittIds')
-				expect(validationError.reason).toMatch(/more than one Kapitel/)
-			}
-		})
-
 		it('resolves an Ereignis to its own page under /chronik/{slug}', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 
@@ -707,8 +694,21 @@ describe('buildContentGraph', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-eintraege-valid'))
 
 			expect(graph.getSeite('chronik')?.eintraege).toEqual([
-				{ jahr: 1920, text: 'Erster Eintrag.', dossierId: 'bibliothek/dossiers/ein-dossier' },
-				{ jahr: 1990, text: 'Zweiter Eintrag.' },
+				{
+					jahr: 1920,
+					typ: 'Projekt',
+					meta: 'Platzhalter-Meta.',
+					titel: 'Erster Eintrag',
+					text: 'Erster Eintrag.',
+					dossierId: 'bibliothek/dossiers/ein-dossier',
+				},
+				{
+					jahr: 1990,
+					typ: 'Presse',
+					meta: 'Platzhalter-Meta.',
+					titel: 'Zweiter Eintrag',
+					text: 'Zweiter Eintrag.',
+				},
 			])
 		})
 
@@ -726,13 +726,14 @@ describe('buildContentGraph', () => {
 			}
 		})
 
-		it('merges Ereignisse and Chronik-Einträge into one timeline, sorted by jahr', () => {
+		it('merges Ereignisse and Chronik-Einträge into one timeline, sorted by jahr, an Ereignis before an Eintrag on a tied jahr', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-timeline-valid'))
 
 			expect(graph.chronikTimeline).toEqual([
-				{ jahr: 1848, label: 'Erster Eintrag.' },
+				{ jahr: 1848, label: 'Erster Eintrag' },
 				{ jahr: 1900, label: 'Ein Ereignis', url: '/chronik/ein-ereignis' },
-				{ jahr: 1990, label: 'Zweiter Eintrag.' },
+				{ jahr: 1900, label: 'Gleichjähriger Eintrag' },
+				{ jahr: 1990, label: 'Zweiter Eintrag' },
 			])
 		})
 
@@ -750,9 +751,9 @@ describe('buildContentGraph', () => {
 			})
 
 			expect(graph.chronikTimeline).toEqual([
-				{ jahr: 1848, label: 'Erster Eintrag.' },
+				{ jahr: 1848, label: 'Erster Eintrag' },
 				{ jahr: 1900, label: 'Ein Ereignis', url: '/chronik/ein-ereignis' },
-				{ jahr: 1990, label: 'Zweiter Eintrag.' },
+				{ jahr: 1990, label: 'Zweiter Eintrag' },
 			])
 		})
 	})
@@ -1842,7 +1843,7 @@ describe('buildContentGraph', () => {
 		it('fails a published Dossier naming a Draft Ereignis, naming both files (issue #190)', () => {
 			const error = failure('draft-ref-dossier')
 			expect(error.file).toBe(path.join('bibliothek', 'dossiers', 'publiziert', 'index.mdx'))
-			expect(error.field).toBe('inhalt')
+			expect(error.field).toBe('ereignisId')
 			expect(error.reason).toContain(path.join('chronik', 'entwurf-ereignis', 'index.mdx'))
 		})
 

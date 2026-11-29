@@ -331,14 +331,17 @@ export function buildContentGraph(
 	const themen = resolveThemen(loaded.thema, loaded.kapitel, loaded.aufsatz, isVisible)
 	const leitthema = themen.find((thema) => thema.kapitelId === undefined)
 
-	// Bibliothek and Chronik (issue #190, ADR-0005): Ereignis has no
-	// references of its own, so it resolves before Dossier, which names it.
+	// Bibliothek and Chronik (issue #190, ADR-0005): Ereignis's own
+	// `themaId` only needs `themen`, already resolved above. Dossier's own
+	// `ereignisId` and `viertelId` check against the raw loaded documents
+	// (Drafts included), not the resolved `ereignisse` below, so the two
+	// resolvers have no ordering dependency on each other either way.
 	// Mosaik-Baustein's label and Viertel come from the already-resolved
 	// Abschnitte and Kapitel above. Aufsatz, Dossier and Mosaik-Baustein all
 	// resolve to `/bibliothek/{slug}`, so their published slugs are checked
 	// together for a collision once every one of them has its own URL.
-	const ereignisse = resolveEreignisse(loaded.ereignis, isVisible)
-	const dossiers = resolveDossiers(loaded.dossier, loaded.ereignis, isVisible)
+	const ereignisse = resolveEreignisse(loaded.ereignis, loaded.thema, isVisible)
+	const dossiers = resolveDossiers(loaded.dossier, loaded.ereignis, loaded.viertel, isVisible)
 	const mosaikBausteine = resolveMosaikBausteine(
 		loaded.mosaikBaustein,
 		loaded.abschnitt,

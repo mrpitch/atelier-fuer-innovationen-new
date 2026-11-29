@@ -169,23 +169,19 @@ The site's archive of self-contained texts about the Wissensstadt — Aufsätze,
 _Avoid_: library
 
 **Dossier**
-A curated collection of Ereignisse telling one strand of the Chronik in full, with an Umfang line showing how many it covers.
+A curated collection of original-source entries gathered under one theme, with an Umfang line and a Dauer computed from them.
 _Avoid_: file, folder, Akte
 
 **Mosaik-Baustein**
 A building block drawn from one or more Abschnitte of the Leitthema, labelled by its Kapitel's number and its Abschnitte's own positions (e.g. "4_3").
 _Avoid_: module, Modul, Kachel (for this)
 
-**Chronik**
-The dated record of the Wissensstadt's own history: a timeline of Ereignisse and Chronik-Einträge, read as milestones rather than as a walk.
-_Avoid_: timeline (for the area itself), history
-
 **Ereignis**
 A dated milestone of the Chronik with its own page, placed on the Chronik's timeline by its year.
 _Avoid_: event
 
 **Chronik-Eintrag**
-One milestone of the Chronik Seite's own timeline: a year and its text, with no page of its own — unlike an Ereignis, it may point to the Dossier that tells it in full.
+One Projekt or Presse milestone of the Chronik Seite's own timeline: a type Badge, meta line, title and text, with no page of its own — unlike an Ereignis, it may point to the Dossier that tells it in full.
 _Avoid_: entry, timeline item
 
 ## Reading state
