@@ -223,6 +223,17 @@ export const de = {
 	'rundgaenge.hub.schritt3Titel': '03 · Abstecher jederzeit',
 	'rundgaenge.hub.schritt3Text':
 		'„Gangart wechseln“ führt zum Kapitel oder Viertel. Über „Route“ kehren Sie jederzeit zum Rundgang zurück.',
+	'rundgaenge.hub.featureTaglineBegonnen': 'In vier Schritten',
+	'rundgaenge.hub.schritt4Titel': '04 · Später fortsetzen',
+	// Figma's own text also says "und auf der Startseite" — the Startseite's
+	// Rundgang-Karte stays unchanged (issue #201, no reading state there), so
+	// that half of the claim is left out.
+	'rundgaenge.hub.schritt4Text': 'Ihr Fortschritt bleibt gespeichert – auf dieser Seite.',
+	'rundgaenge.hub.lesezeichenEyebrow': 'Sie waren zuletzt hier',
+	'rundgaenge.hub.lesezeichenStationMitOrt': 'Station {number} von {total} · {ort}',
+	'rundgaenge.hub.lesezeichenStationOhneOrt': 'Station {number} von {total}',
+	'rundgaenge.hub.lesezeichenBeschreibung': 'Rundgang „{title}“ · {zeit}',
+	'rundgaenge.hub.lesezeichenFortsetzen': 'Fortsetzen',
 	'start.hero.rundgangAction': 'Rundgang starten',
 	'start.hero.stadtplanAction': 'Zum Stadtplan',
 	'start.stadtplan.tagline': 'Der Stadtplan',
