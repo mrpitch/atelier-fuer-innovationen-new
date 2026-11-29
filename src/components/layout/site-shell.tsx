@@ -19,13 +19,14 @@ function SiteShell({ children }: { children: React.ReactNode }) {
 
 	return (
 		<>
-			<Header wortmarke={wortmarke} menu={headerMenu} />
+			<Header wortmarke={wortmarke} menu={headerMenu} repositoryUrl={graph.site.repository} />
 			<div data-slot="site-content" className="mx-auto w-full max-w-7xl">
 				{children}
 			</div>
 			<Footer
 				wortmarke={wortmarke}
 				copyright={graph.site.copyright}
+				repositoryUrl={graph.site.repository}
 				groups={footerMenu}
 				legalMenu={footerLegalMenu}
 			/>

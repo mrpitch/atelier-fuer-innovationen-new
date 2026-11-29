@@ -274,13 +274,14 @@ describe('buildContentGraph', () => {
 	})
 
 	describe('site data', () => {
-		it('reads the site name, tagline, base URL and copyright from site.json', () => {
+		it('reads the site name, tagline, base URL, repository and copyright from site.json', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'valid'))
 
 			expect(graph.site).toEqual({
 				name: 'Testname',
 				tagline: 'Test-Tagline',
 				baseUrl: 'https://example.com',
+				repository: 'https://github.com/example/example',
 				copyright: '© Test',
 			})
 		})

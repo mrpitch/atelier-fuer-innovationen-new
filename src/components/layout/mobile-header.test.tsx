@@ -26,6 +26,7 @@ describe('MobileHeader', () => {
 			<MobileHeader
 				wortmarke={<Wortmarke site={graph.site} homeUrl={graph.navigation.url} />}
 				menu={menu}
+				repositoryUrl={graph.site.repository}
 			/>,
 		)
 
@@ -43,6 +44,7 @@ describe('MobileHeader', () => {
 			<MobileHeader
 				wortmarke={<Wortmarke site={graph.site} homeUrl={graph.navigation.url} />}
 				menu={graph.getMenu('header')}
+				repositoryUrl={graph.site.repository}
 			/>,
 		)
 
