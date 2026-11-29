@@ -8,6 +8,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* T01 Erstbesuch/Wiederkehr (issue #195): data-returning is set on <html> by
+the first-paint script before paint, never by React state, so a part marked
+wiederkehr:hidden (Erstbesuch, shown by default) or hidden wiederkehr:block
+(Wiederkehr) never flashes or shifts between the two. */
+@custom-variant wiederkehr (&:is(html[data-returning] *));
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
