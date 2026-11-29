@@ -735,6 +735,26 @@ describe('buildContentGraph', () => {
 				{ jahr: 1990, label: 'Zweiter Eintrag.' },
 			])
 		})
+
+		it("leaves a Draft Chronik Seite's eintraege out of the timeline in production", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-timeline-draft-seite'))
+
+			expect(graph.chronikTimeline).toEqual([
+				{ jahr: 1900, label: 'Ein Ereignis', url: '/chronik/ein-ereignis' },
+			])
+		})
+
+		it("includes a Draft Chronik Seite's eintraege in the timeline in development", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-timeline-draft-seite'), {
+				development: true,
+			})
+
+			expect(graph.chronikTimeline).toEqual([
+				{ jahr: 1848, label: 'Erster Eintrag.' },
+				{ jahr: 1900, label: 'Ein Ereignis', url: '/chronik/ein-ereignis' },
+				{ jahr: 1990, label: 'Zweiter Eintrag.' },
+			])
+		})
 	})
 
 	describe('Kapitel and Abschnitt', () => {
