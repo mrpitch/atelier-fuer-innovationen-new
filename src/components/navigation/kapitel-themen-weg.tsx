@@ -54,6 +54,7 @@ function KapitelThemenWeg({
 			viertelTitle: shortTitleOrTitle(viertel),
 			current,
 			abschnitte,
+			abschnittIds: graph.getAbschnitteByKapitel(item.id).map((abschnitt) => abschnitt.id),
 		}
 	})
 

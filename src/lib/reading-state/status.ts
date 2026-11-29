@@ -26,13 +26,14 @@ export function viertelStatus(storage: ReadingStorage, viertel: Viertel): Readin
 }
 
 // A Kapitel's status, from its Abschnitte: gelesen only once every one has
-// been opened. Takes the Abschnitte themselves, not the Kapitel and a
-// ContentGraph to look them up with — a ContentGraph is server-only and
-// can't cross into a Client Component, where this runs against the real
-// `localStorage`, while a plain list of Abschnitte is just data.
+// been opened. Takes each Abschnitt's id, not the Kapitel and a ContentGraph
+// to look them up with — a ContentGraph is server-only and can't cross into
+// a Client Component, where this runs against the real `localStorage`,
+// while a plain list of ids is just data (a real Abschnitt satisfies this
+// too, so a caller already holding the full objects passes them as they are).
 export function kapitelStatus(
 	storage: ReadingStorage,
-	abschnitte: readonly Abschnitt[],
+	abschnitte: readonly Pick<Abschnitt, 'id'>[],
 ): ReadingStatus {
 	return statusFromChildren(abschnitte.map((abschnitt) => isGelesen(storage, abschnitt.id)))
 }
