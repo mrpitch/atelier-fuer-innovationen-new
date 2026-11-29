@@ -3,6 +3,7 @@ import type * as React from 'react'
 
 import { GangartBox } from '@/components/navigation/gangart-box'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
+import { VisitRecorder } from '@/components/reading-state/visit-recorder'
 import { Badge } from '@/components/ui/badge'
 import { BildHero } from '@/components/ui/bild-hero'
 import { buttonVariants } from '@/components/ui/button'
@@ -39,6 +40,7 @@ async function ThemenOrtDetail({ thema, locale, ...props }: ThemenOrtDetailProps
 
 	return (
 		<div data-slot="themen-ort-detail" {...props}>
+			<VisitRecorder pageId={thema.id} />
 			<Ortsleiste
 				breadcrumbs={graph.getBreadcrumbs(thema.id)}
 				previous={graph.getPrevious(thema.id)}

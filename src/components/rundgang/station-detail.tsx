@@ -4,6 +4,7 @@ import type * as React from 'react'
 import { RundgangLeiste } from '@/components/navigation/rundgang-leiste'
 import { Stationsnavigation } from '@/components/navigation/stationsnavigation'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
+import { VisitRecorder } from '@/components/reading-state/visit-recorder'
 import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
@@ -52,6 +53,7 @@ async function StationDetail({ station, locale, ...props }: StationDetailProps) 
 
 	return (
 		<div data-slot="station-detail" {...props}>
+			<VisitRecorder pageId={station.id} />
 			<RundgangLeiste rundgang={rundgang} station={station} />
 			<div className="flex flex-col xl:flex-row">
 				<StationsBuehne
