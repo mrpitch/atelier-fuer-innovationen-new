@@ -4,6 +4,7 @@
 // here — no component reads `localStorage` itself. A storage object (the
 // browser's `localStorage` in production, a fake in tests) is the module's
 // one seam, passed to every function below instead of held by the module.
+export { firstPaintScript } from './first-paint'
 export { rundgangLesezeichen, themenWegLesezeichen } from './lesezeichen'
 export { resetRundgang } from './reset'
 export { kapitelStatus, rundgangStatus, stationStatus, viertelStatus } from './status'
