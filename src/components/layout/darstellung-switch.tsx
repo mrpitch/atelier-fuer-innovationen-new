@@ -36,9 +36,9 @@ function DarstellungSwitch() {
 				{/* eslint-disable-next-line restrictions/dark-variant-classes -- icon
 				visibility, not a colour token: both icons always render and dark:
 				swaps which one shows, so there's no mounted guard and no flash. */}
-				<Icon iconName="sun" className="scale-100 transition-transform dark:scale-0" />
+				<Icon iconName="sun" className="scale-100 dark:scale-0" />
 				{/* eslint-disable-next-line restrictions/dark-variant-classes -- see above */}
-				<Icon iconName="moon" className="absolute scale-0 transition-transform dark:scale-100" />
+				<Icon iconName="moon" className="absolute scale-0 dark:scale-100" />
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end">
 				{/* closeOnClick: a Darstellung pick is a single terminal action, where
