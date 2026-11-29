@@ -4,7 +4,7 @@ title: Glossary
 description: Canonical definitions for domain terms — the shared vocabulary used by the codebase, docs, and AI agents.
 tags: [glossary, domain, language]
 status: stable
-last_reviewed: 2026-11-27
+last_reviewed: 2026-11-29
 authoritative: true
 ---
 
@@ -127,7 +127,7 @@ One readable section of a Kapitel, numbered within it (e.g. 4.3).
 _Avoid_: section, Seite
 
 **Gangart**
-One of the two ways to visit the same Ort, a Viertel or the Zentrum: Schauen, a Rundgang's guided walk, or Lesen, the Leitthema's Kapitel (for the Zentrum, its Einführung). The Gangart-Box and the Gangart-Karten link to the other Gangart; a Gangart carries no reading state.
+One of the two ways to visit the same Ort, a Viertel or the Zentrum: Schauen, a Rundgang's guided walk, or Lesen, the Leitthema's Kapitel (for the Zentrum, its Einführung). The Gangart-Box and the Gangart-Karten link to the other Gangart; a Gangart itself carries no reading state; the reader's Lesezeichen in it does.
 _Avoid_: mode, way
 
 **Themen-Ort**
@@ -161,3 +161,17 @@ _Avoid_: Hinweis (for this box)
 **Aufsatz**
 A self-contained essay belonging to a Viertel.
 _Avoid_: article, Artikel, Text
+
+## Reading state
+
+**Gelesen**
+A page the reader has opened on this device. Opening is the only test: no scrolling to the end. A Kapitel or Rundgang is gelesen when every page in it is; aktuell and offen are derived from the same record and never stored.
+_Avoid_: besucht, gesehen
+
+**Lesezeichen**
+The place where a reader stopped in a Rundgang or Themen-Weg: its most recently opened Station or Kapitel. Set automatically; the reader never places one by hand.
+_Avoid_: bookmark, Merkzettel
+
+**Wiederkehr**
+A reader who has stored progress on this device. T01 Wiederkehr is the Startseite for them; a reader without progress sees T01 Erstbesuch, which is also what the static page always contains.
+_Avoid_: returning user, Stammleser
