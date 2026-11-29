@@ -1,0 +1,57 @@
+import type { ReadingStorage } from './types'
+
+// One key, versioned (issue #193): a stored entry whose version doesn't
+// match is discarded rather than migrated, since there is nothing yet to
+// migrate from. Bump this if the stored shape ever changes.
+const STORAGE_KEY = 'xenia:reading-state'
+const VERSION = 1
+
+interface StoredState {
+	readonly version: number
+	readonly visits: Readonly<Record<string, number>>
+}
+
+function isStoredState(value: unknown): value is StoredState {
+	if (typeof value !== 'object' || value === null) return false
+	const candidate = value as Partial<StoredState>
+	return (
+		candidate.version === VERSION &&
+		typeof candidate.visits === 'object' &&
+		candidate.visits !== null
+	)
+}
+
+// Reads every recorded visit (page ID to the time it was opened, in epoch
+// milliseconds). Missing, empty, unparsable, wrong-version or blocked
+// storage all read as the same thing: no visits — the read never throws,
+// since a reading page can't let a storage problem break rendering.
+export function readVisits(storage: ReadingStorage): ReadonlyMap<string, number> {
+	try {
+		const raw = storage.getItem(STORAGE_KEY)
+		if (!raw) return new Map()
+
+		const parsed: unknown = JSON.parse(raw)
+		if (!isStoredState(parsed)) return new Map()
+
+		return new Map(
+			Object.entries(parsed.visits).filter(
+				(entry): entry is [string, number] =>
+					typeof entry[1] === 'number' && Number.isFinite(entry[1]),
+			),
+		)
+	} catch {
+		return new Map()
+	}
+}
+
+// Writes every recorded visit back under the one versioned key. Best-effort:
+// a blocked or full storage fails the write silently rather than throwing
+// into whatever reader action triggered it.
+export function writeVisits(storage: ReadingStorage, visits: ReadonlyMap<string, number>): void {
+	try {
+		const state: StoredState = { version: VERSION, visits: Object.fromEntries(visits) }
+		storage.setItem(STORAGE_KEY, JSON.stringify(state))
+	} catch {
+		// Storage may be blocked (e.g. private browsing) or full; nothing to do.
+	}
+}
