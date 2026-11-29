@@ -14,6 +14,9 @@ export type ContentKind =
 	| 'thema'
 	| 'rundgang'
 	| 'station'
+	| 'dossier'
+	| 'mosaikBaustein'
+	| 'ereignis'
 
 // What every resolved document carries, whatever its type. `url` follows the
 // type's URL rule (ADR-0003); `draft` is only ever true in a development
@@ -34,11 +37,27 @@ export interface BaseDocument {
 // frontmatter alone. Only the Startseite reads `heading`, `intro` and
 // `zitat`; the Sitemap Seite's own Seitenkopf (issue #136) reads `tagline`
 // too, as its kicker.
+// A Chronik-Eintrag (glossary, issue #190): one milestone of the Chronik
+// Seite's own `eintraege`, embedded rather than a document of its own.
+// `dossierId` is its own optional reference to the Dossier that tells it in
+// full, checked against the actual Dossier while the graph is built — the
+// raw ID stays here unresolved, the same way a Thema's `kapitelId` does,
+// since no page reads it yet.
+export interface ChronikEintrag {
+	readonly jahr: number
+	readonly text: string
+	readonly dossierId?: string
+}
+
 export interface Seite extends BaseDocument {
 	readonly tagline?: string
 	readonly heading?: string
 	readonly intro?: string
 	readonly zitat?: Zitat
+	// `eintraege` (issue #190) is the Chronik Seite's own field; every other
+	// Seite simply has none, the same split `tagline`/`heading`/`intro`/`zitat`
+	// make for the Startseite.
+	readonly eintraege?: readonly ChronikEintrag[]
 }
 
 // A Hinweis (issue #93): a Viertel's optional link to a document of any
@@ -69,10 +88,52 @@ export type Zentrum = BaseDocument
 export type Ort = Viertel | Zentrum
 
 // An Aufsatz (issue #29) with its Viertel reference checked and its reading
-// time computed (aufsatz.ts).
+// time computed (aufsatz.ts). `autor`, `jahr` and `originalUrl` (issue #190)
+// are its own optional, free-standing fields; `englischeFassungId` is its own
+// optional reference to its English version, another Aufsatz, checked the
+// same way `viertelId` is.
 export interface Aufsatz extends BaseDocument {
 	readonly viertelId: string
+	readonly autor?: string
+	readonly jahr?: number
+	readonly originalUrl?: string
+	readonly englischeFassungId?: string
 	readonly readingTimeMinutes: number
+}
+
+// A Dossier (glossary, issue #190) with its Ereignis references checked and
+// its Umfang line computed (dossier.ts): `umfang` is `inhalt.length`, never
+// written in frontmatter.
+export interface Dossier extends BaseDocument {
+	readonly inhalt: readonly string[]
+	readonly umfang: number
+}
+
+// A Mosaik-Baustein (glossary, issue #190) with its Abschnitt references
+// checked and its label and Viertel derived from them (mosaik-baustein.ts):
+// every Abschnitt it names belongs to the same Kapitel, whose own number and
+// Viertel the label and `viertelId` come from — neither written in
+// frontmatter.
+export interface MosaikBaustein extends BaseDocument {
+	readonly abschnittIds: readonly string[]
+	readonly label: string
+	readonly viertelId: string
+}
+
+// An Ereignis (glossary, issue #190): a dated milestone with its own page,
+// `jahr` the one field the Chronik's merged timeline sorts by (chronik.ts).
+export interface Ereignis extends BaseDocument {
+	readonly jahr: number
+}
+
+// One item of the Chronik's merged timeline (issue #190, chronik.ts): every
+// Ereignis and every Chronik-Eintrag of the Chronik Seite's own `eintraege`,
+// together in `jahr` order. `url` is set for an Ereignis, which has its own
+// page; a Chronik-Eintrag has none, since it is text only.
+export interface ChronikTimelineItem {
+	readonly jahr: number
+	readonly label: string
+	readonly url?: string
 }
 
 // A Kapitel (issue #30) with its number and URL derived from its Viertel
@@ -174,6 +235,9 @@ export interface KindMap {
 	readonly thema: Thema
 	readonly rundgang: Rundgang
 	readonly station: Station
+	readonly dossier: Dossier
+	readonly mosaikBaustein: MosaikBaustein
+	readonly ereignis: Ereignis
 }
 
 // A set of resolved documents, one list per kind. The German graph, each

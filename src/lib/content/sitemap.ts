@@ -3,7 +3,10 @@ import { toLink } from './presentation'
 import type {
 	Abschnitt,
 	Aufsatz,
+	Dossier,
+	Ereignis,
 	Kapitel,
+	MosaikBaustein,
 	NavigationLink,
 	NavigationNode,
 	Rundgang,
@@ -28,8 +31,10 @@ export interface SitemapInput {
 	// Stadt: the Zentrum, then every Viertel in number order.
 	readonly zentrum: Zentrum | undefined
 	readonly viertel: readonly Viertel[]
-	// Bibliothek: every Aufsatz.
+	// Bibliothek: every Aufsatz, Dossier and Mosaik-Baustein (issue #190).
 	readonly aufsaetze: readonly Aufsatz[]
+	readonly dossiers: readonly Dossier[]
+	readonly mosaikBausteine: readonly MosaikBaustein[]
 	// Leitthema: each Kapitel in Kapitel number order, with its own Abschnitte.
 	readonly kapitel: readonly Kapitel[]
 	readonly abschnitte: readonly Abschnitt[]
@@ -38,6 +43,8 @@ export interface SitemapInput {
 	// Rundgänge: each Rundgang, with its own Stationen in Station number order.
 	readonly rundgaenge: readonly Rundgang[]
 	readonly stationen: readonly Station[]
+	// Chronik: every Ereignis (issue #190).
+	readonly ereignisse: readonly Ereignis[]
 }
 
 // Children are built before the node is returned, so a node's list is
@@ -57,15 +64,17 @@ function node(document: Parameters<typeof toLink>[0], children: MutableNode[] = 
 //   Seite tree (Navigation order), where each area's Seite is followed by —
 //   after its own Seite children — its type's documents:
 //     Stadt       → Zentrum, then Viertel (number order)
-//     Bibliothek  → Aufsätze
+//     Bibliothek  → Aufsätze, then Dossiers, then Mosaik-Bausteine (issue #190)
 //     Leitthema   → Kapitel (number order), each followed by its Abschnitte
 //     Themen      → Themen
 //     Rundgänge   → Rundgänge, each followed by its Stationen (number order)
+//     Chronik     → Ereignisse (issue #190)
 //
 // An area is the folder its type's documents sit in (stadt, bibliothek,
-// leitthema, themen, rundgaenge). With no published Seite at that folder —
-// real content has none for Bibliothek or Leitthema — the documents attach
-// to the nearest published ancestor folder's Seite, the root at worst.
+// leitthema, themen, rundgaenge, chronik). With no published Seite at that
+// folder — real content has none for Bibliothek or Leitthema — the documents
+// attach to the nearest published ancestor folder's Seite, the root at
+// worst.
 export function listSitemap(input: SitemapInput): NavigationNode {
 	const nodesById = new Map<string, MutableNode>()
 
@@ -104,10 +113,11 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 		...(input.zentrum ? [node(input.zentrum)] : []),
 		...input.viertel.map((item) => node(item)),
 	])
-	attach(
-		'bibliothek',
-		input.aufsaetze.map((item) => node(item)),
-	)
+	attach('bibliothek', [
+		...input.aufsaetze.map((item) => node(item)),
+		...input.dossiers.map((item) => node(item)),
+		...input.mosaikBausteine.map((item) => node(item)),
+	])
 	attach(
 		'leitthema',
 		input.kapitel.map((kapitel) =>
@@ -133,6 +143,10 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 					.map((station) => node(station)),
 			),
 		),
+	)
+	attach(
+		'chronik',
+		input.ereignisse.map((item) => node(item)),
 	)
 
 	return root
