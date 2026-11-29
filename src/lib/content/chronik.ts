@@ -33,8 +33,10 @@ export function validateChronikEintraege(
 // The Chronik's merged timeline (issue #190): every Ereignis and every
 // Chronik-Eintrag of the Chronik Seite's own `eintraege`, together in `jahr`
 // order — an Ereignis keeps its own URL, since it has a page; a
-// Chronik-Eintrag has none, since it is text only. Ties keep an Ereignis
-// before an Eintrag, the order the two lists already come in.
+// Chronik-Eintrag has none, since it is text only, and its label is its own
+// `titel`, not its body `text`, the same way an Ereignis's label is its
+// title rather than its body. Ties keep an Ereignis before an Eintrag, the
+// order the two lists already come in.
 export function buildChronikTimeline(
 	ereignisse: readonly Ereignis[],
 	eintraege: readonly ChronikEintrag[],
@@ -45,7 +47,7 @@ export function buildChronikTimeline(
 			label: shortTitleOrTitle(ereignis),
 			url: ereignis.url,
 		})),
-		...eintraege.map((eintrag) => ({ jahr: eintrag.jahr, label: eintrag.text })),
+		...eintraege.map((eintrag) => ({ jahr: eintrag.jahr, label: eintrag.titel })),
 	]
 	return items.sort((a, b) => a.jahr - b.jahr)
 }

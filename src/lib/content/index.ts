@@ -24,6 +24,7 @@ export type {
 	ContentDocument,
 	ContentKind,
 	Dossier,
+	DossierInhaltEintrag,
 	Ereignis,
 	Hinweis,
 	Kapitel,

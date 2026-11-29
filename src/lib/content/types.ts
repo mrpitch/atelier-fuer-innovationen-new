@@ -37,14 +37,17 @@ export interface BaseDocument {
 // frontmatter alone. Only the Startseite reads `heading`, `intro` and
 // `zitat`; the Sitemap Seite's own Seitenkopf (issue #136) reads `tagline`
 // too, as its kicker.
-// A Chronik-Eintrag (glossary, issue #190): one milestone of the Chronik
-// Seite's own `eintraege`, embedded rather than a document of its own.
-// `dossierId` is its own optional reference to the Dossier that tells it in
-// full, checked against the actual Dossier while the graph is built — the
-// raw ID stays here unresolved, the same way a Thema's `kapitelId` does,
-// since no page reads it yet.
+// A Chronik-Eintrag (glossary, issue #190): one Projekt or Presse milestone
+// of the Chronik Seite's own `eintraege`, embedded rather than a document of
+// its own. `dossierId` is its own optional reference to the Dossier that
+// tells it in full, checked against the actual Dossier while the graph is
+// built — the raw ID stays here unresolved, the same way a Thema's
+// `kapitelId` does, since no page reads it yet.
 export interface ChronikEintrag {
 	readonly jahr: number
+	readonly typ: string
+	readonly meta: string
+	readonly titel: string
 	readonly text: string
 	readonly dossierId?: string
 }
@@ -101,29 +104,57 @@ export interface Aufsatz extends BaseDocument {
 	readonly readingTimeMinutes: number
 }
 
-// A Dossier (glossary, issue #190) with its Ereignis references checked and
-// its Umfang line computed (dossier.ts): `umfang` is `inhalt.length`, never
-// written in frontmatter.
+// One item of a Dossier's own `inhalt` (issue #190): a numbered
+// original-source entry with no page and no URL of its own.
+export interface DossierInhaltEintrag {
+	readonly nummer: number
+	readonly titel: string
+	readonly typ: string
+	readonly quelle?: string
+	readonly minuten?: number
+}
+
+// A Dossier (glossary, issue #190) with its optional Ereignis and Viertel
+// references checked and its Umfang line computed from `inhalt`
+// (dossier.ts): `umfang` is a display string ("6 Originalseiten · 2
+// Presseartikel · ca. 20 Min."), never written in frontmatter.
 export interface Dossier extends BaseDocument {
-	readonly inhalt: readonly string[]
-	readonly umfang: number
+	readonly typ: string
+	readonly zeitraum: string
+	readonly inhalt: readonly DossierInhaltEintrag[]
+	readonly zitate?: readonly string[]
+	readonly ereignisId?: string
+	readonly viertelId?: string
+	readonly originalUrl?: string
+	readonly umfang: string
 }
 
 // A Mosaik-Baustein (glossary, issue #190) with its Abschnitt references
-// checked and its label and Viertel derived from them (mosaik-baustein.ts):
-// every Abschnitt it names belongs to the same Kapitel, whose own number and
-// Viertel the label and `viertelId` come from — neither written in
-// frontmatter.
+// checked and its label and Viertel derived from them (mosaik-baustein.ts),
+// from its first named Abschnitt's own Kapitel and Viertel — neither written
+// in frontmatter. `quelle` is its own free-standing source label.
 export interface MosaikBaustein extends BaseDocument {
 	readonly abschnittIds: readonly string[]
+	readonly quelle: string
 	readonly label: string
 	readonly viertelId: string
 }
 
 // An Ereignis (glossary, issue #190): a dated milestone with its own page,
 // `jahr` the one field the Chronik's merged timeline sorts by (chronik.ts).
+// `typ`, `zeitraum` and `ort` are its Steckbrief's required facts;
+// `veranstalter`, `anlass` and `originalUrl` are optional, free-standing
+// fields; `themaId` is its own optional Thema reference, checked against the
+// actual Thema the same way a Rundgang's is.
 export interface Ereignis extends BaseDocument {
 	readonly jahr: number
+	readonly typ: string
+	readonly zeitraum: string
+	readonly ort: string
+	readonly veranstalter?: string
+	readonly anlass?: string
+	readonly themaId?: string
+	readonly originalUrl?: string
 }
 
 // One item of the Chronik's merged timeline (issue #190, chronik.ts): every
