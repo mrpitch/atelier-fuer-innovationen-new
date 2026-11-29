@@ -20,12 +20,15 @@ const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
 if (!rundgang) throw new Error('fixture missing rundgaenge/besuch-im-zentrum')
 const station = graph.getStation('rundgaenge/besuch-im-zentrum/im-ersten-viertel')
 if (!station) throw new Error('fixture missing the Station')
+const stationen = graph.getStationenByRundgang(rundgang.id)
 const hub = graph.getSeite('rundgaenge')
 if (!hub) throw new Error('fixture missing the Rundgänge-Hub Seite')
 
 describe('RundgangLeiste', () => {
 	it("shows the Rundgang and the current Station's position and remaining time", () => {
-		const html = renderToStaticMarkup(<RundgangLeiste rundgang={rundgang} station={station} />)
+		const html = renderToStaticMarkup(
+			<RundgangLeiste rundgang={rundgang} station={station} stationen={stationen} />,
+		)
 
 		expect(html).toContain('data-slot="rundgang-leiste"')
 		expect(html).toContain(rundgang.title)
@@ -34,7 +37,9 @@ describe('RundgangLeiste', () => {
 	})
 
 	it('links "Route" to the Rundgang-Übersicht\'s "Die Route" section and "Rundgang beenden" to the Rundgänge-Hub', () => {
-		const html = renderToStaticMarkup(<RundgangLeiste rundgang={rundgang} station={station} />)
+		const html = renderToStaticMarkup(
+			<RundgangLeiste rundgang={rundgang} station={station} stationen={stationen} />,
+		)
 
 		expect(html).toContain(`href="${rundgang.url}#route"`)
 		expect(html).toContain(`href="${hub.url}"`)
@@ -42,10 +47,12 @@ describe('RundgangLeiste', () => {
 		expect(html).toContain('Rundgang beenden')
 	})
 
-	it("fills the Fortschritt to the current Station's own number", () => {
-		const html = renderToStaticMarkup(<RundgangLeiste rundgang={rundgang} station={station} />)
+	it('renders the Fortschritt unfilled on the server-rendered Erstbesuch markup (issue #196)', () => {
+		const html = renderToStaticMarkup(
+			<RundgangLeiste rundgang={rundgang} station={station} stationen={stationen} />,
+		)
 
 		expect(html.match(/data-slot="rundgang-fortschritt"/g)).toHaveLength(1)
-		expect(html.match(/bg-primary/g)).toHaveLength(station.number)
+		expect(html).not.toContain('bg-primary')
 	})
 })

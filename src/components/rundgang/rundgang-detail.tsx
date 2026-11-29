@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type * as React from 'react'
 
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
-import { WegLeiste } from '@/components/navigation/weg-leiste'
+import { WegLeisteStatus } from '@/components/reading-state/weg-leiste-status'
 import { stationIllustrationId } from '@/components/rundgang/station-stopp'
 import { PageSection } from '@/components/stadt/page-section'
 import { BildHero } from '@/components/ui/bild-hero'
@@ -98,7 +98,7 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 						</p>
 					)}
 				</div>
-				<WegLeiste mode="rundgang" rundgang={rundgang} stationen={stationen} />
+				<WegLeisteStatus rundgang={rundgang} stationen={stationen} />
 			</PageSection>
 
 			<PageSection data-slot="stationen-section">
