@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { isGelesen } from '@/lib/reading-state'
+import { createFakeStorage, createThrowingStorage, isGelesen } from '@/lib/reading-state'
 
 // useEffect never runs under renderToStaticMarkup (no DOM, no commit phase;
 // testing-conventions.md's own precedent, e.g. mobile-header.test.tsx, never
@@ -11,32 +11,11 @@ vi.mock('react', async (importOriginal) => ({
 	useEffect: (effect: () => void) => effect(),
 }))
 
-function createFakeLocalStorage(seed: Readonly<Record<string, string>> = {}) {
-	const data = new Map(Object.entries(seed))
-	return {
-		getItem: (key: string) => data.get(key) ?? null,
-		setItem: (key: string, value: string) => {
-			data.set(key, value)
-		},
-	}
-}
-
-function createThrowingLocalStorage() {
-	return {
-		getItem: () => {
-			throw new Error('storage is blocked')
-		},
-		setItem: () => {
-			throw new Error('storage is blocked')
-		},
-	}
-}
-
 const { VisitRecorder } = await import('./visit-recorder')
 
 describe('VisitRecorder', () => {
 	it('records exactly one visit for the page after mount, and renders nothing', () => {
-		const storage = createFakeLocalStorage()
+		const storage = createFakeStorage()
 		vi.stubGlobal('window', { localStorage: storage })
 
 		const result = VisitRecorder({ pageId: 'stadt/annaeherung' })
@@ -47,7 +26,7 @@ describe('VisitRecorder', () => {
 	})
 
 	it('renders nothing and never throws when storage is blocked', () => {
-		vi.stubGlobal('window', { localStorage: createThrowingLocalStorage() })
+		vi.stubGlobal('window', { localStorage: createThrowingStorage() })
 
 		let result: unknown
 		expect(() => {
