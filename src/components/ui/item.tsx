@@ -138,7 +138,14 @@ function ItemActions({ className, ...props }: React.ComponentProps<'div'>) {
 // another Button or Link (issue #100's own "Hier beginnen"/"Weiter" CTAs).
 // A Rundgang Station's "Hier einsteigen" (issue #118) passes its reading
 // time as `lead`, rendered before the span inside the same ItemActions.
-function decorativeCta(variant: 'default' | 'outline', label: string, lead?: React.ReactNode) {
+// `ghost` (issue #181, Bibliothek / Eintrag's "Lesen") is the quiet case:
+// nothing moves the visitor forward or elsewhere here, the Item's own border
+// already carries the affordance.
+function decorativeCta(
+	variant: 'default' | 'outline' | 'ghost',
+	label: string,
+	lead?: React.ReactNode,
+) {
 	return (
 		<ItemActions>
 			{lead}
