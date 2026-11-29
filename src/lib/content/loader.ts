@@ -29,10 +29,13 @@ import {
 	abschnittFrontmatterSchema,
 	abschnittTranslationFrontmatterSchema,
 	aufsatzFrontmatterSchema,
+	dossierFrontmatterSchema,
+	ereignisFrontmatterSchema,
 	kapitelFrontmatterSchema,
 	kapitelTranslationFrontmatterSchema,
 	menuSchema,
 	metaSchema,
+	mosaikBausteinFrontmatterSchema,
 	rundgangFrontmatterSchema,
 	seiteFrontmatterSchema,
 	siteSchema,
@@ -60,6 +63,9 @@ const FRONTMATTER_SCHEMAS = {
 	thema: themaFrontmatterSchema,
 	rundgang: rundgangFrontmatterSchema,
 	station: stationFrontmatterSchema,
+	dossier: dossierFrontmatterSchema,
+	mosaikBaustein: mosaikBausteinFrontmatterSchema,
+	ereignis: ereignisFrontmatterSchema,
 } as const satisfies Record<ContentKind, z.ZodType>
 
 // A translation file may set exactly the keys of its type's translation
@@ -76,6 +82,9 @@ const TRANSLATION_SCHEMAS = {
 	thema: themaTranslationFrontmatterSchema,
 	rundgang: translationFrontmatterSchema,
 	station: translationFrontmatterSchema,
+	dossier: translationFrontmatterSchema,
+	mosaikBaustein: translationFrontmatterSchema,
+	ereignis: translationFrontmatterSchema,
 } as const satisfies Record<ContentKind, z.ZodObject>
 
 // A document as read from disk, before its references, order and URL are
@@ -148,6 +157,9 @@ export function loadDocuments(contentDir: string): LoadedContent {
 		thema: [],
 		rundgang: [],
 		station: [],
+		dossier: [],
+		mosaikBaustein: [],
+		ereignis: [],
 	}
 
 	for (const relativePath of listMdxFiles(contentDir)) {

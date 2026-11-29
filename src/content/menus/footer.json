@@ -8,6 +8,6 @@
 			{ "id": "bibliothek" }
 		]
 	},
-	{ "label": "Lesen", "entries": [{ "id": "bibliothek/aufsaetze" }] },
+	{ "label": "Lesen", "entries": [{ "id": "bibliothek" }] },
 	{ "label": "Projekt", "entries": [{ "id": "idee" }] }
 ]

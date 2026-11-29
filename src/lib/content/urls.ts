@@ -49,3 +49,34 @@ export function abschnittUrl(kapitelUrl: string, position: number, slug?: string
 export function stationUrl(rundgangUrl: string, number: number, slug?: string): string {
 	return childUrl(rundgangUrl, slug ?? String(number))
 }
+
+// A document's own folder slug: the last segment of its ID, regardless of
+// which subfolder its location rule puts it in (locations.ts).
+function ownSlug(id: string): string {
+	const segments = id.split('/')
+	return segments[segments.length - 1]
+}
+
+// An area whose documents resolve to the area's own URL plus their own
+// folder slug, not the subfolder their location rule puts them in — Aufsatz,
+// Dossier and Mosaik-Baustein under `bibliothek`, Ereignis under `chronik`
+// (issue #190, ADR-0005). The area is itself a Seite, so its own translated
+// slug (an ancestor segment, not the document's own) still applies through
+// `pathUrl`.
+function areaUrl(area: string, id: string, scope: UrlScope, slug: string | undefined): string {
+	return childUrl(pathUrl(area, scope), slug ?? ownSlug(id))
+}
+
+// Aufsatz, Dossier and Mosaik-Baustein: the Bibliothek area's own URL plus
+// the document's own folder slug — not the subfolder its location rule puts
+// it in (bibliothek/aufsaetze/, bibliothek/dossiers/,
+// bibliothek/mosaik-bausteine/), which only disambiguates the type on disk.
+export function bibliothekUrl(id: string, scope: UrlScope = {}, slug?: string): string {
+	return areaUrl('bibliothek', id, scope, slug)
+}
+
+// Ereignis: the Chronik area's own URL plus its own folder slug, the same
+// shape as bibliothekUrl.
+export function chronikUrl(id: string, scope: UrlScope = {}, slug?: string): string {
+	return areaUrl('chronik', id, scope, slug)
+}

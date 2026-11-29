@@ -35,12 +35,31 @@ export type Zitat = z.infer<typeof zitatSchema>
 // its frontmatter alone; only the Startseite reads `heading`, `intro` and
 // `zitat`. The Sitemap Seite's own Seitenkopf (issue #136) reads `tagline`
 // too, as its kicker.
+// One milestone of the Chronik (glossary: Chronik-Eintrag, issue #190): a
+// year and its text, embedded directly in the Chronik Seite's own
+// `eintraege` (below) rather than a document of its own — unlike an Ereignis,
+// it has no page. `dossierId` is its own optional reference to the Dossier
+// that tells it in full, checked against the actual Dossier by
+// `references.ts`, not here.
+export const chronikEintragSchema = z.object({
+	jahr: z.number().int(),
+	text: z.string().min(1),
+	dossierId: z.string().min(1).optional(),
+})
+
+export type ChronikEintragFrontmatter = z.infer<typeof chronikEintragSchema>
+
+// `eintraege` (issue #190) is the Chronik Seite's own typed list of
+// Chronik-Einträge, optional on every Seite for the same reason `tagline`,
+// `heading`, `intro` and `zitat` are (above): the schema can't single out one
+// Seite by its frontmatter alone. Only the Chronik Seite sets it.
 export const seiteFrontmatterSchema = z.object({
 	...baseShape,
 	tagline: z.string().min(1).optional(),
 	heading: z.string().min(1).optional(),
 	intro: z.string().min(1).optional(),
 	zitat: zitatSchema.optional(),
+	eintraege: z.array(chronikEintragSchema).optional(),
 })
 
 export type SeiteFrontmatter = z.infer<typeof seiteFrontmatterSchema>
@@ -146,12 +165,58 @@ export type ZentrumFrontmatter = z.infer<typeof zentrumFrontmatterSchema>
 // Viertel by `references.ts`, not here — a schema can't see the rest of the
 // graph. The `...Id` suffix also keeps the value out of the spell check
 // (cspell.json's frontmatter-identifier pattern).
+//
+// `autor`, `jahr` and `originalUrl` (issue #190) are its own optional,
+// free-standing fields — the original text's author, year and source link,
+// in the same spirit as an Abschnitt's own `jahr` (PRODUCT.md: original Xenia
+// texts stay verbatim). `englischeFassungId` optionally names this Aufsatz's
+// English version, another Aufsatz, checked against the actual Aufsatz the
+// same way `viertelId` is.
 export const aufsatzFrontmatterSchema = z.object({
 	...baseShape,
 	viertelId: z.string().min(1),
+	autor: z.string().min(1).optional(),
+	jahr: z.number().int().optional(),
+	originalUrl: z.url().optional(),
+	englischeFassungId: z.string().min(1).optional(),
 })
 
 export type AufsatzFrontmatter = z.infer<typeof aufsatzFrontmatterSchema>
+
+// A Dossier (glossary, issue #190) is a curated collection of Ereignisse,
+// named by reference: `inhalt` is the non-empty list of Ereignis IDs it
+// covers, each checked against the actual Ereignis by `references.ts`, the
+// same way `weiterfuehrendIds` checks each of its IDs. Its Umfang line is
+// `inhalt.length`, computed, never written here (dossier.ts).
+export const dossierFrontmatterSchema = z.object({
+	...baseShape,
+	inhalt: z.array(z.string().min(1)).min(1, 'Dossier has no inhalt'),
+})
+
+export type DossierFrontmatter = z.infer<typeof dossierFrontmatterSchema>
+
+// A Mosaik-Baustein (glossary, issue #190) is built from one or more
+// Abschnitte, by reference: `abschnittIds` is the non-empty list of Abschnitt
+// IDs, each checked against the actual Abschnitt by `references.ts`. Its
+// label and Viertel are derived from them (mosaik-baustein.ts), never written
+// here.
+export const mosaikBausteinFrontmatterSchema = z.object({
+	...baseShape,
+	abschnittIds: z.array(z.string().min(1)).min(1, 'Mosaik-Baustein has no Abschnitt'),
+})
+
+export type MosaikBausteinFrontmatter = z.infer<typeof mosaikBausteinFrontmatterSchema>
+
+// An Ereignis (glossary, issue #190) is a dated milestone with its own page.
+// `jahr` is required — unlike Abschnitt's or Aufsatz's own, it's what the
+// Chronik's merged timeline (chronik.ts) sorts every Ereignis and
+// Chronik-Eintrag by.
+export const ereignisFrontmatterSchema = z.object({
+	...baseShape,
+	jahr: z.number().int(),
+})
+
+export type EreignisFrontmatter = z.infer<typeof ereignisFrontmatterSchema>
 
 // A Kapitel (glossary) belongs to one Viertel, by reference (issue #30), the
 // same reference shape as Aufsatz's viertelId. Its number and URL come from
