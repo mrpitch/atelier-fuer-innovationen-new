@@ -48,4 +48,13 @@ describe('RundgaengeHub', () => {
 		expect(html.match(/data-slot="feature-section-9"/g)).toHaveLength(1)
 		expect(html).not.toContain('Fortsetzen')
 	})
+
+	it('shows no reading state at all on the server-rendered Erstbesuch default (issue #201)', async () => {
+		const html = await render()
+
+		expect(html).not.toContain('Sie waren zuletzt hier')
+		expect(html).not.toContain('Begonnen')
+		expect(html).not.toContain('In vier Schritten')
+		expect(html).toContain('In drei Schritten')
+	})
 })
