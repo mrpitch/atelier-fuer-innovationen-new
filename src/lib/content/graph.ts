@@ -350,7 +350,7 @@ export function buildContentGraph(
 	validateChronikEintraege(loaded.seite, loaded.dossier, isVisible)
 	const chronikTimeline = buildChronikTimeline(
 		ereignisse,
-		allSeiten.find((seite) => seite.id === CHRONIK_SEITE_ID)?.eintraege ?? [],
+		seiten.find((seite) => seite.id === CHRONIK_SEITE_ID)?.eintraege ?? [],
 	)
 
 	const orte = [...loaded.viertel, ...loaded.zentrum]
