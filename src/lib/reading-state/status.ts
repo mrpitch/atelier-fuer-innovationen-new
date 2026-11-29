@@ -19,6 +19,50 @@ export function stationStatus(storage: ReadingStorage, station: Station): Readin
 	return isGelesen(storage, station.id) ? 'gelesen' : 'offen'
 }
 
+// A Station's nav status (issue #196: Stopp, Routen-Stopp, the Weg-Leiste's
+// Rundgang mode and the Stationsnavigation): "aktuell" for the Station whose
+// own page this is, stationStatus's own "gelesen"/"offen" for every other
+// one. "aktuell" is a navigation fact — this Stopp points at the page
+// you're on — not a reading-state fact on its own, but every nav component
+// needs the same override, so it lives here once instead of each inlining
+// it.
+export function stationNavStatus(
+	storage: ReadingStorage,
+	station: Station,
+	currentId?: string,
+): ReadingStatus {
+	if (station.id === currentId) return 'aktuell'
+	return stationStatus(storage, station)
+}
+
+// The same, for every Station of a route at once — the Stationsnavigation's
+// and the Weg-Leiste's Rundgang mode's own shape, keyed by Station ID.
+// `currentId` is omitted on a Rundgang-Übersicht, which tracks no current
+// position: every Station then reads "gelesen" or "offen" alone.
+export function stationNavStatuses(
+	storage: ReadingStorage,
+	stationen: readonly Station[],
+	currentId?: string,
+): Record<string, ReadingStatus> {
+	return Object.fromEntries(
+		stationen.map((station) => [station.id, stationNavStatus(storage, station, currentId)]),
+	)
+}
+
+// How many of a route's Stationen the reader has gelesen, current excluded —
+// the Fortschritt's own fill count (issue #196), not the current Station's
+// position: a reader who skipped ahead or hasn't opened every prior Station
+// yet fills fewer segments than their position would suggest.
+export function gelesenStationCount(
+	storage: ReadingStorage,
+	stationen: readonly Station[],
+	excludeId?: string,
+): number {
+	return stationen.filter(
+		(station) => station.id !== excludeId && stationStatus(storage, station) === 'gelesen',
+	).length
+}
+
 // A Viertel's own status, the same way as a Station's: it is its own page,
 // not an aggregate of its Kapitel, Stationen or Aufsätze.
 export function viertelStatus(storage: ReadingStorage, viertel: Viertel): ReadingStatus {

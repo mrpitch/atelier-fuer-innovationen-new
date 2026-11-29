@@ -20,9 +20,13 @@ describe('Fortschritt', () => {
 		).toHaveLength(4)
 	})
 
-	it('is decorative: the surrounding text already states the same position', () => {
+	it('carries its own accessible progress state, not colour alone (issue #196)', () => {
 		const html = renderToStaticMarkup(<Fortschritt total={8} current={3} />)
 
-		expect(html).toContain('aria-hidden="true"')
+		expect(html).toContain('role="progressbar"')
+		expect(html).toContain('aria-valuenow="3"')
+		expect(html).toContain('aria-valuemin="0"')
+		expect(html).toContain('aria-valuemax="8"')
+		expect(html).toContain('aria-label="3 von 8 Stationen gelesen"')
 	})
 })
