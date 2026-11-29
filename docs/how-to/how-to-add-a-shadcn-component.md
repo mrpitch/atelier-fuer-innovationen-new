@@ -26,10 +26,10 @@ Prerequisite for Pro Blocks: `SHADCNDESIGN_LICENSE_KEY` in `.env` ([shadcn setup
 
    ```diff
    -import { HugeiconsIcon } from '@hugeicons/react'
-   -import { CancelIcon } from '@hugeicons/core-free-icons'
+   -import { Cancel01Icon } from '@hugeicons/core-free-icons'
    +import { Icon } from '@/components/ui/icons'
    …
-   -<HugeiconsIcon icon={CancelIcon} strokeWidth={2} />
+   -<HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
    +<Icon iconName="x" />
    ```
 
