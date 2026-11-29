@@ -25,7 +25,7 @@ A labelled, ordered set of Menu entries inside a Menu, such as a footer column. 
 _Avoid_: column, section
 
 **Werkzeugleiste**
-The icon buttons in the header that call a site service — such as choosing the Darstellung — rather than lead to content. Not a Menu, which points at content or external addresses, and not Navigation.
+The icon buttons in the header that call a site service — such as choosing the Darstellung — or leave the site for a service link, such as the GitHub link, rather than lead to content. Not a Menu, which points at content, and not Navigation.
 _Avoid_: toolbar, actions
 
 **Darstellung**
