@@ -9,7 +9,11 @@
 // public API instead of its own copy (issue #196; previously duplicated in
 // visit-recorder.test.tsx alone).
 export { createFakeStorage, createThrowingStorage } from './fake-storage'
-export { rundgangLesezeichen, themenWegLesezeichen } from './lesezeichen'
+export {
+	rundgangFortsetzenStation,
+	rundgangLesezeichen,
+	themenWegLesezeichen,
+} from './lesezeichen'
 export { resetRundgang } from './reset'
 export {
 	gelesenStationCount,
