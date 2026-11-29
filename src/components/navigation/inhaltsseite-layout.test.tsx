@@ -1,0 +1,65 @@
+import type * as React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+
+import { InhaltsseiteLayout } from './inhaltsseite-layout'
+
+function render(props: Partial<React.ComponentProps<typeof InhaltsseiteLayout>> = {}) {
+	return renderToStaticMarkup(
+		<InhaltsseiteLayout
+			eyebrow="DOSSIER 01 · AUSSTELLUNG · 8.–15. MÄRZ 1995"
+			title="Xenia auf der CeBIT ’95"
+			leftRailLabel="Alle Dossiers · 4"
+			leftRail={<p>Liste</p>}
+			{...props}
+		>
+			<p>Hauptinhalt</p>
+		</InhaltsseiteLayout>,
+	)
+}
+
+describe('InhaltsseiteLayout', () => {
+	it('shows the eyebrow, title and the main column (epic #180, template B)', () => {
+		const html = render()
+
+		expect(html).toContain('data-slot="inhaltsseite-layout"')
+		expect(html).toContain('DOSSIER 01 · AUSSTELLUNG · 8.–15. MÄRZ 1995')
+		expect(html).toMatch(/<h1[^>]*>Xenia auf der CeBIT ’95<\/h1>/)
+		expect(html).toContain('Hauptinhalt')
+	})
+
+	it('shows the left rail label both as the mobile disclosure and the lg+ heading', () => {
+		const html = render()
+
+		expect(html).toContain('<details')
+		expect(html).toContain('<summary')
+		expect(html.match(/Alle Dossiers · 4/g)).toHaveLength(2)
+		expect(html).toContain('Liste')
+	})
+
+	it('leaves out the Lead and meta row when unset, with no gap left behind', () => {
+		const html = render()
+
+		expect(html).not.toContain('data-slot="lead"')
+		expect(html).not.toContain('data-slot="inhaltsseite-right-rail"')
+	})
+
+	it('shows the Lead and meta row when set', () => {
+		const html = render({ lead: 'Ein Untertitel.', meta: <span>Meta-Zeile</span> })
+
+		expect(html).toContain('data-slot="lead"')
+		expect(html).toContain('Ein Untertitel.')
+		expect(html).toContain('Meta-Zeile')
+	})
+
+	it('shows the right rail with its label only when both are set, never a half-empty rail', () => {
+		const html = render({
+			rightRailLabel: 'Zum Dossier',
+			rightRail: <p>Verwandte Orte</p>,
+		})
+
+		expect(html).toContain('data-slot="inhaltsseite-right-rail"')
+		expect(html).toContain('Zum Dossier')
+		expect(html).toContain('Verwandte Orte')
+	})
+})

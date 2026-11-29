@@ -14,6 +14,15 @@ const outDir = path.resolve(process.argv[2] ?? path.join(repoRoot, 'out'))
 // Next's own pages for a static export, not content — never expected in the Sitemap.
 const EXEMPT_NAMES = new Set(['404.html', '_not-found.html'])
 
+// /vorschau/* (issue #181): dev-preview fixture pages that render shared
+// components with made-up data for visual review, not content — they carry
+// no canonical/OG obligations and are never linked from the site, so
+// they're exempt from this check the same way Next's own 404/not-found
+// pages are. A static export needs at least one generateStaticParams()
+// entry per dynamic segment (`/vorschau/inhaltsseite/[variant]`), so this
+// route can't shrink to zero built pages the way a Draft-gated one does.
+const EXEMPT_PATH_PREFIXES = ['vorschau' + path.sep]
+
 const REQUIRED_OPEN_GRAPH = ['og:title', 'og:description', 'og:url', 'og:site_name']
 
 function listPages(dir: string): string[] {
@@ -23,6 +32,9 @@ function listPages(dir: string): string[] {
 			(entry) => entry.isFile() && entry.name.endsWith('.html') && !EXEMPT_NAMES.has(entry.name),
 		)
 		.map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)))
+		.filter(
+			(relativePath) => !EXEMPT_PATH_PREFIXES.some((prefix) => relativePath.startsWith(prefix)),
+		)
 }
 
 // A built page's URL is its path under `out/`, minus the `.html` extension and
