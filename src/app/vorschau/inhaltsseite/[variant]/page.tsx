@@ -26,8 +26,8 @@ import type { NavigationLink } from '@/lib/content'
 // Open Graph rule every other page follows: a static export needs at least
 // one generateStaticParams() entry per dynamic segment ("at least one route
 // must be generated"), so, unlike a Draft document, this route can't shrink
-// to zero built pages in production — it always builds both variants below.
-const VARIANTS = ['dossier', 'aufsatz'] as const
+// to zero built pages in production — it always builds every variant below.
+const VARIANTS = ['dossier', 'aufsatz', 'aufsatz-ohne-zum-rail'] as const
 type Variant = (typeof VARIANTS)[number]
 
 export function generateStaticParams() {
@@ -50,11 +50,16 @@ const fakeBreadcrumbs: Record<Variant, NavigationLink[]> = {
 		{ id: 'bibliothek', url: '#', title: 'Bibliothek' },
 		{ id: 'bibliothek-aufsaetze', url: '#', title: 'Aufsätze' },
 	],
+	'aufsatz-ohne-zum-rail': [
+		{ id: 'bibliothek', url: '#', title: 'Bibliothek' },
+		{ id: 'bibliothek-aufsaetze', url: '#', title: 'Aufsätze' },
+	],
 }
 
 const fakeNext: Record<Variant, NavigationLink> = {
 	dossier: { id: 'dossier-2', url: '#', title: 'Xenia in Telepolis ’95' },
 	aufsatz: { id: 'aufsatz-2', url: '#', title: 'Nächster Aufsatz' },
+	'aufsatz-ohne-zum-rail': { id: 'aufsatz-2', url: '#', title: 'Nächster Aufsatz' },
 }
 
 const dossierSiblings = [
@@ -263,18 +268,52 @@ function AufsatzVariant() {
 	)
 }
 
+// Issue #181 review (previous attempt): the Aufsatz's own right rail is
+// genuinely optional (Figma's Viertel card, English version and original
+// address are each shown "only when it exists" — epic #180 user story 12),
+// so a page with none of those set renders with no `rightRail` at all. This
+// variant exercises that path end-to-end, next to `AufsatzVariant`, which
+// always sets one — otherwise the "no gap when the right rail is left out"
+// acceptance criterion only has unit-test coverage, never a rendered page.
+function AufsatzOhneZumRailVariant() {
+	const meta = <span className="font-serif text-base text-muted-foreground">{aufsatzByline}</span>
+
+	return (
+		<InhaltsseiteLayout
+			eyebrow="AUFSATZ · 1995 · CA. 24 MIN. · VIERTEL 03 KONTEXTE"
+			title={aufsatzTitle}
+			meta={meta}
+			leftRailLabel="Inhalt"
+			leftRail={<RailList items={aufsatzToc} />}
+		>
+			<RichText>
+				{bodyParagraphs.map((paragraph) => (
+					<p key={paragraph}>{paragraph}</p>
+				))}
+			</RichText>
+		</InhaltsseiteLayout>
+	)
+}
+
+const VARIANT_COMPONENTS: Record<Variant, () => React.ReactNode> = {
+	dossier: DossierVariant,
+	aufsatz: AufsatzVariant,
+	'aufsatz-ohne-zum-rail': AufsatzOhneZumRailVariant,
+}
+
 export default async function InhaltsseiteVorschauPage({
 	params,
 }: PageProps<'/vorschau/inhaltsseite/[variant]'>) {
 	const { variant } = await params
 	if (!VARIANTS.includes(variant as Variant)) notFound()
 	const typedVariant = variant as Variant
+	const VariantComponent = VARIANT_COMPONENTS[typedVariant]
 
 	return (
 		<SiteShell>
 			<main>
 				<Ortsleiste breadcrumbs={fakeBreadcrumbs[typedVariant]} next={fakeNext[typedVariant]} />
-				{typedVariant === 'dossier' ? <DossierVariant /> : <AufsatzVariant />}
+				<VariantComponent />
 			</main>
 		</SiteShell>
 	)
