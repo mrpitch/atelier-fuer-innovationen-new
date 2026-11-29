@@ -66,6 +66,11 @@ export const TRANSLATION_FIELD = '(translation)'
 // document belongs to its parent by folder location (issue #33).
 export const PARENT_FIELD = '(parent)'
 
+// The field name when a Bibliothek document's problem isn't one frontmatter
+// key but its resolved URL: an Aufsatz, Dossier or Mosaik-Baustein sharing
+// its `/bibliothek/{slug}` with another of the three (issue #190, ADR-0005).
+export const BIBLIOTHEK_SLUG_FIELD = '(bibliothek-slug)'
+
 export class ContentValidationError extends Error {
 	readonly file: string
 	readonly field: string

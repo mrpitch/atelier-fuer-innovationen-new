@@ -2,7 +2,7 @@ import type { Loaded } from './loader'
 import { shortTitleOrTitle } from './presentation'
 import { resolveReference } from './references'
 import type { Thema, Visibility, Weiterfuehrend } from './types'
-import { pathUrl } from './urls'
+import { bibliothekUrl, pathUrl } from './urls'
 
 const KAPITEL_ID_FIELD = 'kapitelId'
 const WEITERFUEHREND_IDS_FIELD = 'weiterfuehrendIds'
@@ -11,7 +11,7 @@ function toWeiterfuehrend(aufsatz: Loaded<'aufsatz'>): Weiterfuehrend {
 	return {
 		label: shortTitleOrTitle(aufsatz),
 		description: aufsatz.description,
-		url: pathUrl(aufsatz.id),
+		url: bibliothekUrl(aufsatz.id),
 	}
 }
 
