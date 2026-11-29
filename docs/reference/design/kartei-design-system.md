@@ -5,7 +5,7 @@ description: The decisions of the Kartei style that neither Figma nor the token 
 tags:
   [design, design-system, design-tokens, kartei, figma, colors, typography, layout, illustrations]
 status: stable
-last_reviewed: 2026-11-27
+last_reviewed: 2026-11-29
 authoritative: true
 ---
 
@@ -210,9 +210,30 @@ Feldlinie on Archivstein is 1.5:1, below the 3:1 that WCAG 2.2 AA asks for the b
 
 ### Navigation
 
-- **Desktop header:** six areas: Idee, Stadtplan, Rundgänge, Themen, Bibliothek, Chronik. The current area sits on a Pappe pill; the Startseite has none.
-- **Mobile header:** below `lg` a menu button opens a panel under the navbar with the header Menu stacked full-width, the current area on the same Pappe pill. Escape closes it and returns focus to the button. The open state is drawn only in Figma 36622:10621, not in a screen.
-- **Footer:** every link is a Button link instance. Kontakt is not in the header or the footer.
+- **Desktop header:** six areas: Idee, Stadtplan, Rundgänge, Themen, Bibliothek, Chronik. The current area sits on a Pappe pill; the Startseite has none. A vertical Separator then the Werkzeugleiste close the row (Figma Header 36577:16643).
+- **Werkzeugleiste:** two ghost icon buttons for services that don't lead to content: the Darstellung control (sun icon) and the GitHub link. Figma `Xenia / Site / Werkzeugleiste` 36953:10402; its `Show GitHub` property hides the GitHub button. The Darstellung control opens a Dropdown of Hell, Dunkel and System with a check on the active choice (`Xenia / Site / Darstellung-Dropdown` 36953:10397, `Aktiv` variants). Light only: the icon is drawn as the sun and Dark has no frames.
+- **Mobile header:** below `lg` a menu button opens a panel under the navbar with the header Menu stacked full-width, the current area on the same Pappe pill. Escape closes it and returns focus to the button. The navbar holds the Wortmarke, the Werkzeugleiste and the menu button (Figma Header (Mobile) 36622:8752). At 390 the Werkzeugleiste has no GitHub button (`Show GitHub` off): the GitHub link moves to the top of the open panel, which is drawn only in Figma 36622:10621, not in a screen. From 428px the code shows the GitHub button in the navbar again.
+- **Footer:** every link is a Button link instance, the GitHub text link beside the copyright line (below it on mobile; Figma Footer 36622:8814). Kontakt is not in the header or the footer.
+
+### Icons
+
+Icons are Hugeicons in both Figma and code ([Icon registry](../components/icon-registry.md)). In the app file, every `IconPlaceholder` and `Lucide Icon` instance on the Components page, the numbered pages 1–6, Flow, Redesign Updates and Redesign Spike is a `HugeIcon` instance from the kit library, so no Lucide icon is left there. Figma names are the Hugeicons names in kebab-case:
+
+| Registry key   | Hugeicons (code)   | Figma component                   |
+| -------------- | ------------------ | --------------------------------- |
+| `arrowRight`   | `ArrowRight02Icon` | `HugeIcon / arrow-right-02`       |
+| `chevronRight` | `ArrowRight01Icon` | `HugeIcon / arrow-right-01-round` |
+| `menu`         | `Menu01Icon`       | `HugeIcon / menu-01`              |
+| `x`            | `Cancel01Icon`     | `HugeIcon / cancel-01`            |
+
+Differences to the code:
+
+- Stroke weight. Figma keeps the kit's weights (1.5, 1.25 for the breadcrumb separator); `<Icon>` draws every icon at `strokeWidth` 2.
+- The kit's `-round` suffix names the same glyph as the code's `01` variant (`arrow-right-01-round` has the path of `ArrowRight01Icon`).
+- Icons outside the registry stay in Figma where a kit component uses them (`arrow-up-right-01` on the Startseite cards, `arrow-down-01-round`, `arrow-left-01-round`, `unfold-more-round`, `more-horizontal-circle-01`). Code has no such icons yet; add one to the registry when a component needs it.
+- `arrowDown`, `arrowLeft`, `moon` and `computer` are in the registry but not drawn in any screen yet. `sun` (`HugeIcon / sun-02`), `github` (`HugeIcon / github`) and `check` (`HugeIcon / tick-02`) are drawn in the Werkzeugleiste and the Darstellung-Dropdown on the Components page, not in a screen.
+- The Cover (brand-mode previews), Style Guide and Utility Components pages were left as they are and still hold Lucide.
+- The kit's `icon-library/*` variables in the `Style` collection still select Lucide in the Kartei mode. The app file overrides this per instance; a new `IconPlaceholder` from the kit shows Lucide until the variables are flipped and the library republished.
 
 ### Viertel-Kachel
 

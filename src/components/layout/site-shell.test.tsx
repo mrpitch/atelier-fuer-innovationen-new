@@ -35,4 +35,42 @@ describe('SiteShell', () => {
 		expect(contentIndex).toBeGreaterThan(headerIndex)
 		expect(footerIndex).toBeGreaterThan(contentIndex)
 	})
+
+	it('shows the Werkzeugleiste and its Darstellung trigger in both the desktop and the mobile header', () => {
+		const html = renderToStaticMarkup(
+			<SiteShell>
+				<main>content</main>
+			</SiteShell>,
+		)
+
+		expect(html.match(/data-slot="werkzeugleiste"/g)).toHaveLength(2)
+		expect(html.match(/aria-label="Darstellung wählen"/g)).toHaveLength(2)
+	})
+
+	it('links the Werkzeugleiste GitHub icon, the mobile panel fallback and the footer text link to the same repository address, each opening in a new tab', () => {
+		const html = renderToStaticMarkup(
+			<SiteShell>
+				<main>content</main>
+			</SiteShell>,
+		)
+
+		const repositoryUrl = fixtureGraph.site.repository
+		const links = [
+			...html.matchAll(new RegExp(`<a[^>]*href="${repositoryUrl}"[^>]*>.*?</a>`, 'g')),
+		].map((match) => match[0])
+
+		// The Werkzeugleiste icon link, rendered once for the desktop header
+		// and once for the mobile navbar, the mobile panel's fallback icon
+		// link, and the footer text link.
+		expect(links).toHaveLength(4)
+		for (const link of links) {
+			expect(link).toContain('target="_blank"')
+			expect(link).toContain('rel="noopener noreferrer"')
+		}
+
+		expect(
+			links.filter((link) => link.includes('aria-label="Projekt auf GitHub ansehen"')),
+		).toHaveLength(3)
+		expect(links.filter((link) => link.endsWith('>GitHub</a>'))).toHaveLength(1)
+	})
 })

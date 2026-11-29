@@ -1,10 +1,10 @@
 ---
 type: how-to
 title: How to add a shadcn component or Pro Block
-description: Install a shadcn primitive or a shadcndesign Pro Block, swap its lucide imports for the icon registry and get it through the checks.
+description: Install a shadcn primitive or a shadcndesign Pro Block, swap its Hugeicons imports for the icon registry and get it through the checks.
 tags: [shadcn, pro-blocks, components, icons, install]
 status: stable
-last_reviewed: 2026-11-22
+last_reviewed: 2026-11-28
 ---
 
 # How to add a shadcn component or Pro Block
@@ -22,13 +22,14 @@ Prerequisite for Pro Blocks: `SHADCNDESIGN_LICENSE_KEY` in `.env` ([shadcn setup
 
    Find block names with `pnpm exec shadcn search @shadcndesign -q "<topic>"`. Add `--dry-run` to see the files first.
 
-2. Swap the icon imports. Every installed file that imports from `lucide-react` gets `<Icon>` instead, and each missing icon gets its two lines in `src/components/ui/icons.tsx` ([Icon registry](../reference/components/icon-registry.md)):
+2. Swap the icon imports. Every installed file that imports from `@hugeicons/react` or `@hugeicons/core-free-icons` gets `<Icon>` instead, and each missing icon gets its two lines in `src/components/ui/icons.tsx` ([Icon registry](../reference/components/icon-registry.md)):
 
    ```diff
-   -import { XIcon } from 'lucide-react'
+   -import { HugeiconsIcon } from '@hugeicons/react'
+   -import { Cancel01Icon } from '@hugeicons/core-free-icons'
    +import { Icon } from '@/components/ui/icons'
    …
-   -<XIcon />
+   -<HugeiconsIcon icon={Cancel01Icon} strokeWidth={2} />
    +<Icon iconName="x" />
    ```
 
@@ -59,7 +60,7 @@ Both pass, and `git status` shows no stray changes in `globals.css`.
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `401` or `403` from `@shadcndesign`                                           | The key is missing, empty or expired. Check `.env` in the directory you run the CLI in                                                                                                                              |
 | `404` from `@shadcndesign`                                                    | The registry URL in `components.json` was changed; it must keep the literal `{style}/{name}`                                                                                                                        |
-| `'lucide-react' import is restricted` in `pnpm lint`                          | Step 2 isn't done for that file                                                                                                                                                                                     |
+| `'@hugeicons/react' import is restricted` in `pnpm lint`                      | Step 2 isn't done for that file                                                                                                                                                                                     |
 | `palette-color-classes` or an `arbitrary-…-classes` rule fails in `pnpm lint` | The registry code uses a raw colour or value. Step 5: swap in the token or scale class the message names                                                                                                            |
 | `'radix-ui'` or `'@radix-ui/…'` import is restricted                          | The code came from a Radix source. Install the item from the registry, which serves its `base-nova` variant, or port it to `@base-ui/react` ([Component blueprint](../reference/components/component-blueprint.md)) |
 | A block renders without its spacing or heading styles                         | `pro-blocks.css` isn't imported in `globals.css`                                                                                                                                                                    |

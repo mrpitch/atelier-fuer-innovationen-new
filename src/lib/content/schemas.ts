@@ -61,6 +61,7 @@ export const siteSchema = z.object({
 	name: z.string().min(1),
 	tagline: z.string().min(1),
 	baseUrl: z.url(),
+	repository: z.url(),
 	copyright: z.string().min(1),
 })
 

@@ -12,16 +12,29 @@ import { t } from '@/lib/dictionary'
 interface FooterProps extends React.ComponentProps<'footer'> {
 	wortmarke: React.ReactNode
 	copyright: string
+	repositoryUrl: string
 	groups: readonly MenuGroupLink[]
 	legalMenu: readonly MenuLink[]
 }
 
 // A footer link is a Button link instance, size sm (Kartei design system, Navigation;
-// Figma 36694:29802), in the muted foreground the Figma footer sets.
-function FooterLink({ url, label }: { url: string; label: string }) {
+// Figma 36694:29802), in the muted foreground the Figma footer sets. `external`
+// opens the GitHub link (issue #164) in a new tab, since it leaves the site —
+// no footer Menu entry does that today.
+function FooterLink({
+	url,
+	label,
+	external = false,
+}: {
+	url: string
+	label: string
+	external?: boolean
+}) {
 	return (
 		<Link
 			href={url}
+			target={external ? '_blank' : undefined}
+			rel={external ? 'noopener noreferrer' : undefined}
 			className={cn(
 				buttonVariants({ variant: 'link', size: 'sm' }),
 				'text-muted-foreground hover:text-foreground',
@@ -38,7 +51,15 @@ function FooterLink({ url, label }: { url: string; label: string }) {
 // block's fixed-count grid, so a group the footer Menu gains later doesn't
 // need a layout change. Below 1024px (the mobile header's own breakpoint,
 // #84) everything stacks and centres.
-function Footer({ wortmarke, copyright, groups, legalMenu, className, ...props }: FooterProps) {
+function Footer({
+	wortmarke,
+	copyright,
+	repositoryUrl,
+	groups,
+	legalMenu,
+	className,
+	...props
+}: FooterProps) {
 	const id = useId()
 
 	return (
@@ -80,7 +101,10 @@ function Footer({ wortmarke, copyright, groups, legalMenu, className, ...props }
 				</div>
 				<Separator role="presentation" />
 				<div className="flex flex-col-reverse items-center gap-12 text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
-					<p className="text-muted-foreground">{copyright}</p>
+					<div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-8">
+						<p className="text-muted-foreground">{copyright}</p>
+						<FooterLink url={repositoryUrl} label={t('layout.github.label')} external />
+					</div>
 					<nav
 						data-slot="footer-legal-menu"
 						aria-label={t('layout.footerLegalMenu')}

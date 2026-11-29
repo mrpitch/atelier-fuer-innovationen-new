@@ -4,7 +4,7 @@ title: Folder structure
 description: Where code lives under src/ (app, components, lib, content), how files are named, and when a concern in src/lib gets its own domain folder.
 tags: [architecture, folder-structure, conventions, components, lib]
 status: stable
-last_reviewed: 2026-11-22
+last_reviewed: 2026-11-28
 authoritative: true
 ---
 
@@ -39,7 +39,7 @@ src/
 
 | Folder              | Contents                                                                                                                                | Written by                                                                       |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `ui/`               | shadcn primitives, `icons.tsx`, `illustration.tsx`                                                                                      | `shadcn add`, then adapted: lucide imports swapped for `<Icon>`                  |
+| `ui/`               | shadcn primitives, `icons.tsx`, `illustration.tsx`                                                                                      | `shadcn add`, then adapted: Hugeicons imports swapped for `<Icon>`               |
 | `ui/illustrations/` | One generated module per illustration ID plus its test, `illustration-frame.tsx`, the shared test helper `expect-token-coloured-svg.ts` | `pnpm illustration:export`; by hand only `illustration-frame.tsx` and the helper |
 | `pro-blocks/`       | Pro Blocks (`shadcn.proBlocksDir` in `agents.yaml`)                                                                                     | `shadcn add @shadcndesign/<block>`, then adapted the same way                    |
 | `utils/`            | Client providers and wrappers                                                                                                           | the project                                                                      |
