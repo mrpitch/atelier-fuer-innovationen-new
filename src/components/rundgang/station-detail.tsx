@@ -2,8 +2,8 @@ import Link from 'next/link'
 import type * as React from 'react'
 
 import { RundgangLeiste } from '@/components/navigation/rundgang-leiste'
-import { Stationsnavigation } from '@/components/navigation/stationsnavigation'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
+import { StationsnavigationStatus } from '@/components/reading-state/stationsnavigation-status'
 import { VisitRecorder } from '@/components/reading-state/visit-recorder'
 import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
@@ -54,7 +54,7 @@ async function StationDetail({ station, locale, ...props }: StationDetailProps) 
 	return (
 		<div data-slot="station-detail" {...props}>
 			<VisitRecorder pageId={station.id} />
-			<RundgangLeiste rundgang={rundgang} station={station} />
+			<RundgangLeiste rundgang={rundgang} station={station} stationen={stationen} />
 			<div className="flex flex-col xl:flex-row">
 				<StationsBuehne
 					station={station}
@@ -114,7 +114,7 @@ async function StationDetail({ station, locale, ...props }: StationDetailProps) 
 					)}
 				</div>
 			</div>
-			<Stationsnavigation rundgang={rundgang} stationen={stationen} current={station} />
+			<StationsnavigationStatus rundgang={rundgang} stationen={stationen} current={station} />
 		</div>
 	)
 }
