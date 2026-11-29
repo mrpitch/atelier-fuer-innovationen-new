@@ -29,15 +29,15 @@ import {
 	ArrowDown02Icon,
 	ArrowLeft02Icon,
 	ArrowRight02Icon,
-	CheckIcon,
-	type IconSvgElement,
+	Tick02Icon,
 } from '@hugeicons/core-free-icons'
+import type { IconSvgElement } from '@hugeicons/react'
 
 const icons = {
 	arrowDown: ArrowDown02Icon,
 	arrowLeft: ArrowLeft02Icon,
 	arrowRight: ArrowRight02Icon,
-	check: CheckIcon,
+	check: Tick02Icon,
 } satisfies Record<string, IconSvgElement>
 ```
 
