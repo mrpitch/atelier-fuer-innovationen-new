@@ -4,14 +4,21 @@
 // here — no component reads `localStorage` itself. A storage object (the
 // browser's `localStorage` in production, a fake in tests) is the module's
 // one seam, passed to every function below instead of held by the module.
-// Test-only, re-exported so a consumer outside this folder can stand in for
-// `localStorage` without a deep import past the domain boundary
-// (lib-domain-deep-imports, folder-structure.md) — the duplicate fakes it
-// replaced in visit-recorder.test.tsx (issue #194's own notes) are the
-// alternative.
+// createFakeStorage/createThrowingStorage are test-only (no browser, no file
+// I/O), exported here so a test outside this folder builds one through the
+// public API instead of its own copy (issue #196; previously duplicated in
+// visit-recorder.test.tsx alone).
 export { createFakeStorage, createThrowingStorage } from './fake-storage'
-export { rundgangLesezeichen, themenWegLesezeichen } from './lesezeichen'
+export { rundgangFortsetzenStation, rundgangLesezeichen, themenWegLesezeichen } from './lesezeichen'
 export { resetRundgang } from './reset'
-export { kapitelStatus, rundgangStatus, stationStatus, viertelStatus } from './status'
+export {
+	gelesenStationCount,
+	kapitelStatus,
+	rundgangStatus,
+	stationNavStatus,
+	stationNavStatuses,
+	stationStatus,
+	viertelStatus,
+} from './status'
 export type { ReadingStatus, ReadingStorage } from './types'
 export { isGelesen, recordVisit } from './visits'
