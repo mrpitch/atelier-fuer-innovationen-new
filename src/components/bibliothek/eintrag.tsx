@@ -9,6 +9,12 @@ interface BibliothekEintragProps {
 	title: string
 	meta: string
 	href: string
+	// Item's own `render` swap (below) makes its generic props' element type
+	// ('div') diverge from what actually renders (the Link `render` gives
+	// it), so forwarding its full native prop set, ref included, would type
+	// against the wrong element — only `className` is safe to accept and
+	// pass on, the same guarantee the component blueprint asks for.
+	className?: string
 }
 
 // Xenia / Bibliothek / Eintrag (Figma 36578:8492, epic #180 issue #181): a
@@ -17,9 +23,14 @@ interface BibliothekEintragProps {
 // list to Dossiers and Mosaik-Bausteine). The whole row is the link; the
 // ghost "Lesen" at its end only restates that destination, so it's Item's
 // own `decorativeCta`, not a second interactive element.
-function BibliothekEintrag({ badge, title, meta, href }: BibliothekEintragProps) {
+function BibliothekEintrag({ badge, title, meta, href, className }: BibliothekEintragProps) {
 	return (
-		<Item data-slot="bibliothek-eintrag" render={<Link href={href} />} variant="outline">
+		<Item
+			data-slot="bibliothek-eintrag"
+			render={<Link href={href} />}
+			variant="outline"
+			className={className}
+		>
 			<Badge variant="secondary">{badge}</Badge>
 			<ItemContent>
 				<ItemTitle>{title}</ItemTitle>

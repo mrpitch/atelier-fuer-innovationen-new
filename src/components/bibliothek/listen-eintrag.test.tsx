@@ -42,4 +42,12 @@ describe('BibliothekListenEintrag', () => {
 			expect.arrayContaining(['flex-col', 'lg:flex-row', 'lg:items-start', 'lg:gap-10']),
 		)
 	})
+
+	it('pairs the number with the Badge/title block below lg, as Figma Mobile 36793:17089 draws it', () => {
+		const html = render()
+
+		const classes = /<div[^>]* class="([^"]*)"/.exec(html)?.[1].split(' ') ?? []
+
+		expect(classes).toEqual(expect.arrayContaining(['items-start', 'gap-4', 'lg:contents']))
+	})
 })

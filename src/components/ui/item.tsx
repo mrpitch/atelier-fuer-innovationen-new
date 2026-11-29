@@ -143,7 +143,7 @@ function ItemActions({ className, ...props }: React.ComponentProps<'div'>) {
 // already carries the affordance.
 function decorativeCta(
 	variant: 'default' | 'outline' | 'ghost',
-	label: React.ReactNode,
+	label: string,
 	lead?: React.ReactNode,
 ) {
 	return (
