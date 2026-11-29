@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
-import type { StoppStatus } from './stopp'
+import { type StoppStatus, stoppStatusLabel } from './stopp'
 
 const routenStoppVariants = cva(
 	'flex flex-col items-center gap-1 rounded-sm p-1 font-mono text-xs font-medium',
@@ -11,7 +11,7 @@ const routenStoppVariants = cva(
 		variants: {
 			status: {
 				aktuell: 'text-primary',
-				gesehen: 'text-muted-foreground',
+				gelesen: 'text-muted-foreground',
 				offen: 'text-muted-foreground',
 			},
 		},
@@ -25,7 +25,7 @@ const routenStoppNummerVariants = cva(
 		variants: {
 			status: {
 				aktuell: 'border-primary bg-secondary',
-				gesehen: 'border-border',
+				gelesen: 'border-border',
 				offen: 'border-border',
 			},
 		},
@@ -45,10 +45,11 @@ interface RoutenStoppProps extends Omit<React.ComponentProps<typeof Link>, 'href
 // numbered circle with its own name below, since there is no Illustration to
 // show instead. Figma draws this as a single component with no reading-state
 // variant, since a Rundgang-Übersicht tracks no current position: every
-// Stopp there is "offen" (weg-leiste.tsx). A Station's own Stationsnavigation
-// (issue #120) does track one, and a Station without an Ort is as much a
-// Routen-Stopp there as on the Übersicht — so this carries Stopp's own
-// status styling (stoppVariants' aktuell look) rather than only ever
+// Stopp there is "offen" (weg-leiste.tsx) unless the reader has visited it.
+// A Station's own Stationsnavigation does track a current position, and a
+// Station without an Ort is as much a Routen-Stopp there as on the
+// Übersicht — so this carries Stopp's own status styling (stoppVariants'
+// aktuell look) and status label (issue #196) rather than only ever
 // rendering its Figma-drawn "offen" look.
 function RoutenStopp({
 	href,
@@ -69,6 +70,7 @@ function RoutenStopp({
 		>
 			<span className={routenStoppNummerVariants({ status })}>{nummer}</span>
 			<span className="w-20 text-center text-xs leading-tight">{name}</span>
+			<span className="sr-only">{stoppStatusLabel(status)}</span>
 		</Link>
 	)
 }

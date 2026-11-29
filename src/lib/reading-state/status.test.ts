@@ -6,7 +6,15 @@ import { describe, expect, it } from 'vitest'
 import { buildContentGraph } from '@/lib/content'
 
 import { createFakeStorage } from './fake-storage'
-import { kapitelStatus, rundgangStatus, stationStatus, viertelStatus } from './status'
+import {
+	gelesenStationCount,
+	kapitelStatus,
+	rundgangStatus,
+	stationNavStatus,
+	stationNavStatuses,
+	stationStatus,
+	viertelStatus,
+} from './status'
 import { recordVisit } from './visits'
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
@@ -31,6 +39,61 @@ describe('stationStatus', () => {
 		expect(stationStatus(storage, ersteStation)).toBe('offen')
 		recordVisit(storage, ersteStation.id)
 		expect(stationStatus(storage, ersteStation)).toBe('gelesen')
+	})
+})
+
+describe('stationNavStatus', () => {
+	it('marks the current Station "aktuell", even when it is itself already gelesen', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, ersteStation.id)
+		expect(stationNavStatus(storage, ersteStation, ersteStation.id)).toBe('aktuell')
+	})
+
+	it('marks a visited Station "gelesen" when it is not the current one', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, zweiteStation.id)
+		expect(stationNavStatus(storage, zweiteStation, ersteStation.id)).toBe('gelesen')
+	})
+
+	it('marks an unvisited Station "offen"', () => {
+		const storage = createFakeStorage()
+		expect(stationNavStatus(storage, zweiteStation, ersteStation.id)).toBe('offen')
+	})
+})
+
+describe('stationNavStatuses', () => {
+	it('derives each Station status from its own stored visit, not its position relative to the current one', () => {
+		const storage = createFakeStorage()
+		// zweiteStation comes after ersteStation in the route but is the one
+		// visited — a position-based rule would never call a Station after the
+		// current one "gelesen".
+		recordVisit(storage, zweiteStation.id)
+		expect(stationNavStatuses(storage, stationen, ersteStation.id)).toEqual({
+			[ersteStation.id]: 'aktuell',
+			[zweiteStation.id]: 'gelesen',
+		})
+	})
+
+	it('marks every Station "offen" with no current ID and no visits — the Erstbesuch map', () => {
+		const storage = createFakeStorage()
+		expect(stationNavStatuses(storage, stationen)).toEqual({
+			[ersteStation.id]: 'offen',
+			[zweiteStation.id]: 'offen',
+		})
+	})
+})
+
+describe('gelesenStationCount', () => {
+	it('counts only the gelesen Stationen, excluding the current one even when it was just visited', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, ersteStation.id)
+		recordVisit(storage, zweiteStation.id)
+		expect(gelesenStationCount(storage, stationen, ersteStation.id)).toBe(1)
+	})
+
+	it('is 0 with no stored visits — the Erstbesuch count', () => {
+		const storage = createFakeStorage()
+		expect(gelesenStationCount(storage, stationen)).toBe(0)
 	})
 })
 

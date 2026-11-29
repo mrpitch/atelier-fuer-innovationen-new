@@ -22,17 +22,35 @@ function stationNamed(title: string) {
 }
 
 describe('Stationsnavigation', () => {
-	it('marks every Stopp before the current Station "gesehen", the current one "aktuell" and the rest "offen"', () => {
+	it('defaults to the Erstbesuch markup with no statuses: the current Station "aktuell", every other one "offen" (issue #196)', () => {
 		const current = stationNamed('Im ersten Viertel')
 
 		const html = renderToStaticMarkup(
 			<Stationsnavigation rundgang={rundgang} stationen={stationen} current={current} />,
 		)
 
-		expect(html.match(/data-status="gesehen"/g)).toHaveLength(1)
+		expect(html.match(/data-status="gelesen"/g)).toBeNull()
+		expect(html.match(/data-status="aktuell"/g)).toHaveLength(1)
+		expect(html.match(/data-status="offen"/g)).toHaveLength(3)
+		expect(html).toContain('aria-current="page"')
+	})
+
+	it('shows each Station its own stored status from the "statuses" map, not its position in the route (issue #196)', () => {
+		const current = stationNamed('Im ersten Viertel')
+		const gelesen = stationNamed('Ohne Ort Zwei')
+
+		const html = renderToStaticMarkup(
+			<Stationsnavigation
+				rundgang={rundgang}
+				stationen={stationen}
+				current={current}
+				statuses={{ [gelesen.id]: 'gelesen', [current.id]: 'aktuell' }}
+			/>,
+		)
+
+		expect(html.match(/data-status="gelesen"/g)).toHaveLength(1)
 		expect(html.match(/data-status="aktuell"/g)).toHaveLength(1)
 		expect(html.match(/data-status="offen"/g)).toHaveLength(2)
-		expect(html).toContain('aria-current="page"')
 	})
 
 	it('renders a Stopp for a Station at an Ort and a Routen-Stopp for one without, including as the current Stopp', () => {

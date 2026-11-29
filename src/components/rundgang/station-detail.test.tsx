@@ -36,13 +36,13 @@ describe('StationDetail', () => {
 		expect(html).toContain('aus dem Stadtführer')
 	})
 
-	it('marks the Stopps before, at and after the current Station "gesehen", "aktuell" and "offen"', async () => {
+	it('renders the Erstbesuch markup: only the current Station "aktuell", every other one "offen" (issue #196)', async () => {
 		const html = await render('rundgaenge/besuch-im-zentrum/im-ersten-viertel')
 		const nav = html.slice(html.indexOf('data-slot="stationsnavigation"'))
 
-		expect(nav.match(/data-status="gesehen"/g)).toHaveLength(1)
+		expect(nav.match(/data-status="gelesen"/g)).toBeNull()
 		expect(nav.match(/data-status="aktuell"/g)).toHaveLength(1)
-		expect(nav.match(/data-status="offen"/g)).toHaveLength(2)
+		expect(nav.match(/data-status="offen"/g)).toHaveLength(3)
 	})
 
 	it('shows a Stopp for a Station at an Ort and a Routen-Stopp for one without', async () => {
@@ -87,7 +87,8 @@ describe('StationDetail', () => {
 		const html = await render('rundgaenge/ohne-kapitel-rundgang/ohne-kapitel-station')
 
 		expect(html).toContain('VIERTEL 02')
-		expect(html).not.toContain('lesen')
+		expect(html).not.toContain('Gangart wechseln')
+		expect(html).not.toContain('Kapitel ')
 		expect(html).toContain('oder Viertel 02 frei erkunden')
 	})
 
