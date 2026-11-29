@@ -32,10 +32,11 @@ function KapitelThemenWeg({
 		const viertel = graph.getViertel(item.viertelId)
 		if (!viertel) throw new Error(`KapitelThemenWeg: unknown Viertel ID: ${item.viertelId}`)
 		const current = item.id === currentKapitel.id
+		const kapitelAbschnitte = graph.getAbschnitteByKapitel(item.id)
 
 		const abschnitte: readonly ThemenWegAbschnittItem[] | undefined =
 			current && currentAbschnitt
-				? graph.getAbschnitteByKapitel(item.id).map((abschnitt): ThemenWegAbschnittItem => ({
+				? kapitelAbschnitte.map((abschnitt): ThemenWegAbschnittItem => ({
 						id: abschnitt.id,
 						url: abschnitt.url,
 						number: abschnitt.number,
@@ -54,7 +55,7 @@ function KapitelThemenWeg({
 			viertelTitle: shortTitleOrTitle(viertel),
 			current,
 			abschnitte,
-			abschnittIds: graph.getAbschnitteByKapitel(item.id).map((abschnitt) => abschnitt.id),
+			abschnittIds: kapitelAbschnitte.map((abschnitt) => abschnitt.id),
 		}
 	})
 
