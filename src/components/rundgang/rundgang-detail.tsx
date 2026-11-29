@@ -60,6 +60,7 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 					bis: firstStation?.lastNumber ?? 0,
 					minuten: rundgang.durationMinutes,
 				})}
+				badge={<RundgangBadgeStatus total={total} stationen={stationen} />}
 				title={rundgang.title}
 				zitat={rundgang.leitsatz}
 				illustration={
@@ -71,14 +72,8 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 						className="size-[420px]"
 					/>
 				}
-				actions={
-					firstStation && (
-						<Link href={firstStation.url} className={buttonVariants({ variant: 'default' })}>
-							{t('rundgang.heroStarten')}
-							<Icon iconName="arrowRight" data-icon="inline-end" />
-						</Link>
-					)
-				}
+				fortschritt={<RundgangFortschrittHinweisStatus total={total} stationen={stationen} />}
+				actions={<RundgangAktionenStatus stationen={stationen} firstStation={firstStation} />}
 			>
 				<Body components={bodyImageComponents(rundgang.id)} />
 			</BildHero>
@@ -105,40 +100,7 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 					<h2 className="heading-sm text-foreground">{t('rundgang.stationenHeading')}</h2>
 					<p className="text-sm text-muted-foreground">{t('rundgang.stationenHinweis')}</p>
 				</div>
-				<ol className="flex flex-col gap-3">
-					{stationen.map((station) => (
-						<li key={station.id}>
-							<Item render={<Link href={station.url} />} variant="outline" size="xs">
-								<span
-									aria-hidden="true"
-									className="w-8 shrink-0 text-center font-mono text-base text-muted-foreground"
-								>
-									{formatTwoDigits(station.number)}
-								</span>
-								<ItemMedia>
-									<Illustration
-										id={stationIllustrationId(station, rundgang)}
-										label={shortTitleOrTitle(station)}
-									/>
-								</ItemMedia>
-								<ItemContent>
-									<ItemTitle>{shortTitleOrTitle(station)}</ItemTitle>
-									<ItemDescription>{station.description}</ItemDescription>
-								</ItemContent>
-								{decorativeCta(
-									'outline',
-									t('station.hierEinsteigen'),
-									// Figma's own Item drops the "ca." StationDetail's heading already
-									// carries ("station.readingTime"); reused as-is here for one phrasing
-									// sitewide rather than a second, Figma-only reading-time key.
-									<span className="text-sm text-muted-foreground">
-										{t('station.readingTime', { n: station.readingTimeMinutes })}
-									</span>,
-								)}
-							</Item>
-						</li>
-					))}
-				</ol>
+				<StationenListeStatus rundgang={rundgang} stationen={stationen} />
 			</PageSection>
 
 			{hasNachDemRundgang && (

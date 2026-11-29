@@ -35,7 +35,11 @@ function RundgangBadgeStatus({ total, stationen }: RundgangBadgeStatusProps) {
 
 	return (
 		<Badge variant="secondary">
-			<span aria-hidden="true" data-icon="inline-start" className="size-1.5 rounded-full bg-current" />
+			<span
+				aria-hidden="true"
+				data-icon="inline-start"
+				className="size-1.5 rounded-full bg-current"
+			/>
 			{t('rundgang.statusBegonnen', { n: gelesen, total })}
 		</Badge>
 	)

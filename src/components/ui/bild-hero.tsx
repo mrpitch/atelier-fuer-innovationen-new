@@ -31,6 +31,10 @@ interface BildHeroProps extends React.ComponentProps<'section'> {
 	// Unset on the Thema page's Themen-Ort hero (issue #125), whose intro
 	// sits in the page body below instead of inside the hero.
 	children?: React.ReactNode
+	// The Fortschritt bar and its "Zuletzt bei Station n" caption, between the
+	// intro and the actions (Figma T05 "begonnen", 36594:10769, issue #200).
+	// Unset on every other Bild-Hero, which tracks no such progress.
+	fortschritt?: React.ReactNode
 	actions?: React.ReactNode
 	illustration: React.ReactNode
 }
@@ -48,6 +52,7 @@ function BildHero({
 	title,
 	zitat,
 	children,
+	fortschritt,
 	actions,
 	illustration,
 	eyebrowTone = 'muted',
@@ -76,6 +81,7 @@ function BildHero({
 				</h1>
 				{zitat && <p className={zitatVariants({ style: zitatStyle })}>{zitat}</p>}
 				{children && <div className="text-lg text-muted-foreground">{children}</div>}
+				{fortschritt}
 				{actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
 			</div>
 			<div data-slot="bild-hero-media" className="shrink-0 [&>svg]:h-auto [&>svg]:max-w-full">

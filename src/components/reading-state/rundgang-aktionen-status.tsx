@@ -23,8 +23,7 @@ interface RundgangAktionenStatusProps {
 }
 
 type Aktionen =
-	| { kind: 'erstbesuch' }
-	| { kind: 'begonnen'; next: Station | undefined; gelesen: number }
+	{ kind: 'erstbesuch' } | { kind: 'begonnen'; next: Station | undefined; gelesen: number }
 
 const ERSTBESUCH: Aktionen = { kind: 'erstbesuch' }
 
@@ -55,6 +54,11 @@ function RundgangAktionenStatus({ stationen, firstStation }: RundgangAktionenSta
 		[stationen],
 	)
 
+	function handleNeuBeginnen() {
+		resetRundgang(window.localStorage, stationen)
+		window.location.reload()
+	}
+
 	if (aktionen.kind === 'erstbesuch') {
 		return (
 			firstStation && (
@@ -75,13 +79,7 @@ function RundgangAktionenStatus({ stationen, firstStation }: RundgangAktionenSta
 				</Link>
 			)}
 			{aktionen.gelesen > 0 && (
-				<Button
-					variant="ghost"
-					onClick={() => {
-						resetRundgang(window.localStorage, stationen)
-						window.location.reload()
-					}}
-				>
+				<Button variant="ghost" onClick={handleNeuBeginnen}>
 					{t('rundgang.neuBeginnen')}
 				</Button>
 			)}
