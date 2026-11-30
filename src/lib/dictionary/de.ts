@@ -335,6 +335,11 @@ export const de = {
 	'mosaikBaustein.rightRailLabel': 'Zum Baustein',
 	'mosaikBaustein.rightRail.description.one': 'Themen-Weg mit {n} Abschnitt',
 	'mosaikBaustein.rightRail.description.other': 'Themen-Weg mit {n} Abschnitten',
+	'chronik.eyebrow': 'Chronik · 1991–1999',
+	'chronik.meilensteine': 'Meilensteine',
+	'chronik.arbeitsschwerpunkte': 'Arbeitsschwerpunkte',
+	'chronik.timeline.zurAusstellung': 'Zur Ausstellung',
+	'chronik.timeline.dossier': 'Dossier: {typ}',
 } as const
 
 export type DictionaryKey = keyof typeof de

@@ -1,7 +1,7 @@
 import type { Loaded } from './loader'
 import { shortTitleOrTitle } from './presentation'
 import { resolveReference } from './references'
-import type { ChronikEintrag, ChronikTimelineItem, Ereignis, Visibility } from './types'
+import type { ChronikEintrag, ChronikTimelineItem, Dossier, Ereignis, Visibility } from './types'
 
 const EINTRAEGE_FIELD = 'eintraege'
 
@@ -30,24 +30,43 @@ export function validateChronikEintraege(
 	}
 }
 
-// The Chronik's merged timeline (issue #190): every Ereignis and every
-// Chronik-Eintrag of the Chronik Seite's own `eintraege`, together in `jahr`
-// order — an Ereignis keeps its own URL, since it has a page; a
-// Chronik-Eintrag has none, since it is text only, and its label is its own
-// `titel`, not its body `text`, the same way an Ereignis's label is its
-// title rather than its body. Ties keep an Ereignis before an Eintrag, the
-// order the two lists already come in.
+// The Chronik's merged timeline (issue #190, rendered by issue #187's
+// Zeitleisten-Eintrag): every Ereignis and every Chronik-Eintrag of the
+// Chronik Seite's own `eintraege`, together in `jahr` order. An Ereignis's
+// `typ` (always "Ausstellung" today), `zeitraum` + `ort` and `description`
+// fill the item's Badge, meta line and text; its own title is its label, the
+// same way the Ortsleiste's siblings use it; its button always opens its own
+// page. A Chronik-Eintrag's `typ`, `meta`, `titel` and `text` fill the item
+// directly; its button opens the Dossier its own `dossierId` names, only
+// when one is set and resolves (`validateChronikEintraege` above already
+// rejects a Draft or missing target before this runs). Ties keep an Ereignis
+// before an Eintrag, the order the two lists already come in.
 export function buildChronikTimeline(
 	ereignisse: readonly Ereignis[],
 	eintraege: readonly ChronikEintrag[],
+	dossiers: readonly Dossier[],
 ): ChronikTimelineItem[] {
+	const dossierById = new Map(dossiers.map((dossier) => [dossier.id, dossier]))
 	const items: ChronikTimelineItem[] = [
 		...ereignisse.map((ereignis) => ({
 			jahr: ereignis.jahr,
-			label: shortTitleOrTitle(ereignis),
-			url: ereignis.url,
+			typ: ereignis.typ,
+			meta: `${ereignis.zeitraum} · ${ereignis.ort}`,
+			title: shortTitleOrTitle(ereignis),
+			text: ereignis.description,
+			action: { kind: 'ereignis' as const, href: ereignis.url },
 		})),
-		...eintraege.map((eintrag) => ({ jahr: eintrag.jahr, label: eintrag.titel })),
+		...eintraege.map((eintrag) => {
+			const dossier = eintrag.dossierId ? dossierById.get(eintrag.dossierId) : undefined
+			return {
+				jahr: eintrag.jahr,
+				typ: eintrag.typ,
+				meta: eintrag.meta,
+				title: eintrag.titel,
+				text: eintrag.text,
+				action: dossier ? { kind: 'dossier' as const, href: dossier.url } : undefined,
+			}
+		}),
 	]
 	return items.sort((a, b) => a.jahr - b.jahr)
 }

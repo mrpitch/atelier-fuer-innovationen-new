@@ -3,5 +3,6 @@
 	{ "id": "stadt" },
 	{ "id": "rundgaenge" },
 	{ "id": "themen" },
-	{ "id": "bibliothek" }
+	{ "id": "bibliothek" },
+	{ "id": "chronik" }
 ]
