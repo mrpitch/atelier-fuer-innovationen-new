@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { AbschnittDetail } from '@/components/abschnitt/abschnitt-detail'
 import { AufsatzDetail } from '@/components/aufsatz/aufsatz-detail'
 import { BibliothekListe } from '@/components/bibliothek/bibliothek-liste'
+import { EreignisDetail } from '@/components/ereignis/ereignis-detail'
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
 import { SiteShell } from '@/components/layout/site-shell'
 import { LegalDetail } from '@/components/legal/legal-detail'
@@ -216,6 +217,14 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 				<SiteShell>
 					<main>
 						<AufsatzDetail aufsatz={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'ereignis':
+			return (
+				<SiteShell>
+					<main>
+						<EreignisDetail ereignis={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
 			)
