@@ -12,8 +12,8 @@ import type { Ereignis, NavigationLink } from '@/lib/content'
 import { contentGraph, shortTitleOrTitle } from '@/lib/content'
 import type { DictionaryKey } from '@/lib/dictionary'
 import { pluralForm, t } from '@/lib/dictionary'
+import { displayUrl } from '@/lib/utils/display-url'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
-import { displayUrl } from '@/lib/utils/format-url'
 import { bodyImageComponents } from '@/mdx-components'
 
 interface EreignisDetailProps extends React.ComponentProps<'div'> {
