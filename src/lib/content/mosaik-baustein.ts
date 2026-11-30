@@ -1,4 +1,6 @@
 import type { Loaded } from './loader'
+import type { Meta } from './order'
+import { reconcileOrder } from './order'
 import { resolveReference } from './references'
 import type { Abschnitt, Kapitel, MosaikBaustein, Visibility } from './types'
 import { bibliothekUrl } from './urls'
@@ -23,8 +25,16 @@ const ABSCHNITT_IDS_FIELD = 'abschnittIds'
 // `allAbschnitte` is checked against for the reference, Drafts included, the
 // same split Kapitel's own `resolveKapitel` makes for `allViertel`;
 // `abschnitte` and `kapitel` are the already-resolved, published ones the
-// label and `viertelId` come from.
+// label and `viertelId` come from. `meta`, when editors set a
+// bibliothek/mosaik-bausteine/meta.json, reconciles the order strictly
+// (Drafts included) the same way the Dossier order does; `undefined` keeps
+// the loader's own read order instead (issue #185: Mosaik-Baustein content is
+// small and curated enough that this one order file is optional too, unlike
+// the Viertel's). Either way, `number` is the 1-based position among the
+// published Mosaik-Bausteine that remain after Drafts are left out, never
+// frontmatter.
 export function resolveMosaikBausteine(
+	meta: Meta | undefined,
 	documents: readonly Loaded<'mosaikBaustein'>[],
 	allAbschnitte: readonly Loaded<'abschnitt'>[],
 	abschnitte: readonly Abschnitt[],
@@ -33,8 +43,9 @@ export function resolveMosaikBausteine(
 ): MosaikBaustein[] {
 	const abschnittById = new Map(abschnitte.map((item) => [item.id, item]))
 	const kapitelById = new Map(kapitel.map((item) => [item.id, item]))
+	const ordered = meta ? reconcileOrder(meta, documents, 'Mosaik-Baustein') : documents
 
-	return documents
+	return ordered
 		.map((document) => {
 			for (const id of document.abschnittIds) {
 				resolveReference(document, ABSCHNITT_IDS_FIELD, id, allAbschnitte, isVisible)
@@ -42,7 +53,7 @@ export function resolveMosaikBausteine(
 			return document
 		})
 		.filter(isVisible)
-		.map(({ file: _file, ...document }) => {
+		.map(({ file: _file, ...document }, index) => {
 			// Can't actually miss: the reference check above already failed a
 			// published Mosaik-Baustein naming a Draft Abschnitt, and abschnitt.ts
 			// itself already fails a published Abschnitt inside a Draft Kapitel —
@@ -71,6 +82,7 @@ export function resolveMosaikBausteine(
 				url: bibliothekUrl(document.id),
 				label: `${kapitelOfBaustein.number}_${positions.join('_')}`,
 				viertelId: kapitelOfBaustein.viertelId,
+				number: index + 1,
 			}
 		})
 }

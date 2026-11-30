@@ -136,12 +136,17 @@ export interface Dossier extends BaseDocument {
 // A Mosaik-Baustein (glossary, issue #190) with its Abschnitt references
 // checked and its label and Viertel derived from them (mosaik-baustein.ts),
 // from its first named Abschnitt's own Kapitel and Viertel — neither written
-// in frontmatter. `quelle` is its own free-standing source label.
+// in frontmatter. `quelle` is its own free-standing source label. `number`
+// (issue #185) is its 1-based position in bibliothek/mosaik-bausteine/meta.json
+// when editors set one, or the loader's own read order otherwise
+// (mosaik-baustein.ts), the same optional-order rule a Dossier's own
+// `number` follows — never written in frontmatter either.
 export interface MosaikBaustein extends BaseDocument {
 	readonly abschnittIds: readonly string[]
 	readonly quelle: string
 	readonly label: string
 	readonly viertelId: string
+	readonly number: number
 }
 
 // One row of the Bibliothek-Liste (`/bibliothek`, issue #182): an Aufsatz,

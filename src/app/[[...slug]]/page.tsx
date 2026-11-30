@@ -9,6 +9,7 @@ import { EreignisDetail } from '@/components/ereignis/ereignis-detail'
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
 import { SiteShell } from '@/components/layout/site-shell'
 import { LegalDetail } from '@/components/legal/legal-detail'
+import { MosaikBausteinDetail } from '@/components/mosaik-baustein/mosaik-baustein-detail'
 import { Breadcrumbs } from '@/components/navigation/breadcrumbs'
 import { PreviousNext } from '@/components/navigation/previous-next'
 import { SitemapHub } from '@/components/navigation/sitemap-hub'
@@ -234,6 +235,14 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 				<SiteShell>
 					<main>
 						<EreignisDetail ereignis={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'mosaikBaustein':
+			return (
+				<SiteShell>
+					<main>
+						<MosaikBausteinDetail mosaikBaustein={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
 			)

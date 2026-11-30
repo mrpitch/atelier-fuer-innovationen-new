@@ -70,7 +70,11 @@ const AUFSATZ_CHILD_PATTERN = /^bibliothek\/aufsaetze\/[^/]+$/
 // whose own meta.json gives Dossier its number (content-layer.md).
 export const BIBLIOTHEK_DOSSIERS_DIR = 'bibliothek/dossiers'
 const DOSSIER_CHILD_PATTERN = new RegExp(`^${BIBLIOTHEK_DOSSIERS_DIR}/[^/]+$`)
-const MOSAIK_BAUSTEIN_CHILD_PATTERN = /^bibliothek\/mosaik-bausteine\/[^/]+$/
+// Exported for loader.ts's loadOptionalOrder (issue #185): the one folder
+// whose own meta.json gives Mosaik-Baustein its number, the same optional
+// fallback the Dossiers' own gives them (content-layer.md).
+export const BIBLIOTHEK_MOSAIK_DIR = 'bibliothek/mosaik-bausteine'
+const MOSAIK_BAUSTEIN_CHILD_PATTERN = new RegExp(`^${BIBLIOTHEK_MOSAIK_DIR}/[^/]+$`)
 
 // Kapitel and Abschnitt (issue #30): a Kapitel belongs to the Leitthema, not
 // to the Viertel it's set in, so it sits directly inside
@@ -119,8 +123,10 @@ export function kindOfPath(relativePath: string): ContentKind {
 // #116), the Bibliothek's Aufsätze, Dossiers and Mosaik-Bausteine together
 // (bibliothek/meta.json, issue #182, optional: loader.ts's loadOptionalOrder
 // falls back to natural order when it's absent), the Dossiers' own number
-// (bibliothek/dossiers/meta.json, issue #184, same optional fallback), a
-// Kapitel's Abschnitte and a Rundgang's Stationen — and is read by its own
+// (bibliothek/dossiers/meta.json, issue #184, same optional fallback), the
+// Mosaik-Bausteine's own number (bibliothek/mosaik-bausteine/meta.json, issue
+// #185, same optional fallback), a Kapitel's Abschnitte and a Rundgang's
+// Stationen — and is read by its own
 // order loader (loader.ts's loadOrder/loadOptionalOrder). The generic
 // Seite-order scan skips it, so Navigation's strict Seite-only validation
 // never sees it.
@@ -131,6 +137,7 @@ export function isNonSeiteMetaDir(relativeMetaPath: string): boolean {
 		dir === RUNDGAENGE_DIR ||
 		dir === BIBLIOTHEK_DIR ||
 		dir === BIBLIOTHEK_DOSSIERS_DIR ||
+		dir === BIBLIOTHEK_MOSAIK_DIR ||
 		KAPITEL_CHILD_PATTERN.test(dir) ||
 		RUNDGANG_CHILD_PATTERN.test(dir)
 	)

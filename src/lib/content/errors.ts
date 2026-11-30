@@ -64,6 +64,15 @@ export const RUNDGANG_ORDER_FIELD = '(rundgang-order)'
 // the loader's own read order when no meta.json sets one.
 export const DOSSIER_ORDER_FIELD = '(dossier-order)'
 
+// The field name when a Mosaik-Baustein order file's
+// (bibliothek/mosaik-bausteine/meta.json, issue #185) problem isn't tied to
+// one listed ID: invalid JSON, or a schema issue with no path of its own. A
+// listed ID with no matching Mosaik-Baustein, or one missing from the list,
+// instead names that ID directly, the same way the Viertel order file does.
+// Optional (loader.ts's loadOptionalOrder), the same fallback the Dossier
+// order file gets.
+export const MOSAIK_BAUSTEIN_ORDER_FIELD = '(mosaik-baustein-order)'
+
 // The field name when a translation file's problem isn't tied to one
 // frontmatter key: it sits next to no document of the configured locale's
 // own type (issue #36).

@@ -18,7 +18,9 @@ function umfangMosaikBaustein(n: number): string {
 // The type Badge each kind shows (user story 6): an Aufsatz's is the fixed
 // "Aufsatz" label every other Aufsatz card already uses; a Dossier's is its
 // own open `typ` field (e.g. "Ausstellung"); a Mosaik-Baustein's is the fixed
-// "Mosaik-Baustein" label, since it carries no `typ` of its own.
+// "Mosaik-Baustein" label, since it carries no `typ` of its own. Exported for
+// a Viertel's own "Mehr aus dem Viertel" (epic #180 issue #185), the second
+// caller of this per-kind switch — reused instead of repeated a third time.
 function badgeFor(entry: BibliothekEintrag): string {
 	switch (entry.kind) {
 		case 'aufsatz':
@@ -32,7 +34,8 @@ function badgeFor(entry: BibliothekEintrag): string {
 
 // The meta line each kind shows: an Aufsatz's own year (when set) and
 // reading time, a Dossier's `zeitraum` and a Mosaik-Baustein's `quelle` — the
-// one free-standing, display-only field each already carries.
+// one free-standing, display-only field each already carries. Exported for
+// the same reason as `badgeFor` above.
 function metaFor(entry: BibliothekEintrag): string {
 	switch (entry.kind) {
 		case 'aufsatz': {
@@ -92,4 +95,4 @@ function bibliothekRowFor(entry: BibliothekEintrag): BibliothekRow {
 	}
 }
 
-export { bibliothekRowFor }
+export { badgeFor, bibliothekRowFor, metaFor }

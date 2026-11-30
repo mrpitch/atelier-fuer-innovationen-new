@@ -686,6 +686,20 @@ describe('buildContentGraph', () => {
 			expect(graph.getDossierByEreignis('chronik/ohne-dossier')).toBeUndefined()
 		})
 
+		it('finds a Viertel\'s Dossiers by viertelId and its Mosaik-Bausteine by their derived viertelId (issue #185, "Mehr aus dem Viertel")', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			expect(graph.getDossiersByViertel('stadt/ein-viertel').map((dossier) => dossier.id)).toEqual([
+				'bibliothek/dossiers/ein-dossier',
+			])
+			expect(graph.getDossiersByViertel('stadt/unbekannt')).toEqual([])
+
+			expect(
+				graph.getMosaikBausteineByViertel('stadt/ein-viertel').map((baustein) => baustein.id),
+			).toEqual(['bibliothek/mosaik-bausteine/ein-baustein'])
+			expect(graph.getMosaikBausteineByViertel('stadt/unbekannt')).toEqual([])
+		})
+
 		it('fails when two Bibliothek documents share a slug across types', () => {
 			expect.assertions(2)
 
@@ -725,6 +739,46 @@ describe('buildContentGraph', () => {
 				const validationError = error as ContentValidationError
 				expect(validationError.file).toBe(path.join('bibliothek', 'dossiers', 'meta.json'))
 				expect(validationError.field).toBe('bibliothek/dossiers/zweites-dossier')
+				expect(validationError.reason).toMatch(/missing/i)
+			}
+		})
+	})
+
+	describe('Mosaik-Baustein order from bibliothek/mosaik-bausteine/meta.json (issue #185)', () => {
+		it('orders and numbers Mosaik-Bausteine by the optional meta.json, Drafts excluded without gaps, and walks the same order as previous/next', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-order-valid'))
+
+			expect(graph.mosaikBausteine.map((baustein) => [baustein.id, baustein.number])).toEqual([
+				['bibliothek/mosaik-bausteine/zweiter-baustein', 1],
+				['bibliothek/mosaik-bausteine/erster-baustein', 2],
+			])
+
+			expect(graph.getNext('bibliothek/mosaik-bausteine/zweiter-baustein')?.id).toBe(
+				'bibliothek/mosaik-bausteine/erster-baustein',
+			)
+			expect(graph.getPrevious('bibliothek/mosaik-bausteine/erster-baustein')?.id).toBe(
+				'bibliothek/mosaik-bausteine/zweiter-baustein',
+			)
+			expect(graph.getPrevious('bibliothek/mosaik-bausteine/zweiter-baustein')).toBeUndefined()
+			expect(graph.getNext('bibliothek/mosaik-bausteine/erster-baustein')).toBeUndefined()
+		})
+
+		it('falls back to the loader order, numbered from 1, when no meta.json exists', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-label'))
+
+			expect(graph.mosaikBausteine.map((baustein) => baustein.number)).toEqual([1])
+		})
+
+		it('fails when bibliothek/mosaik-bausteine/meta.json omits an actual Mosaik-Baustein, naming the file and the ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-order-missing-child'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(path.join('bibliothek', 'mosaik-bausteine', 'meta.json'))
+				expect(validationError.field).toBe('bibliothek/mosaik-bausteine/zweiter-baustein')
 				expect(validationError.reason).toMatch(/missing/i)
 			}
 		})
