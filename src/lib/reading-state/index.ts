@@ -10,7 +10,12 @@
 // visit-recorder.test.tsx alone).
 export { createFakeStorage, createThrowingStorage } from './fake-storage'
 export { firstPaintScript } from './first-paint'
-export { rundgangFortsetzenStation, rundgangLesezeichen, themenWegLesezeichen } from './lesezeichen'
+export {
+	rundgangFortsetzenStation,
+	rundgangLesezeichen,
+	themenWegFortsetzenKapitel,
+	themenWegLesezeichen,
+} from './lesezeichen'
 export { resetRundgang } from './reset'
 export {
 	gelesenKapitelCount,
