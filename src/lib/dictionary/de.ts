@@ -250,7 +250,6 @@ export const de = {
 	'bibliothek.liste.headingAlle': 'Alle Einträge',
 	'bibliothek.liste.heading': 'Alle {label}',
 	'bibliothek.liste.sortierung': 'Nach Erscheinungszeitraum',
-	'bibliothek.liste.breadcrumbAlle': 'Bibliothek',
 	'bibliothek.liste.action.aufsatz': 'Aufsatz lesen',
 	'bibliothek.liste.action.dossier': 'Dossier lesen',
 	'bibliothek.liste.action.mosaikBaustein': 'Baustein lesen',
