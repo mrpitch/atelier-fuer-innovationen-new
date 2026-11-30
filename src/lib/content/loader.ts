@@ -261,6 +261,25 @@ export function loadOrder(
 	return parseMeta(file, absolutePath, field, schema)
 }
 
+// An optional order file of non-Seite children (issue #184's Dossier number):
+// the same shape as loadOrder, above, but a missing file is `undefined`
+// rather than an error, so the caller falls back to the loader's own read
+// order instead of reconciling against a required list. Dossier content
+// stays small and curated enough that an explicit order isn't load-bearing
+// the way it is for the Viertel, so this variant doesn't force every content
+// fixture in the test suite to carry an empty bibliothek/dossiers/meta.json.
+export function loadOptionalOrder(
+	contentDir: string,
+	folderId: string,
+	field: string,
+	schema: typeof metaSchema = metaSchema,
+): Meta | undefined {
+	const file = path.join(folderId, META_FILE_NAME)
+	const absolutePath = path.join(contentDir, file)
+	if (!fs.existsSync(absolutePath)) return undefined
+	return parseMeta(file, absolutePath, field, schema)
+}
+
 const SITE_FILE_NAME = 'site.json'
 
 // Site-wide facts (issue #27): one data file at the content directory's root.

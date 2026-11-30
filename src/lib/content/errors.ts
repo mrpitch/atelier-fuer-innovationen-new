@@ -55,6 +55,15 @@ export const STATION_ORDER_FIELD = '(station-order)'
 // directly, the same way the Viertel order file does.
 export const RUNDGANG_ORDER_FIELD = '(rundgang-order)'
 
+// The field name when a Dossier order file's (bibliothek/dossiers/meta.json,
+// issue #184) problem isn't tied to one listed ID: invalid JSON, or a schema
+// issue with no path of its own. A listed ID with no matching Dossier, or a
+// Dossier missing from the list, instead names that ID directly, the same
+// way the Viertel order file does. Unlike the Viertel order file, this one is
+// optional (loader.ts's loadOptionalOrder): a Dossier's number falls back to
+// the loader's own read order when no meta.json sets one.
+export const DOSSIER_ORDER_FIELD = '(dossier-order)'
+
 // The field name when a translation file's problem isn't tied to one
 // frontmatter key: it sits next to no document of the configured locale's
 // own type (issue #36).

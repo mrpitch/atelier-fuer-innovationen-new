@@ -65,7 +65,10 @@ const STADT_CHILD_PATTERN = /^stadt\/([^/]+)$/
 // (ADR-0005) drops the subfolder and uses the Bibliothek area plus their own
 // slug, the same as Aufsatz's.
 const AUFSATZ_CHILD_PATTERN = /^bibliothek\/aufsaetze\/[^/]+$/
-const DOSSIER_CHILD_PATTERN = /^bibliothek\/dossiers\/[^/]+$/
+// Exported for loader.ts's loadOptionalOrder (issue #184): the one folder
+// whose own meta.json gives Dossier its number (content-layer.md).
+export const BIBLIOTHEK_DOSSIERS_DIR = 'bibliothek/dossiers'
+const DOSSIER_CHILD_PATTERN = new RegExp(`^${BIBLIOTHEK_DOSSIERS_DIR}/[^/]+$`)
 const MOSAIK_BAUSTEIN_CHILD_PATTERN = /^bibliothek\/mosaik-bausteine\/[^/]+$/
 
 // Kapitel and Abschnitt (issue #30): a Kapitel belongs to the Leitthema, not
@@ -112,15 +115,17 @@ export function kindOfPath(relativePath: string): ContentKind {
 
 // A meta.json in one of these folders orders non-Seite children — the
 // Viertel (stadt/meta.json), the Rundgänge (rundgaenge/meta.json, issue
-// #116), a Kapitel's Abschnitte and a Rundgang's Stationen — and is read by
-// its own required-order loader (loader.ts's loadOrder). The generic
-// Seite-order scan skips it, so Navigation's strict Seite-only validation
-// never sees it.
+// #116), a Kapitel's Abschnitte, a Rundgang's Stationen, and the Dossiers
+// (bibliothek/dossiers/meta.json, issue #184) — and is read by its own order
+// loader (loader.ts's loadOrder, required, or loadOptionalOrder for Dossier).
+// The generic Seite-order scan skips it, so Navigation's strict Seite-only
+// validation never sees it.
 export function isNonSeiteMetaDir(relativeMetaPath: string): boolean {
 	const dir = relativeDir(relativeMetaPath)
 	return (
 		dir === STADT_DIR ||
 		dir === RUNDGAENGE_DIR ||
+		dir === BIBLIOTHEK_DOSSIERS_DIR ||
 		KAPITEL_CHILD_PATTERN.test(dir) ||
 		RUNDGANG_CHILD_PATTERN.test(dir)
 	)

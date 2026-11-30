@@ -11,6 +11,7 @@ import { resolveEreignisse } from './ereignis'
 import {
 	ABSCHNITT_ORDER_FIELD,
 	ContentValidationError,
+	DOSSIER_ORDER_FIELD,
 	RUNDGANG_ORDER_FIELD,
 	STATION_ORDER_FIELD,
 	VIERTEL_ORDER_FIELD,
@@ -21,12 +22,13 @@ import {
 	loadDocuments,
 	loadMenus,
 	loadMeta,
+	loadOptionalOrder,
 	loadOrder,
 	loadSite,
 	loadTranslations,
 	validateBodyImages,
 } from './loader'
-import { parentId, RUNDGAENGE_DIR, STADT_DIR } from './locations'
+import { BIBLIOTHEK_DOSSIERS_DIR, parentId, RUNDGAENGE_DIR, STADT_DIR } from './locations'
 import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
 import { resolveMenus } from './menu'
 import { resolveMosaikBausteine } from './mosaik-baustein'
@@ -341,7 +343,13 @@ export function buildContentGraph(
 	// resolve to `/bibliothek/{slug}`, so their published slugs are checked
 	// together for a collision once every one of them has its own URL.
 	const ereignisse = resolveEreignisse(loaded.ereignis, loaded.thema, isVisible)
-	const dossiers = resolveDossiers(loaded.dossier, loaded.ereignis, loaded.viertel, isVisible)
+	const dossiers = resolveDossiers(
+		loadOptionalOrder(contentDir, BIBLIOTHEK_DOSSIERS_DIR, DOSSIER_ORDER_FIELD),
+		loaded.dossier,
+		loaded.ereignis,
+		loaded.viertel,
+		isVisible,
+	)
 	const mosaikBausteine = resolveMosaikBausteine(
 		loaded.mosaikBaustein,
 		loaded.abschnitt,

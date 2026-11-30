@@ -625,6 +625,7 @@ describe('buildContentGraph', () => {
 			expect(dossier?.url).toBe('/bibliothek/ein-dossier')
 			expect(dossier?.ereignisId).toBe('chronik/ein-ereignis')
 			expect(dossier?.umfang).toBe('2 Originalseite · 1 Presseartikel · ca. 20 Min.')
+			expect(dossier?.number).toBe(1)
 		})
 
 		it('fails when a Dossier names a missing Ereignis in ereignisId, naming the file, field and ID', () => {
@@ -685,6 +686,37 @@ describe('buildContentGraph', () => {
 				expect(error).toBeInstanceOf(ContentValidationError)
 				const validationError = error as ContentValidationError
 				expect(validationError.reason).toContain('/bibliothek/ein-aufsatz')
+			}
+		})
+	})
+
+	describe('Dossier order from bibliothek/dossiers/meta.json (issue #184)', () => {
+		it('orders and numbers Dossiers by the optional meta.json, Drafts excluded without gaps', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-order-valid'))
+
+			expect(graph.dossiers.map((dossier) => [dossier.id, dossier.number])).toEqual([
+				['bibliothek/dossiers/zweites-dossier', 1],
+				['bibliothek/dossiers/erstes-dossier', 2],
+			])
+		})
+
+		it('falls back to the loader order, numbered from 1, when no meta.json exists', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			expect(graph.dossiers.map((dossier) => dossier.number)).toEqual([1])
+		})
+
+		it('fails when bibliothek/dossiers/meta.json omits an actual Dossier, naming the file and the ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'dossier-order-missing-child'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(path.join('bibliothek', 'dossiers', 'meta.json'))
+				expect(validationError.field).toBe('bibliothek/dossiers/zweites-dossier')
+				expect(validationError.reason).toMatch(/missing/i)
 			}
 		})
 	})
