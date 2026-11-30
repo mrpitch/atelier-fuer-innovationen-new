@@ -2,11 +2,20 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { buildContentGraph } from '@/lib/content'
+import { createFakeStorage, recordVisit } from '@/lib/reading-state'
 
-import { MiniStadtplan } from './mini-stadtplan'
+vi.mock('react', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('react')>()
+	const mocked = await import('@/lib/hooks/mock-effectful-hooks')
+	return { ...actual, useEffect: mocked.useEffect, useState: mocked.useState }
+})
+
+import { renderTwice } from '@/lib/hooks/mock-effectful-hooks'
+
+const { MiniStadtplan } = await import('./mini-stadtplan')
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
 
@@ -50,5 +59,48 @@ describe('MiniStadtplan', () => {
 		)
 
 		expect(html).toContain('aria-hidden="true"')
+	})
+
+	it('stays Erstbesuch on first paint, then shows "gelesen" for a visited Viertel once hydrated (issue #197)', () => {
+		const graph = buildContentGraph(path.join(fixturesDir, 'stadtplan-valid'))
+		const aktuell = graph.viertel.find((viertel) => viertel.id === 'stadt/kontexte')
+		const gelesen = graph.viertel.find((viertel) => viertel.id === 'stadt/annaeherung')
+		if (!aktuell || !gelesen) throw new Error('fixture missing stadt/kontexte or stadt/annaeherung')
+
+		const storage = createFakeStorage()
+		recordVisit(storage, gelesen.id)
+		vi.stubGlobal('window', { localStorage: storage })
+
+		const [firstPaint, afterMount] = renderTwice(() =>
+			renderToStaticMarkup(
+				<MiniStadtplan viertel={graph.viertel} zentrum={graph.zentrum} aktuellId={aktuell.id} />,
+			),
+		)
+
+		expect(firstPaint.match(/data-status="gelesen"/g)).toBeNull()
+		expect(firstPaint.match(/data-status="offen"/g)).toHaveLength(8)
+
+		expect(afterMount.match(/data-status="gelesen"/g)).toHaveLength(1)
+		expect(afterMount.match(/data-status="aktuell"/g)).toHaveLength(1)
+		expect(afterMount.match(/data-status="offen"/g)).toHaveLength(7)
+	})
+
+	it('keeps the current Viertel "aktuell", never "gelesen", even once hydrated and visited', () => {
+		const graph = buildContentGraph(path.join(fixturesDir, 'stadtplan-valid'))
+		const aktuell = graph.viertel.find((viertel) => viertel.id === 'stadt/kontexte')
+		if (!aktuell) throw new Error('fixture missing stadt/kontexte')
+
+		const storage = createFakeStorage()
+		recordVisit(storage, aktuell.id)
+		vi.stubGlobal('window', { localStorage: storage })
+
+		const [, afterMount] = renderTwice(() =>
+			renderToStaticMarkup(
+				<MiniStadtplan viertel={graph.viertel} zentrum={graph.zentrum} aktuellId={aktuell.id} />,
+			),
+		)
+
+		expect(afterMount.match(/data-status="aktuell"/g)).toHaveLength(1)
+		expect(afterMount.match(/data-status="gelesen"/g)).toBeNull()
 	})
 })

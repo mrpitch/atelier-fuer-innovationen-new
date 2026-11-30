@@ -31,4 +31,25 @@ describe('FeatureSection9', () => {
 
 		expect(html).toMatch(/<section[^>]*class="[^"]*\bbg-secondary\b/)
 	})
+
+	it('lays out three steps in a three-column grid', () => {
+		const html = render()
+
+		expect(html).toMatch(/class="[^"]*\bmd:grid-cols-3\b/)
+		expect(html).not.toContain('md:grid-cols-4')
+	})
+
+	it('lays out a fourth step (issue #201) in a four-column grid, not three', () => {
+		const html = renderToStaticMarkup(
+			<FeatureSection9
+				tagline="ABLAUF"
+				heading="So funktioniert es"
+				steps={[...steps, { title: 'Vierter Schritt', description: 'Beschreibung vier' }]}
+			/>,
+		)
+
+		expect(html).toContain('Vierter Schritt')
+		expect(html).toMatch(/class="[^"]*\bmd:grid-cols-4\b/)
+		expect(html).not.toContain('md:grid-cols-3')
+	})
 })
