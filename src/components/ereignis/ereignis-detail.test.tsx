@@ -56,6 +56,16 @@ describe('EreignisDetail', () => {
 		expect(html).not.toContain('Anlass')
 	})
 
+	it('shows Veranstalter without Anlass for an Ereignis that sets only one of them', async () => {
+		const html = renderToStaticMarkup(
+			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-andere-art') }),
+		)
+
+		expect(html).toContain('Veranstalter')
+		expect(html).toContain('Platzhalter-Veranstalter andere Art.')
+		expect(html).not.toContain('Anlass')
+	})
+
 	it('renders the Zum Thema section with the Themen-Ort for an Ereignis that sets themaId', async () => {
 		const html = renderToStaticMarkup(
 			await EreignisDetail({ ereignis: getEreignis('chronik/ereignis-voll') }),
