@@ -1,10 +1,10 @@
 ---
 type: reference
 title: Testing conventions
-description: Vitest setup, where test files and fixture content directories live, and how content:check tests itself.
-tags: [testing, vitest, fixtures, content]
+description: Vitest setup, where test files and fixture content directories live, how content:check tests itself, and the e2e/ Playwright checks against the built export.
+tags: [testing, vitest, fixtures, content, playwright, e2e]
 status: stable
-last_reviewed: 2026-11-22
+last_reviewed: 2026-11-29
 authoritative: true
 ---
 
@@ -38,3 +38,7 @@ Keep a fixture tree minimal: enough documents to prove the rule under test, not 
 ## Testing `content:check`
 
 `content:check` is a script, not a module, so its test (`scripts/content-check.test.ts`) spawns it with `node:child_process` and asserts on the exit code: non-zero against the `invalid` fixture, zero against the `valid` fixture and zero against the real `src/content` directory. `execFileSync` throwing is treated as the non-zero case; not throwing is the zero case.
+
+## `e2e/`: Playwright against the built export
+
+A behaviour that only exists in a real browser against the static export — first paint before any client script runs, no-JS fallbacks — isn't something Vitest's jsdom environment can exercise, so it gets a Playwright spec in the root `e2e/` folder instead, next to `playwright.config.ts`. `pnpm test:e2e` (`playwright test`) runs them; `playwright.config.ts`'s `webServer` starts `pnpm serve:out`, so `pnpm build` has to run first (`pnpm build && pnpm test:e2e`). Not part of `pnpm check`: it needs the built `out/` directory and a browser, neither available to every check run.
