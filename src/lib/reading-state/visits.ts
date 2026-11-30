@@ -13,3 +13,10 @@ export function recordVisit(storage: ReadingStorage, pageId: string): void {
 export function isGelesen(storage: ReadingStorage, pageId: string): boolean {
 	return readVisits(storage).has(pageId)
 }
+
+// When a page was last opened, in epoch milliseconds — undefined before it
+// has been. Lets a caller show elapsed time (the Rundgänge-Hub's own
+// "vor n Tagen", issue #201) without exposing the whole visits map itself.
+export function visitedAt(storage: ReadingStorage, pageId: string): number | undefined {
+	return readVisits(storage).get(pageId)
+}
