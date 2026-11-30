@@ -1,7 +1,9 @@
 import { cn } from 'cn'
 import type * as React from 'react'
 
+import { bibliothekTypHref } from '@/components/bibliothek/bibliothek-typ'
 import { fullBleedBackground } from '@/components/layout/full-bleed'
+import { Banner3 } from '@/components/pro-blocks/landing-page/banners/banner-3'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
 import { RundgaengeLesezeichenStatus } from '@/components/reading-state/rundgaenge-lesezeichen-status'
 import {
@@ -14,7 +16,7 @@ import { PageSection } from '@/components/stadt/page-section'
 import { BildHero } from '@/components/ui/bild-hero'
 import { Illustration } from '@/components/ui/illustration'
 import type { Seite } from '@/lib/content'
-import { contentGraph } from '@/lib/content'
+import { BIBLIOTHEK_SEITE_ID, contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { bodyImageComponents } from '@/mdx-components'
 
@@ -32,14 +34,19 @@ interface RundgaengeHubProps extends React.ComponentProps<'div'> {
 // RundgaengeSchritteStatus, all in components/reading-state/) render nothing
 // until the reader's stored visits are known, after hydration — the
 // server-rendered Erstbesuch default is the same markup epic #115 left this
-// page at. No Banner "Zu den Dossiers" (in Figma): the Dossiers banner
-// belongs to the Bibliothek area, not named by this issue.
+// page at. The Banner "Zu den Dossiers" (Figma Pro Blocks Banner 3,
+// 36698:55109, issue #189 — left out by epic #115 since the Dossiers banner
+// belongs to the Bibliothek area) opens the Bibliothek's own Dossiers tab,
+// `bibliothekTypHref(bibliothek.url, 'dossier')` — the same helper the
+// Bibliothek-Liste's own tabs build their address with.
 async function RundgaengeHub({ seite, locale, className, ...props }: RundgaengeHubProps) {
 	const graph = contentGraph()
 	const Body = await graph.getBody(seite.id, locale)
 	const { rundgaenge } = graph
 	const rundgaengeMitStationen = resolveRundgaengeMitStationen(graph)
 	const ortTitelByStationId = resolveOrtTitelByStationId(graph, rundgaengeMitStationen)
+	const bibliothek = graph.getSeite(BIBLIOTHEK_SEITE_ID)
+	if (!bibliothek) throw new Error(`RundgaengeHub: unknown Seite ID: ${BIBLIOTHEK_SEITE_ID}`)
 
 	return (
 		<div data-slot="rundgaenge-hub" className={cn(className)} {...props}>
@@ -102,6 +109,15 @@ async function RundgaengeHub({ seite, locale, className, ...props }: RundgaengeH
 					))}
 				</div>
 			</PageSection>
+
+			<Banner3
+				className={fullBleedBackground}
+				description={t('rundgaenge.hub.dossiersBannerText')}
+				action={{
+					label: t('rundgaenge.hub.dossiersBannerCta'),
+					href: bibliothekTypHref(bibliothek.url, 'dossier'),
+				}}
+			/>
 
 			<RundgaengeSchritteStatus
 				className={fullBleedBackground}
