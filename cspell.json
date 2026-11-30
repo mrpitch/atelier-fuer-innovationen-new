@@ -114,6 +114,12 @@
 		// The Chronik's own placeholder Projekt/Presse entries (issue #187,
 		// Figma): "Zukünfte", the magazine the Figma template's "Die erste
 		// Skizze" entry names as its source.
-		"Zukünfte"
+		"Zukünfte",
+		// The Aufsatz component fixtures' own englischeFassungId target (issue
+		// #183, Figma): "Cities of Knowledge", the English title Figma's own
+		// template shows for "Städte des Wissens" — same gap as "Lead" above,
+		// a fixture-only word `spellcheck` never sees.
+		"Cities",
+		"Knowledge"
 	]
 }

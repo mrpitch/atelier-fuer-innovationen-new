@@ -549,6 +549,19 @@ describe('buildContentGraph', () => {
 			expect(erster?.viertelId).toBe('stadt/erste-viertel')
 		})
 
+		it('walks every Aufsatz as a previous/next sequence, in loader order (issue #183: the Ortsleiste\'s "Vorheriger/Nächster Aufsatz" buttons)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-valid'))
+
+			expect(graph.getNext('bibliothek/aufsaetze/erster-aufsatz')?.id).toBe(
+				'bibliothek/aufsaetze/zweiter-aufsatz',
+			)
+			expect(graph.getPrevious('bibliothek/aufsaetze/zweiter-aufsatz')?.id).toBe(
+				'bibliothek/aufsaetze/erster-aufsatz',
+			)
+			expect(graph.getPrevious('bibliothek/aufsaetze/erster-aufsatz')).toBeUndefined()
+			expect(graph.getNext('bibliothek/aufsaetze/zweiter-aufsatz')).toBeUndefined()
+		})
+
 		it('computes the reading time from the body word count', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-valid'))
 
@@ -557,6 +570,22 @@ describe('buildContentGraph', () => {
 			expect(graph.getAufsatz('bibliothek/aufsaetze/erster-aufsatz')?.readingTimeMinutes).toBe(2)
 			// zweiter-aufsatz's body is a few words; reading time floors at 1.
 			expect(graph.getAufsatz('bibliothek/aufsaetze/zweiter-aufsatz')?.readingTimeMinutes).toBe(1)
+		})
+
+		it('extracts the "Inhalt" table of contents from the body\'s H2 headings, in order, disambiguating a repeated title (issue #183)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-toc'))
+
+			expect(graph.getAufsatz('bibliothek/aufsaetze/mit-abschnitten')?.toc).toEqual([
+				{ id: 'erster-abschnitt', title: 'Erster Abschnitt' },
+				{ id: 'zweiter-abschnitt', title: 'Zweiter Abschnitt' },
+				{ id: 'erster-abschnitt-2', title: 'Erster Abschnitt' },
+			])
+		})
+
+		it('has an empty table of contents when the body sets no H2 heading (issue #183)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-toc'))
+
+			expect(graph.getAufsatz('bibliothek/aufsaetze/ohne-abschnitte')?.toc).toEqual([])
 		})
 
 		it("derives each Viertel's related Aufsätze from the references, never from the Viertel itself", () => {
