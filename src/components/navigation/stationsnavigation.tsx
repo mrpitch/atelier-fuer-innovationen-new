@@ -2,13 +2,14 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
+import type { StoppStatus } from '@/components/navigation/stopp'
 import { stationIllustrationId, stationStopp } from '@/components/rundgang/station-stopp'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import type { Rundgang, Station } from '@/lib/content'
-import { shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { shortTitleOrTitle } from '@/lib/utils/short-title-or-title'
 
 interface StationsnavigationProps extends React.ComponentProps<'nav'> {
 	rundgang: Rundgang
@@ -17,6 +18,24 @@ interface StationsnavigationProps extends React.ComponentProps<'nav'> {
 	// that component never derive two different orders for one Rundgang.
 	stationen: readonly Station[]
 	current: Station
+	// Each Station's own "gelesen"/"aktuell"/"offen", by ID (issue #196):
+	// read from the reader's stored visits on the client, after hydration
+	// (a `use client` wrapper's own job — this component stays presentational
+	// and server-renderable). Missing on the server-rendered Erstbesuch
+	// markup, where only the current Station is "aktuell" and every other one
+	// is "offen" — a true first-time reader's own state, so hydrating into
+	// it never changes what they see.
+	statuses?: Readonly<Record<string, StoppStatus>>
+}
+
+// The Erstbesuch default (issue #196): "aktuell" for the current Station,
+// "offen" for every other one — no stored visit can put a Station before it
+// out of order, so this never guesses from position the way the old
+// "gesehen before the current Station" rule did.
+function erstbesuchStatuses(stationen: readonly Station[], currentId: string) {
+	return Object.fromEntries(
+		stationen.map((station) => [station.id, station.id === currentId ? 'aktuell' : 'offen']),
+	) as Record<string, StoppStatus>
 }
 
 // Below `lg` (kartei-design-system.md, Layout rules: "Rundgang station
@@ -75,19 +94,21 @@ function nextItem(rundgang: Rundgang, station: Station) {
 // (station.ts's `lastNumber`/offset already settle where those are) — and,
 // from `lg` only (kartei-design-system.md, Breakpoints: "Stationsnavigation"
 // switches at `lg`, hidden below it, the same as the Rundgang-Leiste), every
-// Stopp of the Rundgang: "gesehen" before the current Station, "aktuell" at
-// it, "offen" after — reusing weg-leiste.tsx's own Stopp/Routen-Stopp choice
-// (stationStopp) instead of repeating it.
+// Stopp of the Rundgang: "gelesen"/"aktuell"/"offen" by `statuses` (issue
+// #196), reusing weg-leiste.tsx's own Stopp/Routen-Stopp choice (stationStopp)
+// instead of repeating it.
 function Stationsnavigation({
 	rundgang,
 	stationen,
 	current,
+	statuses,
 	className,
 	...props
 }: StationsnavigationProps) {
 	const index = stationen.findIndex((station) => station.id === current.id)
 	const previous = index > 0 ? stationen[index - 1] : undefined
 	const next = index !== -1 && index < stationen.length - 1 ? stationen[index + 1] : undefined
+	const resolvedStatuses = statuses ?? erstbesuchStatuses(stationen, current.id)
 
 	return (
 		<nav
@@ -101,12 +122,7 @@ function Stationsnavigation({
 		>
 			{previous ? previousItem(rundgang, previous) : <div className="flex-1" />}
 			<div className="hidden items-center gap-2 lg:flex">
-				{stationen.map((station, stationIndex) =>
-					stationStopp(
-						station,
-						stationIndex < index ? 'gesehen' : stationIndex === index ? 'aktuell' : 'offen',
-					),
-				)}
+				{stationen.map((station) => stationStopp(station, resolvedStatuses[station.id]))}
 			</div>
 			{next ? nextItem(rundgang, next) : <div className="flex-1" />}
 		</nav>
