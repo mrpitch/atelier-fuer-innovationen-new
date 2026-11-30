@@ -80,7 +80,7 @@ describe('RundgangAktionenStatus', () => {
 		expect(result?.props.children[0]).toBe('Rundgang starten')
 	})
 
-	it('hides "Rundgang neu beginnen" once only the Lesezeichen itself has been opened (Fortschritt still 0)', () => {
+	it('shows "Rundgang neu beginnen" once exactly one Station has been opened (Fortschritt still 0)', () => {
 		const storage = createFakeStorage()
 		recordVisit(storage, first.id)
 
@@ -88,7 +88,7 @@ describe('RundgangAktionenStatus', () => {
 		const [next, resetButton] = result.props.children
 
 		expect(next.props.href).toBe(second.url)
-		expect(resetButton).toBe(false)
+		expect(resetButton.props.children).toBe('Rundgang neu beginnen')
 	})
 
 	it('shows "Fortsetzen bei Station n" and "Rundgang neu beginnen" once Fortschritt is above 0', () => {
