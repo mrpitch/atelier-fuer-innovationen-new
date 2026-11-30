@@ -81,12 +81,12 @@ function countBibliothekRows(rows: readonly BibliothekRow[]): BibliothekCounts {
 }
 
 export {
-	bibliothekTypHref,
-	bibliothekTypMatches,
-	countBibliothekRows,
-	parseBibliothekTyp,
 	type BibliothekCounts,
 	type BibliothekEintragKind,
 	type BibliothekRow,
 	type BibliothekTyp,
+	bibliothekTypHref,
+	bibliothekTypMatches,
+	countBibliothekRows,
+	parseBibliothekTyp,
 }

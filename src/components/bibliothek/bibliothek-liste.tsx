@@ -6,9 +6,10 @@ import type { Seite } from '@/lib/content'
 import { contentGraph } from '@/lib/content'
 import { bodyImageComponents } from '@/mdx-components'
 
+import { bibliothekRowFor } from './bibliothek-eintrag-props'
 import { BibliothekInhalt } from './bibliothek-inhalt'
 import { BibliothekListeClient } from './bibliothek-liste-client'
-import { countBibliothekEintraege } from './bibliothek-typ'
+import { countBibliothekRows } from './bibliothek-typ'
 
 interface BibliothekListeProps extends React.ComponentProps<'div'> {
 	seite: Seite
@@ -28,15 +29,15 @@ async function BibliothekListe({ seite, locale, className, ...props }: Bibliothe
 	const graph = contentGraph()
 	const Body = await graph.getBody(seite.id, locale)
 
-	const entries = graph.bibliothekEintraege
-	const counts = countBibliothekEintraege(entries)
+	const rows = graph.bibliothekEintraege.map(bibliothekRowFor)
+	const counts = countBibliothekRows(rows)
 	const shared = {
 		seite,
 		breadcrumbsBase: graph.getBreadcrumbs(seite.id),
 		previous: graph.getPrevious(seite.id),
 		next: graph.getNext(seite.id),
 		counts,
-		entries,
+		rows,
 		alleIntro: <Body components={bodyImageComponents(seite.id)} />,
 	}
 

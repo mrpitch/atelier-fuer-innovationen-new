@@ -1,10 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import type { Aufsatz, BibliothekEintrag, Dossier, Seite } from '@/lib/content'
+import type { Aufsatz, BibliothekEintrag, Dossier, MosaikBaustein, Seite } from '@/lib/content'
 
+import { bibliothekRowFor } from './bibliothek-eintrag-props'
 import { BibliothekInhalt } from './bibliothek-inhalt'
-import { countBibliothekEintraege } from './bibliothek-typ'
+import { countBibliothekRows } from './bibliothek-typ'
 
 const seite: Seite = {
 	id: 'bibliothek',
@@ -17,7 +18,7 @@ const seite: Seite = {
 
 const aufsatz: Aufsatz = {
 	id: 'bibliothek/aufsaetze/ein-aufsatz',
-	url: '/bibliothek/ein-aufsatz',
+	url: '/mein-aufsatz',
 	title: 'Ein Aufsatz',
 	description: 'Aufsatz-Teaser.',
 	body: '',
@@ -29,7 +30,7 @@ const aufsatz: Aufsatz = {
 
 const dossier: Dossier = {
 	id: 'bibliothek/dossiers/ein-dossier',
-	url: '/bibliothek/ein-dossier',
+	url: '/mein-dossier',
 	title: 'Ein Dossier',
 	description: 'Dossier-Teaser.',
 	body: '',
@@ -40,9 +41,23 @@ const dossier: Dossier = {
 	umfang: '1 Originalseite',
 }
 
+const mosaikBaustein: MosaikBaustein = {
+	id: 'bibliothek/mosaik-bausteine/ein-baustein',
+	url: '/mein-baustein',
+	title: 'Ein Mosaik-Baustein',
+	description: 'Baustein-Teaser.',
+	body: '',
+	draft: false,
+	abschnittIds: ['stadt/ein-viertel/kapitel-1/abschnitt-1'],
+	quelle: 'XENARIO 64/96',
+	label: '1_1',
+	viertelId: 'stadt/ein-viertel',
+}
+
 const entries: readonly BibliothekEintrag[] = [
 	{ nummer: 1, kind: 'dossier', document: dossier },
 	{ nummer: 2, kind: 'aufsatz', document: aufsatz },
+	{ nummer: 3, kind: 'mosaikBaustein', document: mosaikBaustein },
 ]
 
 // Each row's own opening `<li>` tag, in document order, so a test can check
@@ -55,6 +70,7 @@ function listRows(html: string): string[] {
 }
 
 function render(typ: 'alle' | 'aufsatz' | 'dossier' | 'mosaikBaustein', ownEntries = entries) {
+	const rows = ownEntries.map(bibliothekRowFor)
 	return renderToStaticMarkup(
 		<BibliothekInhalt
 			typ={typ}
@@ -63,8 +79,8 @@ function render(typ: 'alle' | 'aufsatz' | 'dossier' | 'mosaikBaustein', ownEntri
 				{ id: '', url: '/', title: 'Start' },
 				{ id: 'bibliothek', url: '/bibliothek', title: 'Bibliothek' },
 			]}
-			counts={countBibliothekEintraege(ownEntries)}
-			entries={ownEntries}
+			counts={countBibliothekRows(rows)}
+			rows={rows}
 			alleIntro={<p>Alle-Einführung.</p>}
 		/>,
 	)
@@ -75,23 +91,51 @@ describe('BibliothekInhalt', () => {
 		const html = render('alle')
 		const rows = listRows(html)
 
-		expect(rows).toHaveLength(2)
+		expect(rows).toHaveLength(3)
 		expect(rows.every((row) => !row.includes('hidden'))).toBe(true)
 		expect(html).toContain('Ein Dossier')
 		expect(html).toContain('Ein Aufsatz')
+		expect(html).toContain('Ein Mosaik-Baustein')
 	})
 
 	it('hides every row that is not a Dossier under the Dossiers tab, and follows the eyebrow, title and heading (user stories 2, 3, 9)', () => {
 		const html = render('dossier')
-		const [dossierRow, aufsatzRow] = listRows(html)
+		const [dossierRow, aufsatzRow, mosaikRow] = listRows(html)
 
-		expect(listRows(html)).toHaveLength(2)
+		expect(listRows(html)).toHaveLength(3)
 		expect(dossierRow).not.toContain('hidden')
 		expect(aufsatzRow).toContain('hidden')
+		expect(mosaikRow).toContain('hidden')
 
 		expect(html).toContain('BIBLIOTHEK · 1 DOSSIER')
 		expect(html).toContain('>Dossiers<')
 		expect(html).toContain('Alle Dossiers')
+	})
+
+	it('hides every row that is not an Aufsatz under the Aufsätze tab (user story 3)', () => {
+		const html = render('aufsatz')
+		const [dossierRow, aufsatzRow, mosaikRow] = listRows(html)
+
+		expect(dossierRow).toContain('hidden')
+		expect(aufsatzRow).not.toContain('hidden')
+		expect(mosaikRow).toContain('hidden')
+
+		expect(html).toContain('Alle Aufsätze')
+	})
+
+	it('hides every row that is not a Mosaik-Baustein under the Mosaik-Bausteine tab, and shows its own badge, meta, Umfang and action (user stories 3, 6)', () => {
+		const html = render('mosaikBaustein')
+		const [dossierRow, aufsatzRow, mosaikRow] = listRows(html)
+
+		expect(dossierRow).toContain('hidden')
+		expect(aufsatzRow).toContain('hidden')
+		expect(mosaikRow).not.toContain('hidden')
+
+		expect(html).toContain('Alle Mosaik-Bausteine')
+		expect(html).toContain('Mosaik-Baustein')
+		expect(html).toContain('XENARIO 64/96')
+		expect(html).toContain('1 Abschnitt')
+		expect(html).toContain('Baustein lesen')
 	})
 
 	it("adds the tab's own breadcrumb after Bibliothek when a tab other than Alle is selected (user story 1)", () => {
