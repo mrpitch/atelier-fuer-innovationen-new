@@ -6,6 +6,7 @@ import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { WegLeiste } from '@/components/navigation/weg-leiste'
 import { GangartKarteLesenStatus } from '@/components/reading-state/gangart-karte-lesen-status'
 import { GangartKarteSchauenStatus } from '@/components/reading-state/gangart-karte-schauen-status'
+import { VisitRecorder } from '@/components/reading-state/visit-recorder'
 import { MiniStadtplan } from '@/components/stadt/mini-stadtplan'
 import { PageSection } from '@/components/stadt/page-section'
 import { SectionTitle } from '@/components/stadt/section-title'
@@ -57,6 +58,7 @@ async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) 
 
 	return (
 		<div data-slot="viertel-detail" {...props}>
+			<VisitRecorder pageId={viertel.id} />
 			<Ortsleiste breadcrumbs={graph.getBreadcrumbs(viertel.id)} previous={previous} next={next} />
 			<BildHero
 				eyebrow={t('stadt.hub.kachelNummer', { number: formatTwoDigits(viertel.number) })}
