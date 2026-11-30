@@ -3,6 +3,7 @@ import type * as React from 'react'
 
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
+import { RailHeading } from '@/components/navigation/rail-heading'
 import { Badge } from '@/components/ui/badge'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
 import { Lead } from '@/components/ui/lead'
@@ -178,8 +179,8 @@ async function DossierDetail({ dossier, locale, ...props }: DossierDetailProps) 
 					{/* Figma's own "Inhalt des Dossiers" label (36757:11070) sits in
 					    sentence case, not the uppercase MonoLabel eyebrow treatment —
 					    the same plain heading style InhaltsseiteLayout's own rail
-					    headings use (issue #181). */}
-					<h2 className="mb-4 text-sm font-medium text-foreground">{t('dossier.inhaltHeading')}</h2>
+					    headings use (issue #181), reused directly (issue #185). */}
+					<RailHeading>{t('dossier.inhaltHeading')}</RailHeading>
 					<ul className="flex flex-col gap-3">
 						{dossier.inhalt.map((eintrag) => (
 							<DossierInhaltItem key={eintrag.nummer} eintrag={eintrag} />

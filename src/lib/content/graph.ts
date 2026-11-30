@@ -13,6 +13,7 @@ import {
 	BIBLIOTHEK_ORDER_FIELD,
 	ContentValidationError,
 	DOSSIER_ORDER_FIELD,
+	MOSAIK_BAUSTEIN_ORDER_FIELD,
 	RUNDGANG_ORDER_FIELD,
 	STATION_ORDER_FIELD,
 	VIERTEL_ORDER_FIELD,
@@ -32,6 +33,7 @@ import {
 import {
 	BIBLIOTHEK_DIR,
 	BIBLIOTHEK_DOSSIERS_DIR,
+	BIBLIOTHEK_MOSAIK_DIR,
 	parentId,
 	RUNDGAENGE_DIR,
 	STADT_DIR,
@@ -180,10 +182,18 @@ export interface ContentGraph {
 	// points at it"): the Dossier whose `ereignisId` names it, derived from
 	// the reverse of that reference — never listed by hand on the Ereignis.
 	getDossierByEreignis(ereignisId: string): Dossier | undefined
+	// A Viertel's related Dossiers ("Mehr aus dem Viertel", issue #185) —
+	// derived from each Dossier's optional Viertel reference, the same way
+	// getAufsaetzeByViertel is.
+	getDossiersByViertel(viertelId: string): readonly Dossier[]
 	// Every Mosaik-Baustein (glossary, issue #190), each with its Abschnitt
 	// references checked and its label and Viertel derived from them.
 	readonly mosaikBausteine: readonly MosaikBaustein[]
 	getMosaikBaustein(id: string, locale?: string): MosaikBaustein | undefined
+	// A Viertel's related Mosaik-Bausteine ("Mehr aus dem Viertel", issue
+	// #185) — derived from each Mosaik-Baustein's own derived `viertelId`, the
+	// same way getAufsaetzeByViertel is.
+	getMosaikBausteineByViertel(viertelId: string): readonly MosaikBaustein[]
 	// The Bibliothek-Liste's rows (issue #182): every published Aufsatz,
 	// Dossier and Mosaik-Baustein together, in bibliothek/meta.json order (or
 	// natural order without one) and numbered over what remains once Drafts
@@ -368,6 +378,7 @@ export function buildContentGraph(
 		isVisible,
 	)
 	const mosaikBausteine = resolveMosaikBausteine(
+		loadOptionalOrder(contentDir, BIBLIOTHEK_MOSAIK_DIR, MOSAIK_BAUSTEIN_ORDER_FIELD),
 		loaded.mosaikBaustein,
 		loaded.abschnitt,
 		abschnitte,
@@ -579,8 +590,12 @@ export function buildContentGraph(
 		getDossier: (id, locale) => find('dossier', id, locale),
 		getDossierByEreignis: (ereignisId) =>
 			dossiers.find((dossier) => dossier.ereignisId === ereignisId),
+		getDossiersByViertel: (viertelId) =>
+			dossiers.filter((dossier) => dossier.viertelId === viertelId),
 		mosaikBausteine,
 		getMosaikBaustein: (id, locale) => find('mosaikBaustein', id, locale),
+		getMosaikBausteineByViertel: (viertelId) =>
+			mosaikBausteine.filter((mosaikBaustein) => mosaikBaustein.viertelId === viertelId),
 		bibliothekEintraege,
 		kapitel,
 		getKapitel: (id, locale) => find('kapitel', id, locale),

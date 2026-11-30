@@ -1,6 +1,7 @@
 import { cn } from 'cn'
 import type * as React from 'react'
 
+import { RailHeading } from '@/components/navigation/rail-heading'
 import { Lead } from '@/components/ui/lead'
 import { MonoLabel } from '@/components/ui/mono-label'
 
@@ -26,10 +27,6 @@ interface InhaltsseiteLayoutProps extends React.ComponentProps<'div'> {
 	rightRailLabel?: React.ReactNode
 	rightRail?: React.ReactNode
 	children: React.ReactNode
-}
-
-function RailHeading({ children }: { children: React.ReactNode }) {
-	return <h2 className="mb-4 text-sm font-medium text-foreground">{children}</h2>
 }
 
 // The Inhaltsseite layout (Figma page 5, template B; epic #180 issue #181):
