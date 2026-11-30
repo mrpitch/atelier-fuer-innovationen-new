@@ -4,7 +4,6 @@ import { documentFile } from './locations'
 import type { Meta } from './order'
 import { reconcileOrder } from './order'
 import type { Referenceable, Referrer } from './references'
-import { assertNotDraft } from './references'
 import type { Aufsatz, BibliothekEintrag, Dossier, MosaikBaustein, Visibility } from './types'
 
 const BIBLIOTHEK_IDS_FIELD = 'bibliothekIds'
@@ -121,14 +120,18 @@ export function orderBibliothekEintraege(
 
 // The Startseite's own `bibliothekIds` (issue #192, up to three, schemas.ts):
 // each ID is checked against every loaded Bibliothek document, Drafts
-// included, the same missing-or-Draft rule a same-type reference field gets
-// from `resolveReference` (references.ts) — but `bibliothekIds` may name an
-// Aufsatz, a Dossier or a Mosaik-Baustein, so there is no single target
-// collection to call that generic resolver against. `bibliothekById` is
-// `bibliothekEintraege`'s own entries, keyed by document ID (graph.ts):
+// included — a missing or Draft target fails the build unconditionally
+// (unlike a same-type reference field's `resolveReference`, which lets a
+// Draft referrer name a Draft target: the Startseite's section only ever
+// shows published entries, so there is no "Draft referencing Draft" case to
+// allow here, and the Startseite itself may be Draft). `bibliothekIds` may
+// name an Aufsatz, a Dossier or a Mosaik-Baustein, so there is no single
+// target collection to call that generic resolver against. `bibliothekById`
+// is `bibliothekEintraege`'s own entries, keyed by document ID (graph.ts):
 // every published Bibliothek document already carries its number and kind
 // there, so a resolved ID's `BibliothekEintrag` comes from that lookup
-// rather than being rebuilt here.
+// rather than being rebuilt here — and, since the Draft check above already
+// requires the target to be published, that lookup can't actually miss.
 export function resolveStartBibliothekIds(
 	referrer: Referrer,
 	ids: readonly string[],
@@ -150,7 +153,13 @@ export function resolveStartBibliothekIds(
 				`references an unknown ID: ${id}`,
 			)
 		}
-		assertNotDraft(referrer, BIBLIOTHEK_IDS_FIELD, target, isVisible)
+		if (!isVisible(target)) {
+			throw new ContentValidationError(
+				referrer.file,
+				BIBLIOTHEK_IDS_FIELD,
+				`references a Draft: ${documentFile(target.id)}`,
+			)
+		}
 		const entry = bibliothekById.get(id)
 		if (!entry) {
 			throw new Error(`resolveStartBibliothekIds: resolved target has no Bibliothek entry: ${id}`)
