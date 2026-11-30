@@ -4,10 +4,12 @@ import type * as React from 'react'
 import { fullBleedBackground } from '@/components/layout/full-bleed'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
 import { RundgaengeLesezeichenStatus } from '@/components/reading-state/rundgaenge-lesezeichen-status'
-import type { RundgangMitStationen } from '@/components/reading-state/rundgaenge-mit-stationen'
+import {
+	resolveOrtTitelByStationId,
+	resolveRundgaengeMitStationen,
+} from '@/components/reading-state/rundgaenge-mit-stationen'
 import { RundgaengeSchritteStatus } from '@/components/reading-state/rundgaenge-schritte-status'
 import { RundgangEintragStatus } from '@/components/reading-state/rundgang-eintrag-status'
-import { resolveOrt } from '@/components/rundgang/gangarten'
 import { PageSection } from '@/components/stadt/page-section'
 import { BildHero } from '@/components/ui/bild-hero'
 import { Illustration } from '@/components/ui/illustration'
@@ -36,21 +38,8 @@ async function RundgaengeHub({ seite, locale, className, ...props }: RundgaengeH
 	const graph = contentGraph()
 	const Body = await graph.getBody(seite.id, locale)
 	const { rundgaenge } = graph
-	const rundgaengeMitStationen: RundgangMitStationen[] = rundgaenge.map((rundgang) => ({
-		rundgang,
-		stationen: graph.getStationenByRundgang(rundgang.id),
-	}))
-	// An Ort's title, resolved server-side for every Station that stands at
-	// one (resolveOrt needs the ContentGraph, server-only, static-export.md),
-	// keyed by Station ID for RundgaengeLesezeichenStatus's own lookup.
-	const ortTitelByStationId = Object.fromEntries(
-		rundgaengeMitStationen.flatMap(({ stationen }) =>
-			stationen.flatMap((station) => {
-				const ort = resolveOrt(graph, station.ortId)
-				return ort ? [[station.id, ort.title]] : []
-			}),
-		),
-	)
+	const rundgaengeMitStationen = resolveRundgaengeMitStationen(graph)
+	const ortTitelByStationId = resolveOrtTitelByStationId(graph, rundgaengeMitStationen)
 
 	return (
 		<div data-slot="rundgaenge-hub" className={cn(className)} {...props}>

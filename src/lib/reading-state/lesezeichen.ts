@@ -66,3 +66,18 @@ export function themenWegLesezeichen(
 ): Kapitel | undefined {
 	return mostRecentlyVisited(readVisits(storage), kapitel)
 }
+
+// The Kapitel right after the Themen-Weg's own Lesezeichen, in number order
+// — where the Startseite's "Willkommen zurück" Lesezeichen (issue #202,
+// "Weiterlesen") resumes reading, the same "resume past the bookmark, don't
+// reopen it" shape as `rundgangFortsetzenStation`. Undefined before any
+// Kapitel has been opened or once the Lesezeichen is already the last one.
+export function themenWegFortsetzenKapitel(
+	storage: ReadingStorage,
+	kapitel: readonly Kapitel[],
+): Kapitel | undefined {
+	const lesezeichen = themenWegLesezeichen(storage, kapitel)
+	if (!lesezeichen) return undefined
+	const index = kapitel.findIndex((item) => item.id === lesezeichen.id)
+	return kapitel[index + 1]
+}

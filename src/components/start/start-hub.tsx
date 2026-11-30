@@ -5,6 +5,11 @@ import type * as React from 'react'
 import { fullBleedBackground } from '@/components/layout/full-bleed'
 import { HeroSection7 } from '@/components/pro-blocks/landing-page/hero-sections/hero-section-7'
 import { TestimonialsSection1 } from '@/components/pro-blocks/landing-page/testimonials-sections/testimonials-section-1'
+import {
+	resolveOrtTitelByStationId,
+	resolveRundgaengeMitStationen,
+} from '@/components/reading-state/rundgaenge-mit-stationen'
+import { StartWiederkehrStatus } from '@/components/reading-state/start-wiederkehr-status'
 import { RundgangKarte } from '@/components/rundgang/rundgang-karte'
 import { PageSection } from '@/components/stadt/page-section'
 import { SectionTitle } from '@/components/stadt/section-title'
@@ -64,9 +69,21 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 		return { thema: item, kapitel, viertel: graph.getViertelOfKapitel(kapitel) }
 	})
 	const rundgaengeTagline = t('start.rundgaenge.tagline')
+	// Resolved once for the "Willkommen zurück" block (StartWiederkehrStatus,
+	// issue #202) — a ContentGraph lookup that can't cross into that Client
+	// Component.
+	const rundgaengeMitStationen = resolveRundgaengeMitStationen(graph)
+	const ortTitelByStationId = resolveOrtTitelByStationId(graph, rundgaengeMitStationen)
 
 	return (
 		<div data-slot="start-hub" className={cn(className)} {...props}>
+			<StartWiederkehrStatus
+				rundgaenge={rundgaengeMitStationen}
+				ortTitelByStationId={ortTitelByStationId}
+				kapitel={graph.kapitel}
+				leitthema={leitthema}
+			/>
+
 			<HeroSection7
 				tagline={seite.tagline}
 				heading={seite.heading ?? seite.title}
