@@ -64,6 +64,7 @@ const STADT_CHILD_PATTERN = /^stadt\/([^/]+)$/
 // Bibliothek subfolder — a location detail only, since their URL rule
 // (ADR-0005) drops the subfolder and uses the Bibliothek area plus their own
 // slug, the same as Aufsatz's.
+export const BIBLIOTHEK_DIR = 'bibliothek'
 const AUFSATZ_CHILD_PATTERN = /^bibliothek\/aufsaetze\/[^/]+$/
 const DOSSIER_CHILD_PATTERN = /^bibliothek\/dossiers\/[^/]+$/
 const MOSAIK_BAUSTEIN_CHILD_PATTERN = /^bibliothek\/mosaik-bausteine\/[^/]+$/
@@ -112,15 +113,18 @@ export function kindOfPath(relativePath: string): ContentKind {
 
 // A meta.json in one of these folders orders non-Seite children — the
 // Viertel (stadt/meta.json), the Rundgänge (rundgaenge/meta.json, issue
-// #116), a Kapitel's Abschnitte and a Rundgang's Stationen — and is read by
-// its own required-order loader (loader.ts's loadOrder). The generic
-// Seite-order scan skips it, so Navigation's strict Seite-only validation
-// never sees it.
+// #116), the Bibliothek's Aufsätze, Dossiers and Mosaik-Bausteine together
+// (bibliothek/meta.json, issue #182, optional: loader.ts's loadOptionalOrder
+// falls back to natural order when it's absent), a Kapitel's Abschnitte and
+// a Rundgang's Stationen — and is read by its own order loader (loader.ts's
+// loadOrder/loadOptionalOrder). The generic Seite-order scan skips it, so
+// Navigation's strict Seite-only validation never sees it.
 export function isNonSeiteMetaDir(relativeMetaPath: string): boolean {
 	const dir = relativeDir(relativeMetaPath)
 	return (
 		dir === STADT_DIR ||
 		dir === RUNDGAENGE_DIR ||
+		dir === BIBLIOTHEK_DIR ||
 		KAPITEL_CHILD_PATTERN.test(dir) ||
 		RUNDGANG_CHILD_PATTERN.test(dir)
 	)

@@ -71,6 +71,14 @@ export const PARENT_FIELD = '(parent)'
 // its `/bibliothek/{slug}` with another of the three (issue #190, ADR-0005).
 export const BIBLIOTHEK_SLUG_FIELD = '(bibliothek-slug)'
 
+// The field name when the Bibliothek order file (bibliothek/meta.json, issue
+// #182) isn't tied to one listed ID: invalid JSON, or a schema issue with no
+// path of its own (the file itself is optional — a missing file is not an
+// error, see loader.ts's loadOptionalOrder). A listed ID with no matching
+// Aufsatz, Dossier or Mosaik-Baustein, or one of them missing from the list,
+// instead names that ID directly, the same way the Viertel order file does.
+export const BIBLIOTHEK_ORDER_FIELD = '(bibliothek-order)'
+
 export class ContentValidationError extends Error {
 	readonly file: string
 	readonly field: string
