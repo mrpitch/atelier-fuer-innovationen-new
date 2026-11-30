@@ -4,6 +4,7 @@ import type * as React from 'react'
 import type { Viertel, Zentrum } from '@/lib/content'
 
 import { PlanFeld } from './plan-feld'
+import { ViertelFeld } from './viertel-feld'
 
 interface MiniStadtplanProps extends React.ComponentProps<'div'> {
 	// The 8 Viertel, in `stadt/meta.json` number order (ADR-0003), the same
@@ -12,18 +13,8 @@ interface MiniStadtplanProps extends React.ComponentProps<'div'> {
 	zentrum: Zentrum | undefined
 	// The Viertel or the Zentrum whose page this Mini-Stadtplan sits on
 	// (issues #96, #98): its Plan-Feld is "aktuell", every other one "offen"
-	// (issue #96 — no reading state to mark a Plan-Feld "besucht" with).
+	// or "gelesen" (issue #197) once hydrated.
 	aktuellId: string
-}
-
-function viertelFeld(viertel: Viertel, aktuellId: string) {
-	return (
-		<PlanFeld
-			key={viertel.id}
-			nummer={String(viertel.number)}
-			status={viertel.id === aktuellId ? 'aktuell' : 'offen'}
-		/>
-	)
 }
 
 function zentrumFeld(zentrum: Zentrum, aktuellId: string) {
@@ -38,6 +29,9 @@ function zentrumFeld(zentrum: Zentrum, aktuellId: string) {
 // Plan-Felder instead of a responsive grid of tiles — a decorative echo of
 // "where this place sits in the city", not a second way to navigate it, so
 // it's hidden from assistive tech; the Items beside it carry the real links.
+// Stays a Server Component: a Viertel's gelesen status is the only part of
+// this grid that needs the browser's stored visits, so that's the one piece
+// marked 'use client' (./viertel-feld.tsx), not this whole tree.
 function MiniStadtplan({ viertel, zentrum, aktuellId, className, ...props }: MiniStadtplanProps) {
 	const [v1, v2, v3, v4, v5, v6, v7, v8] = viertel
 
@@ -45,25 +39,25 @@ function MiniStadtplan({ viertel, zentrum, aktuellId, className, ...props }: Min
 		{
 			key: 'oben',
 			felder: [
-				v1 && viertelFeld(v1, aktuellId),
-				v2 && viertelFeld(v2, aktuellId),
-				v3 && viertelFeld(v3, aktuellId),
+				v1 && <ViertelFeld key={v1.id} viertel={v1} aktuellId={aktuellId} />,
+				v2 && <ViertelFeld key={v2.id} viertel={v2} aktuellId={aktuellId} />,
+				v3 && <ViertelFeld key={v3.id} viertel={v3} aktuellId={aktuellId} />,
 			],
 		},
 		{
 			key: 'mitte',
 			felder: [
-				v8 && viertelFeld(v8, aktuellId),
+				v8 && <ViertelFeld key={v8.id} viertel={v8} aktuellId={aktuellId} />,
 				zentrum && zentrumFeld(zentrum, aktuellId),
-				v4 && viertelFeld(v4, aktuellId),
+				v4 && <ViertelFeld key={v4.id} viertel={v4} aktuellId={aktuellId} />,
 			],
 		},
 		{
 			key: 'unten',
 			felder: [
-				v7 && viertelFeld(v7, aktuellId),
-				v6 && viertelFeld(v6, aktuellId),
-				v5 && viertelFeld(v5, aktuellId),
+				v7 && <ViertelFeld key={v7.id} viertel={v7} aktuellId={aktuellId} />,
+				v6 && <ViertelFeld key={v6.id} viertel={v6} aktuellId={aktuellId} />,
+				v5 && <ViertelFeld key={v5.id} viertel={v5} aktuellId={aktuellId} />,
 			],
 		},
 	]

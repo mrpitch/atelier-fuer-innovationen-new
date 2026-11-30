@@ -5,6 +5,7 @@ import { KapitelRandspalte } from '@/components/kapitel/kapitel-randspalte'
 import { KapitelEbenenLeiste } from '@/components/navigation/kapitel-ebenen-leiste'
 import { ReadingLayout } from '@/components/navigation/reading-layout'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
+import { VisitRecorder } from '@/components/reading-state/visit-recorder'
 import { Item, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
 import { RichText } from '@/components/ui/rich-text'
 import type { Abschnitt } from '@/lib/content'
@@ -70,6 +71,7 @@ async function AbschnittDetail({ abschnitt, locale, ...props }: AbschnittDetailP
 
 	return (
 		<div data-slot="abschnitt-detail" {...props}>
+			<VisitRecorder pageId={abschnitt.id} />
 			<KapitelEbenenLeiste kapitel={kapitel} abschnitt={abschnitt} />
 			<ReadingLayout
 				graph={graph}

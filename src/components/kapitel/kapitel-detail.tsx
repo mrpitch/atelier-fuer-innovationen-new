@@ -5,6 +5,7 @@ import { KapitelHero } from '@/components/kapitel/kapitel-hero'
 import { KapitelRandspalte } from '@/components/kapitel/kapitel-randspalte'
 import { KapitelEbenenLeiste } from '@/components/navigation/kapitel-ebenen-leiste'
 import { ReadingLayout } from '@/components/navigation/reading-layout'
+import { VisitRecorder } from '@/components/reading-state/visit-recorder'
 import { Illustration } from '@/components/ui/illustration'
 import {
 	decorativeCta,
@@ -48,6 +49,7 @@ async function KapitelDetail({ kapitel, locale, ...props }: KapitelDetailProps) 
 
 	return (
 		<div data-slot="kapitel-detail" {...props}>
+			<VisitRecorder pageId={kapitel.id} />
 			<KapitelEbenenLeiste kapitel={kapitel} />
 			<ReadingLayout
 				graph={graph}
