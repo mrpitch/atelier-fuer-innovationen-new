@@ -46,6 +46,10 @@
 		"zitat",
 		// A frontmatter key (issue #149), lowercase like every other one here.
 		"teaser",
+		// Frontmatter keys of an Ereignis's own Steckbrief (issue #186),
+		// lowercase like every other one here.
+		"veranstalter",
+		"anlass",
 		// Proper nouns (PRODUCT.md).
 		"Xenia",
 		"Xeniapolis",
@@ -64,6 +68,13 @@
 		"Hosting",
 		// A Mosaik-Baustein's own `quelle` placeholder (issue #190, Figma): the
 		// collection name on the Figma template, not a German dictionary word.
-		"XENARIO"
+		"XENARIO",
+		// The real-world venue of the Erlangen 1997 Ereignis (issue #186,
+		// Figma): "Heinrich-Lades-Halle", a proper noun.
+		"Lades",
+		// The Erlangen 1997 Ereignis's own body (issue #186, Figma's own
+		// placeholder text, verbatim old spelling included per PRODUCT.md).
+		"Rechercheure",
+		"Teamassistenten"
 	]
 }

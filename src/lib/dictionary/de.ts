@@ -295,6 +295,22 @@ export const de = {
 	'bibliothek.liste.metaAufsatzOhneJahr': 'ca. {n} Min.',
 	'bibliothek.liste.umfangMosaikBaustein.one': '{n} Abschnitt',
 	'bibliothek.liste.umfangMosaikBaustein.other': '{n} Abschnitte',
+	'ereignis.eyebrow': '{typ} · {zeitraum} · {ort}',
+	'ereignis.aufEinenBlick': 'Auf einen Blick',
+	'ereignis.steckbrief.zeitraum': 'Zeitraum',
+	'ereignis.steckbrief.ort': 'Ort',
+	'ereignis.steckbrief.veranstalter': 'Veranstalter',
+	'ereignis.steckbrief.anlass': 'Anlass',
+	'ereignis.zumThema': 'Zum Thema · {title}',
+	'ereignis.leftRail.heading': '{typ} · {n}',
+	'ereignis.leftRail.ausstellung.one': 'Ausstellung',
+	'ereignis.leftRail.ausstellung.other': 'Ausstellungen',
+	'ereignis.rightRail.label': 'Zur Ausstellung',
+	'ereignis.rightRail.thema': 'Themen-Ort im Viertel {number} · {title}',
+	'ereignis.rightRail.chronikTitle': '{jahr} in der Chronik',
+	'ereignis.rightRail.chronikLabel': 'Projektgeschichte',
+	'ereignis.rightRail.dossierLabel': 'Dossier',
+	'ereignis.rightRail.original': 'Im Original',
 } as const
 
 export type DictionaryKey = keyof typeof de

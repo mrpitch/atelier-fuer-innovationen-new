@@ -1,29 +1,9 @@
 import { cn } from 'cn'
 import type * as React from 'react'
 
-import { MonoLabel } from '@/components/ui/mono-label'
+import { SteckbriefFakt } from '@/components/ui/steckbrief-fakt'
 import type { ViertelSteckbrief } from '@/lib/content'
 import { t } from '@/lib/dictionary'
-
-interface SteckbriefFaktProps extends React.ComponentProps<'div'> {
-	label: string
-	wert: string
-}
-
-// Xenia / Inhaltsseite / Steckbrief-Fakt (Figma 36584:15363): an uppercase
-// DM Mono label over a display serif 22px value, the one fact shape every
-// Steckbrief (this Viertel's, and later a Dossier's or Aufsatz's) repeats
-// four times.
-function SteckbriefFakt({ label, wert, className, ...props }: SteckbriefFaktProps) {
-	return (
-		<div data-slot="steckbrief-fakt" className={cn('flex flex-col gap-2.5', className)} {...props}>
-			<MonoLabel tone="muted" render={<dt />}>
-				{label}
-			</MonoLabel>
-			<dd className="font-heading text-[22px] leading-tight text-foreground">{wert}</dd>
-		</div>
-	)
-}
 
 interface SteckbriefProps extends React.ComponentProps<'dl'> {
 	steckbrief: ViertelSteckbrief
