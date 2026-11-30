@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type * as React from 'react'
 
-import { AufsaetzeListe } from '@/components/aufsatz/aufsaetze-liste'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { WegLeiste } from '@/components/navigation/weg-leiste'
 import { GangartKarteLesenStatus } from '@/components/reading-state/gangart-karte-lesen-status'
@@ -24,6 +23,7 @@ import { bodyImageComponents } from '@/mdx-components'
 
 import { GangartKarte } from './gangart-karte'
 import { buildLesenGangart, buildSchauenGangart } from './gangarten'
+import { MehrAusDemViertel } from './mehr-aus-dem-viertel'
 import { Steckbrief } from './steckbrief'
 
 interface ViertelDetailProps extends React.ComponentProps<'div'> {
@@ -36,11 +36,12 @@ interface ViertelDetailProps extends React.ComponentProps<'div'> {
 const WEGE_ANCHOR = 'wege-durch-dieses-viertel'
 
 // A Viertel's own page content (Figma T02, issues #96, #97): Bild-Hero,
-// Steckbrief, "Mehr aus dem Viertel", "Wege durch dieses Viertel" and
-// "Weiter im Stadtplan", shared between its dedicated German route
-// (src/app/stadt/[viertel]/page.tsx) and the catch-all route's prefixed,
-// localized rendering (issue #36). Its Kapitel and Aufsätze are the German
-// document's related lists (content-layer.md).
+// Steckbrief, "Mehr aus dem Viertel" (its Aufsätze, Dossiers and
+// Mosaik-Bausteine together, epic #180 issue #185), "Wege durch dieses
+// Viertel" and "Weiter im Stadtplan", shared between its dedicated German
+// route (src/app/stadt/[viertel]/page.tsx) and the catch-all route's
+// prefixed, localized rendering (issue #36). Its Kapitel and its three
+// related Bibliothek lists are the German document's own (content-layer.md).
 async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) {
 	const graph = contentGraph()
 	const Body = await graph.getBody(viertel.id, locale)
@@ -105,7 +106,11 @@ async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) 
 				<Steckbrief steckbrief={viertel.steckbrief} />
 			</PageSection>
 
-			<AufsaetzeListe aufsaetze={graph.getAufsaetzeByViertel(viertel.id)} />
+			<MehrAusDemViertel
+				aufsaetze={graph.getAufsaetzeByViertel(viertel.id)}
+				dossiers={graph.getDossiersByViertel(viertel.id)}
+				mosaikBausteine={graph.getMosaikBausteineByViertel(viertel.id)}
+			/>
 
 			{hasWege && (
 				<PageSection id={WEGE_ANCHOR} data-slot="wege-section">

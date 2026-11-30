@@ -104,6 +104,7 @@ Order lives in one place per folder: a `meta.json` that is a bare JSON array of 
 - **Optional for Seiten.** A folder of Seiten without `meta.json` sorts by natural key: date (once a type has one), then title.
 - **Required** for `stadt/meta.json` (the Viertel), `rundgaenge/meta.json` (the Rundgänge, issue #116), each Kapitel's `meta.json` (its Abschnitte) and each Rundgang's `meta.json` (its Stationen, at least one).
 - **Optional for Dossiers** (`bibliothek/dossiers/meta.json`, issue #184): when editors set one, it reconciles strictly like every other order file above; without one, Dossiers keep the loader's own read order instead of failing the build. Dossier content stays small and curated enough that an explicit order isn't load-bearing the way it is for the Viertel, so this is one of the non-Seite folders whose order file isn't required (`loadOptionalOrder`, loader.ts).
+- **Optional for Mosaik-Bausteine** (`bibliothek/mosaik-bausteine/meta.json`, issue #185): the same optional fallback as the Dossiers' own.
 - **Optional, falling back to natural order** for `bibliothek/meta.json` (issue #182): the one order file across three types together — every Aufsatz, Dossier and Mosaik-Baustein ID, interleaved in the curated order the Bibliothek-Liste (`/bibliothek`) shows them in. Without it, the fallback is natural order grouped by type: every Aufsatz, then every Dossier, then every Mosaik-Baustein, each in `loadDocuments`' own alphabetical-by-path order.
 
 Numbers are positions, never frontmatter:
@@ -115,6 +116,7 @@ Numbers are positions, never frontmatter:
 - **Abschnitt:** `{kapitel}.{position}`, e.g. "4.3".
 - **Station:** its position in the Rundgang, counted from 0 when the first Station stands at the Zentrum and from 1 otherwise. Its `lastNumber` is the last Station's own number ("Station n von N"), and `remainingMinutes` sums its own and every following Station's reading time — both derived the same way as the count and duration above, never written in frontmatter.
 - **Dossier:** its 1-based position in `bibliothek/dossiers/meta.json` when one exists, or in the loader's own read order otherwise (issue #184) — shown in a Dossier page's own eyebrow ("DOSSIER 01 · …") and its left rail's sibling list.
+- **Mosaik-Baustein:** its 1-based position in `bibliothek/mosaik-bausteine/meta.json` when one exists, or in the loader's own read order otherwise (issue #185) — the same optional-order rule as the Dossier's own, shown in a Mosaik-Baustein page's own eyebrow ("MOSAIK-BAUSTEIN 09 · …") and its left rail's sibling list; its previous/next Ortsleiste neighbours also walk this order (trail.ts).
 
 Numbers are assigned after Drafts are left out, so a production graph has no gaps. A Draft earlier in an order shifts the numbers (and numbered URLs) of later documents between `next dev` and a production build; ADR-0003 accepts that numbered URLs depend on position.
 
@@ -122,7 +124,7 @@ Numbers are assigned after Drafts are left out, so a production graph has no gap
 
 - The **Navigation** tree is the Seite folder hierarchy in `meta.json` order, rooted at the start Seite. Only Seiten are in it.
 - **Breadcrumbs** cover every type: Seite ancestors, then type ancestors, the document last. A Kapitel is read inside its Viertel, an Abschnitt inside its Kapitel, a Station inside its Rundgang (Start › Stadt › Viertel › Kapitel › Abschnitt).
-- **Previous/next** walks one sequence per type: Seiten their Navigation siblings; Viertel their `stadt/meta.json` number order; Rundgänge their `rundgaenge/meta.json` order (issue #116); Kapitel in number order; Abschnitte in number order across Kapitel boundaries; Stationen within their own Rundgang; Themen in the Ortsleiste order (issue #124): the Leitthema, then every Themen-Ort by its own branch Kapitel's number, never wrapping around — not the order their files are read in, which `graph.themen` itself keeps, since that folder takes no `meta.json` (issue #82). The Zentrum and every other type have none: a one-document "sequence" never has a previous or a next.
+- **Previous/next** walks one sequence per type: Seiten their Navigation siblings; Viertel their `stadt/meta.json` number order; Rundgänge their `rundgaenge/meta.json` order (issue #116); Kapitel in number order; Abschnitte in number order across Kapitel boundaries; Stationen within their own Rundgang; Themen in the Ortsleiste order (issue #124): the Leitthema, then every Themen-Ort by its own branch Kapitel's number, never wrapping around — not the order their files are read in, which `graph.themen` itself keeps, since that folder takes no `meta.json` (issue #82); Mosaik-Bausteine in their own `number` order (issue #185). The Zentrum, a Dossier, an Ereignis and every other type have none: a one-document "sequence" never has a previous or a next.
 - A link's label is the target's Short title, else its title. The page's own `<h1>` is always the full title.
 
 ## Drafts

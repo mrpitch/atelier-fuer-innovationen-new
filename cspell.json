@@ -95,6 +95,18 @@
 		// The Erlangen 1997 Ereignis's own body (issue #186, Figma's own
 		// placeholder text, verbatim old spelling included per PRODUCT.md).
 		"Rechercheure",
-		"Teamassistenten"
+		"Teamassistenten",
+		// The 17 Mosaik-Bausteine's own titles (issue #185, Figma): "Kondratieff-
+		// Zyklen" names the same Kondratiev waves as "Kondratieffs" above, in
+		// its adjectival form; "SATORI" is a Japanese loanword, capitalized on
+		// the Figma template.
+		"Kondratieff",
+		"SATORI",
+		// The Inhaltsseite layout's own "Lead" role (component fixtures: Dossier,
+		// Mosaik-Baustein) in their placeholder "Ein Lead-Text für Tests."
+		// descriptions — a common loanword in German editorial use, not
+		// previously caught since `spellcheck` only scans src/content, where no
+		// fixture lives.
+		"Lead"
 	]
 }

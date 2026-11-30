@@ -53,6 +53,7 @@ const mosaikBaustein: MosaikBaustein = {
 	quelle: 'XENARIO 64/96',
 	label: '1_1',
 	viertelId: 'stadt/ein-viertel',
+	number: 1,
 }
 
 const entries: readonly BibliothekEintrag[] = [
