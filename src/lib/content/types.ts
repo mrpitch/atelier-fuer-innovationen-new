@@ -177,14 +177,33 @@ export interface Ereignis extends BaseDocument {
 	readonly originalUrl?: string
 }
 
-// One item of the Chronik's merged timeline (issue #190, chronik.ts): every
+// A Chronik timeline item's optional button (issue #187): an Ausstellung
+// item's own Ereignis page ("ereignis"), or the Dossier a Chronik-Eintrag's
+// `dossierId` resolves to ("dossier") — the two cases the Chronik's
+// "Meilensteine" section (epic #180's Implementation Decisions) draws a
+// button for. `kind` carries only which page it opens, not the button's own
+// label, left to the component that renders it (dictionary strings don't
+// belong in the content layer).
+export interface ChronikTimelineAction {
+	readonly kind: 'ereignis' | 'dossier'
+	readonly href: string
+}
+
+// One item of the Chronik's merged timeline (issue #190, chronik.ts; fields
+// beyond `jahr` added by issue #187 for the Zeitleisten-Eintrag): every
 // Ereignis and every Chronik-Eintrag of the Chronik Seite's own `eintraege`,
-// together in `jahr` order. `url` is set for an Ereignis, which has its own
-// page; a Chronik-Eintrag has none, since it is text only.
+// together in `jahr` order. An Ereignis's own title, `zeitraum` + `ort` and
+// `description` fill `title`, `meta` and `text`; a Chronik-Eintrag's own
+// `titel`, `meta` and `text` fill them directly. `action` is set for an
+// Ausstellung item (always, its own Ereignis page) and for a Chronik-Eintrag
+// only when its `dossierId` resolves.
 export interface ChronikTimelineItem {
 	readonly jahr: number
-	readonly label: string
-	readonly url?: string
+	readonly typ: string
+	readonly meta: string
+	readonly title: string
+	readonly text: string
+	readonly action?: ChronikTimelineAction
 }
 
 // A Kapitel (issue #30) with its number and URL derived from its Viertel

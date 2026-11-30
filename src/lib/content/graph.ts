@@ -399,6 +399,7 @@ export function buildContentGraph(
 	const chronikTimeline = buildChronikTimeline(
 		ereignisse,
 		seiten.find((seite) => seite.id === CHRONIK_SEITE_ID)?.eintraege ?? [],
+		dossiers,
 	)
 
 	const orte = [...loaded.viertel, ...loaded.zentrum]
