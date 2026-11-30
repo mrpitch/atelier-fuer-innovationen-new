@@ -26,7 +26,7 @@ export const de = {
 	'viertel.steckbrief.bauform': 'Bauform',
 	'viertel.steckbrief.prozessdokument': 'Prozessdokument',
 	'viertel.steckbrief.imStadtzentrum': 'Im Stadtzentrum',
-	'viertel.aufsaetzeHeading': 'Mehr aus dem Viertel',
+	'viertel.mehrAusDemViertelHeading': 'Mehr aus dem Viertel',
 	'viertel.heroBadge': 'Thema · {title}',
 	'viertel.heroKapitelAction': 'Kapitel {number} lesen',
 	'viertel.heroWegeAction': 'Wege durch dieses Viertel',
@@ -322,6 +322,15 @@ export const de = {
 	'ereignis.rightRail.chronikLabel': 'Projektgeschichte',
 	'ereignis.rightRail.dossierLabel': 'Dossier',
 	'ereignis.rightRail.original': 'Im Original',
+	'mosaikBaustein.eyebrow': 'Mosaik-Baustein {number} · Xenia-Kollektion Mosaik',
+	'mosaikBaustein.leftRailLabel': 'Alle Mosaik-Bausteine · {count}',
+	'mosaikBaustein.siblingLabel': '{number} · {title}',
+	'mosaikBaustein.bausteineHeading': 'Bausteine',
+	'mosaikBaustein.itemMeta': '{text} · Baustein {label} · {quelle}',
+	'mosaikBaustein.itemAction': 'Abschnitt {number} lesen',
+	'mosaikBaustein.rightRailLabel': 'Zum Baustein',
+	'mosaikBaustein.rightRail.description.one': 'Themen-Weg mit {n} Abschnitt',
+	'mosaikBaustein.rightRail.description.other': 'Themen-Weg mit {n} Abschnitten',
 } as const
 
 export type DictionaryKey = keyof typeof de

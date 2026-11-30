@@ -4,21 +4,26 @@ import { notFound } from 'next/navigation'
 import { AufsatzDetail } from '@/components/aufsatz/aufsatz-detail'
 import { DossierDetail } from '@/components/dossier/dossier-detail'
 import { SiteShell } from '@/components/layout/site-shell'
+import { MosaikBausteinDetail } from '@/components/mosaik-baustein/mosaik-baustein-detail'
 import { contentGraph, urlFromSegments, urlSegments } from '@/lib/content'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
-// Aufsatz and Dossier both resolve to `/bibliothek/{slug}` (ADR-0005), so this
-// dedicated route tries every kind at that URL space instead of one
-// `findDocument` kind the way every other dedicated route does — Mosaik-
-// Baustein joins this once its own page exists (epic #180's later slice).
+// Aufsatz, Dossier and Mosaik-Baustein all resolve to `/bibliothek/{slug}`
+// (ADR-0005), so this dedicated route tries every kind at that URL space
+// instead of one `findDocument` kind the way every other dedicated route
+// does (epic #180 issue #185).
 function resolveBibliothekSlug(slug: string) {
 	const resolved = contentGraph().resolveUrl(urlFromSegments(['bibliothek', slug]))
-	return resolved?.kind === 'aufsatz' || resolved?.kind === 'dossier' ? resolved : undefined
+	return resolved?.kind === 'aufsatz' ||
+		resolved?.kind === 'dossier' ||
+		resolved?.kind === 'mosaikBaustein'
+		? resolved
+		: undefined
 }
 
 export function generateStaticParams() {
 	const graph = contentGraph()
-	return [...graph.aufsaetze, ...graph.dossiers].map((document) => {
+	return [...graph.aufsaetze, ...graph.dossiers, ...graph.mosaikBausteine].map((document) => {
 		const [, slug] = urlSegments(document.url)
 		return { slug }
 	})
@@ -41,8 +46,10 @@ export default async function BibliothekSlugPage({ params }: PageProps<'/bibliot
 			<main>
 				{resolved.kind === 'aufsatz' ? (
 					<AufsatzDetail aufsatz={resolved.document} />
-				) : (
+				) : resolved.kind === 'dossier' ? (
 					<DossierDetail dossier={resolved.document} />
+				) : (
+					<MosaikBausteinDetail mosaikBaustein={resolved.document} />
 				)}
 			</main>
 		</SiteShell>
