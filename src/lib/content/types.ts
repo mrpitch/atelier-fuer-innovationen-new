@@ -117,7 +117,10 @@ export interface DossierInhaltEintrag {
 // A Dossier (glossary, issue #190) with its optional Ereignis and Viertel
 // references checked and its Umfang line computed from `inhalt`
 // (dossier.ts): `umfang` is a display string ("6 Originalseiten · 2
-// Presseartikel · ca. 20 Min."), never written in frontmatter.
+// Presseartikel · ca. 20 Min."), never written in frontmatter. `number` is
+// its 1-based position in bibliothek/dossiers/meta.json when editors set
+// one, or the loader's own read order otherwise (dossier.ts, issue #184) —
+// never written in frontmatter either, the same rule as a Viertel's number.
 export interface Dossier extends BaseDocument {
 	readonly typ: string
 	readonly zeitraum: string
@@ -127,6 +130,7 @@ export interface Dossier extends BaseDocument {
 	readonly viertelId?: string
 	readonly originalUrl?: string
 	readonly umfang: string
+	readonly number: number
 }
 
 // A Mosaik-Baustein (glossary, issue #190) with its Abschnitt references

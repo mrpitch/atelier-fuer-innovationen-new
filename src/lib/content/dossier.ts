@@ -1,4 +1,6 @@
 import type { Loaded } from './loader'
+import type { Meta } from './order'
+import { reconcileOrder } from './order'
 import { resolveReference } from './references'
 import type { Dossier, DossierInhaltEintrag, Visibility } from './types'
 import { bibliothekUrl } from './urls'
@@ -29,14 +31,22 @@ function computeUmfang(inhalt: readonly DossierInhaltEintrag[]): string {
 // #190, ADR-0005), each checked against the actual Ereignis and Viertel the
 // same way a single reference field is — a missing or Draft target fails
 // the build. Its Umfang line is computed from `inhalt`, never written in
-// frontmatter.
+// frontmatter. `meta`, when editors set a bibliothek/dossiers/meta.json,
+// reconciles the order strictly (Drafts included) the same way the Viertel
+// order does; `undefined` keeps the loader's own read order instead (issue
+// #184: Dossier content is small and curated enough that this one order file
+// is optional, unlike the Viertel's). Either way, `number` is the 1-based
+// position among the published Dossiers that remain after Drafts are left
+// out, never frontmatter.
 export function resolveDossiers(
+	meta: Meta | undefined,
 	documents: readonly Loaded<'dossier'>[],
 	ereignisse: readonly Loaded<'ereignis'>[],
 	viertel: readonly Loaded<'viertel'>[],
 	isVisible: Visibility,
 ): Dossier[] {
-	return documents
+	const ordered = meta ? reconcileOrder(meta, documents, 'Dossier') : documents
+	return ordered
 		.map((document) => {
 			if (document.ereignisId !== undefined) {
 				resolveReference(document, EREIGNIS_ID_FIELD, document.ereignisId, ereignisse, isVisible)
@@ -47,9 +57,10 @@ export function resolveDossiers(
 			return document
 		})
 		.filter(isVisible)
-		.map(({ file: _file, ...document }) => ({
+		.map(({ file: _file, ...document }, index) => ({
 			...document,
 			url: bibliothekUrl(document.id),
 			umfang: computeUmfang(document.inhalt),
+			number: index + 1,
 		}))
 }

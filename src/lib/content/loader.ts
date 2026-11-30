@@ -241,15 +241,16 @@ export function loadMeta(contentDir: string): Map<string, Meta> {
 	return result
 }
 
-// An optional order file of non-Seite children (issue #182): the meta.json
-// of one folder, read directly by that folder's ID, or `undefined` when it
-// doesn't exist — the Bibliothek's own (`bibliothek/meta.json`), the one
-// order file whose absence falls back to natural order (bibliothek.ts's
-// orderBibliothekEintraege) instead of failing the build, since a content
-// tree with no curated Bibliothek order yet is still a valid one (every
-// fixture that predates issue #182 has no such file). `field` names the
-// file's own error kind (errors.ts) for a JSON or schema problem once the
-// file does exist.
+// An optional order file of non-Seite children (issue #182's Bibliothek
+// order, issue #184's Dossier number): the meta.json of one folder, read
+// directly by that folder's ID, or `undefined` when it doesn't exist — the
+// Bibliothek's own (`bibliothek/meta.json`) and the Dossiers' own
+// (`bibliothek/dossiers/meta.json`) are both optional, falling back to
+// natural order (bibliothek.ts's orderBibliothekEintraege, dossier.ts's
+// resolveDossiers) instead of failing the build, since a content tree with
+// no curated order yet is still a valid one (every fixture that predates
+// these issues has no such file). `field` names the file's own error kind
+// (errors.ts) for a JSON or schema problem once the file does exist.
 export function loadOptionalOrder(
 	contentDir: string,
 	folderId: string,
