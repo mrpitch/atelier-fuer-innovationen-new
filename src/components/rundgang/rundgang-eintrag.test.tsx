@@ -1,9 +1,11 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import type * as React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
+import type { StoppStatus } from '@/components/navigation/stopp'
 import { buildContentGraph } from '@/lib/content'
 
 import { RundgangEintrag } from './rundgang-eintrag'
@@ -67,5 +69,62 @@ describe('RundgangEintrag', () => {
 
 		expect(html).toContain('0 · Am Zentrum')
 		expect(html).toContain('1 · Stätten der Begegnung')
+	})
+
+	describe('reading state (issue #201)', () => {
+		function renderWithState(
+			rundgangId: string,
+			extra: {
+				badge?: React.ReactNode
+				aktion?: React.ReactNode
+				stopStatuses?: Record<string, StoppStatus>
+			},
+		) {
+			const rundgang = graph.getRundgang(rundgangId)
+			if (!rundgang) throw new Error(`fixture content has no ${rundgangId}`)
+			const stationen = graph.getStationenByRundgang(rundgang.id)
+			return renderToStaticMarkup(
+				<RundgangEintrag rundgang={rundgang} stationen={stationen} {...extra} />,
+			)
+		}
+
+		it('renders the badge slot next to the Kennzeichen when passed', () => {
+			const html = renderWithState('rundgaenge/erste-annaeherung', {
+				badge: <span data-testid="begonnen-badge">Begonnen · 1/2</span>,
+			})
+
+			expect(html).toContain('Begonnen · 1/2')
+		})
+
+		it('omits the badge slot when unset — the Erstbesuch default', () => {
+			const html = render('rundgaenge/erste-annaeherung')
+
+			expect(html).not.toContain('Begonnen')
+		})
+
+		it('overrides "Rundgang starten" with the aktion slot when passed', () => {
+			const html = renderWithState('rundgaenge/erste-annaeherung', {
+				aktion: <span data-testid="aktion-slot">Fortsetzen bei Station 2</span>,
+			})
+
+			expect(html).toContain('Fortsetzen bei Station 2')
+			expect(html).not.toContain('Rundgang starten')
+			expect(html).toContain('Route ansehen')
+		})
+
+		it("passes each Station's real status through to its Stopp when stopStatuses is set", () => {
+			const rundgang = graph.getRundgang('rundgaenge/erste-annaeherung')
+			if (!rundgang) throw new Error('fixture missing rundgaenge/erste-annaeherung')
+			const stationen = graph.getStationenByRundgang(rundgang.id)
+			const [first] = stationen
+			if (!first) throw new Error('fixture missing a Station')
+
+			const html = renderWithState('rundgaenge/erste-annaeherung', {
+				stopStatuses: { [first.id]: 'aktuell' },
+			})
+
+			expect(html).toContain('data-status="aktuell"')
+			expect(html.match(/data-status="offen"/g)).toHaveLength(1)
+		})
 	})
 })

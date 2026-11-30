@@ -21,4 +21,4 @@ export {
 	viertelStatus,
 } from './status'
 export type { ReadingStatus, ReadingStorage } from './types'
-export { isGelesen, recordVisit } from './visits'
+export { isGelesen, recordVisit, visitedAt } from './visits'
