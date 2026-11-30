@@ -2,8 +2,14 @@ import { cn } from 'cn'
 import type * as React from 'react'
 
 import { fullBleedBackground } from '@/components/layout/full-bleed'
-import { FeatureSection9 } from '@/components/pro-blocks/landing-page/feature-sections/feature-section-9'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
+import { RundgaengeLesezeichenStatus } from '@/components/reading-state/rundgaenge-lesezeichen-status'
+import {
+	resolveOrtTitelByStationId,
+	resolveRundgaengeMitStationen,
+} from '@/components/reading-state/rundgaenge-mit-stationen'
+import { RundgaengeSchritteStatus } from '@/components/reading-state/rundgaenge-schritte-status'
+import { RundgangEintragStatus } from '@/components/reading-state/rundgang-eintrag-status'
 import { PageSection } from '@/components/stadt/page-section'
 import { BildHero } from '@/components/ui/bild-hero'
 import { Illustration } from '@/components/ui/illustration'
@@ -12,24 +18,28 @@ import { contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { bodyImageComponents } from '@/mdx-components'
 
-import { RundgangEintrag } from './rundgang-eintrag'
-
 interface RundgaengeHubProps extends React.ComponentProps<'div'> {
 	seite: Seite
 	locale?: string
 }
 
-// /rundgaenge, the Rundgänge-Hub (Figma T07 "Rundgänge-Hub", issue #119): the
-// Bild-Hero, "Die Rundgänge des Stadtführers" (one Rundgang-Eintrag per
-// Rundgang) and "So funktioniert ein Rundgang" — the Rundgänge area's
-// landing Seite. No "Fortsetzen"
-// section and no Banner "Zu den Dossiers" (both in Figma): reading state
-// stays out of scope (epic #115) and the Dossiers banner belongs to the
-// Bibliothek area, not named by this issue.
+// /rundgaenge, the Rundgänge-Hub (Figma T07 "Rundgänge-Hub", issue #119;
+// reading state issue #201): the Bild-Hero, a "Sie waren zuletzt hier" note
+// and "Die Rundgänge des Stadtführers" (one Rundgang-Eintrag per Rundgang,
+// each with its own reading state) and "So funktioniert ein Rundgang" — the
+// Rundgänge area's landing Seite. The Lesezeichen note and the Rundgänge's
+// own reading state (RundgaengeLesezeichenStatus, RundgangEintragStatus,
+// RundgaengeSchritteStatus, all in components/reading-state/) render nothing
+// until the reader's stored visits are known, after hydration — the
+// server-rendered Erstbesuch default is the same markup epic #115 left this
+// page at. No Banner "Zu den Dossiers" (in Figma): the Dossiers banner
+// belongs to the Bibliothek area, not named by this issue.
 async function RundgaengeHub({ seite, locale, className, ...props }: RundgaengeHubProps) {
 	const graph = contentGraph()
 	const Body = await graph.getBody(seite.id, locale)
 	const { rundgaenge } = graph
+	const rundgaengeMitStationen = resolveRundgaengeMitStationen(graph)
+	const ortTitelByStationId = resolveOrtTitelByStationId(graph, rundgaengeMitStationen)
 
 	return (
 		<div data-slot="rundgaenge-hub" className={cn(className)} {...props}>
@@ -65,6 +75,11 @@ async function RundgaengeHub({ seite, locale, className, ...props }: RundgaengeH
 				<Body components={bodyImageComponents(seite.id)} />
 			</BildHero>
 
+			<RundgaengeLesezeichenStatus
+				rundgaenge={rundgaengeMitStationen}
+				ortTitelByStationId={ortTitelByStationId}
+			/>
+
 			<PageSection data-slot="rundgaenge-section">
 				{/* "Aus dem Original, neu aufbereitet" is its own text node beside the
 				    Kopf's Tagline in Figma (T07 36893:19976), not part of the "Pro
@@ -77,41 +92,20 @@ async function RundgaengeHub({ seite, locale, className, ...props }: RundgaengeH
 				</div>
 				<h2 className="sr-only">{t('rundgaenge.hub.heading')}</h2>
 				<div className="flex flex-col divide-y divide-border">
-					{rundgaenge.map((rundgang) => (
-						<RundgangEintrag
+					{rundgaengeMitStationen.map(({ rundgang, stationen }) => (
+						<RundgangEintragStatus
 							key={rundgang.id}
 							rundgang={rundgang}
-							stationen={graph.getStationenByRundgang(rundgang.id)}
+							stationen={stationen}
 							className="py-10 first:pt-0 last:pb-0"
 						/>
 					))}
 				</div>
 			</PageSection>
 
-			{/* Figma's own fourth step, "Später fortsetzen" ("Ihr Fortschritt
-			    bleibt gespeichert"), is hidden on T07 (36893:19984) — the three
-			    visible steps' own copy stays as Figma has it, including Schritt
-			    2's "Fortschritt oben": that names the Stationsnavigation's
-			    position-derived progress (epic #115, "Position … is not reading
-			    state"), not a promise that it's saved between visits. */}
-			<FeatureSection9
+			<RundgaengeSchritteStatus
 				className={fullBleedBackground}
-				tagline={t('rundgaenge.hub.featureTagline')}
-				heading={t('rundgaenge.hub.featureHeading')}
-				steps={[
-					{
-						title: t('rundgaenge.hub.schritt1Titel'),
-						description: t('rundgaenge.hub.schritt1Text'),
-					},
-					{
-						title: t('rundgaenge.hub.schritt2Titel'),
-						description: t('rundgaenge.hub.schritt2Text'),
-					},
-					{
-						title: t('rundgaenge.hub.schritt3Titel'),
-						description: t('rundgaenge.hub.schritt3Text'),
-					},
-				]}
+				rundgaenge={rundgaengeMitStationen}
 			/>
 		</div>
 	)

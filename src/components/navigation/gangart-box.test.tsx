@@ -23,7 +23,8 @@ describe('GangartBox', () => {
 		expect(html).toContain('href="/test-rundgang/3"')
 		expect(html).toContain('Station 3 ansehen')
 		expect(html).toContain('data-testid="illustration"')
-		// no bookmark line (issue #100 AC) when no hinweis is given
+		// the Erstbesuch case: no hinweis given, so no bookmark line (issue #198
+		// shows one via GangartBoxLesezeichenStatus once a Lesezeichen exists)
 		expect(html).not.toContain('Lesezeichen')
 	})
 
