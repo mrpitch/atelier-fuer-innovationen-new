@@ -59,7 +59,7 @@ describe('DossierDetail', () => {
 	it('lists every Dossier in the left rail, labelled with the total count', async () => {
 		const html = await render('bibliothek/dossiers/vollstaendig')
 
-		expect(html).toContain('Alle Dossiers · 3')
+		expect(html).toContain('Alle Dossiers · 4')
 		expect(html).toContain('01 · Vollständiges Dossier')
 		expect(html).toContain('02 · Schlichtes Dossier')
 		expect(html).toContain(`href="${graph.getDossier('bibliothek/dossiers/schlicht')!.url}"`)
@@ -72,6 +72,16 @@ describe('DossierDetail', () => {
 		expect(html).toContain('Im Original')
 		expect(html).toContain('xeniapolis.de/ins/nur-original.html')
 		expect(html).not.toContain('In der Chronik')
+	})
+
+	it('shows only the "In der Chronik" card when originalUrl is unset but ereignisId is set', async () => {
+		const html = await render('bibliothek/dossiers/nur-ereignis')
+
+		expect(html).toContain('data-slot="inhaltsseite-right-rail"')
+		expect(html).toContain('In der Chronik')
+		expect(html).toContain('1848 · Ausstellung')
+		expect(html).toContain(`href="${graph.getEreignis('chronik/ein-ereignis')!.url}"`)
+		expect(html).not.toContain('Im Original')
 	})
 
 	it('leaves out the right rail entirely without an ereignisId or an originalUrl, reserving no xl column', async () => {
