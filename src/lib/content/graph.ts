@@ -2,7 +2,12 @@ import path from 'node:path'
 
 import { orderAbschnitte } from './abschnitt'
 import { resolveAufsaetze } from './aufsatz'
-import { assertUniqueBibliothekSlugs, orderBibliothekEintraege } from './bibliothek'
+import type { LoadedBibliothekDocuments } from './bibliothek'
+import {
+	assertUniqueBibliothekSlugs,
+	orderBibliothekEintraege,
+	resolveStartBibliothekIds,
+} from './bibliothek'
 import { validateViertelTeaserReferences } from './body'
 import { buildChronikTimeline, CHRONIK_SEITE_ID, validateChronikEintraege } from './chronik'
 import { flattenSet, lookupSet } from './documents'
@@ -386,14 +391,15 @@ export function buildContentGraph(
 		isVisible,
 	)
 	assertUniqueBibliothekSlugs([...aufsaetze, ...dossiers, ...mosaikBausteine])
+	const loadedBibliothekDocuments: LoadedBibliothekDocuments = {
+		aufsatz: loaded.aufsatz,
+		dossier: loaded.dossier,
+		mosaikBaustein: loaded.mosaikBaustein,
+	}
 	const bibliothekEintraege = orderBibliothekEintraege(
 		loadOptionalOrder(contentDir, BIBLIOTHEK_DIR, BIBLIOTHEK_ORDER_FIELD),
-		loaded.aufsatz,
-		loaded.dossier,
-		loaded.mosaikBaustein,
-		aufsaetze,
-		dossiers,
-		mosaikBausteine,
+		loadedBibliothekDocuments,
+		{ aufsaetze, dossiers, mosaikBausteine },
 	)
 	validateChronikEintraege(loaded.seite, loaded.dossier, isVisible)
 	const chronikTimeline = buildChronikTimeline(
@@ -401,6 +407,33 @@ export function buildContentGraph(
 		seiten.find((seite) => seite.id === CHRONIK_SEITE_ID)?.eintraege ?? [],
 		dossiers,
 	)
+
+	// The Startseite's own "Aus der Bibliothek" section (issue #192):
+	// `bibliothekIds` checked and resolved for whichever Seite sets it, the
+	// same "whichever Seite sets this field" rule `validateChronikEintraege`
+	// above follows for `eintraege`. `bibliothekById` is `bibliothekEintraege`'s
+	// own entries keyed by document ID, reused rather than re-resolved.
+	const bibliothekById = new Map(
+		bibliothekEintraege.map((entry): [string, BibliothekEintrag] => [entry.document.id, entry]),
+	)
+	const startBibliothekBySeiteId = new Map(
+		loaded.seite
+			.filter((seite) => seite.bibliothekIds !== undefined)
+			.map((seite): [string, readonly BibliothekEintrag[]] => [
+				seite.id,
+				resolveStartBibliothekIds(
+					seite,
+					seite.bibliothekIds ?? [],
+					loadedBibliothekDocuments,
+					bibliothekById,
+					isVisible,
+				),
+			]),
+	)
+	const seitenMitBibliothek = seiten.map((seite) => ({
+		...seite,
+		bibliothek: startBibliothekBySeiteId.get(seite.id),
+	}))
 
 	const orte = [...loaded.viertel, ...loaded.zentrum]
 	// A Rundgang's route (rundgang.ts's routeOrte) needs an Ort's title, not
@@ -446,7 +479,7 @@ export function buildContentGraph(
 	// Hinweis may name a document of any type, including one resolved above
 	// this point (issue #93) — the same any-type reference Menus use.
 	const setBeforeHinweise: ContentSet = {
-		seite: seiten,
+		seite: seitenMitBibliothek,
 		viertel,
 		zentrum: zentrum ? [zentrum] : [],
 		aufsatz: aufsaetze,
@@ -551,7 +584,7 @@ export function buildContentGraph(
 
 	return {
 		locales,
-		seiten,
+		seiten: seitenMitBibliothek,
 		getSeite: (id, locale) => find('seite', id, locale),
 		getBody(id, locale) {
 			const translated = locale !== undefined && translations.get(locale)?.has(id)

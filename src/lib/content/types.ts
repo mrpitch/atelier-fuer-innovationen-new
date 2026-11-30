@@ -63,6 +63,12 @@ export interface Seite extends BaseDocument {
 	// Seite simply has none, the same split `tagline`/`heading`/`intro`/`zitat`
 	// make for the Startseite.
 	readonly eintraege?: readonly ChronikEintrag[]
+	// `bibliothekIds` (issue #192) is the Startseite's own "Aus der
+	// Bibliothek" section field, raw; `bibliothek` its resolution (graph.ts's
+	// `resolveStartBibliothekIds`) — the same raw-ID/resolved split a
+	// Viertel's `hinweisId`/`hinweis` makes, undefined on every other Seite.
+	readonly bibliothekIds?: readonly string[]
+	readonly bibliothek?: readonly BibliothekEintrag[]
 }
 
 // A Hinweis (issue #93): a Viertel's optional link to a document of any

@@ -1461,6 +1461,86 @@ describe('buildContentGraph', () => {
 			expect(start?.intro).toBeUndefined()
 			expect(start?.zitat).toBeUndefined()
 		})
+
+		it("resolves bibliothekIds to the Bibliothek documents they reference, numbered as bibliothekEintraege's own entries (issue #192)", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'start-bibliothek-valid'))
+
+			const start = graph.getSeite('')
+			const aufsatz = graph.getAufsatz('bibliothek/aufsaetze/ein-aufsatz')
+			const dossier = graph.getDossier('bibliothek/dossiers/ein-dossier')
+			if (!aufsatz || !dossier) throw new Error('fixture missing a Bibliothek document')
+
+			expect(start?.bibliothekIds).toEqual([
+				'bibliothek/aufsaetze/ein-aufsatz',
+				'bibliothek/dossiers/ein-dossier',
+			])
+			expect(start?.bibliothek).toEqual([
+				{ nummer: 1, kind: 'aufsatz', document: aufsatz },
+				{ nummer: 2, kind: 'dossier', document: dossier },
+			])
+		})
+
+		it('accepts an empty bibliothekIds and resolves it to no Bibliothek entries (issue #192)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'start-bibliothek-empty'))
+
+			const start = graph.getSeite('')
+			expect(start?.bibliothekIds).toEqual([])
+			expect(start?.bibliothek).toEqual([])
+		})
+
+		it('parses bibliothekIds as optional; existing content without it still builds (issue #192)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'valid'))
+
+			const start = graph.getSeite('')
+			expect(start?.bibliothekIds).toBeUndefined()
+			expect(start?.bibliothek).toBeUndefined()
+		})
+
+		it('fails when the Startseite references a missing Bibliothek document in bibliothekIds, naming the file, field and ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'start-bibliothek-missing'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe('index.mdx')
+				expect(validationError.field).toBe('bibliothekIds')
+				expect(validationError.reason).toContain('bibliothek/aufsaetze/nicht-vorhanden')
+			}
+		})
+
+		it('fails when the Startseite references a Draft Bibliothek document in bibliothekIds, naming both files', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'start-bibliothek-draft'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe('index.mdx')
+				expect(validationError.field).toBe('bibliothekIds')
+				expect(validationError.reason).toContain(
+					path.join('bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
+				)
+			}
+		})
+
+		it('fails when a Draft Startseite references a Draft Bibliothek document in bibliothekIds, not just a bare Error', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'start-bibliothek-draft-referrer'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe('index.mdx')
+				expect(validationError.field).toBe('bibliothekIds')
+				expect(validationError.reason).toContain(
+					path.join('bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
+				)
+			}
+		})
 	})
 
 	describe('Thema', () => {

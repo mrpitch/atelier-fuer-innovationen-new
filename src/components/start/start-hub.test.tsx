@@ -159,6 +159,46 @@ describe('StartHub', () => {
 		expect(html).not.toContain('data-slot="start-themen-section"')
 	})
 
+	it('shows "Aus der Bibliothek" with one Bibliothek / Eintrag per bibliothekIds reference and the head link with the published counts (issue #192)', () => {
+		const html = renderFixture('start-hub-valid')
+		const aufsatz = graph.getAufsatz('bibliothek/aufsaetze/mein-aufsatz')
+		const dossier = graph.getDossier('bibliothek/dossiers/mein-dossier')
+		const mosaikBaustein = graph.getMosaikBaustein('bibliothek/mosaik-bausteine/mein-baustein')
+		if (!aufsatz || !dossier || !mosaikBaustein)
+			throw new Error('fixture missing a Bibliothek document')
+		const viertel = graph.getViertel('stadt/annaeherung')
+		if (!viertel) throw new Error('fixture missing stadt/annaeherung')
+
+		expect(html).toContain('data-slot="start-bibliothek-section"')
+		expect(html).toContain('Aus der Bibliothek')
+		expect(html.match(/data-slot="bibliothek-eintrag"/g)).toHaveLength(3)
+		expect(html).toContain(`href="${aufsatz.url}"`)
+		expect(html).toContain(`href="${dossier.url}"`)
+		expect(html).toContain(`href="${mosaikBaustein.url}"`)
+		// The Aufsatz's own meta line ties it back to its Viertel and year
+		// (Figma 36579:10386); the Dossier sets no Viertel, so its own
+		// `zeitraum` stands in instead.
+		expect(html).toContain(`Viertel ${viertel.number.toString().padStart(2, '0')} · 1996`)
+		expect(html).toContain(dossier.zeitraum)
+		expect(html).toContain('>Aufsatz<')
+		expect(html).toContain('>Baustein<')
+		expect(html).toContain('>Ausstellung<')
+		expect(html).toContain('href="/bibliothek"')
+		// The fixture has a second Aufsatz and a second Mosaik-Baustein that
+		// aren't in bibliothekIds, so these counts can only be right if they
+		// come from every published document of each kind, not just the ones
+		// this section references.
+		expect(graph.aufsaetze).toHaveLength(2)
+		expect(graph.mosaikBausteine).toHaveLength(2)
+		expect(html).toContain('2 Aufsätze · 2 Mosaik-Bausteine →')
+	})
+
+	it('leaves out "Aus der Bibliothek" without bibliothekIds', () => {
+		const html = renderFixture('start-hub-empty')
+
+		expect(html).not.toContain('data-slot="start-bibliothek-section"')
+	})
+
 	it('leaves out the tagline, intro, testimonial and Rundgang-starten button a document never sets, falling back to the title for the heading (issue #130)', () => {
 		const html = renderFixture('start-hub-empty')
 		const heroMatch = /<section data-slot="hero-section-7"[^]*?<\/section>/.exec(html)
