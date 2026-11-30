@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { createFakeStorage, createThrowingStorage } from './fake-storage'
-import { isGelesen, recordVisit } from './visits'
+import { isGelesen, recordVisit, visitedAt } from './visits'
 
 describe('recordVisit and isGelesen', () => {
 	it('is not gelesen before any visit', () => {
@@ -54,5 +54,28 @@ describe('recordVisit and isGelesen', () => {
 	it('never throws when recording a visit to a blocked or throwing storage', () => {
 		const storage = createThrowingStorage()
 		expect(() => recordVisit(storage, 'stadt/annaeherung')).not.toThrow()
+	})
+})
+
+describe('visitedAt', () => {
+	it('is undefined before any visit', () => {
+		const storage = createFakeStorage()
+		expect(visitedAt(storage, 'stadt/annaeherung')).toBeUndefined()
+	})
+
+	it('returns the time a page was recorded', () => {
+		const storage = createFakeStorage()
+		vi.useFakeTimers()
+		vi.setSystemTime(1000)
+		recordVisit(storage, 'stadt/annaeherung')
+		vi.useRealTimers()
+
+		expect(visitedAt(storage, 'stadt/annaeherung')).toBe(1000)
+	})
+
+	it('reads as undefined, and never throws, from a blocked or throwing storage', () => {
+		const storage = createThrowingStorage()
+		expect(() => visitedAt(storage, 'stadt/annaeherung')).not.toThrow()
+		expect(visitedAt(storage, 'stadt/annaeherung')).toBeUndefined()
 	})
 })

@@ -38,6 +38,22 @@ export function rundgangLesezeichen(
 	return mostRecentlyVisited(readVisits(storage), stationen)
 }
 
+// The Station right after a Rundgang's own Lesezeichen, in route order —
+// where "Fortsetzen bei Station n" (the Rundgang-Übersicht's own hero CTA)
+// and "Weiter bei Station n" (the Weg-Leiste's own Hinweis) resume reading
+// (issue #200). Undefined before any Station has been opened (no
+// Lesezeichen to resume from) or once the Lesezeichen is already the
+// route's own last Station (nothing left to resume to).
+export function rundgangFortsetzenStation(
+	storage: ReadingStorage,
+	stationen: readonly Station[],
+): Station | undefined {
+	const lesezeichen = rundgangLesezeichen(storage, stationen)
+	if (!lesezeichen) return undefined
+	const index = stationen.findIndex((station) => station.id === lesezeichen.id)
+	return stationen[index + 1]
+}
+
 // The Themen-Weg's Lesezeichen: the most recently opened Kapitel of the
 // Leitthema, across every Viertel, or undefined before any Kapitel has been
 // opened. There is one Themen-Weg on the whole site, so this takes no Thema

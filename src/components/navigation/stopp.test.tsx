@@ -30,9 +30,11 @@ describe('Stopp', () => {
 		expect(html).toContain(`>${kontexte.number}<`)
 		expect(html).toContain('data-status="offen"')
 		expect(html).not.toContain('aria-current')
+		expect(html).toContain('Offen')
+		expect(html).toContain('opacity-45')
 	})
 
-	it('marks the current Stopp with aria-current="page"', () => {
+	it('marks the current Stopp with aria-current="page", in words and at full opacity', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
 		if (!graph.zentrum) throw new Error('fixture missing the Zentrum')
 
@@ -48,9 +50,11 @@ describe('Stopp', () => {
 
 		expect(html).toContain('data-status="aktuell"')
 		expect(html).toContain('aria-current="page"')
+		expect(html).toContain('Aktuell')
+		expect(html).not.toContain('opacity-45')
 	})
 
-	it('marks a Stopp already passed "gesehen", with no aria-current (issue #120)', () => {
+	it('marks a Stopp already gelesen, in words, at full opacity and with no aria-current', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'weg-leiste-valid'))
 		const kontexte = graph.viertel.find((viertel) => viertel.id === 'stadt/kontexte')
 		if (!kontexte) throw new Error('fixture missing stadt/kontexte')
@@ -61,12 +65,14 @@ describe('Stopp', () => {
 				nummer={kontexte.number}
 				illustrationId={kontexte.id}
 				illustrationLabel={kontexte.title}
-				status="gesehen"
+				status="gelesen"
 			/>,
 		)
 
-		expect(html).toContain('data-status="gesehen"')
+		expect(html).toContain('data-status="gelesen"')
 		expect(html).not.toContain('aria-current')
+		expect(html).toContain('Gelesen')
+		expect(html).not.toContain('opacity-45')
 	})
 
 	it('defaults to "offen" when no status is given', () => {
