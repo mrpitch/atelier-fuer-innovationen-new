@@ -1,6 +1,7 @@
 import type { Loaded } from './loader'
 import { computeReadingTime } from './reading-time'
 import { resolveReference } from './references'
+import { extractToc } from './toc'
 import type { Aufsatz, Visibility } from './types'
 import { bibliothekUrl } from './urls'
 
@@ -8,8 +9,10 @@ const VIERTEL_ID_FIELD = 'viertelId'
 const ENGLISCHE_FASSUNG_ID_FIELD = 'englischeFassungId'
 
 // Resolves every Aufsatz's Viertel reference, its optional English-version
-// reference (issue #190) and computes its reading time (issue #29). Both
-// references are checked against every document of their own target
+// reference (issue #190), computes its reading time (issue #29) and
+// extracts its "Inhalt" table of contents from the body (toc.ts, issue
+// #183). Both references are checked against every document of their own
+// target
 // collection, Drafts included, for every Aufsatz — a Draft Aufsatz is still
 // fully validated — and a published Aufsatz naming a Draft target of either
 // fails (issue #33). `englischeFassungId` names another Aufsatz, checked
@@ -41,5 +44,6 @@ export function resolveAufsaetze(
 			...document,
 			url: bibliothekUrl(document.id),
 			readingTimeMinutes: computeReadingTime(document.body),
+			toc: extractToc(document.body),
 		}))
 }

@@ -26,6 +26,7 @@ const aufsatz: Aufsatz = {
 	viertelId: 'stadt/ein-viertel',
 	jahr: 1995,
 	readingTimeMinutes: 24,
+	toc: [],
 }
 
 const dossier: Dossier = {

@@ -44,6 +44,7 @@ export type {
 	Station,
 	Thema,
 	ThemenOrt,
+	TocEintrag,
 	Viertel,
 	ViertelSteckbrief,
 	Zentrum,
