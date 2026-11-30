@@ -227,6 +227,38 @@ export const de = {
 	'start.themen.cta': 'Alle Themen →',
 	'legal.kicker': 'Rechtliches',
 	'bibliothek.eintrag.cta': 'Lesen',
+	'bibliothek.liste.eyebrow': 'BIBLIOTHEK · {n} {einheit}',
+	'bibliothek.liste.einheit.alle.one': 'EINTRAG',
+	'bibliothek.liste.einheit.alle.other': 'EINTRÄGE',
+	'bibliothek.liste.einheit.aufsatz.one': 'AUFSATZ',
+	'bibliothek.liste.einheit.aufsatz.other': 'AUFSÄTZE',
+	'bibliothek.liste.einheit.dossier.one': 'DOSSIER',
+	'bibliothek.liste.einheit.dossier.other': 'DOSSIERS',
+	'bibliothek.liste.einheit.mosaikBaustein.one': 'MOSAIK-BAUSTEIN',
+	'bibliothek.liste.einheit.mosaikBaustein.other': 'MOSAIK-BAUSTEINE',
+	'bibliothek.liste.intro.aufsatz':
+		'Die Aufsätze der Redaktion ordnen ein Viertel, ein Thema oder einen Fund der Ausstellung ein – eigenständige Texte, keine Auszüge.',
+	'bibliothek.liste.intro.dossier':
+		'Originaltexte zu einem Thema, gebündelt und kurz eingeordnet. Jedes Dossier beginnt mit einer Einleitung der Redaktion – alles Weitere sind die Texte von damals, mit Quelle.',
+	'bibliothek.liste.intro.mosaikBaustein':
+		'Kurze Bausteine, die mehrere Abschnitte eines Viertels verbinden – ein Querschnitt durch den Themen-Weg, nicht durch ein einzelnes Kapitel.',
+	'bibliothek.liste.tab.alle': 'Alle',
+	'bibliothek.liste.tab.aufsatz': 'Aufsätze',
+	'bibliothek.liste.tab.dossier': 'Dossiers',
+	'bibliothek.liste.tab.mosaikBaustein': 'Mosaik-Bausteine',
+	'bibliothek.liste.tabsLabel': 'Nach Typ filtern',
+	'bibliothek.liste.headingAlle': 'Alle Einträge',
+	'bibliothek.liste.heading': 'Alle {label}',
+	'bibliothek.liste.sortierung': 'Nach Erscheinungszeitraum',
+	'bibliothek.liste.breadcrumbAlle': 'Bibliothek',
+	'bibliothek.liste.action.aufsatz': 'Aufsatz lesen',
+	'bibliothek.liste.action.dossier': 'Dossier lesen',
+	'bibliothek.liste.action.mosaikBaustein': 'Baustein lesen',
+	'bibliothek.liste.badge.mosaikBaustein': 'Mosaik-Baustein',
+	'bibliothek.liste.metaAufsatz': '{jahr} · ca. {n} Min.',
+	'bibliothek.liste.metaAufsatzOhneJahr': 'ca. {n} Min.',
+	'bibliothek.liste.umfangMosaikBaustein.one': '{n} Abschnitt',
+	'bibliothek.liste.umfangMosaikBaustein.other': '{n} Abschnitte',
 } as const
 
 export type DictionaryKey = keyof typeof de

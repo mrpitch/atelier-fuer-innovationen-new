@@ -2032,6 +2032,79 @@ describe('buildContentGraph', () => {
 		})
 	})
 
+	describe('Bibliothek-Liste rows from bibliothek/meta.json (issue #182)', () => {
+		it('orders and numbers Aufsätze and Dossiers together by bibliothek/meta.json, not natural order', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-eintraege-order'))
+
+			expect(
+				graph.bibliothekEintraege.map((entry) => [entry.nummer, entry.kind, entry.document.id]),
+			).toEqual([
+				[1, 'dossier', 'bibliothek/dossiers/d1'],
+				[2, 'aufsatz', 'bibliothek/aufsaetze/b-aufsatz'],
+				[3, 'aufsatz', 'bibliothek/aufsaetze/a-aufsatz'],
+			])
+		})
+
+		it('falls back to natural order, Aufsätze before Dossiers, when there is no bibliothek/meta.json', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-eintraege-natural'))
+
+			expect(
+				graph.bibliothekEintraege.map((entry) => [entry.nummer, entry.kind, entry.document.id]),
+			).toEqual([
+				[1, 'aufsatz', 'bibliothek/aufsaetze/a-aufsatz'],
+				[2, 'aufsatz', 'bibliothek/aufsaetze/b-aufsatz'],
+				[3, 'dossier', 'bibliothek/dossiers/d1'],
+			])
+		})
+
+		it('fails when bibliothek/meta.json lists an ID with no matching Bibliothek document', () => {
+			expect.assertions(3)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'bibliothek-eintraege-order-unknown-id'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.field).toBe('bibliothek/aufsaetze/does-not-exist')
+				expect(validationError.reason).toMatch(/no matching Bibliothek/i)
+			}
+		})
+
+		it('fails when a Bibliothek document is missing from bibliothek/meta.json', () => {
+			expect.assertions(3)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'bibliothek-eintraege-order-missing-child'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.field).toBe('bibliothek/aufsaetze/b-aufsatz')
+				expect(validationError.reason).toMatch(/missing from the Bibliothek order/i)
+			}
+		})
+
+		it('collapses the gap a Draft neighbour leaves in production, and numbers it in place in development', () => {
+			const dir = path.join(fixturesDir, 'bibliothek-eintraege-draft-gap')
+
+			const production = buildContentGraph(dir)
+			expect(
+				production.bibliothekEintraege.map((entry) => [entry.nummer, entry.document.id]),
+			).toEqual([
+				[1, 'bibliothek/aufsaetze/a-aufsatz'],
+				[2, 'bibliothek/aufsaetze/c-aufsatz'],
+			])
+
+			const development = buildContentGraph(dir, { development: true })
+			expect(
+				development.bibliothekEintraege.map((entry) => [entry.nummer, entry.document.id]),
+			).toEqual([
+				[1, 'bibliothek/aufsaetze/a-aufsatz'],
+				[2, 'bibliothek/aufsaetze/b-aufsatz-draft'],
+				[3, 'bibliothek/aufsaetze/c-aufsatz'],
+			])
+		})
+	})
+
 	describe('Sitemap nesting (issue #60)', () => {
 		it("nests each type under its area's Seite, in the documented order", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'drafts-all-types'), {
