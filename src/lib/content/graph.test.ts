@@ -825,10 +825,35 @@ describe('buildContentGraph', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-timeline-valid'))
 
 			expect(graph.chronikTimeline).toEqual([
-				{ jahr: 1848, label: 'Erster Eintrag' },
-				{ jahr: 1900, label: 'Ein Ereignis', url: '/chronik/ein-ereignis' },
-				{ jahr: 1900, label: 'Gleichjähriger Eintrag' },
-				{ jahr: 1990, label: 'Zweiter Eintrag' },
+				{
+					jahr: 1848,
+					typ: 'Projekt',
+					meta: 'Platzhalter-Meta.',
+					title: 'Erster Eintrag',
+					text: 'Erster Eintrag.',
+				},
+				{
+					jahr: 1900,
+					typ: 'Ausstellung',
+					meta: 'Platzhalter-Zeitraum. · Platzhalter-Ort.',
+					title: 'Ein Ereignis',
+					text: 'Platzhalter für Tests.',
+					action: { kind: 'ereignis', href: '/chronik/ein-ereignis' },
+				},
+				{
+					jahr: 1900,
+					typ: 'Presse',
+					meta: 'Platzhalter-Meta.',
+					title: 'Gleichjähriger Eintrag',
+					text: 'Gleichjähriger Eintrag.',
+				},
+				{
+					jahr: 1990,
+					typ: 'Presse',
+					meta: 'Platzhalter-Meta.',
+					title: 'Zweiter Eintrag',
+					text: 'Zweiter Eintrag.',
+				},
 			])
 		})
 
@@ -836,7 +861,14 @@ describe('buildContentGraph', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-timeline-draft-seite'))
 
 			expect(graph.chronikTimeline).toEqual([
-				{ jahr: 1900, label: 'Ein Ereignis', url: '/chronik/ein-ereignis' },
+				{
+					jahr: 1900,
+					typ: 'Ausstellung',
+					meta: 'Platzhalter-Zeitraum. · Platzhalter-Ort.',
+					title: 'Ein Ereignis',
+					text: 'Platzhalter für Tests.',
+					action: { kind: 'ereignis', href: '/chronik/ein-ereignis' },
+				},
 			])
 		})
 
@@ -846,10 +878,43 @@ describe('buildContentGraph', () => {
 			})
 
 			expect(graph.chronikTimeline).toEqual([
-				{ jahr: 1848, label: 'Erster Eintrag' },
-				{ jahr: 1900, label: 'Ein Ereignis', url: '/chronik/ein-ereignis' },
-				{ jahr: 1990, label: 'Zweiter Eintrag' },
+				{
+					jahr: 1848,
+					typ: 'Projekt',
+					meta: 'Platzhalter-Meta.',
+					title: 'Erster Eintrag',
+					text: 'Erster Eintrag.',
+				},
+				{
+					jahr: 1900,
+					typ: 'Ausstellung',
+					meta: 'Platzhalter-Zeitraum. · Platzhalter-Ort.',
+					title: 'Ein Ereignis',
+					text: 'Platzhalter für Tests.',
+					action: { kind: 'ereignis', href: '/chronik/ein-ereignis' },
+				},
+				{
+					jahr: 1990,
+					typ: 'Presse',
+					meta: 'Platzhalter-Meta.',
+					title: 'Zweiter Eintrag',
+					text: 'Zweiter Eintrag.',
+				},
 			])
+		})
+
+		it("opens a Chronik-Eintrag's Dossier when its dossierId resolves (issue #187)", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-eintraege-valid'))
+
+			const timeline = graph.chronikTimeline
+			const ersterEintrag = timeline.find((item) => item.title === 'Erster Eintrag')
+			const zweiterEintrag = timeline.find((item) => item.title === 'Zweiter Eintrag')
+
+			expect(ersterEintrag?.action).toEqual({
+				kind: 'dossier',
+				href: graph.getDossier('bibliothek/dossiers/ein-dossier')?.url,
+			})
+			expect(zweiterEintrag?.action).toBeUndefined()
 		})
 	})
 
