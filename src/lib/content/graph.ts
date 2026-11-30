@@ -176,6 +176,10 @@ export interface ContentGraph {
 	// checked and its Umfang line computed.
 	readonly dossiers: readonly Dossier[]
 	getDossier(id: string, locale?: string): Dossier | undefined
+	// An Ereignis's Dossier (issue #186, epic #180's own "the Dossier when one
+	// points at it"): the Dossier whose `ereignisId` names it, derived from
+	// the reverse of that reference — never listed by hand on the Ereignis.
+	getDossierByEreignis(ereignisId: string): Dossier | undefined
 	// Every Mosaik-Baustein (glossary, issue #190), each with its Abschnitt
 	// references checked and its label and Viertel derived from them.
 	readonly mosaikBausteine: readonly MosaikBaustein[]
@@ -573,6 +577,8 @@ export function buildContentGraph(
 			aufsaetze.filter((aufsatz) => aufsatz.viertelId === viertelId),
 		dossiers,
 		getDossier: (id, locale) => find('dossier', id, locale),
+		getDossierByEreignis: (ereignisId) =>
+			dossiers.find((dossier) => dossier.ereignisId === ereignisId),
 		mosaikBausteine,
 		getMosaikBaustein: (id, locale) => find('mosaikBaustein', id, locale),
 		bibliothekEintraege,

@@ -677,6 +677,15 @@ describe('buildContentGraph', () => {
 			expect(ereignis?.jahr).toBe(1848)
 		})
 
+		it('finds the Dossier whose ereignisId names an Ereignis (issue #186), undefined when none does', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			expect(graph.getDossierByEreignis('chronik/ein-ereignis')?.id).toBe(
+				'bibliothek/dossiers/ein-dossier',
+			)
+			expect(graph.getDossierByEreignis('chronik/ohne-dossier')).toBeUndefined()
+		})
+
 		it('fails when two Bibliothek documents share a slug across types', () => {
 			expect.assertions(2)
 
