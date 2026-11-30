@@ -8,21 +8,15 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/co
 import { Lead } from '@/components/ui/lead'
 import { RichText } from '@/components/ui/rich-text'
 import type { Dossier, DossierInhaltEintrag } from '@/lib/content'
-import { contentGraph } from '@/lib/content'
+import { contentGraph, shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
+import { displayUrl } from '@/lib/utils/display-url'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 import { bodyImageComponents } from '@/mdx-components'
 
 interface DossierDetailProps extends React.ComponentProps<'div'> {
 	dossier: Dossier
 	locale?: string
-}
-
-// Strips the protocol a stored originalUrl always carries (schemas.ts's
-// z.url()), to match Figma's own display of a source address without one
-// ("xeniapolis.de/ins/cebit0.html").
-function displayUrl(url: string): string {
-	return url.replace(/^https?:\/\//, '')
 }
 
 function DossierSiblingList({
@@ -44,7 +38,7 @@ function DossierSiblingList({
 						<ItemTitle>
 							{t('dossier.siblingLabel', {
 								number: formatTwoDigits(sibling.number),
-								title: sibling.title,
+								title: shortTitleOrTitle(sibling),
 							})}
 						</ItemTitle>
 					</Item>
