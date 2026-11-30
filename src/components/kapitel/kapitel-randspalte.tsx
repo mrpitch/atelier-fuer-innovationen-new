@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type * as React from 'react'
 
 import { GangartBox } from '@/components/navigation/gangart-box'
+import { GangartBoxLesezeichenStatus } from '@/components/reading-state/gangart-box-lesezeichen-status'
 import { Illustration } from '@/components/ui/illustration'
 import { Item, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
 import { MonoLabel } from '@/components/ui/mono-label'
@@ -23,12 +24,13 @@ interface KapitelRandspalteProps extends React.ComponentProps<'div'> {
 function KapitelRandspalte({ graph, viertel, className, ...props }: KapitelRandspalteProps) {
 	const rundgang = graph.getSchauenRundgang(viertel.id)
 	const station = graph.getSchauenStation(viertel.id)
+	const stationen = rundgang ? graph.getStationenByRundgang(rundgang.id) : undefined
 	const aufsaetze = graph.getAufsaetzeByViertel(viertel.id)
 
 	return (
 		<div data-slot="kapitel-randspalte" className={className} {...props}>
 			<div className="flex flex-col gap-10">
-				{rundgang && station && (
+				{rundgang && station && stationen && (
 					<GangartBox
 						label={t('gangart.label')}
 						illustration={
@@ -40,6 +42,7 @@ function KapitelRandspalte({ graph, viertel, className, ...props }: KapitelRands
 							label: t('gangart.ansehen', { number: station.number }),
 							href: station.url,
 						}}
+						hinweis={<GangartBoxLesezeichenStatus stationen={stationen} />}
 					/>
 				)}
 				{aufsaetze.length > 0 && (

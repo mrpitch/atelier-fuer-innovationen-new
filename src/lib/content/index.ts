@@ -4,6 +4,7 @@
 // import itself — no package to install (About the architecture).
 import 'server-only'
 
+export { BIBLIOTHEK_SEITE_ID } from './bibliothek'
 export { isRelativeImagePath, resolveBodyAssetPath } from './body'
 export { findDocument, urlFromSegments, urlSegments } from './document-route'
 export { ContentValidationError } from './errors'
@@ -12,6 +13,7 @@ export { splitDocument } from './frontmatter'
 export type { ContentGraph, ContentGraphOptions } from './graph'
 export { buildContentGraph, contentGraph } from './graph'
 export type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
+export type { ShortTitled } from './presentation'
 export { shortTitleOrTitle, siteWordmark } from './presentation'
 export { RUNDGAENGE_SEITE_ID, STADT_SEITE_ID, THEMEN_SEITE_ID } from './rundgang'
 export { flattenNavigation, SITEMAP_SEITE_ID } from './sitemap'
@@ -19,6 +21,7 @@ export type {
 	Abschnitt,
 	Aufsatz,
 	BaseDocument,
+	BibliothekEintrag,
 	ChronikEintrag,
 	ChronikTimelineItem,
 	ContentDocument,
