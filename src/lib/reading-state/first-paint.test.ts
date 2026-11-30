@@ -32,7 +32,7 @@ describe('firstPaintScript', () => {
 			getItem: (key: string) => stored.get(key) ?? null,
 			setItem: (key: string, value: string) => stored.set(key, value),
 		}
-		recordVisit(storage, 'stadt/annaeherung')
+		recordVisit(storage, 'rundgaenge/besuch-im-zentrum/am-zentrum')
 
 		const setAttribute = vi.fn()
 		runScript(storage.getItem, setAttribute)
@@ -40,6 +40,27 @@ describe('firstPaintScript', () => {
 		expect(setAttribute).toHaveBeenCalledTimes(1)
 		expect(setAttribute).toHaveBeenCalledWith('data-returning', '')
 	})
+
+	it('sets data-returning for a Themen-Weg Kapitel visit', () => {
+		const raw = JSON.stringify({ version: VERSION, visits: { 'leitthema/ankunft': 1 } })
+
+		const setAttribute = vi.fn()
+		runScript(() => raw, setAttribute)
+
+		expect(setAttribute).toHaveBeenCalledWith('data-returning', '')
+	})
+
+	it.each(['stadt/annaeherung', 'leitthema/ankunft/abschnitt', 'themen/ort', 'rundgaenge/besuch'])(
+		'leaves Erstbesuch for a stored visit that cannot give Wiederkehr content (%s)',
+		(id) => {
+			const raw = JSON.stringify({ version: VERSION, visits: { [id]: 1 } })
+
+			const setAttribute = vi.fn()
+			runScript(() => raw, setAttribute)
+
+			expect(setAttribute).not.toHaveBeenCalled()
+		},
+	)
 
 	it('leaves Erstbesuch when storage is empty', () => {
 		const setAttribute = vi.fn()
