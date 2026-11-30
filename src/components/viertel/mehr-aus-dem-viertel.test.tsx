@@ -40,6 +40,21 @@ describe('MehrAusDemViertel', () => {
 		)
 	})
 
+	it('lists a Viertel with only a Dossier (no Aufsatz or Mosaik-Baustein) rather than omitting the section', () => {
+		const graph = buildContentGraph(path.join(fixturesDir, 'mehr-aus-dem-viertel-valid'))
+
+		const html = renderToStaticMarkup(
+			<MehrAusDemViertel
+				aufsaetze={[]}
+				dossiers={graph.getDossiersByViertel('stadt/ein-viertel')}
+				mosaikBausteine={[]}
+			/>,
+		)
+
+		expect(html).toContain('data-slot="mehr-aus-dem-viertel"')
+		expect(html).toContain('Ein Dossier')
+	})
+
 	it('renders nothing for a Viertel with no Aufsätze, Dossiers or Mosaik-Bausteine', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'mehr-aus-dem-viertel-valid'))
 

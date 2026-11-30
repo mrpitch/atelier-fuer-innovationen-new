@@ -3,6 +3,7 @@ import type * as React from 'react'
 
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
+import { RailHeading } from '@/components/navigation/rail-heading'
 import { Illustration } from '@/components/ui/illustration'
 import {
 	decorativeCta,
@@ -167,9 +168,7 @@ function MosaikBausteinDetail({
 				}
 			>
 				<section data-slot="bausteine">
-					<h2 className="mb-4 text-sm font-medium text-foreground">
-						{t('mosaikBaustein.bausteineHeading')}
-					</h2>
+					<RailHeading>{t('mosaikBaustein.bausteineHeading')}</RailHeading>
 					<ul className="flex flex-col gap-3">
 						{abschnittItems.map(({ abschnitt, viertel }) => (
 							<BausteinItem
