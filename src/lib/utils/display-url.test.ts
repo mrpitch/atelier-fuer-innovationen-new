@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { displayUrl } from './format-url'
+import { displayUrl } from './display-url'
 
 describe('displayUrl', () => {
 	it('strips the https scheme', () => {
