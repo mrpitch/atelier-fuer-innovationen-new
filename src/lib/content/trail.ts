@@ -61,8 +61,12 @@ function ortsleisteThemenOrder(set: ContentSet): ContentSet['thema'] {
 // Rundgang's; Themen their own Ortsleiste order (issue #124, above);
 // Mosaik-Bausteine their own resolved order, i.e. `number` order (issue
 // #185) — the Ortsleiste's "← Gesellschaft"/"Lernen →" buttons on a
-// Mosaik-Baustein page walk this. The Zentrum, a Dossier and every other
-// type have none: a one-document "sequence" never has a previous or a next.
+// Mosaik-Baustein page walk this. Aufsätze walk `set.aufsatz`'s own order,
+// the natural, alphabetical-by-path order `loadDocuments` reads them in —
+// an Aufsatz carries no `number` of its own to sort by (issue #183's own
+// "← Vorheriger Aufsatz"/"Nächster Aufsatz →" buttons walk this). The
+// Zentrum, a Dossier and every other type have none: a one-document
+// "sequence" never has a previous or a next.
 export function buildTrail(
 	set: ContentSet,
 	entries: readonly ContentDocument[],
@@ -89,6 +93,7 @@ export function buildTrail(
 	const themenOrder = ortsleisteThemenOrder(set)
 	addSequence(themenOrder, themenOrder.map(toLink))
 	addSequence(set.mosaikBaustein, set.mosaikBaustein.map(toLink))
+	addSequence(set.aufsatz, set.aufsatz.map(toLink))
 
 	function sequenceFor(id: string): readonly NavigationLink[] | undefined {
 		return byId.get(id)?.kind === 'seite' ? siblingsOf(id) : sequenceById.get(id)

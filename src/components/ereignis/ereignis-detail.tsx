@@ -3,8 +3,9 @@ import type * as React from 'react'
 
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
+import { RailCard } from '@/components/navigation/rail-card'
 import { SectionTitle } from '@/components/stadt/section-title'
-import { Item, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
+import { Item, ItemTitle } from '@/components/ui/item'
 import { Lead } from '@/components/ui/lead'
 import { RichText } from '@/components/ui/rich-text'
 import { SteckbriefFakt } from '@/components/ui/steckbrief-fakt'
@@ -58,27 +59,6 @@ function LeftRail({ siblings, aktuellId }: { siblings: readonly Ereignis[]; aktu
 				</li>
 			))}
 		</ul>
-	)
-}
-
-function RailCard({
-	href,
-	title,
-	description,
-}: {
-	href: string
-	title: React.ReactNode
-	description?: React.ReactNode
-}) {
-	return (
-		<li>
-			<Item render={<Link href={href} />} variant="outline" size="xs">
-				<ItemContent>
-					<ItemTitle>{title}</ItemTitle>
-					{description && <ItemDescription>{description}</ItemDescription>}
-				</ItemContent>
-			</Item>
-		</li>
 	)
 }
 

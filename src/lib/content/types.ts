@@ -1,6 +1,8 @@
 import type { ViertelSteckbrief, Zitat } from './schemas'
+import type { TocEintrag } from './toc'
 
 export type { Site, ViertelSteckbrief, Zitat } from './schemas'
+export type { TocEintrag } from './toc'
 
 // Every content type (glossary), named as the discriminant `kind` carries it
 // through resolveUrl, getLocalizedDocuments and the document index.
@@ -90,11 +92,13 @@ export type Zentrum = BaseDocument
 // Named once here instead of writing out the union at every call site.
 export type Ort = Viertel | Zentrum
 
-// An Aufsatz (issue #29) with its Viertel reference checked and its reading
-// time computed (aufsatz.ts). `autor`, `jahr` and `originalUrl` (issue #190)
-// are its own optional, free-standing fields; `englischeFassungId` is its own
-// optional reference to its English version, another Aufsatz, checked the
-// same way `viertelId` is.
+// An Aufsatz (issue #29) with its Viertel reference checked, its reading
+// time computed (aufsatz.ts) and its "Inhalt" table of contents extracted
+// from the body's own H2 headings (toc.ts, issue #183) — empty when the body
+// sets none, never written in frontmatter either. `autor`, `jahr` and
+// `originalUrl` (issue #190) are its own optional, free-standing fields;
+// `englischeFassungId` is its own optional reference to its English version,
+// another Aufsatz, checked the same way `viertelId` is.
 export interface Aufsatz extends BaseDocument {
 	readonly viertelId: string
 	readonly autor?: string
@@ -102,6 +106,7 @@ export interface Aufsatz extends BaseDocument {
 	readonly originalUrl?: string
 	readonly englischeFassungId?: string
 	readonly readingTimeMinutes: number
+	readonly toc: readonly TocEintrag[]
 }
 
 // One item of a Dossier's own `inhalt` (issue #190): a numbered
