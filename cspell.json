@@ -50,6 +50,9 @@
 		// lowercase like every other one here.
 		"veranstalter",
 		"anlass",
+		// A frontmatter key (issue #129), lowercase like every other one here;
+		// first used in real content by issue #187's Chronik Seitenkopf.
+		"intro",
 		// Proper nouns (PRODUCT.md).
 		"Xenia",
 		"Xeniapolis",
@@ -107,6 +110,10 @@
 		// descriptions — a common loanword in German editorial use, not
 		// previously caught since `spellcheck` only scans src/content, where no
 		// fixture lives.
-		"Lead"
+		"Lead",
+		// The Chronik's own placeholder Projekt/Presse entries (issue #187,
+		// Figma): "Zukünfte", the magazine the Figma template's "Die erste
+		// Skizze" entry names as its source.
+		"Zukünfte"
 	]
 }

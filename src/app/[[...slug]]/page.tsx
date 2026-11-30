@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { AbschnittDetail } from '@/components/abschnitt/abschnitt-detail'
 import { AufsatzDetail } from '@/components/aufsatz/aufsatz-detail'
 import { BibliothekListe } from '@/components/bibliothek/bibliothek-liste'
+import { ChronikDetail } from '@/components/chronik/chronik-detail'
 import { DossierDetail } from '@/components/dossier/dossier-detail'
 import { EreignisDetail } from '@/components/ereignis/ereignis-detail'
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
@@ -25,6 +26,7 @@ import { ZentrumDetail } from '@/components/zentrum/zentrum-detail'
 import type { Seite } from '@/lib/content'
 import {
 	BIBLIOTHEK_SEITE_ID,
+	CHRONIK_SEITE_ID,
 	contentGraph,
 	RUNDGAENGE_SEITE_ID,
 	SITEMAP_SEITE_ID,
@@ -146,6 +148,20 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 			<SiteShell>
 				<main>
 					<BibliothekListe seite={seite} locale={locale} />
+				</main>
+			</SiteShell>
+		)
+	}
+
+	// The Chronik (epic #180, issue #187) is its own full-page layout —
+	// Ortsleiste, Seitenkopf, the "Meilensteine" timeline and
+	// "Arbeitsschwerpunkte" — not the generic Seite shape every other landing
+	// Seite below still gets, and not the placeholder body it replaces.
+	if (seite.id === CHRONIK_SEITE_ID) {
+		return (
+			<SiteShell>
+				<main>
+					<ChronikDetail seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
 		)
