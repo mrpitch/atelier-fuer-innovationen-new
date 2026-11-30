@@ -7,6 +7,7 @@ import { buildContentGraph } from '@/lib/content'
 
 import { createFakeStorage } from './fake-storage'
 import {
+	gelesenKapitelCount,
 	gelesenStationCount,
 	kapitelStatus,
 	rundgangStatus,
@@ -94,6 +95,20 @@ describe('gelesenStationCount', () => {
 	it('is 0 with no stored visits — the Erstbesuch count', () => {
 		const storage = createFakeStorage()
 		expect(gelesenStationCount(storage, stationen)).toBe(0)
+	})
+})
+
+describe('gelesenKapitelCount', () => {
+	it('counts a gelesen Kapitel, excluding it when it is the current one', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, kapitel.id)
+		expect(gelesenKapitelCount(storage, graph.kapitel, kapitel.id)).toBe(0)
+		expect(gelesenKapitelCount(storage, graph.kapitel)).toBe(1)
+	})
+
+	it('is 0 with no stored visits — the Erstbesuch count', () => {
+		const storage = createFakeStorage()
+		expect(gelesenKapitelCount(storage, graph.kapitel)).toBe(0)
 	})
 })
 
