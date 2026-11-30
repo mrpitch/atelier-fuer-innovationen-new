@@ -39,6 +39,7 @@ const dossier: Dossier = {
 	zeitraum: 'März 1995',
 	inhalt: [{ nummer: 1, titel: 'Erste Seite', typ: 'Originalseite' }],
 	umfang: '1 Originalseite',
+	number: 1,
 }
 
 const mosaikBaustein: MosaikBaustein = {
