@@ -71,16 +71,15 @@ test('adds height for the "Willkommen zurück" block, on top of the unchanged Er
 	expect(wiederkehrHeight).toBeGreaterThan(erstbesuchHeight)
 })
 
-test('falls back to Erstbesuch once hydration finds no actual Lesezeichen', async ({ page }) => {
+test('stays Erstbesuch for a Viertel-only visitor: no Lesezeichen, no empty band', async ({
+	page,
+}) => {
 	// A stored visit to a page that is neither a Rundgang Station nor a
-	// Themen-Weg Kapitel (a Viertel, here): first-paint.ts sets data-returning
-	// on this coarse "any visit" check alone, but no Lesezeichen can be
-	// derived from it — the block corrects the attribute itself once
-	// hydration confirms that (start-wiederkehr-status.tsx).
+	// Themen-Weg Kapitel (a Viertel, here): first-paint.ts leaves data-returning
+	// unset, so the band is never shown, not even before hydration.
 	await seedVisits(page, { 'stadt/annaeherung': Date.now() })
 
-	await page.goto('/')
-
-	await expect(page.getByText('Willkommen zurück')).not.toBeVisible()
+	await page.goto('/', { waitUntil: 'domcontentloaded' })
 	await expect(page.locator('html')).not.toHaveAttribute('data-returning')
+	await expect(page.getByText('Willkommen zurück')).not.toBeVisible()
 })

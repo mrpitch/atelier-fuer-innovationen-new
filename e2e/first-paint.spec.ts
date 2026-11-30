@@ -7,15 +7,15 @@ import { STORAGE_KEY, VERSION } from '../src/lib/reading-state/store'
 // `pnpm serve:out` (playwright.config.ts starts it as the webServer). Run with `pnpm build` done
 // first: `pnpm build && pnpm test:e2e`.
 
-async function seedStoredVisit(page: Page): Promise<void> {
+async function seedStoredVisit(page: Page, id = 'leitthema/ankunft'): Promise<void> {
 	await page.addInitScript(
-		(seed: { key: string; version: number }) => {
+		(seed: { key: string; version: number; id: string }) => {
 			localStorage.setItem(
 				seed.key,
-				JSON.stringify({ version: seed.version, visits: { 'stadt/annaeherung': Date.now() } }),
+				JSON.stringify({ version: seed.version, visits: { [seed.id]: Date.now() } }),
 			)
 		},
-		{ key: STORAGE_KEY, version: VERSION },
+		{ key: STORAGE_KEY, version: VERSION, id },
 	)
 }
 
@@ -27,17 +27,25 @@ test('sets data-returning before paint when a stored visit exists', async ({ pag
 	await expect(page.locator('html')).toHaveAttribute('data-returning', '')
 })
 
+test('leaves Erstbesuch before paint for a Viertel-only visitor', async ({ page }) => {
+	await seedStoredVisit(page, 'stadt/annaeherung')
+
+	await page.goto('/', { waitUntil: 'domcontentloaded' })
+
+	await expect(page.locator('html')).not.toHaveAttribute('data-returning')
+})
+
 test('leaves Erstbesuch when there is no stored visit', async ({ page }) => {
 	await page.goto('/', { waitUntil: 'domcontentloaded' })
 
 	await expect(page.locator('html')).not.toHaveAttribute('data-returning')
 })
 
-test('no layout shift between Erstbesuch and Wiederkehr', async ({ page }) => {
+test('no layout shift between Erstbesuch and a Viertel-only visit', async ({ page }) => {
 	await page.goto('/')
 	const erstbesuchHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
 
-	await seedStoredVisit(page)
+	await seedStoredVisit(page, 'stadt/annaeherung')
 	await page.goto('/')
 	const wiederkehrHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
 
