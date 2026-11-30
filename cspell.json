@@ -64,6 +64,26 @@
 		"Hosting",
 		// A Mosaik-Baustein's own `quelle` placeholder (issue #190, Figma): the
 		// collection name on the Figma template, not a German dictionary word.
-		"XENARIO"
+		"XENARIO",
+		// A frontmatter key (issue #190), lowercase like every other one here.
+		"zitate",
+		// The four real Dossiers' placeholder content (issue #184, Figma): the
+		// historical project's own domain name and URL path fragments, and the
+		// Leitfiguren "Computa" and "Umwelta" from the CeBIT '95 Dossier body.
+		"xeniapolis",
+		"cebit",
+		"telep",
+		"zeitun",
+		"Computa",
+		"Umwelta",
+		// The "Die Polis als Leitbild" Dossier's placeholder content (issue
+		// #184): references its own Mosaik-Baustein by the Figma collection
+		// name used title case here, unlike the Mosaik-Baustein's own XENARIO
+		// placeholder above.
+		"Kapiteltext",
+		"Xenario",
+		// A common English loanword, the "Xenia im Spiegel der Presse" Dossier's
+		// own placeholder content (issue #184, Figma: "Manager Magazin").
+		"Valley"
 	]
 }

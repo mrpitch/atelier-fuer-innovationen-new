@@ -227,6 +227,17 @@ export const de = {
 	'start.themen.cta': 'Alle Themen →',
 	'legal.kicker': 'Rechtliches',
 	'bibliothek.eintrag.cta': 'Lesen',
+	'dossier.eyebrow': 'Dossier {number} · {typ} · {zeitraum}',
+	'dossier.einleitung': 'Einleitung der Redaktion',
+	'dossier.inhaltHeading': 'Inhalt des Dossiers',
+	'dossier.quelle': 'Quelle: {quelle}',
+	'dossier.minuten': '{n} Min.',
+	'dossier.leftRailLabel': 'Alle Dossiers · {count}',
+	'dossier.siblingLabel': '{number} · {title}',
+	'dossier.rightRailLabel': 'Zum Dossier',
+	'dossier.chronikCardTitle': 'In der Chronik',
+	'dossier.chronikCardMeta': '{jahr} · {typ}',
+	'dossier.originalCardTitle': 'Im Original',
 } as const
 
 export type DictionaryKey = keyof typeof de
