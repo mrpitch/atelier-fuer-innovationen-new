@@ -16,6 +16,8 @@ import {
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 
+import { WegLinie } from './weg-linie'
+
 interface ThemenWegAbschnittItem {
 	readonly id: string
 	readonly url: string
@@ -39,6 +41,10 @@ interface ThemenWegKapitelItem {
 	// Figma 36590:9190): it expands to this list instead of being marked
 	// active itself, with the current Abschnitt marked inside it.
 	readonly abschnitte?: readonly ThemenWegAbschnittItem[]
+	// Every one of this Kapitel's own Abschnitt ids (issue #197), regardless
+	// of `abschnitte` above: the WegLinie after this Kapitel needs to know
+	// whether it is itself gelesen, not just whether it's expanded.
+	readonly abschnittIds: readonly string[]
 }
 
 interface ThemenWegProps extends React.ComponentProps<'div'> {
@@ -46,34 +52,14 @@ interface ThemenWegProps extends React.ComponentProps<'div'> {
 	readonly kapitel: readonly ThemenWegKapitelItem[]
 }
 
-// Between two Kapitel rows (Figma 36531:11523): `status` always "offen" since
-// no reading state exists yet (issue #99), kept as a real prop so a later
-// issue can pass "gelesen" without a new component. `ausrichtung` widens the
-// connector next to the expanded, current Kapitel.
-function WegLinie({
-	status,
-	ausrichtung,
-}: {
-	readonly status: 'offen' | 'gelesen'
-	readonly ausrichtung: 'ausgeklappt' | 'eingeklappt'
-}) {
-	return (
-		<li aria-hidden="true" className="flex justify-center py-1">
-			<span
-				data-slot="weg-linie"
-				data-status={status}
-				data-ausrichtung={ausrichtung}
-				className="w-0.5 rounded-full bg-border data-[ausrichtung=ausgeklappt]:h-6 data-[ausrichtung=eingeklappt]:h-3 data-[status=gelesen]:bg-primary"
-			/>
-		</li>
-	)
-}
-
 // The Themen-Weg sidebar (Figma 36590:9190, set on the kit Sidebar): every
 // Kapitel of the Leitthema, the current one marked, connected by Weg-Linien
 // (Figma 36531:11523). On an Abschnitt page the current Kapitel's own
 // `abschnitte` expands it instead (Ansicht=Abschnitt) — issue #99. Plain data
 // props, like EbenenLeiste: KapitelThemenWeg resolves them from the graph.
+// Stays a Server Component: the Weg-Linie's own gelesen status is the only
+// part of this sidebar that needs the browser's stored visits, so that's the
+// part marked 'use client' (./weg-linie.tsx), not this whole tree.
 function ThemenWeg({ leitthemaTitle, kapitel, className, ...props }: ThemenWegProps) {
 	return (
 		<div data-slot="themen-weg" className={cn('flex flex-col', className)} {...props}>
@@ -81,56 +67,58 @@ function ThemenWeg({ leitthemaTitle, kapitel, className, ...props }: ThemenWegPr
 				<SidebarGroupLabel>{t('themenWeg.heading', { title: leitthemaTitle })}</SidebarGroupLabel>
 				<SidebarGroupContent>
 					<SidebarMenu>
-						{kapitel.map((item, index) => (
-							<React.Fragment key={item.id}>
-								<SidebarMenuItem>
-									<SidebarMenuButton
-										render={<Link href={item.url} />}
-										isActive={item.current && item.abschnitte === undefined}
-										className="h-15 items-center gap-3 rounded-lg border border-border px-3 py-2.5"
-									>
-										<span className="size-8 shrink-0">{item.illustration}</span>
-										<span className="flex min-w-0 flex-col gap-0.5">
-											<span className="truncate text-sm font-semibold">{item.title}</span>
-											<span className="truncate font-mono text-xs text-muted-foreground">
-												{t('themenWeg.kapitelLabel', {
-													number: item.number,
-													viertelNumber: formatTwoDigits(item.viertelNumber),
-													viertelTitle: item.viertelTitle,
-												})}
+						{kapitel.map((item, index) => {
+							const next = kapitel[index + 1]
+							return (
+								<React.Fragment key={item.id}>
+									<SidebarMenuItem>
+										<SidebarMenuButton
+											render={<Link href={item.url} />}
+											isActive={item.current && item.abschnitte === undefined}
+											className="h-15 items-center gap-3 rounded-lg border border-border px-3 py-2.5"
+										>
+											<span className="size-8 shrink-0">{item.illustration}</span>
+											<span className="flex min-w-0 flex-col gap-0.5">
+												<span className="truncate text-sm font-semibold">{item.title}</span>
+												<span className="truncate font-mono text-xs text-muted-foreground">
+													{t('themenWeg.kapitelLabel', {
+														number: item.number,
+														viertelNumber: formatTwoDigits(item.viertelNumber),
+														viertelTitle: item.viertelTitle,
+													})}
+												</span>
 											</span>
-										</span>
-									</SidebarMenuButton>
-									{item.abschnitte && (
-										<SidebarMenuSub>
-											{item.abschnitte.map((abschnitt) => (
-												<SidebarMenuSubItem key={abschnitt.id}>
-													<SidebarMenuSubButton
-														render={<Link href={abschnitt.url} />}
-														isActive={abschnitt.current}
-													>
-														{t('abschnitt.numberedTitle', {
-															number: abschnitt.number,
-															title: abschnitt.title,
-														})}
-													</SidebarMenuSubButton>
-												</SidebarMenuSubItem>
-											))}
-										</SidebarMenuSub>
+										</SidebarMenuButton>
+										{item.abschnitte && (
+											<SidebarMenuSub>
+												{item.abschnitte.map((abschnitt) => (
+													<SidebarMenuSubItem key={abschnitt.id}>
+														<SidebarMenuSubButton
+															render={<Link href={abschnitt.url} />}
+															isActive={abschnitt.current}
+														>
+															{t('abschnitt.numberedTitle', {
+																number: abschnitt.number,
+																title: abschnitt.title,
+															})}
+														</SidebarMenuSubButton>
+													</SidebarMenuSubItem>
+												))}
+											</SidebarMenuSub>
+										)}
+									</SidebarMenuItem>
+									{next && (
+										<WegLinie
+											first={item}
+											second={next}
+											ausrichtung={
+												item.abschnitte || next.abschnitte ? 'ausgeklappt' : 'eingeklappt'
+											}
+										/>
 									)}
-								</SidebarMenuItem>
-								{index < kapitel.length - 1 && (
-									<WegLinie
-										status="offen"
-										ausrichtung={
-											item.abschnitte || kapitel[index + 1]?.abschnitte
-												? 'ausgeklappt'
-												: 'eingeklappt'
-										}
-									/>
-								)}
-							</React.Fragment>
-						))}
+								</React.Fragment>
+							)
+						})}
 					</SidebarMenu>
 				</SidebarGroupContent>
 			</SidebarGroup>
