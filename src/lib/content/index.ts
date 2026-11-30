@@ -4,6 +4,7 @@
 // import itself — no package to install (About the architecture).
 import 'server-only'
 
+export { BIBLIOTHEK_SEITE_ID } from './bibliothek'
 export { isRelativeImagePath, resolveBodyAssetPath } from './body'
 export { findDocument, urlFromSegments, urlSegments } from './document-route'
 export { ContentValidationError } from './errors'
@@ -19,6 +20,7 @@ export type {
 	Abschnitt,
 	Aufsatz,
 	BaseDocument,
+	BibliothekEintrag,
 	ChronikEintrag,
 	ChronikTimelineItem,
 	ContentDocument,
