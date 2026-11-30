@@ -4,6 +4,8 @@ import type * as React from 'react'
 import { AufsaetzeListe } from '@/components/aufsatz/aufsaetze-liste'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { WegLeiste } from '@/components/navigation/weg-leiste'
+import { GangartKarteLesenStatus } from '@/components/reading-state/gangart-karte-lesen-status'
+import { GangartKarteSchauenStatus } from '@/components/reading-state/gangart-karte-schauen-status'
 import { VisitRecorder } from '@/components/reading-state/visit-recorder'
 import { MiniStadtplan } from '@/components/stadt/mini-stadtplan'
 import { PageSection } from '@/components/stadt/page-section'
@@ -49,6 +51,10 @@ async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) 
 	const schauenGangart = buildSchauenGangart(graph, viertel)
 	const lesenGangart = buildLesenGangart(graph, viertel)
 	const hasWege = Boolean(schauenGangart || lesenGangart)
+	const schauenRundgang = graph.getSchauenRundgang(viertel.id)
+	const schauenStationen = schauenRundgang
+		? graph.getStationenByRundgang(schauenRundgang.id)
+		: undefined
 
 	return (
 		<div data-slot="viertel-detail" {...props}>
@@ -116,8 +122,18 @@ async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) 
 						className="mb-6"
 					/>
 					<div className="flex flex-col gap-6 lg:flex-row">
-						{schauenGangart && <GangartKarte {...schauenGangart} />}
-						{lesenGangart && <GangartKarte {...lesenGangart} />}
+						{schauenGangart && schauenStationen && (
+							<GangartKarte
+								{...schauenGangart}
+								lesezeichen={<GangartKarteSchauenStatus stationen={schauenStationen} />}
+							/>
+						)}
+						{lesenGangart && (
+							<GangartKarte
+								{...lesenGangart}
+								lesezeichen={<GangartKarteLesenStatus kapitel={graph.kapitel} />}
+							/>
+						)}
 					</div>
 				</PageSection>
 			)}

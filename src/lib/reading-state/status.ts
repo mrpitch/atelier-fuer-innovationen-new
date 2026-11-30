@@ -1,4 +1,4 @@
-import type { Abschnitt, Station, Viertel } from '@/lib/content'
+import type { Abschnitt, Kapitel, Station, Viertel } from '@/lib/content'
 
 import type { ReadingStatus, ReadingStorage } from './types'
 import { isGelesen } from './visits'
@@ -61,6 +61,21 @@ export function gelesenStationCount(
 	return stationen.filter(
 		(station) => station.id !== excludeId && stationStatus(storage, station) === 'gelesen',
 	).length
+}
+
+// How many of a Themen-Weg's Kapitel the reader has gelesen, the Lesen
+// Gangart-Karte's own Fortschritt fill (issue #198) — the same "current
+// excluded" shape as gelesenStationCount, but counting each Kapitel's own
+// page visit directly (isGelesen), not kapitelStatus's Abschnitte-based
+// roll-up: this is the Themen-Weg's own Lesezeichen (themenWegLesezeichen,
+// lesezeichen.ts), which moves on opening the Kapitel page itself, not on
+// finishing every Abschnitt in it.
+export function gelesenKapitelCount(
+	storage: ReadingStorage,
+	kapitel: readonly Kapitel[],
+	excludeId?: string,
+): number {
+	return kapitel.filter((item) => item.id !== excludeId && isGelesen(storage, item.id)).length
 }
 
 // A Viertel's own status, the same way as a Station's: it is its own page,

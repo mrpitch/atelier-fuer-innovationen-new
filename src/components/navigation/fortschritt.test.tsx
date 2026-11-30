@@ -29,4 +29,12 @@ describe('Fortschritt', () => {
 		expect(html).toContain('aria-valuemax="8"')
 		expect(html).toContain('aria-label="3 von 8 Stationen gelesen"')
 	})
+
+	it('names the accessible label itself when given one (issue #198: Kapitel, not Stationen)', () => {
+		const html = renderToStaticMarkup(
+			<Fortschritt total={8} current={3} label="3 von 8 Kapitel gelesen" />,
+		)
+
+		expect(html).toContain('aria-label="3 von 8 Kapitel gelesen"')
+	})
 })

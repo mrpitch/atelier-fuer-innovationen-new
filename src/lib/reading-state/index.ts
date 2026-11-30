@@ -12,6 +12,7 @@ export { createFakeStorage, createThrowingStorage } from './fake-storage'
 export { rundgangFortsetzenStation, rundgangLesezeichen, themenWegLesezeichen } from './lesezeichen'
 export { resetRundgang } from './reset'
 export {
+	gelesenKapitelCount,
 	gelesenStationCount,
 	kapitelStatus,
 	rundgangStatus,
