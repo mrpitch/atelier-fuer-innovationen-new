@@ -16,4 +16,12 @@ describe('PlanFeld', () => {
 
 		expect(html).toContain('data-status="offen"')
 	})
+
+	it('renders "gelesen" with the Schieferblau fill and a border, distinct from "aktuell" by shape too', () => {
+		const html = renderToStaticMarkup(<PlanFeld nummer="2" status="gelesen" />)
+
+		expect(html).toContain('data-status="gelesen"')
+		expect(html).toContain('bg-chart-4')
+		expect(html).toContain('border-border')
+	})
 })
