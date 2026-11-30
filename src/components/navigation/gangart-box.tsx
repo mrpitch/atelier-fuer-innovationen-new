@@ -27,11 +27,12 @@ interface GangartBoxProps extends React.ComponentProps<'div'> {
 // Kapitel-Randspalte caller (issue #100) names the Viertel's own Station on
 // its Schauen Rundgang, while the Thema page's Randspalte (issue #125) names
 // the Themen-Ort's branching Kapitel instead — same shape, different
-// content. `hinweis` is the optional line below the action (here, a link to
-// the Leitthema); the Schauen variant sets none, since its own Figma
-// instance's bookmark line ("Ihr Lesezeichen im Rundgang: Station n.")
-// describes a visitor who already started the Rundgang, a state issue #100's
-// acceptance criteria exclude ("no bookmark line").
+// content. `hinweis` is the optional line below the action — the Thema
+// page's own link to the Leitthema, or (issue #198) the Kapitel-Randspalte's
+// own bookmark line ("Ihr Lesezeichen im Rundgang: Station n.",
+// GangartBoxLesezeichenStatus), shown once the reader has a Lesezeichen in
+// that Rundgang and left out otherwise — the caller decides which, or
+// neither.
 function GangartBox({
 	label,
 	illustration,
