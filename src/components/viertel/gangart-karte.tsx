@@ -33,7 +33,13 @@ interface GangartKarteProps extends Omit<React.ComponentProps<'div'>, 'title'> {
 // onward. `lesezeichen` is the optional Fortschritt bar and bookmark line
 // between them (issue #198); without it (the Erstbesuch default) the
 // Footer sits directly below the Header, the same borderless card issue
-// #97 first built.
+// #97 first built. `lesezeichen`'s own wrapper renders nothing until
+// hydration resolves a Lesezeichen — this Server Component can't know that
+// yet, so the Content/Footer pairing can't switch on a JS prop check alone
+// (`lesezeichen` is a truthy element either way). `peer`/`empty:` react to
+// the Content div's real DOM emptiness instead (Tailwind conventions,
+// "Parent and sibling state"), which flips once the client wrapper fills it
+// in, giving the Erstbesuch look exactly until then.
 function GangartKarte({
 	badge,
 	title,
@@ -51,11 +57,15 @@ function GangartKarte({
 				<Badge variant="secondary">{badge}</Badge>
 				<CardTitle>{title}</CardTitle>
 			</CardHeader>
-			{lesezeichen && <CardContent>{lesezeichen}</CardContent>}
+			{lesezeichen && (
+				<CardContent className="peer/lesezeichen empty:hidden">{lesezeichen}</CardContent>
+			)}
 			<CardFooter
 				className={cn(
 					'flex flex-col items-start gap-3',
-					!lesezeichen && 'border-t-0 bg-transparent',
+					lesezeichen
+						? 'peer-empty/lesezeichen:border-t-0 peer-empty/lesezeichen:bg-transparent'
+						: 'border-t-0 bg-transparent',
 				)}
 			>
 				<div className="flex flex-wrap items-center gap-3">

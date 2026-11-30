@@ -3,6 +3,8 @@ import type * as React from 'react'
 
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { WegLeiste } from '@/components/navigation/weg-leiste'
+import { GangartKarteLesenStatus } from '@/components/reading-state/gangart-karte-lesen-status'
+import { GangartKarteSchauenStatus } from '@/components/reading-state/gangart-karte-schauen-status'
 import { MiniStadtplan } from '@/components/stadt/mini-stadtplan'
 import { PageSection } from '@/components/stadt/page-section'
 import { SectionTitle } from '@/components/stadt/section-title'
@@ -11,8 +13,6 @@ import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
-import { GangartKarteLesenStatus } from '@/components/reading-state/gangart-karte-lesen-status'
-import { GangartKarteSchauenStatus } from '@/components/reading-state/gangart-karte-schauen-status'
 import { GangartKarte } from '@/components/viertel/gangart-karte'
 import { buildSchauenGangart } from '@/components/viertel/gangarten'
 import type { Zentrum } from '@/lib/content'
@@ -45,6 +45,10 @@ async function ZentrumDetail({ zentrum, locale, ...props }: ZentrumDetailProps) 
 	const Body = await graph.getBody(zentrum.id, locale)
 	const schauenGangart = buildSchauenGangart(graph, zentrum)
 	const lesenGangart = buildZentrumLesenGangart(graph)
+	const schauenRundgang = graph.getSchauenRundgang(zentrum.id)
+	const schauenStationen = schauenRundgang
+		? graph.getStationenByRundgang(schauenRundgang.id)
+		: undefined
 	const [ersteViertel] = graph.viertel
 	const letzteViertel = graph.viertel.at(-1)
 
@@ -92,8 +96,18 @@ async function ZentrumDetail({ zentrum, locale, ...props }: ZentrumDetailProps) 
 				/>
 				{(schauenGangart || lesenGangart) && (
 					<div className="flex flex-col gap-6 lg:flex-row">
-						{schauenGangart && <GangartKarte {...schauenGangart} />}
-						{lesenGangart && <GangartKarte {...lesenGangart} />}
+						{schauenGangart && schauenStationen && (
+							<GangartKarte
+								{...schauenGangart}
+								lesezeichen={<GangartKarteSchauenStatus stationen={schauenStationen} />}
+							/>
+						)}
+						{lesenGangart && (
+							<GangartKarte
+								{...lesenGangart}
+								lesezeichen={<GangartKarteLesenStatus kapitel={graph.kapitel} />}
+							/>
+						)}
 					</div>
 				)}
 			</PageSection>
