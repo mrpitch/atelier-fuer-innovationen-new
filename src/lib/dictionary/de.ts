@@ -56,6 +56,7 @@ export const de = {
 	'gangart.titel': 'Station {number} im Rundgang',
 	'gangart.viertelLine': 'Das Viertel der {title} liegt auch auf diesem Rundgang.',
 	'gangart.ansehen': 'Station {number} ansehen',
+	'gangart.lesezeichen': 'Ihr Lesezeichen im Rundgang: Station {number}.',
 	'abschnitt.numberedTitle': '{number} {title}',
 	'abschnitt.tagline': 'Abschnitt {number} · {n} Min. · Text von {jahr}',
 	'abschnitt.taglineOhneJahr': 'Abschnitt {number} · {n} Min.',
@@ -165,6 +166,13 @@ export const de = {
 	'viertel.wege.schauenVonVorn': 'Von vorn · Station {number}',
 	'viertel.wege.lesenBadge': 'Lesen · Themen-Weg „{title}“',
 	'viertel.wege.lesenAlle': 'Alle {count} Kapitel',
+	'viertel.wege.schauenLesezeichen':
+		'Stationen {von}–{bis} gesehen · Ihr Lesezeichen: Station {number}',
+	'viertel.wege.schauenLesezeichenOhneGesehen': 'Ihr Lesezeichen: Station {number}',
+	'viertel.wege.lesenLesezeichen':
+		'Kapitel {von}–{bis} gelesen · Ihr Lesezeichen: Kapitel {number}',
+	'viertel.wege.lesenLesezeichenOhneGesehen': 'Ihr Lesezeichen: Kapitel {number}',
+	'viertel.wege.kapitelFortschrittLabel': '{n} von {total} Kapitel gelesen',
 	'zentrum.heroWegeAction': 'Wege vom Zentrum aus',
 	'zentrum.wege.tagline': 'Wege vom Zentrum aus',
 	'zentrum.wege.lesenEinfuehrung': 'Einführung lesen',
