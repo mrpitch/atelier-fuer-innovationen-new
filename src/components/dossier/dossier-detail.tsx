@@ -3,6 +3,7 @@ import type * as React from 'react'
 
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
+import { RailCard } from '@/components/navigation/rail-card'
 import { RailHeading } from '@/components/navigation/rail-heading'
 import { Badge } from '@/components/ui/badge'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
@@ -60,14 +61,7 @@ function ZumDossierRail({ items }: { items: readonly ZumDossierCard[] }) {
 	return (
 		<ul className="flex flex-col gap-2">
 			{items.map((item) => (
-				<li key={item.key}>
-					<Item render={<Link href={item.href} />} variant="outline" size="xs">
-						<ItemContent>
-							<ItemTitle>{item.titel}</ItemTitle>
-							<ItemDescription>{item.text}</ItemDescription>
-						</ItemContent>
-					</Item>
-				</li>
+				<RailCard key={item.key} href={item.href} title={item.titel} description={item.text} />
 			))}
 		</ul>
 	)

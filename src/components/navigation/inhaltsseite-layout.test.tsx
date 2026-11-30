@@ -22,6 +22,10 @@ function layoutClassName(html: string) {
 	return /<div data-slot="inhaltsseite-layout"[^>]*class="([^"]*)"/.exec(html)?.[1]
 }
 
+function rightRailClassName(html: string) {
+	return /<aside data-slot="inhaltsseite-right-rail"[^>]*class="([^"]*)"/.exec(html)?.[1]
+}
+
 describe('InhaltsseiteLayout', () => {
 	it('shows the eyebrow, title and the main column (epic #180, template B)', () => {
 		const html = render()
@@ -61,6 +65,31 @@ describe('InhaltsseiteLayout', () => {
 		)
 
 		expect(className).toContain('xl:grid-cols-[240px_minmax(0,1fr)_240px]')
+	})
+
+	it('drops the left rail entirely, with no reserved track, when it is unset (issue #183: an Aufsatz with no H2)', () => {
+		const html = render({ leftRailLabel: undefined, leftRail: undefined })
+		const className = layoutClassName(html)
+
+		expect(html).not.toContain('<details')
+		expect(html).not.toContain('data-slot="inhaltsseite-left-rail"')
+		expect(html).not.toContain('Alle Dossiers · 4')
+		expect(className).toContain('lg:grid-cols-[minmax(0,1fr)]')
+		expect(className).toContain('xl:grid-cols-[minmax(0,1fr)]')
+	})
+
+	it('still reserves the right rail its own xl track, and drops its lg:col-start-2 override, with no left rail', () => {
+		const html = render({
+			leftRailLabel: undefined,
+			leftRail: undefined,
+			rightRailLabel: 'Zum Aufsatz',
+			rightRail: <p>Verwandte Orte</p>,
+		})
+
+		expect(layoutClassName(html)).toContain('lg:grid-cols-[minmax(0,1fr)]')
+		expect(layoutClassName(html)).toContain('xl:grid-cols-[minmax(0,1fr)_240px]')
+		expect(rightRailClassName(html)).not.toContain('lg:col-start-2')
+		expect(rightRailClassName(html)).toContain('xl:col-start-2')
 	})
 
 	it('shows the Lead and meta row when set', () => {
