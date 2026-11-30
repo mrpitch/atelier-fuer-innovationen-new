@@ -186,6 +186,7 @@ export const de = {
 	'rundgang.nachDemRundgangHeading': 'Nach dem Rundgang',
 	'rundgang.naechsterRundgang': 'Nächster Rundgang',
 	'rundgang.themaVertiefen': 'Thema vertiefen',
+	'rundgang.bibliothekTitel': 'Aufsätze & Mosaik-Bausteine',
 	'station.hierEinsteigen': 'Hier einsteigen',
 	'rundgang.leisteEyebrow': 'RUNDGANG',
 	'rundgang.leisteRoute': 'Route',
@@ -242,6 +243,9 @@ export const de = {
 	'rundgaenge.hub.lesezeichenStationOhneOrt': 'Station {number} von {total}',
 	'rundgaenge.hub.lesezeichenBeschreibung': 'Rundgang „{title}“ · {zeit}',
 	'rundgaenge.hub.lesezeichenFortsetzen': 'Fortsetzen',
+	'rundgaenge.hub.dossiersBannerText':
+		'Lieber lesen statt laufen? Die Dossiers in der Bibliothek bündeln Originaltexte zu einem Thema – etwa zur CeBIT ’95 oder zur Polis als Leitbild.',
+	'rundgaenge.hub.dossiersBannerCta': 'Zu den Dossiers',
 	'start.hero.rundgangAction': 'Rundgang starten',
 	'start.hero.stadtplanAction': 'Zum Stadtplan',
 	'start.stadtplan.tagline': 'Der Stadtplan',
