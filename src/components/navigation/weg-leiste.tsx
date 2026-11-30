@@ -6,7 +6,7 @@ import { MonoLabel } from '@/components/ui/mono-label'
 import type { Ort, Rundgang, Station, Viertel, Zentrum } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
-import { Stopp } from './stopp'
+import { Stopp, type StoppStatus } from './stopp'
 
 interface StadtModeProps {
 	mode?: 'stadt'
@@ -15,11 +15,12 @@ interface StadtModeProps {
 	viertel: readonly Viertel[]
 	zentrum: Zentrum | undefined
 	// The Viertel or the Zentrum whose page this Weg-Leiste sits on (issues
-	// #97, #98): its Stopp is "aktuell", every other one "offen" (Stopp's own
-	// comment: no reading state to mark one "gesehen" with). Its own number
-	// ("Sie stehen bei n") is derived from this, the same way each Stopp's own
-	// `nummer` already was (issue #118 folds the former separate
-	// `aktuellNummer` prop into this one input).
+	// #97, #98): its Stopp is "aktuell", every other one "offen" — a Viertel
+	// page records no visit (issue #194's own scope), so there is no stored
+	// visit to mark one "gelesen" with either. Its own number ("Sie stehen bei
+	// n") is derived from this, the same way each Stopp's own `nummer` already
+	// was (issue #118 folds the former separate `aktuellNummer` prop into this
+	// one input).
 	aktuellId: string
 }
 
@@ -33,6 +34,13 @@ interface RundgangModeProps {
 	// mode's derived "Sie stehen bei n". Kept as an input, not hardcoded away,
 	// so a future Rundgang that does have one doesn't need a new prop.
 	hinweis?: string
+	// Each Station's own "gelesen"/"offen", by ID (issue #196) — read from the
+	// reader's stored visits on the client, after hydration. Missing on the
+	// server-rendered Erstbesuch markup, where every Stopp is "offen" (a true
+	// first-time reader's own state, so hydrating into it never changes what
+	// they see). Never "aktuell": a Rundgang-Übersicht tracks no current
+	// position.
+	statuses?: Readonly<Record<string, StoppStatus>>
 }
 
 type WegLeisteProps = React.ComponentProps<'nav'> & (StadtModeProps | RundgangModeProps)
@@ -125,7 +133,7 @@ function WegLeisteShell({
 // Rundgang-Übersicht has no "current position" to report.
 function WegLeiste(props: WegLeisteProps) {
 	if (props.mode === 'rundgang') {
-		const { mode: _mode, rundgang, stationen, hinweis, className, ...rest } = props
+		const { mode: _mode, rundgang, stationen, hinweis, statuses, className, ...rest } = props
 		return (
 			<WegLeisteShell
 				navigationLabel={t('rundgang.routeHeading')}
@@ -135,7 +143,7 @@ function WegLeiste(props: WegLeisteProps) {
 				className={className}
 				{...rest}
 			>
-				{stationen.map((station) => stationStopp(station))}
+				{stationen.map((station) => stationStopp(station, statuses?.[station.id]))}
 			</WegLeisteShell>
 		)
 	}

@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 
 import { ThemeProvider } from '@/components/utils/theme-provider'
 import { contentGraph, siteWordmark } from '@/lib/content'
+import { firstPaintScript } from '@/lib/reading-state'
 import { heading, mono, sans, serif } from '@/lib/styles/fonts'
 
 export function generateMetadata(): Metadata {
@@ -30,6 +31,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 			suppressHydrationWarning
 			className="h-full antialiased"
 		>
+			<head>
+				{/* Blocking inline script, before first paint (issue #195): sets
+				data-returning on <html> when the reading-state module finds stored
+				progress, so CSS shows Erstbesuch or Wiederkehr with no flash. */}
+				<script dangerouslySetInnerHTML={{ __html: firstPaintScript() }} />
+			</head>
 			{/* Font variables belong on <body>: docs/reference/design/font-system.md */}
 			<body
 				className={cn(

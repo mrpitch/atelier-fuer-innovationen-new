@@ -2,7 +2,7 @@ import path from 'node:path'
 
 import { orderAbschnitte } from './abschnitt'
 import { resolveAufsaetze } from './aufsatz'
-import { assertUniqueBibliothekSlugs } from './bibliothek'
+import { assertUniqueBibliothekSlugs, orderBibliothekEintraege } from './bibliothek'
 import { validateViertelTeaserReferences } from './body'
 import { buildChronikTimeline, CHRONIK_SEITE_ID, validateChronikEintraege } from './chronik'
 import { flattenSet, lookupSet } from './documents'
@@ -10,6 +10,7 @@ import { resolveDossiers } from './dossier'
 import { resolveEreignisse } from './ereignis'
 import {
 	ABSCHNITT_ORDER_FIELD,
+	BIBLIOTHEK_ORDER_FIELD,
 	ContentValidationError,
 	DOSSIER_ORDER_FIELD,
 	RUNDGANG_ORDER_FIELD,
@@ -28,7 +29,13 @@ import {
 	loadTranslations,
 	validateBodyImages,
 } from './loader'
-import { BIBLIOTHEK_DOSSIERS_DIR, parentId, RUNDGAENGE_DIR, STADT_DIR } from './locations'
+import {
+	BIBLIOTHEK_DIR,
+	BIBLIOTHEK_DOSSIERS_DIR,
+	parentId,
+	RUNDGAENGE_DIR,
+	STADT_DIR,
+} from './locations'
 import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
 import { resolveMenus } from './menu'
 import { resolveMosaikBausteine } from './mosaik-baustein'
@@ -44,6 +51,7 @@ import { localizeSet } from './translation'
 import type {
 	Abschnitt,
 	Aufsatz,
+	BibliothekEintrag,
 	ChronikTimelineItem,
 	ContentKind,
 	ContentSet,
@@ -172,6 +180,11 @@ export interface ContentGraph {
 	// references checked and its label and Viertel derived from them.
 	readonly mosaikBausteine: readonly MosaikBaustein[]
 	getMosaikBaustein(id: string, locale?: string): MosaikBaustein | undefined
+	// The Bibliothek-Liste's rows (issue #182): every published Aufsatz,
+	// Dossier and Mosaik-Baustein together, in bibliothek/meta.json order (or
+	// natural order without one) and numbered over what remains once Drafts
+	// are hidden — the one source for `/bibliothek`, never re-sorted by a page.
+	readonly bibliothekEintraege: readonly BibliothekEintrag[]
 	// Every Kapitel of the Leitthema (issue #30), in Kapitel number order
 	// (ADR-0003: "Kapitel n = Viertel n"). A Viertel has at most one.
 	readonly kapitel: readonly Kapitel[]
@@ -358,6 +371,15 @@ export function buildContentGraph(
 		isVisible,
 	)
 	assertUniqueBibliothekSlugs([...aufsaetze, ...dossiers, ...mosaikBausteine])
+	const bibliothekEintraege = orderBibliothekEintraege(
+		loadOptionalOrder(contentDir, BIBLIOTHEK_DIR, BIBLIOTHEK_ORDER_FIELD),
+		loaded.aufsatz,
+		loaded.dossier,
+		loaded.mosaikBaustein,
+		aufsaetze,
+		dossiers,
+		mosaikBausteine,
+	)
 	validateChronikEintraege(loaded.seite, loaded.dossier, isVisible)
 	const chronikTimeline = buildChronikTimeline(
 		ereignisse,
@@ -553,6 +575,7 @@ export function buildContentGraph(
 		getDossier: (id, locale) => find('dossier', id, locale),
 		mosaikBausteine,
 		getMosaikBaustein: (id, locale) => find('mosaikBaustein', id, locale),
+		bibliothekEintraege,
 		kapitel,
 		getKapitel: (id, locale) => find('kapitel', id, locale),
 		getKapitelByViertel: (viertelId) => kapitel.find((item) => item.viertelId === viertelId),

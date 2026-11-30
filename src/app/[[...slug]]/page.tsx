@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { AbschnittDetail } from '@/components/abschnitt/abschnitt-detail'
 import { AufsatzDetail } from '@/components/aufsatz/aufsatz-detail'
+import { BibliothekListe } from '@/components/bibliothek/bibliothek-liste'
 import { DossierDetail } from '@/components/dossier/dossier-detail'
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
 import { SiteShell } from '@/components/layout/site-shell'
@@ -21,6 +22,7 @@ import { ViertelDetail } from '@/components/viertel/viertel-detail'
 import { ZentrumDetail } from '@/components/zentrum/zentrum-detail'
 import type { Seite } from '@/lib/content'
 import {
+	BIBLIOTHEK_SEITE_ID,
 	contentGraph,
 	RUNDGAENGE_SEITE_ID,
 	SITEMAP_SEITE_ID,
@@ -128,6 +130,20 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 			<SiteShell>
 				<main>
 					<ThemenHub seite={seite} locale={locale} />
+				</main>
+			</SiteShell>
+		)
+	}
+
+	// The Bibliothek-Liste (epic #180, issue #182) is its own full-page layout —
+	// Ortsleiste, Seitenkopf, tabs and the Listen-Eintrag list — not the
+	// generic Seite shape every other landing Seite below still gets, and not
+	// the placeholder body it replaces.
+	if (seite.id === BIBLIOTHEK_SEITE_ID) {
+		return (
+			<SiteShell>
+				<main>
+					<BibliothekListe seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
 		)

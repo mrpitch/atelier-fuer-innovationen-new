@@ -144,6 +144,17 @@ export interface MosaikBaustein extends BaseDocument {
 	readonly viertelId: string
 }
 
+// One row of the Bibliothek-Liste (`/bibliothek`, issue #182): an Aufsatz,
+// Dossier or Mosaik-Baustein tagged by `kind` for a caller to narrow on, with
+// its `nummer` — its 1-based position across all three kinds together, in
+// bibliothek/meta.json order (bibliothek.ts's orderBibliothekEintraege),
+// gaps a Draft neighbour leaves collapsed once only published documents
+// remain, the same numbering rule Viertel's own stadt/meta.json order uses.
+export type BibliothekEintrag =
+	| { readonly nummer: number; readonly kind: 'aufsatz'; readonly document: Aufsatz }
+	| { readonly nummer: number; readonly kind: 'dossier'; readonly document: Dossier }
+	| { readonly nummer: number; readonly kind: 'mosaikBaustein'; readonly document: MosaikBaustein }
+
 // An Ereignis (glossary, issue #190): a dated milestone with its own page,
 // `jahr` the one field the Chronik's merged timeline sorts by (chronik.ts).
 // `typ`, `zeitraum` and `ort` are its Steckbrief's required facts;

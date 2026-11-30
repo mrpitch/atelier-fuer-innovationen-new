@@ -2,36 +2,57 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
+import type { StoppStatus } from '@/components/navigation/stopp'
 import { stationStopp } from '@/components/rundgang/station-stopp'
 import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
 import type { Rundgang, Station } from '@/lib/content'
-import { shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
+import { shortTitleOrTitle } from '@/lib/utils/short-title-or-title'
 
 interface RundgangEintragProps extends React.ComponentProps<'article'> {
 	rundgang: Rundgang
 	// In route order (station.ts's orderStationen) — not renumbered here.
 	stationen: readonly Station[]
+	// The reader's own "Begonnen · n/N" Badge next to the Kennzeichen (issue
+	// #201, RundgangEintragStatus), read from stored visits only after
+	// hydration. Unset on the server-rendered Erstbesuch default.
+	badge?: React.ReactNode
+	// Overrides the default "Rundgang starten" action, once the reader has a
+	// Lesezeichen in this Rundgang (issue #201), with "Fortsetzen bei Station
+	// n" to resume it. Unset renders the Erstbesuch default.
+	aktion?: React.ReactNode
+	// Each Stopp's real "gelesen"/"aktuell"/"offen" status, with the
+	// Lesezeichen itself as "aktuell" (issue #201). Unset keeps every Stopp
+	// "offen" — stationStopp's own default, the Erstbesuch markup.
+	stopStatuses?: Readonly<Record<string, StoppStatus>>
 }
 
 // Xenia / Rundgang / Rundgang-Eintrag (Figma component set 36625:9280, issue
 // #119): one Rundgang's own card on the Rundgänge-Hub — its illustration,
 // Kennzeichen (none without one, "Known deviations from Figma" doesn't apply
 // here, it's an optional field already), title, Stationen count and
-// duration, introduction and actions beside its own route (every
-// Stopp/Routen-Stopp "offen", stationStopp from station-stopp.tsx), its
-// Leitsatz and Station badges. Reading state stays out of scope (epic #115,
-// "No reading state"): one button, "Rundgang starten", to the first
-// Station, instead of Figma's own "Begonnen · n/N" badge and "Fortsetzen bei
-// Station n". Figma switches from its Desktop to its Mobile variant between
+// duration, introduction and actions beside its own route, its Leitsatz and
+// Station badges. `badge`, `aktion` and `stopStatuses` carry the reader's own
+// reading state (Figma T07 "begonnen" 36600:12281, issue #201) — unset, this
+// renders the same Erstbesuch default epic #115 left it at: every
+// Stopp/Routen-Stopp "offen" and one "Rundgang starten" button to the first
+// Station. Figma switches from its Desktop to its Mobile variant between
 // 1024 and 768 — the Tailwind `lg` breakpoint, used here instead of a
 // container query (unlike WegLeisteShell, this component isn't nested inside
 // another width-constrained element).
-function RundgangEintrag({ rundgang, stationen, className, ...props }: RundgangEintragProps) {
+function RundgangEintrag({
+	rundgang,
+	stationen,
+	badge,
+	aktion,
+	stopStatuses,
+	className,
+	...props
+}: RundgangEintragProps) {
 	const [firstStation] = stationen
 
 	return (
@@ -55,6 +76,7 @@ function RundgangEintrag({ rundgang, stationen, className, ...props }: RundgangE
 						{formatTwoDigits(rundgang.number)}
 					</span>
 					{rundgang.kennzeichen && <Badge variant="outline">{rundgang.kennzeichen}</Badge>}
+					{badge}
 				</div>
 				<h3 className="heading-md text-foreground">{rundgang.title}</h3>
 				<p className="font-mono text-xs text-muted-foreground">
@@ -65,12 +87,13 @@ function RundgangEintrag({ rundgang, stationen, className, ...props }: RundgangE
 				</p>
 				<p className="text-base text-muted-foreground">{rundgang.description}</p>
 				<div className="flex flex-wrap items-center gap-3">
-					{firstStation && (
-						<Link href={firstStation.url} className={buttonVariants({ variant: 'default' })}>
-							{t('rundgang.eintrag.starten')}
-							<Icon iconName="arrowRight" data-icon="inline-end" />
-						</Link>
-					)}
+					{aktion ??
+						(firstStation && (
+							<Link href={firstStation.url} className={buttonVariants({ variant: 'default' })}>
+								{t('rundgang.eintrag.starten')}
+								<Icon iconName="arrowRight" data-icon="inline-end" />
+							</Link>
+						))}
 					<Link href={rundgang.url} className={buttonVariants({ variant: 'ghost' })}>
 						{t('rundgang.eintrag.routeAnsehen')}
 					</Link>
@@ -80,7 +103,7 @@ function RundgangEintrag({ rundgang, stationen, className, ...props }: RundgangE
 			<div className="flex flex-1 flex-col gap-8">
 				<div className="flex flex-wrap items-center gap-4">
 					{stationen.flatMap((station, index) => [
-						stationStopp(station),
+						stationStopp(station, stopStatuses?.[station.id]),
 						index < stationen.length - 1 && (
 							<span
 								key={`${station.id}-weg`}

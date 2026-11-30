@@ -241,6 +241,28 @@ export function loadMeta(contentDir: string): Map<string, Meta> {
 	return result
 }
 
+// An optional order file of non-Seite children (issue #182's Bibliothek
+// order, issue #184's Dossier number): the meta.json of one folder, read
+// directly by that folder's ID, or `undefined` when it doesn't exist — the
+// Bibliothek's own (`bibliothek/meta.json`) and the Dossiers' own
+// (`bibliothek/dossiers/meta.json`) are both optional, falling back to
+// natural order (bibliothek.ts's orderBibliothekEintraege, dossier.ts's
+// resolveDossiers) instead of failing the build, since a content tree with
+// no curated order yet is still a valid one (every fixture that predates
+// these issues has no such file). `field` names the file's own error kind
+// (errors.ts) for a JSON or schema problem once the file does exist.
+export function loadOptionalOrder(
+	contentDir: string,
+	folderId: string,
+	field: string,
+	schema: typeof metaSchema = metaSchema,
+): Meta | undefined {
+	const file = path.join(folderId, META_FILE_NAME)
+	const absolutePath = path.join(contentDir, file)
+	if (!fs.existsSync(absolutePath)) return undefined
+	return parseMeta(file, absolutePath, field, schema)
+}
+
 // A required order file of non-Seite children (issues #28, #30, #32): the
 // meta.json of one folder, read directly by that folder's ID — `stadt` for
 // the Viertel, a Kapitel's ID for its Abschnitte, a Rundgang's ID for its
@@ -253,31 +275,11 @@ export function loadOrder(
 	field: string,
 	schema: typeof metaSchema = metaSchema,
 ): Meta {
-	const file = path.join(folderId, META_FILE_NAME)
-	const absolutePath = path.join(contentDir, file)
-	if (!fs.existsSync(absolutePath)) {
-		throw new ContentValidationError(file, field, 'file not found')
+	const meta = loadOptionalOrder(contentDir, folderId, field, schema)
+	if (!meta) {
+		throw new ContentValidationError(path.join(folderId, META_FILE_NAME), field, 'file not found')
 	}
-	return parseMeta(file, absolutePath, field, schema)
-}
-
-// An optional order file of non-Seite children (issue #184's Dossier number):
-// the same shape as loadOrder, above, but a missing file is `undefined`
-// rather than an error, so the caller falls back to the loader's own read
-// order instead of reconciling against a required list. Dossier content
-// stays small and curated enough that an explicit order isn't load-bearing
-// the way it is for the Viertel, so this variant doesn't force every content
-// fixture in the test suite to carry an empty bibliothek/dossiers/meta.json.
-export function loadOptionalOrder(
-	contentDir: string,
-	folderId: string,
-	field: string,
-	schema: typeof metaSchema = metaSchema,
-): Meta | undefined {
-	const file = path.join(folderId, META_FILE_NAME)
-	const absolutePath = path.join(contentDir, file)
-	if (!fs.existsSync(absolutePath)) return undefined
-	return parseMeta(file, absolutePath, field, schema)
+	return meta
 }
 
 const SITE_FILE_NAME = 'site.json'
