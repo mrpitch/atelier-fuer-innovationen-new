@@ -1525,6 +1525,22 @@ describe('buildContentGraph', () => {
 				)
 			}
 		})
+
+		it('fails when a Draft Startseite references a Draft Bibliothek document in bibliothekIds, not just a bare Error', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'start-bibliothek-draft-referrer'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe('index.mdx')
+				expect(validationError.field).toBe('bibliothekIds')
+				expect(validationError.reason).toContain(
+					path.join('bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
+				)
+			}
+		})
 	})
 
 	describe('Thema', () => {
