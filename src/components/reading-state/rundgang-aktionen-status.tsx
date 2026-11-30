@@ -7,12 +7,7 @@ import { Icon } from '@/components/ui/icons'
 import type { Station } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { useStorageSync } from '@/lib/hooks/use-storage-sync'
-import {
-	gelesenStationCount,
-	resetRundgang,
-	rundgangFortsetzenStation,
-	rundgangLesezeichen,
-} from '@/lib/reading-state'
+import { resetRundgang, rundgangFortsetzenStation, rundgangLesezeichen } from '@/lib/reading-state'
 
 interface RundgangAktionenStatusProps {
 	stationen: readonly Station[]
@@ -22,8 +17,7 @@ interface RundgangAktionenStatusProps {
 	firstStation: Station | undefined
 }
 
-type Aktionen =
-	{ kind: 'erstbesuch' } | { kind: 'begonnen'; next: Station | undefined; gelesen: number }
+type Aktionen = { kind: 'erstbesuch' } | { kind: 'begonnen'; next: Station | undefined }
 
 const ERSTBESUCH: Aktionen = { kind: 'erstbesuch' }
 
@@ -34,8 +28,8 @@ const ERSTBESUCH: Aktionen = { kind: 'erstbesuch' }
 // into it never changes what they see), or, once one does, "Fortsetzen bei
 // Station n" to the Station right after it (rundgangFortsetzenStation,
 // omitted once the Lesezeichen is already the route's own last Station) and
-// "Rundgang neu beginnen" — shown only once the reader has gelesen at least
-// one Station beyond the Lesezeichen itself, and resetting the Rundgang at
+// "Rundgang neu beginnen" — shown whenever a Lesezeichen exists (the Rundgang
+// is begonnen, even with just the one Station opened), and resetting the Rundgang at
 // once, with no confirmation dialog. A static export has no server to
 // re-render against (static-export.md), so a reload is what shows the reset
 // Erstbesuch state back, the same prerendered HTML this page already is.
@@ -47,7 +41,6 @@ function RundgangAktionenStatus({ stationen, firstStation }: RundgangAktionenSta
 			return {
 				kind: 'begonnen',
 				next: rundgangFortsetzenStation(window.localStorage, stationen),
-				gelesen: gelesenStationCount(window.localStorage, stationen, lesezeichen.id),
 			}
 		},
 		ERSTBESUCH,
@@ -78,11 +71,9 @@ function RundgangAktionenStatus({ stationen, firstStation }: RundgangAktionenSta
 					<Icon iconName="arrowRight" data-icon="inline-end" />
 				</Link>
 			)}
-			{aktionen.gelesen > 0 && (
-				<Button variant="ghost" onClick={handleNeuBeginnen}>
-					{t('rundgang.neuBeginnen')}
-				</Button>
-			)}
+			<Button variant="ghost" onClick={handleNeuBeginnen}>
+				{t('rundgang.neuBeginnen')}
+			</Button>
 		</>
 	)
 }
