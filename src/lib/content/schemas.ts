@@ -58,6 +58,12 @@ export type ChronikEintragFrontmatter = z.infer<typeof chronikEintragSchema>
 // Chronik-Einträge, optional on every Seite for the same reason `tagline`,
 // `heading`, `intro` and `zitat` are (above): the schema can't single out one
 // Seite by its frontmatter alone. Only the Chronik Seite sets it.
+// `bibliothekIds` (issue #192) is the Startseite's own "Aus der Bibliothek"
+// section: up to three references to an Aufsatz, Dossier or Mosaik-Baustein,
+// resolved and checked for a missing or Draft target at build time
+// (bibliothek.ts's resolveStartBibliothekIds) — optional for the same reason,
+// and left empty to leave the section out entirely. Only the Startseite sets
+// it.
 export const seiteFrontmatterSchema = z.object({
 	...baseShape,
 	tagline: z.string().min(1).optional(),
@@ -65,6 +71,7 @@ export const seiteFrontmatterSchema = z.object({
 	intro: z.string().min(1).optional(),
 	zitat: zitatSchema.optional(),
 	eintraege: z.array(chronikEintragSchema).optional(),
+	bibliothekIds: z.array(z.string().min(1)).max(3).optional(),
 })
 
 export type SeiteFrontmatter = z.infer<typeof seiteFrontmatterSchema>

@@ -14,12 +14,19 @@ import { RundgangKarte } from '@/components/rundgang/rundgang-karte'
 import { PageSection } from '@/components/stadt/page-section'
 import { SectionTitle } from '@/components/stadt/section-title'
 import { Stadtplan } from '@/components/stadt/stadtplan'
+import { StartBibliothek } from '@/components/start/start-bibliothek'
 import { ThemaKarte } from '@/components/thema/thema-karte'
 import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
 import type { Seite } from '@/lib/content'
-import { contentGraph, RUNDGAENGE_SEITE_ID, STADT_SEITE_ID, THEMEN_SEITE_ID } from '@/lib/content'
+import {
+	BIBLIOTHEK_SEITE_ID,
+	contentGraph,
+	RUNDGAENGE_SEITE_ID,
+	STADT_SEITE_ID,
+	THEMEN_SEITE_ID,
+} from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 
@@ -33,16 +40,21 @@ interface StartHubProps extends React.ComponentProps<'div'> {
 // and Viertel-Kachel unchanged, the Rundgänge section (one Rundgang-Karte per
 // Rundgang in rundgaenge/meta.json order, Figma 36579:9420), an optional
 // testimonial from `zitat` — the same shared Zitat shape the Leitthema's own
-// reuses (TestimonialsSection1, issue #124) — and the Drei Themen section
-// (issue #132), in Figma's own section order. All
-// Hero/testimonial fields are optional; the page renders only what's set and
-// never the MDX body.
+// reuses (TestimonialsSection1, issue #124) — the Drei Themen section (issue
+// #132) and "Aus der Bibliothek" (issue #192, epic #180's own leftover of
+// this epic), in Figma's own section order. All Hero/testimonial fields are
+// optional; the page renders only what's set and never the MDX body.
 function StartHub({ seite, className, ...props }: StartHubProps) {
 	const graph = contentGraph()
 	const stadt = graph.getSeite(STADT_SEITE_ID)
 	const rundgaenge = graph.getSeite(RUNDGAENGE_SEITE_ID)
 	const themen = graph.getSeite(THEMEN_SEITE_ID)
+	const bibliothek = graph.getSeite(BIBLIOTHEK_SEITE_ID)
 	const { viertel, zentrum, leitthema } = graph
+	// For "Aus der Bibliothek"'s own meta line (start-bibliothek.tsx), which
+	// ties each row back to its Viertel's number — the same `viertel` list
+	// above, by ID.
+	const viertelById = new Map(viertel.map((item) => [item.id, item]))
 	// "Als Rundgang ansehen" below goes to Station 0 of the Zentrum's Schauen
 	// Rundgang — the same helper and destination the Leitthema page's own hero
 	// and the Stadtplan-Hub use (leitthema-detail.tsx, stadtplan-hub.tsx).
@@ -268,6 +280,14 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 					</div>
 				</PageSection>
 			)}
+
+			<StartBibliothek
+				entries={seite.bibliothek ?? []}
+				viertelById={viertelById}
+				bibliothekUrl={bibliothek?.url}
+				aufsaetzeCount={graph.aufsaetze.length}
+				mosaikBausteineCount={graph.mosaikBausteine.length}
+			/>
 		</div>
 	)
 }
