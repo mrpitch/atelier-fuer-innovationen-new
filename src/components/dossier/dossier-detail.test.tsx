@@ -56,12 +56,13 @@ describe('DossierDetail', () => {
 		expect(html).not.toContain('Quelle: undefined')
 	})
 
-	it('lists every Dossier in the left rail, labelled with the total count', async () => {
+	it("lists every Dossier in the left rail, labelled with the total count and each sibling's Short title", async () => {
 		const html = await render('bibliothek/dossiers/vollstaendig')
 
 		expect(html).toContain('Alle Dossiers · 4')
 		expect(html).toContain('01 · Vollständiges Dossier')
-		expect(html).toContain('02 · Schlichtes Dossier')
+		expect(html).toContain('02 · Schlicht')
+		expect(html).not.toContain('02 · Schlichtes Dossier')
 		expect(html).toContain(`href="${graph.getDossier('bibliothek/dossiers/schlicht')!.url}"`)
 	})
 
