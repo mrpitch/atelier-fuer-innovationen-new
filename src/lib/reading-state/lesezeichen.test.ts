@@ -6,7 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildContentGraph } from '@/lib/content'
 
 import { createFakeStorage } from './fake-storage'
-import { rundgangLesezeichen, themenWegLesezeichen } from './lesezeichen'
+import {
+	rundgangLesezeichen,
+	themenWegFortsetzenKapitel,
+	themenWegLesezeichen,
+} from './lesezeichen'
 import { recordVisit } from './visits'
 
 const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
@@ -14,6 +18,8 @@ const graph = buildContentGraph(path.join(fixturesDir, 'valid'))
 
 const kapitel = graph.getKapitel('leitthema/mein-kapitel')
 if (!kapitel) throw new Error('fixture: no Kapitel "leitthema/mein-kapitel"')
+const zweitesKapitel = graph.getKapitel('leitthema/zweites-kapitel')
+if (!zweitesKapitel) throw new Error('fixture: no Kapitel "leitthema/zweites-kapitel"')
 const rundgang = graph.getRundgang('rundgaenge/besuch-im-zentrum')
 if (!rundgang) throw new Error('fixture: no Rundgang "rundgaenge/besuch-im-zentrum"')
 const stationen = graph.getStationenByRundgang(rundgang.id)
@@ -65,5 +71,24 @@ describe('themenWegLesezeichen', () => {
 		const storage = createFakeStorage()
 		recordVisit(storage, ersteStation.id)
 		expect(themenWegLesezeichen(storage, graph.kapitel)).toBeUndefined()
+	})
+})
+
+describe('themenWegFortsetzenKapitel', () => {
+	it('is undefined before any Kapitel has been opened', () => {
+		const storage = createFakeStorage()
+		expect(themenWegFortsetzenKapitel(storage, graph.kapitel)).toBeUndefined()
+	})
+
+	it('is the Kapitel right after the Lesezeichen, in number order', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, kapitel.id)
+		expect(themenWegFortsetzenKapitel(storage, graph.kapitel)?.id).toBe(zweitesKapitel.id)
+	})
+
+	it('is undefined once the Lesezeichen is already the last Kapitel', () => {
+		const storage = createFakeStorage()
+		recordVisit(storage, zweitesKapitel.id)
+		expect(themenWegFortsetzenKapitel(storage, graph.kapitel)).toBeUndefined()
 	})
 })

@@ -256,6 +256,12 @@ export const de = {
 	'start.themen.description':
 		'Das Leitthema zieht sich durch alle acht Viertel. Zwei Themen-Orte zweigen unterwegs ab und eröffnen je eine eigene Perspektive.',
 	'start.themen.cta': 'Alle Themen →',
+	'start.wiederkehr.tagline': 'Willkommen zurück',
+	'start.wiederkehr.heading': 'Hier waren Sie zuletzt',
+	'start.wiederkehr.kapitelTitel': 'Kapitel {number} von {total}',
+	'start.wiederkehr.themenWegBeschreibung': 'Themen-Weg „{title}“ · Kapitel 1–{bis} gelesen',
+	'start.wiederkehr.themenWegBeschreibungOhneGelesen': 'Themen-Weg „{title}“ · gerade begonnen',
+	'start.wiederkehr.weiterlesen': 'Weiterlesen',
 	'legal.kicker': 'Rechtliches',
 } as const
 
