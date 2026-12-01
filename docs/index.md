@@ -16,6 +16,7 @@ re-run `docs index` after adding or moving files.
 
 - [Glossary](reference/glossary.md)
 - [Xeniapolis import report](reference/xeniapolis-import-report.md)
+- [Xeniapolis written pages](reference/xeniapolis-written-pages.md)
 
 ### Components
 
