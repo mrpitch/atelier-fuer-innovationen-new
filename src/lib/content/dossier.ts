@@ -1,3 +1,5 @@
+import { t } from '@/lib/dictionary'
+
 import type { Loaded } from './loader'
 import type { Meta } from './order'
 import { reconcileOrder } from './order'
@@ -21,10 +23,14 @@ function computeUmfang(inhalt: readonly DossierInhaltEintrag[]): string {
 		if (existing) existing.anzahl += 1
 		else counts.push({ typ: eintrag.typ, anzahl: 1 })
 	}
-	const teile = counts.map((count) => `${count.anzahl} ${count.typ}`)
+	const teile = counts.map((count) =>
+		t('dossier.umfang.anzahl', { anzahl: count.anzahl, typ: count.typ }),
+	)
 	const minutenGesamt = inhalt.reduce((sum, eintrag) => sum + (eintrag.minuten ?? 0), 0)
-	if (minutenGesamt > 0) teile.push(`ca. ${minutenGesamt} Min.`)
-	return teile.join(' · ')
+	if (minutenGesamt > 0) teile.push(t('dossier.umfang.dauer', { minuten: minutenGesamt }))
+	return teile.length === 0
+		? ''
+		: teile.reduce((links, rechts) => t('dossier.umfang.join', { links, rechts }))
 }
 
 // Resolves every Dossier's optional `ereignisId` and `viertelId` (issue

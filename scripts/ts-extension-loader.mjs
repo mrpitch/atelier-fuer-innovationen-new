@@ -1,7 +1,11 @@
 // Node's native TypeScript support resolves a relative specifier exactly as
 // written; unlike a bundler, it never appends an extension. This hook retries
 // a failed relative resolution with `.ts`, so content-check.mts can import
-// the content graph's normal, extensionless internal imports unchanged.
+// the content graph's normal, extensionless internal imports unchanged. It
+// also maps the `@/` alias to `src/` (tsconfig `paths`), which Node doesn't
+// read, for the one `@/lib/dictionary` import the content graph makes.
+const srcUrl = new URL('../src/', import.meta.url)
+
 export async function resolve(specifier, context, nextResolve) {
 	if (specifier === 'server-only') {
 		// `src/lib/content/index.ts`'s public entry imports 'server-only' so a Client Component
@@ -10,6 +14,17 @@ export async function resolve(specifier, context, nextResolve) {
 		// instead of that bundler, and has none of that, so resolve it to an empty module here —
 		// scoped to this hook, so nothing outside content-check.mts and docs-check.mts is affected.
 		return { url: 'data:text/javascript,export default undefined', shortCircuit: true }
+	}
+
+	if (specifier.startsWith('@/')) {
+		const target = new URL(specifier.slice('@/'.length), srcUrl).href
+		for (const candidate of [`${target}.ts`, `${target}/index.ts`]) {
+			try {
+				return await nextResolve(candidate, context)
+			} catch {
+				// Try the next candidate; the last failure falls through below.
+			}
+		}
 	}
 
 	try {
