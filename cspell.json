@@ -13,7 +13,11 @@
 		// The same, as a flow sequence Prettier wrapped over several lines.
 		"/^\\s*[a-zA-Z]+Ids\\s*:\\s*\\[[^\\]]*\\]/gm",
 		// JSX tags and their props aren't prose either: `<ViertelCard id="01" />`.
-		"/<[^>]+>/g"
+		"/<[^>]+>/g",
+		// The word right before a `[sic]` marker (PRODUCT.md's Verbatim rule): the
+		// source misspelled it and the transcription keeps it, flagged rather than
+		// silently fixed or added to the dictionary.
+		"/\\S+(?=\\s\\[sic\\])/g"
 	],
 	"words": [
 		// docs/reference/glossary.md headwords.
@@ -122,6 +126,20 @@
 		// template shows for "Städte des Wissens" — same gap as "Lead" above,
 		// a fixture-only word `spellcheck` never sees.
 		"Cities",
-		"Knowledge"
+		"Knowledge",
+		// The Zentrum's and the Viertel Annäherung's real body and Steckbrief
+		// text (issue #173, verbatim from the old repo, PRODUCT.md): pre-1996-
+		// reform spelling ("Prozeßdokument") and words the German dictionary
+		// doesn't carry ("Anreger", "Vitalisierung"), none of them marked
+		// `[sic]` on this specific line by the old repo's own transcription
+		// (the authority this import copies from verbatim), so not ours to
+		// flag retroactively. "Wissenstadt" (missing the genitive "s" of
+		// "Wissensstadt") is one such case: the same old repo's own
+		// medienspiegel.mdx does mark it `[sic]` when quoting an external
+		// press title, but not here, where it reads as Volkmann's own usage.
+		"Anreger",
+		"Vitalisierung",
+		"Prozeßdokument",
+		"Wissenstadt"
 	]
 }
