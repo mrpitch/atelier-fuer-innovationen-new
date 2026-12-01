@@ -5,14 +5,14 @@
 			{ "id": "stadt" },
 			{ "id": "rundgaenge" },
 			{ "id": "themen" },
-			{ "id": "leitthema/ankunft" },
-			{ "id": "leitthema/marktplatz" },
-			{ "id": "leitthema/vernetzung" },
-			{ "id": "leitthema/buehne" },
-			{ "id": "leitthema/horizont" },
-			{ "id": "leitthema/werkbank" },
-			{ "id": "leitthema/sammlung" },
-			{ "id": "leitthema/wegweiser" }
+			{ "id": "leitthema/einstimmung-zur-zukunftsgestaltung" },
+			{ "id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft" },
+			{ "id": "leitthema/eine-welt-im-wandel" },
+			{ "id": "leitthema/die-wiederbelebung-der-polis" },
+			{ "id": "leitthema/wandel-chaos-und-chance" },
+			{ "id": "leitthema/xenia-system-und-atelier-fuer-innovatoren" },
+			{ "id": "leitthema/xenia-selbst-eine-fundamentale-innovation" },
+			{ "id": "leitthema/perspektiven-fuer-ein-netzwerk" }
 		]
 	},
 	{ "label": "Lesen", "entries": [{ "id": "bibliothek" }] },

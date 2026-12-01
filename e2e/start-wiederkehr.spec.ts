@@ -26,7 +26,7 @@ test('shows a Lesezeichen per started Rundgang and Themen-Weg, each opening its 
 	const now = Date.now()
 	await seedVisits(page, {
 		'rundgaenge/besuch-im-zentrum/am-zentrum': now - 3 * 24 * 60 * 60 * 1000,
-		'leitthema/ankunft': now - 1 * 24 * 60 * 60 * 1000,
+		'leitthema/einstimmung-zur-zukunftsgestaltung': now - 1 * 24 * 60 * 60 * 1000,
 	})
 
 	await page.goto('/')
@@ -64,7 +64,7 @@ test('adds height for the "Willkommen zurück" block, on top of the unchanged Er
 	await page.goto('/')
 	const erstbesuchHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
 
-	await seedVisits(page, { 'leitthema/ankunft': Date.now() })
+	await seedVisits(page, { 'leitthema/einstimmung-zur-zukunftsgestaltung': Date.now() })
 	await page.goto('/')
 	const wiederkehrHeight = await page.evaluate(() => document.body.getBoundingClientRect().height)
 
