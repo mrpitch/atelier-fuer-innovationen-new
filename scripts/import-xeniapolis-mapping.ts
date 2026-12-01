@@ -8,15 +8,14 @@
 // Bibliothek (Medienspiegel, Präsentationen, Telepolis) and the MOSAIK pages
 // are deferred with a target proposal, the Idee page is excluded.
 
-import { kindOfPath } from '../src/lib/content/locations'
-import type { ContentKind } from '../src/lib/content/types'
+import type { ContentKind } from '../src/lib/content/index'
+import { kindOfPath } from '../src/lib/content/index'
 
 export type Status =
 	'migrated' | 'deferred' | 'excluded' | 'chrome' | 'http-error' | 'under-construction' | 'unmapped'
 
 export interface InventoryRecord {
 	url: string
-	httpStatus: number
 	title: string
 	targetPath: string
 	disposition: string
@@ -64,7 +63,7 @@ const DOSSIER_PRAESENTATIONEN = `${DOSSIER_DIR}/praesentationen`
 
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
 
-export function slugify(text: string): string {
+function slugify(text: string): string {
 	return text
 		.toLowerCase()
 		.replace(/[äöüß]/g, (char) => UMLAUTS[char] ?? char)
@@ -80,9 +79,19 @@ export function slugify(text: string): string {
 // the order the rows are mapped, so the table stays stable between runs.
 class Slugs {
 	private readonly taken = new Map<string, Set<string>>()
+	private readonly byKey = new Map<string, string>()
 
 	reserve(namespace: string, slug: string): void {
 		this.set(namespace).add(slug)
+	}
+
+	// One slug per key: a second page of the same source file gets the first's.
+	claimOnce(key: string, namespace: string, base: string): string {
+		const known = this.byKey.get(key)
+		if (known !== undefined) return known
+		const slug = this.claim(namespace, base)
+		this.byKey.set(key, slug)
+		return slug
 	}
 
 	claim(namespace: string, base: string): string {
@@ -145,7 +154,9 @@ export function mapInventory(records: readonly InventoryRecord[], context: MapCo
 			kapitelSlugs.set(Number(chapter[1]) - 1, slugify(record.title.replace(/^\d+:\s*/, '')))
 	}
 
-	const sorted = [...records].sort((a, b) => pathOf(a).localeCompare(pathOf(b)))
+	const sorted = [...records].sort((a, b) =>
+		pathOf(a) < pathOf(b) ? -1 : pathOf(a) > pathOf(b) ? 1 : 0,
+	)
 	const rows = sorted.map((record) => {
 		const source = pathOf(record)
 		const sourceFile = record.targetPath === '' ? null : record.targetPath
@@ -352,7 +363,7 @@ function decideContent(
 			status: 'migrated',
 			target: {
 				kind: 'aufsatz',
-				id: `${AUFSATZ_DIR}/${sharedSlug(slugs, baseName(sourceFile))}`,
+				id: `${AUFSATZ_DIR}/${slugs.claimOnce(sourceFile, 'bibliothek', baseName(sourceFile))}`,
 			},
 			viertel: 'stadt/wertschoepfung',
 			note: 'Essay des Viertels Wertschöpfung.',
@@ -376,7 +387,7 @@ function decideContent(
 			status: 'migrated',
 			target: {
 				kind: 'aufsatz',
-				id: `${AUFSATZ_DIR}/${sharedSlug(slugs, baseName(sourceFile))}`,
+				id: `${AUFSATZ_DIR}/${slugs.claimOnce(sourceFile, 'bibliothek', baseName(sourceFile))}`,
 			},
 			viertel: 'stadt/fuehrung',
 			note: 'Partner im Netzwerk für Innovatoren.',
@@ -414,17 +425,26 @@ function decideContent(
 		)
 	}
 	if (/^\/ins\/aufstz[a-z0-9]+\.html$/.test(source)) {
-		const slug = slugs.claim('bibliothek', slugify(record.title.replace(/^Aufsätze:\s*/, '')))
-		return deferred(
-			'aufsatz',
-			`${AUFSATZ_DIR}/${slug}`,
-			'Präsentationen: Veröffentlichung als Aufsatz.',
-		)
+		// The inventory title of some pages was copied from a neighbour; the source file's own wins.
+		const title =
+			(sourceFile === null ? undefined : context.sourceTitle(sourceFile)) ?? record.title
+		const slug = slugs.claim('bibliothek', slugify(title.replace(/^Aufsätze:\s*/, '')))
+		return {
+			...deferred(
+				'aufsatz',
+				`${AUFSATZ_DIR}/${slug}`,
+				'Präsentationen: Veröffentlichung als Aufsatz.',
+			),
+			viertel: viertelId(3),
+		}
 	}
 
 	// MOSAIK: no step of #170 covers it, so it waits with a proposal.
 	if (/^\/pot\/msk\d+\.html$/.test(source)) {
-		const slug = slugs.claim('bibliothek', slugify(afterColon(record.title)))
+		const title =
+			(sourceFile === null ? undefined : context.sourceTitle(sourceFile)) ??
+			afterColon(record.title)
+		const slug = slugs.claim('bibliothek', slugify(title))
 		return {
 			...deferred('mosaikBaustein', `${MOSAIK_DIR}/${slug}`, 'MOSAIK-Baustein.'),
 			unclear: MOSAIK_UNCLEAR,
@@ -456,18 +476,18 @@ function decideContent(
 
 const STECKBRIEF_UNCLEAR =
 	'Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern.'
+const DOSSIER_UNCLEAR =
+	'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.'
 const MOSAIK_UNCLEAR =
 	'Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig.'
 
-// Several source pages (arbeit0 and plan0) can feed one Aufsatz, so its slug is
-// reserved once and handed out again for every page of the same file.
-function sharedSlug(slugs: Slugs, slug: string): string {
-	slugs.reserve('bibliothek', slug)
-	return slug
-}
-
 function deferred(kind: ContentKind, id: string, note: string): Decision {
-	return { status: 'deferred', target: { kind, id }, note: `Zielvorschlag: ${kind} ${id}. ${note}` }
+	return {
+		status: 'deferred',
+		target: { kind, id },
+		note: `Zielvorschlag: ${kind} ${id}. ${note}`,
+		...(kind === 'dossier' ? { unclear: DOSSIER_UNCLEAR } : {}),
+	}
 }
 
 // A source file that feeds several different targets (chapter 2, the tours, the

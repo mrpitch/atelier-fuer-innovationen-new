@@ -12,13 +12,12 @@ import { register } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { parse as parseYaml } from 'yaml'
-
 register('./ts-extension-loader.mjs', import.meta.url)
 
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(scriptsDir, '..')
 
+const { splitDocument } = await import('../src/lib/content/index')
 const { kindMismatches, mapInventory, parentsWithoutSource } =
 	await import('./import-xeniapolis-mapping')
 
@@ -44,9 +43,8 @@ const inventory = JSON.parse(fs.readFileSync(path.join(oldRepo, INVENTORY), 'utf
 function readSourceTitle(sourceFile: string): string | undefined {
 	const file = path.join(oldRepo, sourceFile)
 	if (!fs.existsSync(file)) return undefined
-	const frontmatter = /^---\n([\s\S]*?)\n---/.exec(fs.readFileSync(file, 'utf8'))
-	if (frontmatter === null) return undefined
-	const title = (parseYaml(frontmatter[1]) as { title?: unknown } | null)?.title
+	const { frontmatter } = splitDocument(sourceFile, fs.readFileSync(file, 'utf8'))
+	const title = (frontmatter as { title?: unknown }).title
 	return typeof title === 'string' ? title : undefined
 }
 
@@ -54,7 +52,9 @@ const rows = mapInventory(inventory, { sourceTitle: readSourceTitle })
 
 const counts: Record<string, number> = {}
 for (const row of rows) counts[row.status] = (counts[row.status] ?? 0) + 1
-const summary = Object.fromEntries(Object.entries(counts).sort(([a], [b]) => a.localeCompare(b)))
+const summary = Object.fromEntries(
+	Object.entries(counts).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+)
 
 const unmapped = rows.filter((row) => row.status === 'unmapped')
 const missingSources = rows.filter(
