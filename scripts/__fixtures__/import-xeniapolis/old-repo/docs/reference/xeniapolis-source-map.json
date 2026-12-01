@@ -1,0 +1,332 @@
+[
+	{
+		"url": "https://xeniapolis.de/",
+		"httpStatus": 200,
+		"title": "Titel",
+		"targetPath": "",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "chrome",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/index.html",
+		"httpStatus": 200,
+		"title": "Titel",
+		"targetPath": "",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "chrome",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/baustelle.html",
+		"httpStatus": 200,
+		"title": "Xenia-Gästebuch",
+		"targetPath": "",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "under-construction",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/kon/kon1_menu.html",
+		"httpStatus": 200,
+		"title": "Titel",
+		"targetPath": "",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "chrome",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/kon/ann/annstart.html",
+		"httpStatus": 404,
+		"title": "Titel",
+		"targetPath": "",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "http-error",
+		"notes": "Source returns HTTP 404 — nothing to migrate."
+	},
+	{
+		"url": "https://xeniapolis.de/zen/zenstart.html",
+		"httpStatus": 200,
+		"title": "Willkommen bei Xenia",
+		"targetPath": "src/content/docs/xeniapolis/index.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/zen/impress.html",
+		"httpStatus": 200,
+		"title": "Impressum",
+		"targetPath": "src/content/docs/impressum.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/ann/annstart.html",
+		"httpStatus": 200,
+		"title": "Titel",
+		"targetPath": "src/content/docs/xeniapolis/annaeherung/index.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/mar/marstart.html",
+		"httpStatus": 200,
+		"title": "Titel",
+		"targetPath": "src/content/docs/xeniapolis/maerkte/idee-kontakt-begegnungen.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/kon/konstart.html",
+		"httpStatus": 200,
+		"title": "Titel",
+		"targetPath": "src/content/docs/xeniapolis/kontexte/index.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/kon/ewelt1.html",
+		"httpStatus": 200,
+		"title": "1: Einstimmung zur Zukunftsgestaltung",
+		"targetPath": "src/content/docs/xeniapolis/kontexte/ewelt1.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/kon/ewelt1a.html",
+		"httpStatus": 200,
+		"title": "1.1: Wandel der Beschäftigungsstruktur",
+		"targetPath": "src/content/docs/xeniapolis/kontexte/ewelt1a.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/kon/ewelt2.html",
+		"httpStatus": 200,
+		"title": "2: Konstellationen beim Übergang",
+		"targetPath": "src/content/docs/xeniapolis/kontexte/konstellationen.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/kon/ewelt2a.html",
+		"httpStatus": 200,
+		"title": "2.1: Spektrum von Gütern",
+		"targetPath": "src/content/docs/xeniapolis/kontexte/konstellationen.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/kon/ewelt3.html",
+		"httpStatus": 200,
+		"title": "3: Eine Welt im Wandel",
+		"targetPath": "src/content/docs/xeniapolis/kontexte/ewelt3.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/kon/ewelt3a.html",
+		"httpStatus": 200,
+		"title": "3.1: Das SATORI-Konzept",
+		"targetPath": "src/content/docs/xeniapolis/kontexte/ewelt3a.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/ann/besuch1.html",
+		"httpStatus": 200,
+		"title": "Besuch im Zentrum: Viertel der Annäherung",
+		"targetPath": "src/content/docs/xeniapolis/annaeherung/besuch.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/ann/besuch9.html",
+		"httpStatus": 200,
+		"title": "Besuch im Zentrum: Überblick",
+		"targetPath": "src/content/docs/xeniapolis/annaeherung/besuch.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/ann/kurzueb2.html",
+		"httpStatus": 200,
+		"title": "Standard Annäherung. Vorlage",
+		"targetPath": "src/content/docs/xeniapolis/annaeherung/kondratieffs-zyklen.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/ann/umgeb1.html",
+		"httpStatus": 200,
+		"title": "Besuch in der Umgebung: Überblick",
+		"targetPath": "src/content/docs/xeniapolis/annaeherung/umgebung.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/ann/viertel0.html",
+		"httpStatus": 200,
+		"title": "Die Stadtviertel: Das Zentrum",
+		"targetPath": "src/content/docs/xeniapolis/annaeherung/viertel.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/ann/viertel1.html",
+		"httpStatus": 200,
+		"title": "Die Stadtviertel: Viertel der Annäherung",
+		"targetPath": "src/content/docs/xeniapolis/annaeherung/viertel.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/ann/viertel9.html",
+		"httpStatus": 200,
+		"title": "Die Stadtviertel: Überblick",
+		"targetPath": "src/content/docs/xeniapolis/annaeherung/viertel.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/wer/werstart.html",
+		"httpStatus": 200,
+		"title": "Titel",
+		"targetPath": "src/content/docs/xeniapolis/wertschoepfung/index.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/wer/werist0.html",
+		"httpStatus": 200,
+		"title": "Titel",
+		"targetPath": "src/content/docs/xeniapolis/wertschoepfung/mitwirkende.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/wer/gesch0.html",
+		"httpStatus": 200,
+		"title": "Das Projekt: Projektgeschichte",
+		"targetPath": "src/content/docs/xeniapolis/wertschoepfung/projektgeschichte.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/wer/idee0.html",
+		"httpStatus": 200,
+		"title": "Das Projekt: Zur Idee",
+		"targetPath": "src/content/docs/xeniapolis/wertschoepfung/die-idee.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/wer/palfred.html",
+		"httpStatus": 200,
+		"title": "Wer ist Xenia? Partner",
+		"targetPath": "src/content/docs/xeniapolis/wertschoepfung/palfred.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/wer/wmagn.html",
+		"httpStatus": 200,
+		"title": "Wer ist Xenia? Magnus Volkmann",
+		"targetPath": "src/content/docs/xeniapolis/wertschoepfung/wmagn.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/fue/netzw0.html",
+		"httpStatus": 200,
+		"title": "Titel",
+		"targetPath": "src/content/docs/xeniapolis/fuehrung/netzwerk-der-innovatoren.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/ins/zeitun1.html",
+		"httpStatus": 200,
+		"title": "Tempo",
+		"targetPath": "src/content/docs/xeniapolis/archiv/zeitungen/zeitung-01.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/telepol/zuk.htm",
+		"httpStatus": 200,
+		"title": "Zukunft",
+		"targetPath": "src/content/docs/xeniapolis/archiv/telepolis/zukunft.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/pot/msk01.html",
+		"httpStatus": 200,
+		"title": "MOSAIK: Innovationsmanagement",
+		"targetPath": "src/content/docs/xeniapolis/potenziale/mosaik/msk-01.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	}
+]
