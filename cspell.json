@@ -140,6 +140,36 @@
 		"Anreger",
 		"Vitalisierung",
 		"Prozeßdokument",
-		"Wissenstadt"
+		"Wissenstadt",
+		// The 7 remaining Viertel's real body and Steckbrief text (issue #175,
+		// verbatim from the old repo, PRODUCT.md): the same pre-1996-reform
+		// "ß" spelling as the pilot above ("Prozeß", "Abstimmprozeß",
+		// "Abstimmungsprozeß", "Prozeßgestaltung", "läßt", "Anschlußprozesse",
+		// "zusammengefaßt", "gestallt" — "gestallt" is the old repo's own
+		// unflagged typo for "gestaltet", not ours to flag retroactively, same
+		// as "Wissenstadt" above) and words the German dictionary doesn't
+		// carry ("informationale", "Traversen", "Szenariotechnik", "zueigen",
+		// "Futursystemen", "sinnvermittelnde", "mußevolle"). "vitueller",
+		// "Ausställungsgelände" and "ausgeschückt" are further old-repo typos
+		// (für "virtueller", "Ausstellungsgelände", likely "ausgeschmückt"),
+		// also unflagged there and left as-is for the same reason.
+		"Prozeß",
+		"Abstimmprozeß",
+		"Abstimmungsprozeß",
+		"Prozeßgestaltung",
+		"läßt",
+		"Anschlußprozesse",
+		"zusammengefaßt",
+		"gestallt",
+		"informationale",
+		"Traversen",
+		"Szenariotechnik",
+		"zueigen",
+		"Futursystemen",
+		"sinnvermittelnde",
+		"mußevolle",
+		"vitueller",
+		"Ausställungsgelände",
+		"ausgeschückt"
 	]
 }
