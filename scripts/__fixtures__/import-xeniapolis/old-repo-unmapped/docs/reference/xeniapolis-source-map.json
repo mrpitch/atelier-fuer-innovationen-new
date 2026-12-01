@@ -1,0 +1,22 @@
+[
+	{
+		"url": "https://xeniapolis.de/zen/zenstart.html",
+		"httpStatus": 200,
+		"title": "T",
+		"targetPath": "src/content/docs/xeniapolis/index.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
+		"url": "https://xeniapolis.de/xyz/seltsam.html",
+		"httpStatus": 200,
+		"title": "T",
+		"targetPath": "src/content/docs/xeniapolis/archiv/seltsam.mdx",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	}
+]

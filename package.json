@@ -18,6 +18,7 @@
 		"content:images": "node scripts/content-images.mts",
 		"illustration:export": "node scripts/illustration-export.mts",
 		"docs:check": "node scripts/docs-check.mts",
+		"import:xeniapolis": "node scripts/import-xeniapolis.mts",
 		"pages:check": "node scripts/pages-check.mts",
 		"links:check": "lychee --offline --no-progress --root-dir \"$PWD/out\" 'out/**/*.html'",
 		"docs:lint": "markdownlint-cli2",
