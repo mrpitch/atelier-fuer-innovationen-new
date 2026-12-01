@@ -36,17 +36,6 @@ function badgeFor(entry: BibliothekEintrag): string {
 	}
 }
 
-function viertelIdFor(entry: BibliothekEintrag): string | undefined {
-	switch (entry.kind) {
-		case 'aufsatz':
-			return entry.document.viertelId
-		case 'dossier':
-			return entry.document.viertelId
-		case 'mosaikBaustein':
-			return entry.document.viertelId
-	}
-}
-
 // The meta line each row shows: its Viertel's number, plus the Aufsatz's own
 // year when it has one (Figma: "Viertel 04 · 1996", "Viertel 03 · 1995",
 // "Viertel 07") — ties every entry back to the Stadtplan section above it,
@@ -55,7 +44,7 @@ function viertelIdFor(entry: BibliothekEintrag): string | undefined {
 // kind that may set no Viertel at all; its own `zeitraum` stands in then,
 // since nothing else here names it.
 function metaFor(entry: BibliothekEintrag, viertelById: ReadonlyMap<string, Viertel>): string {
-	const viertelId = viertelIdFor(entry)
+	const viertelId = entry.document.viertelId
 	const viertel = viertelId ? viertelById.get(viertelId) : undefined
 	if (!viertel) {
 		return entry.kind === 'dossier' ? entry.document.zeitraum : ''
