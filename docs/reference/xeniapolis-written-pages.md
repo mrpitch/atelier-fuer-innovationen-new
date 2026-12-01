@@ -131,6 +131,16 @@ its scaffolded `Platzhalter-…` value and is named in "Missing fields" below.
   "Prozeßdokument" text there (stopping before "Gestaltungsschwerpunkt für
   die Konzeption von Wissensstädten", whose own Konzept/Angebote/Perspektive
   text belongs to the startpage body instead, same split as the pilot).
+  `stadt/zukunft` stops one paragraph earlier still: the source's
+  "Prozeßdokument" text ends "Beiträge zur Gestaltung des Themenparks EXPO
+  2000", the only number found in any of the 7 pages' frontmatter blocks —
+  against "Nummern und URLs stehen nie in der Frontmatter". That sentence is
+  dropped from the frontmatter field; it stays in the startpage body
+  verbatim, [sic] typo included, as the bolded line under this page's own
+  "Gestaltungsschwerpunkt für die Konzeption von Wissensstädten" heading
+  (the source's "Perspektive:" line for this Viertel, a near-duplicate of
+  the "Prozeßdokument:" one with "des Themenparks" run together as
+  "desThemenparks").
 - **Missing fields (all 7)**: `steckbrief.imStadtzentrum` — the mapping
   table's own note for every `/ann/viertelN.html` row names only
   "Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument" as source, the same
