@@ -190,3 +190,101 @@ its scaffolded `Platzhalter-…` value and is named in "Missing fields" below.
   scaffolded `Platzhalter-Alt-Text für die Präsentation zum Thema „Eine Welt
 für morgen“` — the one Alt-Text-Lücke this issue's report criterion
   expects.
+
+## Leitthema "Eine Welt für morgen": 8 Kapitel, 64 Abschnitte (issue #176)
+
+`src/content/leitthema/*` (8 Kapitel) and their Abschnitt children, replacing
+the 8 placeholder Kapitel (`ankunft`, `buehne`, `horizont`, `marktplatz`,
+`sammlung`, `vernetzung`, `wegweiser`, `werkbank`) scaffolded by an earlier
+issue. The approved mapping table's own `kon/ewelt*` rows name the real
+Kapitel/Abschnitt slugs and each Kapitel's Viertel; the rename is 1:1 by
+`viertelId` (`ankunft` → `einstimmung-zur-zukunftsgestaltung`, `marktplatz` →
+`konstellationen-beim-uebergang-zur-informationsgesellschaft`, `vernetzung` →
+`eine-welt-im-wandel`, `buehne` → `die-wiederbelebung-der-polis`, `horizont` →
+`wandel-chaos-und-chance`, `werkbank` →
+`xenia-system-und-atelier-fuer-innovatoren`, `sammlung` →
+`xenia-selbst-eine-fundamentale-innovation`, `wegweiser` →
+`perspektiven-fuer-ein-netzwerk`).
+
+- **Body**: each Abschnitt's body is sourced verbatim from its own
+  `kon/eweltNx.html` → `.../kontexte/eweltNx.mdx` file (mapping table), minus
+  the `import { Illu } from '@/components/illus'` line and any trailing
+  `[Zurück](...) · [...] · [Nächste](...)` nav line (the same chrome-link
+  pattern dropped for the Viertel startpages in #173/#175). Each Kapitel's own
+  body is sourced from its `eweltN.mdx` overview file, minus the heading +
+  Abschnitt-link list that serves as that file's own table of contents (the
+  same nav-chrome pattern as the Viertel's "Weitere Stadtviertel" list) and
+  any nav-link line before it.
+- **`untertitel`**: 6 of the 8 Kapitel (all but `eine-welt-im-wandel` and
+  `konstellationen-beim-uebergang-zur-informationsgesellschaft`) carry a
+  one-line italic motto as the first line of their old overview file, right
+  after the frontmatter — moved into the optional `untertitel` field
+  (rendered as the Kapitel's own subtitle, `kapitel-hero.tsx:69`), the same
+  role `stadt/kontexte`'s own `untertitel: „Eine Welt für morgen“` already
+  plays. **Decision**: `eine-welt-im-wandel`'s own motto, "„Eine Welt“ auf das 21. Jahrhundert vorbereiten", contains the one number found in any of the
+  64 Abschnitte's or 8 Kapitel's sourced text — against "Nummern und URLs
+  stehen nie in der Frontmatter" — so it stays in the body instead, verbatim,
+  the same split already used for `stadt/zukunft`'s EXPO 2000 sentence.
+  `konstellationen-beim-uebergang-zur-informationsgesellschaft` has no motto
+  line at all in its own source file (its text starts directly with Abschnitt
+  2.1's own heading, see below), so `untertitel` stays unset there; nothing
+  is missing, since it is optional.
+- **Kapitel 2's own source file**: `/kon/ewelt2.html`'s source file,
+  `kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx`,
+  bundles the Kapitel's own overview and all 8 of its Abschnitte in one file
+  (flagged `unclear` in the mapping table: "fasst 9 Ziel-Dokumente in einer
+  Datei zusammen; die Aufteilung darf den Text nicht verändern"). Split on
+  the file's own top-level `##` headings, each `## Heading - Subtitle!` line
+  one Abschnitt: the clause before " - " is that Abschnitt's `title`, the
+  clause after it its `description` (both verbatim from the source heading,
+  not reworded), and the full heading line stays as the body's own first
+  line — same as every other Abschnitt whose own body heading differs from
+  its frontmatter `title` (e.g. `wandel-der-beschaeftigungsstruktur`'s "##
+  Wandel der Beschäftigungsstruktur - Die Herausforderung Zukunft
+  annehmen!"). No text outside these 8 sections exists in the source file,
+  so the Kapitel (2) itself has no unique sourced prose: body empty, `jahr`
+  and `leitsatz` left unset throughout (optional, no reliable per-Abschnitt
+  source for either).
+- **Missing fields**: none — `title`, `description` and `viertelId` (Kapitel)
+  or `title`/`description` (Abschnitt) are all sourced or, for the two
+  Kapitel-level `description`s, freely authored (not verbatim-bound) the same
+  way `stadt/kontexte`'s own short `description` already is. No document in
+  this batch needed `draft: true`.
+- **`description` reworded to drop a number**: Abschnitt 8.2
+  (`expo-2000-mehr-markttransparenz-fuer-innovationen`)'s source `title`/
+  `description` both name "EXPO 2000"; both are freely-authored meta fields
+  here (not verbatim-bound, unlike the body), so both drop the year the same
+  way `stadt/zukunft`'s own frontmatter did, keeping "EXPO" alone. The body
+  and the image's alt text still read "EXPO 2000" verbatim — only body text
+  is bound by the Verbatim-Regel.
+- **Bilder**: every one of the 56 Abschnitte under the 7 individually-sourced
+  Kapitel carries exactly one real Inhaltsbild — a `<Illu slug="…">`
+  reference to the old repo's own `src/data/illus.json`, resolved to a GIF or
+  PNG under its `public/illus/`, copied next to the Abschnitt's own MDX and
+  renamed to the Abschnitt's own slug, with the registry's own `name` field
+  used verbatim as the alt text (never a placeholder gap, unlike the Viertel
+  startpages' nav-icon-only pages in #173/#175). Kapitel 2's own combined
+  source file uses `<Slide slug="…">` instead (`src/data/slides.json`,
+  themed SVGs with light-mode `var(--color-fd-card, #fff)`-style fallbacks
+  that still render correctly as a plain `<img>`); only 2 of its 8 Abschnitte
+  (2.1, 2.5) have one, the other 6 have no image at all in the source —
+  carried over as no image here either, the same "zero Inhaltsbilder is a
+  valid outcome" precedent #174 already established.
+- **Cross-references updated**: `themen/futursysteme`'s and
+  `themen/netzwerk-der-innovatoren`'s own `kapitelId` (→
+  `einstimmung-zur-zukunftsgestaltung` and `die-wiederbelebung-der-polis`),
+  `src/content/menus/sitemap.json`'s 8 Kapitel entries, and the 17 real
+  Mosaik-Bausteine's own `abschnittIds` (`src/content/bibliothek/
+mosaik-bausteine/*/index.mdx`). **Decision**: each Mosaik-Baustein kept
+  pointing at the same ordinal position within its own (renamed) Kapitel —
+  e.g. a Baustein that pointed at a Kapitel's `erster-abschnitt` now points
+  at that Kapitel's new 1st Abschnitt — rather than re-matched to whichever
+  real Abschnitt's title now reads closest to the Baustein's own topic (some
+  would read better re-matched, e.g. `satori` → `eine-welt-im-wandel/
+das-satori-konzept`; left alone, since re-pairing is this import's
+  decision to second-guess, not #176's to make). The isolated
+  `themen-ort-detail-valid` component fixture (`src/components/thema/
+__fixtures__/`) and `thema-karte.test.tsx`/`first-paint.test.ts`'s own
+  synthetic `leitthema/ankunft`-shaped IDs are untouched: self-contained test
+  data, not the real content graph (`first-paint.test.ts`'s own shape-only
+  IDs renamed anyway, for anyone grepping the old slug).
