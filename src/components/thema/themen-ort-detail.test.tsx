@@ -64,7 +64,7 @@ describe('ThemenOrtDetail', () => {
 
 		expect(html).toContain('WEITERFÜHREND')
 		expect(html).toContain('Erster Aufsatz')
-		expect(html).toContain('href="/bibliothek/aufsaetze/erster-aufsatz"')
+		expect(html).toContain('href="/bibliothek/erster-aufsatz"')
 	})
 
 	it('leaves out "Weiterführend" when weiterfuehrendIds is unset', async () => {

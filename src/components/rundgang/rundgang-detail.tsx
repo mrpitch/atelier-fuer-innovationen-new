@@ -12,7 +12,7 @@ import { BildHero } from '@/components/ui/bild-hero'
 import { Illustration } from '@/components/ui/illustration'
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import type { Rundgang } from '@/lib/content'
-import { contentGraph } from '@/lib/content'
+import { BIBLIOTHEK_SEITE_ID, contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 import { bodyImageComponents } from '@/mdx-components'
@@ -39,12 +39,13 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 	const total = firstStation?.lastNumber ?? 0
 	const next = graph.getNext(rundgang.id)
 	const thema = rundgang.themaId ? graph.getThema(rundgang.themaId) : undefined
-	// "Nach dem Rundgang" names no Bibliothek item (unlike the Viertel's own
-	// "Mehr aus dem Viertel"); when it would also have neither a next Rundgang
-	// nor a Thema (the last Rundgang, with none), the section has nothing
-	// left to show, so it leaves out the whole section (ViertelDetail's own
-	// `hasWege` gate).
-	const hasNachDemRundgang = Boolean(next || thema)
+	// "Nach dem Rundgang" always names the Bibliothek (issue #189: one of the
+	// two links the Rundgang epic left for the Bibliothek epic) — unlike the
+	// Viertel's own "Mehr aus dem Viertel", the section never has nothing to
+	// show, so it needs no gate (contrast ViertelDetail's own `hasWege`); next
+	// and thema join it only when set.
+	const bibliothek = graph.getSeite(BIBLIOTHEK_SEITE_ID)
+	if (!bibliothek) throw new Error(`RundgangDetail: unknown Seite ID: ${BIBLIOTHEK_SEITE_ID}`)
 
 	return (
 		<div data-slot="rundgang-detail" {...props}>
@@ -103,37 +104,44 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 				<StationenListeStatus rundgang={rundgang} stationen={stationen} />
 			</PageSection>
 
-			{hasNachDemRundgang && (
-				<PageSection data-slot="nach-dem-rundgang-section">
-					<h2 className="heading-sm mb-10 text-foreground">
-						{t('rundgang.nachDemRundgangHeading')}
-					</h2>
-					<div className="flex flex-col gap-3 sm:flex-row">
-						{next && (
-							<Item render={<Link href={next.url} />} variant="outline" className="flex-1">
-								<ItemMedia className="size-11">
-									<Illustration id={next.id} label={next.title} />
-								</ItemMedia>
-								<ItemContent>
-									<ItemTitle>{next.title}</ItemTitle>
-									<ItemDescription>{t('rundgang.naechsterRundgang')}</ItemDescription>
-								</ItemContent>
-							</Item>
-						)}
-						{thema && (
-							<Item render={<Link href={thema.url} />} variant="outline" className="flex-1">
-								<ItemMedia className="size-11">
-									<Illustration id={thema.id} label={thema.title} />
-								</ItemMedia>
-								<ItemContent>
-									<ItemTitle>{thema.title}</ItemTitle>
-									<ItemDescription>{t('rundgang.themaVertiefen')}</ItemDescription>
-								</ItemContent>
-							</Item>
-						)}
-					</div>
-				</PageSection>
-			)}
+			<PageSection data-slot="nach-dem-rundgang-section">
+				<h2 className="heading-sm mb-10 text-foreground">{t('rundgang.nachDemRundgangHeading')}</h2>
+				<div className="flex flex-col gap-3 sm:flex-row">
+					{next && (
+						<Item render={<Link href={next.url} />} variant="outline" className="flex-1">
+							<ItemMedia className="size-11">
+								<Illustration id={next.id} label={next.title} />
+							</ItemMedia>
+							<ItemContent>
+								<ItemTitle>{next.title}</ItemTitle>
+								<ItemDescription>{t('rundgang.naechsterRundgang')}</ItemDescription>
+							</ItemContent>
+						</Item>
+					)}
+					{thema && (
+						<Item render={<Link href={thema.url} />} variant="outline" className="flex-1">
+							<ItemMedia className="size-11">
+								<Illustration id={thema.id} label={thema.title} />
+							</ItemMedia>
+							<ItemContent>
+								<ItemTitle>{thema.title}</ItemTitle>
+								<ItemDescription>{t('rundgang.themaVertiefen')}</ItemDescription>
+							</ItemContent>
+						</Item>
+					)}
+					{/* Title and description are swapped from next/thema's own convention
+					    (their target's own title in ItemTitle, the static role label in
+					    ItemDescription) on purpose: Figma's own Karten node (36594:12824)
+					    has "Aufsätze & Mosaik-Bausteine" as the title text and "Bibliothek"
+					    as the description text, and no illustration override. */}
+					<Item render={<Link href={bibliothek.url} />} variant="outline" className="flex-1">
+						<ItemContent>
+							<ItemTitle>{t('rundgang.bibliothekTitel')}</ItemTitle>
+							<ItemDescription>{bibliothek.title}</ItemDescription>
+						</ItemContent>
+					</Item>
+				</div>
+			</PageSection>
 		</div>
 	)
 }
