@@ -752,6 +752,19 @@ describe('buildContentGraph', () => {
 			])
 		})
 
+		it('walks every Dossier as a previous/next sequence in its resolved number order', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-order-valid'))
+
+			expect(graph.getNext('bibliothek/dossiers/zweites-dossier')?.id).toBe(
+				'bibliothek/dossiers/erstes-dossier',
+			)
+			expect(graph.getPrevious('bibliothek/dossiers/erstes-dossier')?.id).toBe(
+				'bibliothek/dossiers/zweites-dossier',
+			)
+			expect(graph.getPrevious('bibliothek/dossiers/zweites-dossier')).toBeUndefined()
+			expect(graph.getNext('bibliothek/dossiers/erstes-dossier')).toBeUndefined()
+		})
+
 		it('falls back to the loader order, numbered from 1, when no meta.json exists', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
 
