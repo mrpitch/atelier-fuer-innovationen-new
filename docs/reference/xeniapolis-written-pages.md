@@ -32,6 +32,12 @@ its scaffolded `Platzhalter-…` value and is named in "Missing fields" below.
   field to hold it (`kartei-design-system.md`: "epic #92 specs it as the
   Viertel composition … without Steckbrief and Aufsätze"). Left for a content-
   model follow-up, not fabricated or dropped silently.
+- **Bilder (issue #174)**: `/zen/zenstart.html`'s only image asset,
+  `/gifs/b_icons/platz.gif`, is the Stadtplatz image map (`usemap`) whose
+  clickable areas link to each Viertel's frame — pure navigation chrome, not
+  an Inhaltsbild (confirmed against the archived copy of the live 1996 page
+  on the Wayback Machine). No image was copied next to this page's MDX, and
+  there is no missing alt text to report.
 
 ## stadt/annaeherung (issue #173)
 
@@ -71,3 +77,26 @@ its scaffolded `Platzhalter-…` value and is named in "Missing fields" below.
   instead, so the existing cross-reference graph and its tests stay green —
   confirm whether a future issue should instead update that graph (and the
   e2e fixtures) to accept the cascade.
+- **Bilder (issue #174)**: `/ann/annstart.html`'s only image asset,
+  `/gifs/b_icons/annbild.gif`, is the small "Zum Viertel der Annäherung" icon
+  that links back to the Viertel's frame — the same navigation icon as on
+  `/zen/zenstart.html`, confirmed against the archived copy on the Wayback
+  Machine. `/ann/viertel1.html` (this page's Steckbrief source) repeats that
+  same `annbild.gif` nav icon and adds two more image assets,
+  `/gifs/b_stteil/annkl.gif` (120×120, alt "Stadtviertel Icon Annäherung") and
+  `/gifs/b_stteil/anngr.gif` (600×350, alt "Das Viertel der Annäherung") — the
+  old site's small and large graphic representations of the Viertel. Neither
+  is an Inhaltsbild to copy: this project already renders one `Annaeherung`
+  illustration (`src/components/ui/illustration.tsx`, looked up by this
+  page's own ID) at both sizes — small on `ViertelKachel`
+  (`src/components/stadt/viertel-kachel.tsx:72`) and large on this Viertel's
+  own hero (`src/components/viertel/viertel-detail.tsx:75`) — so both GIFs'
+  roles are already covered via the registry, per the issue's own
+  "Illustrationen laufen weiter über den Registry-Weg" rule. No image was
+  copied next to this page's MDX, and there is no missing alt text to
+  report: every asset found on these source pages is excluded chrome or an
+  already-registered illustration, so the "Bilder liegen neben der MDX…" and
+  "Report listet Bilder ohne Alt-Text" criteria hold here vacuously — flagged
+  here, the same way the `draft` cascade above is, for confirmation that a
+  pilot with zero Inhaltsbilder is an acceptable outcome of this issue, not a
+  sign one was missed.
