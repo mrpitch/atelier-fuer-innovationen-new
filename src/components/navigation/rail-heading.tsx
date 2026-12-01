@@ -8,7 +8,11 @@ import type * as React from 'react'
 // third hand-rolled copy (epic #180's own "RailHeading … duplicated across
 // dossier-detail and ereignis-detail" judgement call, #184).
 function RailHeading({ children }: { children: React.ReactNode }) {
-	return <h2 className="mb-4 text-sm font-medium text-foreground">{children}</h2>
+	return (
+		<h2 data-slot="rail-heading" className="mb-4 text-sm font-medium text-foreground">
+			{children}
+		</h2>
+	)
 }
 
 export { RailHeading }
