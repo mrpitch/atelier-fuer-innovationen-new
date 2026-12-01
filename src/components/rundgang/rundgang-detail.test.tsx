@@ -45,7 +45,29 @@ describe('RundgangDetail', () => {
 
 		expect(html.match(/data-slot="routen-stopp"/g)).toHaveLength(1)
 		expect(html).not.toContain('data-slot="stopp"')
-		expect(html).not.toContain('Nach dem Rundgang')
+		expect(html).not.toContain('Nächster Rundgang')
+		expect(html).not.toContain('Thema vertiefen')
+	})
+
+	it('still shows "Nach dem Rundgang" with only the Bibliothek link on the last Rundgang with no Thema', async () => {
+		const html = await render('rundgaenge/erste-annaeherung')
+		const bibliothek = graph.getSeite('bibliothek')
+		if (!bibliothek) throw new Error('fixture missing bibliothek')
+		const section = html.slice(html.indexOf('data-slot="nach-dem-rundgang-section"'))
+
+		expect(section).toContain('Mosaik-Bausteine')
+		expect(section).toContain(`href="${bibliothek.url}"`)
+		expect(section).not.toContain('Nächster Rundgang')
+		expect(section).not.toContain('Thema vertiefen')
+	})
+
+	it("links the Bibliothek item to the graph's Bibliothek URL on every Rundgang", async () => {
+		const bibliothek = graph.getSeite('bibliothek')
+		if (!bibliothek) throw new Error('fixture missing bibliothek')
+
+		const html = await render('rundgaenge/besuch-im-zentrum')
+
+		expect(html).toContain(`href="${bibliothek.url}"`)
 	})
 
 	it('links the "Rundgang starten" action to the first Station', async () => {

@@ -57,4 +57,15 @@ describe('RundgaengeHub', () => {
 		expect(html).not.toContain('In vier Schritten')
 		expect(html).toContain('In drei Schritten')
 	})
+
+	it('links the "Zu den Dossiers" Banner to the Bibliothek\'s Dossiers tab, by the graph\'s URL (issue #189)', async () => {
+		const bibliothek = graph.getSeite('bibliothek')
+		if (!bibliothek) throw new Error('fixture missing bibliothek')
+
+		const html = await render()
+
+		expect(html).toContain('data-slot="banner-3"')
+		expect(html).toContain('Zu den Dossiers')
+		expect(html).toContain(`href="${bibliothek.url}?typ=dossier"`)
+	})
 })

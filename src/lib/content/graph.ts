@@ -2,11 +2,23 @@ import path from 'node:path'
 
 import { orderAbschnitte } from './abschnitt'
 import { resolveAufsaetze } from './aufsatz'
+import type { LoadedBibliothekDocuments } from './bibliothek'
+import {
+	assertUniqueBibliothekSlugs,
+	orderBibliothekEintraege,
+	resolveStartBibliothekIds,
+} from './bibliothek'
 import { validateViertelTeaserReferences } from './body'
+import { buildChronikTimeline, CHRONIK_SEITE_ID, validateChronikEintraege } from './chronik'
 import { flattenSet, lookupSet } from './documents'
+import { resolveDossiers } from './dossier'
+import { resolveEreignisse } from './ereignis'
 import {
 	ABSCHNITT_ORDER_FIELD,
+	BIBLIOTHEK_ORDER_FIELD,
 	ContentValidationError,
+	DOSSIER_ORDER_FIELD,
+	MOSAIK_BAUSTEIN_ORDER_FIELD,
 	RUNDGANG_ORDER_FIELD,
 	STATION_ORDER_FIELD,
 	VIERTEL_ORDER_FIELD,
@@ -17,14 +29,23 @@ import {
 	loadDocuments,
 	loadMenus,
 	loadMeta,
+	loadOptionalOrder,
 	loadOrder,
 	loadSite,
 	loadTranslations,
 	validateBodyImages,
 } from './loader'
-import { parentId, RUNDGAENGE_DIR, STADT_DIR } from './locations'
+import {
+	BIBLIOTHEK_DIR,
+	BIBLIOTHEK_DOSSIERS_DIR,
+	BIBLIOTHEK_MOSAIK_DIR,
+	parentId,
+	RUNDGAENGE_DIR,
+	STADT_DIR,
+} from './locations'
 import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
 import { resolveMenus } from './menu'
+import { resolveMosaikBausteine } from './mosaik-baustein'
 import { buildNavigation } from './navigation'
 import { shortTitleOrTitle } from './presentation'
 import { orderRundgaenge, summarizeRundgang } from './rundgang'
@@ -37,10 +58,15 @@ import { localizeSet } from './translation'
 import type {
 	Abschnitt,
 	Aufsatz,
+	BibliothekEintrag,
+	ChronikTimelineItem,
 	ContentKind,
 	ContentSet,
+	Dossier,
+	Ereignis,
 	Kapitel,
 	KindMap,
+	MosaikBaustein,
 	NavigationLink,
 	NavigationNode,
 	ResolvedDocument,
@@ -153,6 +179,31 @@ export interface ContentGraph {
 	// A Viertel's related Aufsätze ("Mehr aus dem Viertel") — derived from
 	// each Aufsatz's Viertel reference, never listed by hand.
 	getAufsaetzeByViertel(viertelId: string): readonly Aufsatz[]
+	// Every Dossier (glossary, issue #190), each with its Ereignis references
+	// checked and its Umfang line computed.
+	readonly dossiers: readonly Dossier[]
+	getDossier(id: string, locale?: string): Dossier | undefined
+	// An Ereignis's Dossier (issue #186, epic #180's own "the Dossier when one
+	// points at it"): the Dossier whose `ereignisId` names it, derived from
+	// the reverse of that reference — never listed by hand on the Ereignis.
+	getDossierByEreignis(ereignisId: string): Dossier | undefined
+	// A Viertel's related Dossiers ("Mehr aus dem Viertel", issue #185) —
+	// derived from each Dossier's optional Viertel reference, the same way
+	// getAufsaetzeByViertel is.
+	getDossiersByViertel(viertelId: string): readonly Dossier[]
+	// Every Mosaik-Baustein (glossary, issue #190), each with its Abschnitt
+	// references checked and its label and Viertel derived from them.
+	readonly mosaikBausteine: readonly MosaikBaustein[]
+	getMosaikBaustein(id: string, locale?: string): MosaikBaustein | undefined
+	// A Viertel's related Mosaik-Bausteine ("Mehr aus dem Viertel", issue
+	// #185) — derived from each Mosaik-Baustein's own derived `viertelId`, the
+	// same way getAufsaetzeByViertel is.
+	getMosaikBausteineByViertel(viertelId: string): readonly MosaikBaustein[]
+	// The Bibliothek-Liste's rows (issue #182): every published Aufsatz,
+	// Dossier and Mosaik-Baustein together, in bibliothek/meta.json order (or
+	// natural order without one) and numbered over what remains once Drafts
+	// are hidden — the one source for `/bibliothek`, never re-sorted by a page.
+	readonly bibliothekEintraege: readonly BibliothekEintrag[]
 	// Every Kapitel of the Leitthema (issue #30), in Kapitel number order
 	// (ADR-0003: "Kapitel n = Viertel n"). A Viertel has at most one.
 	readonly kapitel: readonly Kapitel[]
@@ -208,6 +259,13 @@ export interface ContentGraph {
 	// zentrumRow/headings did; issue #96's Viertel Bild-Hero badge is the
 	// third). Undefined only while no Leitthema is published.
 	readonly leitthema: Thema | undefined
+
+	// Every Ereignis (glossary, issue #190), each with its own page.
+	readonly ereignisse: readonly Ereignis[]
+	getEreignis(id: string, locale?: string): Ereignis | undefined
+	// The Chronik's merged timeline (issue #190): every Ereignis and the
+	// Chronik Seite's own `eintraege`, together in `jahr` order.
+	readonly chronikTimeline: readonly ChronikTimelineItem[]
 
 	// Every relative image a published document's body references (translations
 	// included), resolved to its path under the content directory (body.ts) —
@@ -307,6 +365,76 @@ export function buildContentGraph(
 	const themen = resolveThemen(loaded.thema, loaded.kapitel, loaded.aufsatz, isVisible)
 	const leitthema = themen.find((thema) => thema.kapitelId === undefined)
 
+	// Bibliothek and Chronik (issue #190, ADR-0005): Ereignis's own
+	// `themaId` only needs `themen`, already resolved above. Dossier's own
+	// `ereignisId` and `viertelId` check against the raw loaded documents
+	// (Drafts included), not the resolved `ereignisse` below, so the two
+	// resolvers have no ordering dependency on each other either way.
+	// Mosaik-Baustein's label and Viertel come from the already-resolved
+	// Abschnitte and Kapitel above. Aufsatz, Dossier and Mosaik-Baustein all
+	// resolve to `/bibliothek/{slug}`, so their published slugs are checked
+	// together for a collision once every one of them has its own URL.
+	const ereignisse = resolveEreignisse(loaded.ereignis, loaded.thema, isVisible)
+	const dossiers = resolveDossiers(
+		loadOptionalOrder(contentDir, BIBLIOTHEK_DOSSIERS_DIR, DOSSIER_ORDER_FIELD),
+		loaded.dossier,
+		loaded.ereignis,
+		loaded.viertel,
+		isVisible,
+	)
+	const mosaikBausteine = resolveMosaikBausteine(
+		loadOptionalOrder(contentDir, BIBLIOTHEK_MOSAIK_DIR, MOSAIK_BAUSTEIN_ORDER_FIELD),
+		loaded.mosaikBaustein,
+		loaded.abschnitt,
+		abschnitte,
+		kapitel,
+		isVisible,
+	)
+	assertUniqueBibliothekSlugs([...aufsaetze, ...dossiers, ...mosaikBausteine])
+	const loadedBibliothekDocuments: LoadedBibliothekDocuments = {
+		aufsatz: loaded.aufsatz,
+		dossier: loaded.dossier,
+		mosaikBaustein: loaded.mosaikBaustein,
+	}
+	const bibliothekEintraege = orderBibliothekEintraege(
+		loadOptionalOrder(contentDir, BIBLIOTHEK_DIR, BIBLIOTHEK_ORDER_FIELD),
+		loadedBibliothekDocuments,
+		{ aufsaetze, dossiers, mosaikBausteine },
+	)
+	validateChronikEintraege(loaded.seite, loaded.dossier, isVisible)
+	const chronikTimeline = buildChronikTimeline(
+		ereignisse,
+		seiten.find((seite) => seite.id === CHRONIK_SEITE_ID)?.eintraege ?? [],
+		dossiers,
+	)
+
+	// The Startseite's own "Aus der Bibliothek" section (issue #192):
+	// `bibliothekIds` checked and resolved for whichever Seite sets it, the
+	// same "whichever Seite sets this field" rule `validateChronikEintraege`
+	// above follows for `eintraege`. `bibliothekById` is `bibliothekEintraege`'s
+	// own entries keyed by document ID, reused rather than re-resolved.
+	const bibliothekById = new Map(
+		bibliothekEintraege.map((entry): [string, BibliothekEintrag] => [entry.document.id, entry]),
+	)
+	const startBibliothekBySeiteId = new Map(
+		loaded.seite
+			.filter((seite) => seite.bibliothekIds !== undefined)
+			.map((seite): [string, readonly BibliothekEintrag[]] => [
+				seite.id,
+				resolveStartBibliothekIds(
+					seite,
+					seite.bibliothekIds ?? [],
+					loadedBibliothekDocuments,
+					bibliothekById,
+					isVisible,
+				),
+			]),
+	)
+	const seitenMitBibliothek = seiten.map((seite) => ({
+		...seite,
+		bibliothek: startBibliothekBySeiteId.get(seite.id),
+	}))
+
 	const orte = [...loaded.viertel, ...loaded.zentrum]
 	// A Rundgang's route (rundgang.ts's routeOrte) needs an Ort's title, not
 	// just its id — built once here rather than per Rundgang.
@@ -351,7 +479,7 @@ export function buildContentGraph(
 	// Hinweis may name a document of any type, including one resolved above
 	// this point (issue #93) — the same any-type reference Menus use.
 	const setBeforeHinweise: ContentSet = {
-		seite: seiten,
+		seite: seitenMitBibliothek,
 		viertel,
 		zentrum: zentrum ? [zentrum] : [],
 		aufsatz: aufsaetze,
@@ -360,6 +488,9 @@ export function buildContentGraph(
 		thema: themen,
 		rundgang: rundgaenge,
 		station: stationen,
+		dossier: dossiers,
+		mosaikBaustein: mosaikBausteine,
+		ereignis: ereignisse,
 	}
 	const everyLoaded = listLoaded(loaded)
 	const kindById = new Map<string, ContentKind>(
@@ -453,7 +584,7 @@ export function buildContentGraph(
 
 	return {
 		locales,
-		seiten,
+		seiten: seitenMitBibliothek,
 		getSeite: (id, locale) => find('seite', id, locale),
 		getBody(id, locale) {
 			const translated = locale !== undefined && translations.get(locale)?.has(id)
@@ -468,11 +599,14 @@ export function buildContentGraph(
 			zentrum: zentrum?.draft ? undefined : zentrum,
 			viertel: published(viertel),
 			aufsaetze: published(aufsaetze),
+			dossiers: published(dossiers),
+			mosaikBausteine: published(mosaikBausteine),
 			kapitel: published(kapitel),
 			abschnitte: published(abschnitte),
 			themen: published(themen),
 			rundgaenge: published(rundgaenge),
 			stationen: published(stationen),
+			ereignisse: published(ereignisse),
 		}),
 		getBreadcrumbs: trail.getBreadcrumbs,
 		getPrevious: trail.getPrevious,
@@ -486,6 +620,17 @@ export function buildContentGraph(
 		getAufsatz: (id, locale) => find('aufsatz', id, locale),
 		getAufsaetzeByViertel: (viertelId) =>
 			aufsaetze.filter((aufsatz) => aufsatz.viertelId === viertelId),
+		dossiers,
+		getDossier: (id, locale) => find('dossier', id, locale),
+		getDossierByEreignis: (ereignisId) =>
+			dossiers.find((dossier) => dossier.ereignisId === ereignisId),
+		getDossiersByViertel: (viertelId) =>
+			dossiers.filter((dossier) => dossier.viertelId === viertelId),
+		mosaikBausteine,
+		getMosaikBaustein: (id, locale) => find('mosaikBaustein', id, locale),
+		getMosaikBausteineByViertel: (viertelId) =>
+			mosaikBausteine.filter((mosaikBaustein) => mosaikBaustein.viertelId === viertelId),
+		bibliothekEintraege,
 		kapitel,
 		getKapitel: (id, locale) => find('kapitel', id, locale),
 		getKapitelByViertel: (viertelId) => kapitel.find((item) => item.viertelId === viertelId),
@@ -516,6 +661,9 @@ export function buildContentGraph(
 		getThemenByKapitel: (kapitelId) => themen.filter((item) => item.kapitelId === kapitelId),
 		themenOrte: trail.themenOrte,
 		leitthema,
+		ereignisse,
+		getEreignis: (id, locale) => find('ereignis', id, locale),
+		chronikTimeline,
 		bodyImages: [...bodyImages],
 	}
 }

@@ -61,3 +61,4 @@ re-run `docs index` after adding or moving files.
 - [ADR-0002: Own content loader with @next/mdx, no content framework](adr/adr-0002-own-content-loader-with-next-mdx.md)
 - [ADR-0003: URLs come from per-type rules in the content graph](adr/adr-0003-urls-from-content-graph-rules.md)
 - [ADR-0004: Hugeicons replaces Lucide](adr/adr-0004-hugeicons-replaces-lucide.md)
+- [ADR-0005: Bibliothek and Chronik URL rules](adr/adr-0005-bibliothek-chronik-url-rules.md)

@@ -3,9 +3,14 @@ import { notFound } from 'next/navigation'
 
 import { AbschnittDetail } from '@/components/abschnitt/abschnitt-detail'
 import { AufsatzDetail } from '@/components/aufsatz/aufsatz-detail'
+import { BibliothekListe } from '@/components/bibliothek/bibliothek-liste'
+import { ChronikDetail } from '@/components/chronik/chronik-detail'
+import { DossierDetail } from '@/components/dossier/dossier-detail'
+import { EreignisDetail } from '@/components/ereignis/ereignis-detail'
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
 import { SiteShell } from '@/components/layout/site-shell'
 import { LegalDetail } from '@/components/legal/legal-detail'
+import { MosaikBausteinDetail } from '@/components/mosaik-baustein/mosaik-baustein-detail'
 import { Breadcrumbs } from '@/components/navigation/breadcrumbs'
 import { PreviousNext } from '@/components/navigation/previous-next'
 import { SitemapHub } from '@/components/navigation/sitemap-hub'
@@ -20,6 +25,8 @@ import { ViertelDetail } from '@/components/viertel/viertel-detail'
 import { ZentrumDetail } from '@/components/zentrum/zentrum-detail'
 import type { Seite } from '@/lib/content'
 import {
+	BIBLIOTHEK_SEITE_ID,
+	CHRONIK_SEITE_ID,
 	contentGraph,
 	RUNDGAENGE_SEITE_ID,
 	SITEMAP_SEITE_ID,
@@ -132,6 +139,34 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 		)
 	}
 
+	// The Bibliothek-Liste (epic #180, issue #182) is its own full-page layout —
+	// Ortsleiste, Seitenkopf, tabs and the Listen-Eintrag list — not the
+	// generic Seite shape every other landing Seite below still gets, and not
+	// the placeholder body it replaces.
+	if (seite.id === BIBLIOTHEK_SEITE_ID) {
+		return (
+			<SiteShell>
+				<main>
+					<BibliothekListe seite={seite} locale={locale} />
+				</main>
+			</SiteShell>
+		)
+	}
+
+	// The Chronik (epic #180, issue #187) is its own full-page layout —
+	// Ortsleiste, Seitenkopf, the "Meilensteine" timeline and
+	// "Arbeitsschwerpunkte" — not the generic Seite shape every other landing
+	// Seite below still gets, and not the placeholder body it replaces.
+	if (seite.id === CHRONIK_SEITE_ID) {
+		return (
+			<SiteShell>
+				<main>
+					<ChronikDetail seite={seite} locale={locale} />
+				</main>
+			</SiteShell>
+		)
+	}
+
 	// The Sitemap page (issue #136) is its own full-page layout — Breadcrumbs,
 	// Section Title XL and the restyled, generated Sitemap list, nothing else —
 	// not the generic Seite shape every other landing Seite below still gets;
@@ -200,6 +235,30 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 				<SiteShell>
 					<main>
 						<AufsatzDetail aufsatz={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'dossier':
+			return (
+				<SiteShell>
+					<main>
+						<DossierDetail dossier={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'ereignis':
+			return (
+				<SiteShell>
+					<main>
+						<EreignisDetail ereignis={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'mosaikBaustein':
+			return (
+				<SiteShell>
+					<main>
+						<MosaikBausteinDetail mosaikBaustein={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
 			)

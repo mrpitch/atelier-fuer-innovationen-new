@@ -42,12 +42,17 @@ describe('RundgangDetail against the real content graph (issue #118)', () => {
 		expect(html).not.toContain('data-slot="stopp"')
 	})
 
-	it('omits "Nach dem Rundgang" entirely on the last Rundgang with no Thema', async () => {
+	it('shows "Nach dem Rundgang" with only the Bibliothek link on the last Rundgang with no Thema (issue #189)', async () => {
 		const rundgang = graph.getRundgang('rundgaenge/besuch-in-der-umgebung')
 		if (!rundgang) throw new Error('missing rundgaenge/besuch-in-der-umgebung')
+		const bibliothek = graph.getSeite('bibliothek')
+		if (!bibliothek) throw new Error('missing the Bibliothek Seite')
 
 		const html = renderToStaticMarkup(await RundgangDetail({ rundgang }))
+		const section = html.slice(html.indexOf('data-slot="nach-dem-rundgang-section"'))
 
-		expect(html).not.toContain('data-slot="nach-dem-rundgang-section"')
+		expect(section).toContain(`href="${bibliothek.url}"`)
+		expect(section).not.toContain('Nächster Rundgang')
+		expect(section).not.toContain('Thema vertiefen')
 	})
 })

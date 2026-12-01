@@ -154,11 +154,14 @@ describe('buildContentGraph', () => {
 				'stadt/zentrum',
 				'stadt/ein-viertel',
 				'bibliothek/aufsaetze/ein-aufsatz',
+				'bibliothek/dossiers/ein-dossier',
+				'bibliothek/mosaik-bausteine/ein-baustein',
 				'leitthema/ein-kapitel',
 				'leitthema/ein-kapitel/ein-abschnitt',
 				'themen/ein-thema',
 				'rundgaenge/ein-rundgang',
 				'rundgaenge/ein-rundgang/eine-station',
+				'chronik/ein-ereignis',
 			])
 		})
 
@@ -541,9 +544,22 @@ describe('buildContentGraph', () => {
 			])
 
 			const erster = graph.getAufsatz('bibliothek/aufsaetze/erster-aufsatz')
-			expect(erster?.url).toBe('/bibliothek/aufsaetze/erster-aufsatz')
+			expect(erster?.url).toBe('/bibliothek/erster-aufsatz')
 			expect(erster?.title).toBe('Erster Aufsatz')
 			expect(erster?.viertelId).toBe('stadt/erste-viertel')
+		})
+
+		it('walks every Aufsatz as a previous/next sequence, in loader order (issue #183: the Ortsleiste\'s "Vorheriger/Nächster Aufsatz" buttons)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-valid'))
+
+			expect(graph.getNext('bibliothek/aufsaetze/erster-aufsatz')?.id).toBe(
+				'bibliothek/aufsaetze/zweiter-aufsatz',
+			)
+			expect(graph.getPrevious('bibliothek/aufsaetze/zweiter-aufsatz')?.id).toBe(
+				'bibliothek/aufsaetze/erster-aufsatz',
+			)
+			expect(graph.getPrevious('bibliothek/aufsaetze/erster-aufsatz')).toBeUndefined()
+			expect(graph.getNext('bibliothek/aufsaetze/zweiter-aufsatz')).toBeUndefined()
 		})
 
 		it('computes the reading time from the body word count', () => {
@@ -554,6 +570,22 @@ describe('buildContentGraph', () => {
 			expect(graph.getAufsatz('bibliothek/aufsaetze/erster-aufsatz')?.readingTimeMinutes).toBe(2)
 			// zweiter-aufsatz's body is a few words; reading time floors at 1.
 			expect(graph.getAufsatz('bibliothek/aufsaetze/zweiter-aufsatz')?.readingTimeMinutes).toBe(1)
+		})
+
+		it('extracts the "Inhalt" table of contents from the body\'s H2 headings, in order, disambiguating a repeated title (issue #183)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-toc'))
+
+			expect(graph.getAufsatz('bibliothek/aufsaetze/mit-abschnitten')?.toc).toEqual([
+				{ id: 'erster-abschnitt', title: 'Erster Abschnitt' },
+				{ id: 'zweiter-abschnitt', title: 'Zweiter Abschnitt' },
+				{ id: 'erster-abschnitt-2', title: 'Erster Abschnitt' },
+			])
+		})
+
+		it('has an empty table of contents when the body sets no H2 heading (issue #183)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'aufsatz-toc'))
+
+			expect(graph.getAufsatz('bibliothek/aufsaetze/ohne-abschnitte')?.toc).toEqual([])
 		})
 
 		it("derives each Viertel's related Aufsätze from the references, never from the Viertel itself", () => {
@@ -582,6 +614,349 @@ describe('buildContentGraph', () => {
 				expect(validationError.field).toBe('viertelId')
 				expect(validationError.reason).toContain('stadt/nichtvorhanden')
 			}
+		})
+
+		it('resolves autor, jahr, originalUrl and englischeFassungId, all optional (issue #190)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			const aufsatz = graph.getAufsatz('bibliothek/aufsaetze/ein-aufsatz')
+			expect(aufsatz?.autor).toBe('Platzhalter-Autor')
+			expect(aufsatz?.jahr).toBe(1930)
+			expect(aufsatz?.originalUrl).toBe('https://example.com/original')
+			expect(aufsatz?.englischeFassungId).toBe('bibliothek/aufsaetze/englische-fassung')
+
+			const englischeFassung = graph.getAufsatz('bibliothek/aufsaetze/englische-fassung')
+			expect(englischeFassung?.autor).toBeUndefined()
+		})
+
+		it('fails when englischeFassungId references a missing Aufsatz, naming the file, field and ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'aufsatz-missing-englische-fassung'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(
+					path.join('bibliothek', 'aufsaetze', 'ein-aufsatz', 'index.mdx'),
+				)
+				expect(validationError.field).toBe('englischeFassungId')
+				expect(validationError.reason).toContain('bibliothek/aufsaetze/nicht-vorhanden')
+			}
+		})
+	})
+
+	describe('Dossier, Mosaik-Baustein and Ereignis (issue #190)', () => {
+		it("resolves a Dossier's ereignisId and computes its Umfang line from inhalt", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			const dossier = graph.getDossier('bibliothek/dossiers/ein-dossier')
+			expect(dossier?.url).toBe('/bibliothek/ein-dossier')
+			expect(dossier?.ereignisId).toBe('chronik/ein-ereignis')
+			expect(dossier?.umfang).toBe('2 Originalseite · 1 Presseartikel · ca. 20 Min.')
+			expect(dossier?.number).toBe(1)
+		})
+
+		it('fails when a Dossier names a missing Ereignis in ereignisId, naming the file, field and ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'dossier-missing-ereignis'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(
+					path.join('bibliothek', 'dossiers', 'ein-dossier', 'index.mdx'),
+				)
+				expect(validationError.field).toBe('ereignisId')
+				expect(validationError.reason).toContain('chronik/nicht-vorhanden')
+			}
+		})
+
+		it("derives a Mosaik-Baustein's label and Viertel from its Abschnitte", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-label'))
+
+			const baustein = graph.getMosaikBaustein('bibliothek/mosaik-bausteine/ein-baustein')
+			expect(baustein?.url).toBe('/bibliothek/ein-baustein')
+			expect(baustein?.label).toBe('4_3')
+			expect(baustein?.viertelId).toBe('stadt/viertes-viertel')
+		})
+
+		it('fails when a Mosaik-Baustein names a missing Abschnitt, naming the file, field and ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-missing-abschnitt'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(
+					path.join('bibliothek', 'mosaik-bausteine', 'ein-baustein', 'index.mdx'),
+				)
+				expect(validationError.field).toBe('abschnittIds')
+				expect(validationError.reason).toContain('leitthema/ein-kapitel/nicht-vorhanden')
+			}
+		})
+
+		it('resolves an Ereignis to its own page under /chronik/{slug}', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			const ereignis = graph.getEreignis('chronik/ein-ereignis')
+			expect(ereignis?.url).toBe('/chronik/ein-ereignis')
+			expect(ereignis?.jahr).toBe(1848)
+		})
+
+		it('finds the Dossier whose ereignisId names an Ereignis (issue #186), undefined when none does', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			expect(graph.getDossierByEreignis('chronik/ein-ereignis')?.id).toBe(
+				'bibliothek/dossiers/ein-dossier',
+			)
+			expect(graph.getDossierByEreignis('chronik/ohne-dossier')).toBeUndefined()
+		})
+
+		it('finds a Viertel\'s Dossiers by viertelId and its Mosaik-Bausteine by their derived viertelId (issue #185, "Mehr aus dem Viertel")', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			expect(graph.getDossiersByViertel('stadt/ein-viertel').map((dossier) => dossier.id)).toEqual([
+				'bibliothek/dossiers/ein-dossier',
+			])
+			expect(graph.getDossiersByViertel('stadt/unbekannt')).toEqual([])
+
+			expect(
+				graph.getMosaikBausteineByViertel('stadt/ein-viertel').map((baustein) => baustein.id),
+			).toEqual(['bibliothek/mosaik-bausteine/ein-baustein'])
+			expect(graph.getMosaikBausteineByViertel('stadt/unbekannt')).toEqual([])
+		})
+
+		it('fails when two Bibliothek documents share a slug across types', () => {
+			expect.assertions(2)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'bibliothek-duplicate-slug'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.reason).toContain('/bibliothek/ein-aufsatz')
+			}
+		})
+	})
+
+	describe('Dossier order from bibliothek/dossiers/meta.json (issue #184)', () => {
+		it('orders and numbers Dossiers by the optional meta.json, Drafts excluded without gaps', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-order-valid'))
+
+			expect(graph.dossiers.map((dossier) => [dossier.id, dossier.number])).toEqual([
+				['bibliothek/dossiers/zweites-dossier', 1],
+				['bibliothek/dossiers/erstes-dossier', 2],
+			])
+		})
+
+		it('walks every Dossier as a previous/next sequence in its resolved number order', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-order-valid'))
+
+			expect(graph.getNext('bibliothek/dossiers/zweites-dossier')?.id).toBe(
+				'bibliothek/dossiers/erstes-dossier',
+			)
+			expect(graph.getPrevious('bibliothek/dossiers/erstes-dossier')?.id).toBe(
+				'bibliothek/dossiers/zweites-dossier',
+			)
+			expect(graph.getPrevious('bibliothek/dossiers/zweites-dossier')).toBeUndefined()
+			expect(graph.getNext('bibliothek/dossiers/erstes-dossier')).toBeUndefined()
+		})
+
+		it('falls back to the loader order, numbered from 1, when no meta.json exists', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			expect(graph.dossiers.map((dossier) => dossier.number)).toEqual([1])
+		})
+
+		it('fails when bibliothek/dossiers/meta.json omits an actual Dossier, naming the file and the ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'dossier-order-missing-child'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(path.join('bibliothek', 'dossiers', 'meta.json'))
+				expect(validationError.field).toBe('bibliothek/dossiers/zweites-dossier')
+				expect(validationError.reason).toMatch(/missing/i)
+			}
+		})
+	})
+
+	describe('Mosaik-Baustein order from bibliothek/mosaik-bausteine/meta.json (issue #185)', () => {
+		it('orders and numbers Mosaik-Bausteine by the optional meta.json, Drafts excluded without gaps, and walks the same order as previous/next', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-order-valid'))
+
+			expect(graph.mosaikBausteine.map((baustein) => [baustein.id, baustein.number])).toEqual([
+				['bibliothek/mosaik-bausteine/zweiter-baustein', 1],
+				['bibliothek/mosaik-bausteine/erster-baustein', 2],
+			])
+
+			expect(graph.getNext('bibliothek/mosaik-bausteine/zweiter-baustein')?.id).toBe(
+				'bibliothek/mosaik-bausteine/erster-baustein',
+			)
+			expect(graph.getPrevious('bibliothek/mosaik-bausteine/erster-baustein')?.id).toBe(
+				'bibliothek/mosaik-bausteine/zweiter-baustein',
+			)
+			expect(graph.getPrevious('bibliothek/mosaik-bausteine/zweiter-baustein')).toBeUndefined()
+			expect(graph.getNext('bibliothek/mosaik-bausteine/erster-baustein')).toBeUndefined()
+		})
+
+		it('falls back to the loader order, numbered from 1, when no meta.json exists', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-label'))
+
+			expect(graph.mosaikBausteine.map((baustein) => baustein.number)).toEqual([1])
+		})
+
+		it('fails when bibliothek/mosaik-bausteine/meta.json omits an actual Mosaik-Baustein, naming the file and the ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-order-missing-child'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(path.join('bibliothek', 'mosaik-bausteine', 'meta.json'))
+				expect(validationError.field).toBe('bibliothek/mosaik-bausteine/zweiter-baustein')
+				expect(validationError.reason).toMatch(/missing/i)
+			}
+		})
+	})
+
+	describe('Chronik (issue #190)', () => {
+		it("validates a Chronik-Eintrag's dossierId reference", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-eintraege-valid'))
+
+			expect(graph.getSeite('chronik')?.eintraege).toEqual([
+				{
+					jahr: 1920,
+					typ: 'Projekt',
+					meta: 'Platzhalter-Meta.',
+					titel: 'Erster Eintrag',
+					text: 'Erster Eintrag.',
+					dossierId: 'bibliothek/dossiers/ein-dossier',
+				},
+				{
+					jahr: 1990,
+					typ: 'Presse',
+					meta: 'Platzhalter-Meta.',
+					titel: 'Zweiter Eintrag',
+					text: 'Zweiter Eintrag.',
+				},
+			])
+		})
+
+		it('fails when a Chronik-Eintrag names a missing Dossier, naming the file, field and ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'chronik-eintrag-missing-dossier'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(path.join('chronik', 'index.mdx'))
+				expect(validationError.field).toBe('eintraege')
+				expect(validationError.reason).toContain('bibliothek/dossiers/nicht-vorhanden')
+			}
+		})
+
+		it('merges Ereignisse and Chronik-Einträge into one timeline, sorted by jahr, an Ereignis before an Eintrag on a tied jahr', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-timeline-valid'))
+
+			expect(graph.chronikTimeline).toEqual([
+				{
+					jahr: 1848,
+					typ: 'Projekt',
+					meta: 'Platzhalter-Meta.',
+					title: 'Erster Eintrag',
+					text: 'Erster Eintrag.',
+				},
+				{
+					jahr: 1900,
+					typ: 'Ausstellung',
+					meta: 'Platzhalter-Zeitraum. · Platzhalter-Ort.',
+					title: 'Ein Ereignis',
+					text: 'Platzhalter für Tests.',
+					action: { kind: 'ereignis', href: '/chronik/ein-ereignis' },
+				},
+				{
+					jahr: 1900,
+					typ: 'Presse',
+					meta: 'Platzhalter-Meta.',
+					title: 'Gleichjähriger Eintrag',
+					text: 'Gleichjähriger Eintrag.',
+				},
+				{
+					jahr: 1990,
+					typ: 'Presse',
+					meta: 'Platzhalter-Meta.',
+					title: 'Zweiter Eintrag',
+					text: 'Zweiter Eintrag.',
+				},
+			])
+		})
+
+		it("leaves a Draft Chronik Seite's eintraege out of the timeline in production", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-timeline-draft-seite'))
+
+			expect(graph.chronikTimeline).toEqual([
+				{
+					jahr: 1900,
+					typ: 'Ausstellung',
+					meta: 'Platzhalter-Zeitraum. · Platzhalter-Ort.',
+					title: 'Ein Ereignis',
+					text: 'Platzhalter für Tests.',
+					action: { kind: 'ereignis', href: '/chronik/ein-ereignis' },
+				},
+			])
+		})
+
+		it("includes a Draft Chronik Seite's eintraege in the timeline in development", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-timeline-draft-seite'), {
+				development: true,
+			})
+
+			expect(graph.chronikTimeline).toEqual([
+				{
+					jahr: 1848,
+					typ: 'Projekt',
+					meta: 'Platzhalter-Meta.',
+					title: 'Erster Eintrag',
+					text: 'Erster Eintrag.',
+				},
+				{
+					jahr: 1900,
+					typ: 'Ausstellung',
+					meta: 'Platzhalter-Zeitraum. · Platzhalter-Ort.',
+					title: 'Ein Ereignis',
+					text: 'Platzhalter für Tests.',
+					action: { kind: 'ereignis', href: '/chronik/ein-ereignis' },
+				},
+				{
+					jahr: 1990,
+					typ: 'Presse',
+					meta: 'Platzhalter-Meta.',
+					title: 'Zweiter Eintrag',
+					text: 'Zweiter Eintrag.',
+				},
+			])
+		})
+
+		it("opens a Chronik-Eintrag's Dossier when its dossierId resolves (issue #187)", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'chronik-eintraege-valid'))
+
+			const timeline = graph.chronikTimeline
+			const ersterEintrag = timeline.find((item) => item.title === 'Erster Eintrag')
+			const zweiterEintrag = timeline.find((item) => item.title === 'Zweiter Eintrag')
+
+			expect(ersterEintrag?.action).toEqual({
+				kind: 'dossier',
+				href: graph.getDossier('bibliothek/dossiers/ein-dossier')?.url,
+			})
+			expect(zweiterEintrag?.action).toBeUndefined()
 		})
 	})
 
@@ -1099,6 +1474,86 @@ describe('buildContentGraph', () => {
 			expect(start?.intro).toBeUndefined()
 			expect(start?.zitat).toBeUndefined()
 		})
+
+		it("resolves bibliothekIds to the Bibliothek documents they reference, numbered as bibliothekEintraege's own entries (issue #192)", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'start-bibliothek-valid'))
+
+			const start = graph.getSeite('')
+			const aufsatz = graph.getAufsatz('bibliothek/aufsaetze/ein-aufsatz')
+			const dossier = graph.getDossier('bibliothek/dossiers/ein-dossier')
+			if (!aufsatz || !dossier) throw new Error('fixture missing a Bibliothek document')
+
+			expect(start?.bibliothekIds).toEqual([
+				'bibliothek/aufsaetze/ein-aufsatz',
+				'bibliothek/dossiers/ein-dossier',
+			])
+			expect(start?.bibliothek).toEqual([
+				{ nummer: 1, kind: 'aufsatz', document: aufsatz },
+				{ nummer: 2, kind: 'dossier', document: dossier },
+			])
+		})
+
+		it('accepts an empty bibliothekIds and resolves it to no Bibliothek entries (issue #192)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'start-bibliothek-empty'))
+
+			const start = graph.getSeite('')
+			expect(start?.bibliothekIds).toEqual([])
+			expect(start?.bibliothek).toEqual([])
+		})
+
+		it('parses bibliothekIds as optional; existing content without it still builds (issue #192)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'valid'))
+
+			const start = graph.getSeite('')
+			expect(start?.bibliothekIds).toBeUndefined()
+			expect(start?.bibliothek).toBeUndefined()
+		})
+
+		it('fails when the Startseite references a missing Bibliothek document in bibliothekIds, naming the file, field and ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'start-bibliothek-missing'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe('index.mdx')
+				expect(validationError.field).toBe('bibliothekIds')
+				expect(validationError.reason).toContain('bibliothek/aufsaetze/nicht-vorhanden')
+			}
+		})
+
+		it('fails when the Startseite references a Draft Bibliothek document in bibliothekIds, naming both files', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'start-bibliothek-draft'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe('index.mdx')
+				expect(validationError.field).toBe('bibliothekIds')
+				expect(validationError.reason).toContain(
+					path.join('bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
+				)
+			}
+		})
+
+		it('fails when a Draft Startseite references a Draft Bibliothek document in bibliothekIds, not just a bare Error', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'start-bibliothek-draft-referrer'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe('index.mdx')
+				expect(validationError.field).toBe('bibliothekIds')
+				expect(validationError.reason).toContain(
+					path.join('bibliothek', 'aufsaetze', 'entwurf', 'index.mdx'),
+				)
+			}
+		})
 	})
 
 	describe('Thema', () => {
@@ -1235,7 +1690,7 @@ describe('buildContentGraph', () => {
 				{
 					label: 'Aufsatz',
 					description: 'Die Beschreibung des Aufsatzes.',
-					url: '/bibliothek/aufsaetze/mein-aufsatz',
+					url: '/bibliothek/mein-aufsatz',
 				},
 			])
 		})
@@ -1656,6 +2111,42 @@ describe('buildContentGraph', () => {
 			expect(error.reason).toContain(path.join('leitthema', 'k', 'index.mdx'))
 		})
 
+		it('fails a published Mosaik-Baustein naming a Draft Abschnitt, naming both files (issue #190)', () => {
+			const error = failure('draft-ref-mosaik-baustein')
+			expect(error.file).toBe(
+				path.join('bibliothek', 'mosaik-bausteine', 'ein-baustein', 'index.mdx'),
+			)
+			expect(error.field).toBe('abschnittIds')
+			expect(error.reason).toContain(
+				path.join('leitthema', 'verborgenes-kapitel', 'ein-abschnitt', 'index.mdx'),
+			)
+		})
+
+		it('fails a published Dossier naming a Draft Ereignis, naming both files (issue #190)', () => {
+			const error = failure('draft-ref-dossier')
+			expect(error.file).toBe(path.join('bibliothek', 'dossiers', 'publiziert', 'index.mdx'))
+			expect(error.field).toBe('ereignisId')
+			expect(error.reason).toContain(path.join('chronik', 'entwurf-ereignis', 'index.mdx'))
+		})
+
+		it('fails a published Chronik-Eintrag naming a Draft Dossier, naming both files (issue #190)', () => {
+			const error = failure('draft-ref-chronik-eintrag')
+			expect(error.file).toBe(path.join('chronik', 'index.mdx'))
+			expect(error.field).toBe('eintraege')
+			expect(error.reason).toContain(
+				path.join('bibliothek', 'dossiers', 'entwurf-dossier', 'index.mdx'),
+			)
+		})
+
+		it('fails a published Aufsatz naming a Draft englischeFassung, naming both files (issue #190)', () => {
+			const error = failure('draft-ref-englische-fassung')
+			expect(error.file).toBe(path.join('bibliothek', 'aufsaetze', 'publiziert', 'index.mdx'))
+			expect(error.field).toBe('englischeFassungId')
+			expect(error.reason).toContain(
+				path.join('bibliothek', 'aufsaetze', 'entwurf-fassung', 'index.mdx'),
+			)
+		})
+
 		it('exposes no Zentrum in production while it is a Draft', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'draft-ref-station'), {
 				development: true,
@@ -1689,10 +2180,10 @@ describe('buildContentGraph', () => {
 			const aufsatz = graph.getAufsatz('bibliothek/aufsaetze/ein-aufsatz', 'xx')
 			expect(aufsatz?.title).toBe('Translated Aufsatz')
 			expect(aufsatz?.body).toContain('Translated body.')
-			expect(aufsatz?.url).toBe('/xx/bibliothek/aufsaetze/an-essay')
+			expect(aufsatz?.url).toBe('/xx/bibliothek/an-essay')
 			expect(aufsatz?.viertelId).toBe('stadt/erste-viertel')
 			expect(graph.getAufsatz('bibliothek/aufsaetze/ein-aufsatz')?.url).toBe(
-				'/bibliothek/aufsaetze/ein-aufsatz',
+				'/bibliothek/ein-aufsatz',
 			)
 		})
 
@@ -1724,7 +2215,7 @@ describe('buildContentGraph', () => {
 		it('falls back to the German document where a locale has no translation', () => {
 			const fallback = graph.getAufsatz('bibliothek/aufsaetze/ohne-uebersetzung', 'xx')
 			expect(fallback?.title).toBe('Ohne Übersetzung')
-			expect(fallback?.url).toBe('/xx/bibliothek/aufsaetze/ohne-uebersetzung')
+			expect(fallback?.url).toBe('/xx/bibliothek/ohne-uebersetzung')
 		})
 
 		it('resolves a localized URL of any type, and lists every type among the localized documents', () => {
@@ -1820,6 +2311,79 @@ describe('buildContentGraph', () => {
 				expect(validationError.file).toBe(path.join('stadt', 'meta.json'))
 				expect(validationError.reason).toMatch(/not found/i)
 			}
+		})
+	})
+
+	describe('Bibliothek-Liste rows from bibliothek/meta.json (issue #182)', () => {
+		it('orders and numbers Aufsätze and Dossiers together by bibliothek/meta.json, not natural order', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-eintraege-order'))
+
+			expect(
+				graph.bibliothekEintraege.map((entry) => [entry.nummer, entry.kind, entry.document.id]),
+			).toEqual([
+				[1, 'dossier', 'bibliothek/dossiers/d1'],
+				[2, 'aufsatz', 'bibliothek/aufsaetze/b-aufsatz'],
+				[3, 'aufsatz', 'bibliothek/aufsaetze/a-aufsatz'],
+			])
+		})
+
+		it('falls back to natural order, Aufsätze before Dossiers, when there is no bibliothek/meta.json', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-eintraege-natural'))
+
+			expect(
+				graph.bibliothekEintraege.map((entry) => [entry.nummer, entry.kind, entry.document.id]),
+			).toEqual([
+				[1, 'aufsatz', 'bibliothek/aufsaetze/a-aufsatz'],
+				[2, 'aufsatz', 'bibliothek/aufsaetze/b-aufsatz'],
+				[3, 'dossier', 'bibliothek/dossiers/d1'],
+			])
+		})
+
+		it('fails when bibliothek/meta.json lists an ID with no matching Bibliothek document', () => {
+			expect.assertions(3)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'bibliothek-eintraege-order-unknown-id'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.field).toBe('bibliothek/aufsaetze/does-not-exist')
+				expect(validationError.reason).toMatch(/no matching Bibliothek/i)
+			}
+		})
+
+		it('fails when a Bibliothek document is missing from bibliothek/meta.json', () => {
+			expect.assertions(3)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'bibliothek-eintraege-order-missing-child'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.field).toBe('bibliothek/aufsaetze/b-aufsatz')
+				expect(validationError.reason).toMatch(/missing from the Bibliothek order/i)
+			}
+		})
+
+		it('collapses the gap a Draft neighbour leaves in production, and numbers it in place in development', () => {
+			const dir = path.join(fixturesDir, 'bibliothek-eintraege-draft-gap')
+
+			const production = buildContentGraph(dir)
+			expect(
+				production.bibliothekEintraege.map((entry) => [entry.nummer, entry.document.id]),
+			).toEqual([
+				[1, 'bibliothek/aufsaetze/a-aufsatz'],
+				[2, 'bibliothek/aufsaetze/c-aufsatz'],
+			])
+
+			const development = buildContentGraph(dir, { development: true })
+			expect(
+				development.bibliothekEintraege.map((entry) => [entry.nummer, entry.document.id]),
+			).toEqual([
+				[1, 'bibliothek/aufsaetze/a-aufsatz'],
+				[2, 'bibliothek/aufsaetze/b-aufsatz-draft'],
+				[3, 'bibliothek/aufsaetze/c-aufsatz'],
+			])
 		})
 	})
 
