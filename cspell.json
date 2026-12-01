@@ -10,6 +10,8 @@
 		// key ending in "id"/"slug"/"ids", so a real word like `valid` or `uuid` doesn't exempt its
 		// whole line.
 		"/^\\s*(?:id|slug|[a-zA-Z]+Ids?)\\s*:\\s*.*$/gm",
+		// The same, as a flow sequence Prettier wrapped over several lines.
+		"/^\\s*[a-zA-Z]+Ids\\s*:\\s*\\[[^\\]]*\\]/gm",
 		// JSX tags and their props aren't prose either: `<ViertelCard id="01" />`.
 		"/<[^>]+>/g"
 	],
