@@ -1,16 +1,16 @@
+import type { BibliothekEintrag } from '@/lib/content'
+
 // The Bibliothek-Liste's four tabs (issue #182): "alle" is every reader's
 // default — no `typ` query value names it, since `?typ=alle` isn't one of
 // the three the issue lists.
 type BibliothekTyp = 'alle' | 'aufsatz' | 'dossier' | 'mosaikBaustein'
 
-// A row's own kind, the content graph's `BibliothekEintrag['kind']' narrowed
-// to its three real values — spelled out here instead of imported from
-// `@/lib/content`, because that module is marked `server-only` (ADR-0002):
-// a value import from it would pull the content graph's own `node:fs` read
-// into the Bibliothek-Liste's one Client Component
-// (bibliothek-liste-client.tsx), which only ever sees the already-resolved
-// `BibliothekRow`s below, never a document or the graph itself.
-type BibliothekEintragKind = 'aufsatz' | 'dossier' | 'mosaikBaustein'
+// A row's own kind, the content graph's own `BibliothekEintrag['kind']`. A
+// type-only import is erased at compile time, so it pulls nothing of the
+// `server-only` `@/lib/content` (ADR-0002) into the Bibliothek-Liste's one
+// Client Component (bibliothek-liste-client.tsx), which only ever sees the
+// already-resolved `BibliothekRow`s below.
+type BibliothekEintragKind = BibliothekEintrag['kind']
 
 // A Bibliothek-Liste row's own display shape (issue #182), computed once on
 // the server (bibliothek-eintrag-props.ts's bibliothekRowFor) from an
