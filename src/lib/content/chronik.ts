@@ -1,3 +1,5 @@
+import { t } from '@/lib/dictionary'
+
 import type { Loaded } from './loader'
 import { shortTitleOrTitle } from './presentation'
 import { resolveReference } from './references'
@@ -51,7 +53,7 @@ export function buildChronikTimeline(
 		...ereignisse.map((ereignis) => ({
 			jahr: ereignis.jahr,
 			typ: ereignis.typ,
-			meta: `${ereignis.zeitraum} · ${ereignis.ort}`,
+			meta: t('chronik.timeline.ereignisMeta', { zeitraum: ereignis.zeitraum, ort: ereignis.ort }),
 			title: shortTitleOrTitle(ereignis),
 			text: ereignis.description,
 			action: { kind: 'ereignis' as const, href: ereignis.url },

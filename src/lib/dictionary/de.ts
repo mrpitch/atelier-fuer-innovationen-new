@@ -290,6 +290,9 @@ export const de = {
 	'dossier.inhaltHeading': 'Inhalt des Dossiers',
 	'dossier.quelle': 'Quelle: {quelle}',
 	'dossier.minuten': '{n} Min.',
+	'dossier.umfang.anzahl': '{anzahl} {typ}',
+	'dossier.umfang.dauer': 'ca. {minuten} Min.',
+	'dossier.umfang.join': '{links} · {rechts}',
 	'dossier.leftRailLabel': 'Alle Dossiers · {count}',
 	'dossier.siblingLabel': '{number} · {title}',
 	'dossier.rightRailLabel': 'Zum Dossier',
@@ -357,6 +360,7 @@ export const de = {
 	'chronik.arbeitsschwerpunkte': 'Arbeitsschwerpunkte',
 	'chronik.timeline.zurAusstellung': 'Zur Ausstellung',
 	'chronik.timeline.dossier': 'Dossier: {typ}',
+	'chronik.timeline.ereignisMeta': '{zeitraum} · {ort}',
 } as const
 
 export type DictionaryKey = keyof typeof de
