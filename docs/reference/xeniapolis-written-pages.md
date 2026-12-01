@@ -100,3 +100,93 @@ its scaffolded `Platzhalter-…` value and is named in "Missing fields" below.
   here, the same way the `draft` cascade above is, for confirmation that a
   pilot with zero Inhaltsbilder is an acceptable outcome of this issue, not a
   sign one was missed.
+
+## The remaining 7 Viertel (issue #175)
+
+`stadt/maerkte-kooperation`, `stadt/kontexte`, `stadt/inszenierung`,
+`stadt/zukunft`, `stadt/wertschoepfung`, `stadt/potenziale`, `stadt/fuehrung`.
+
+- **Body**: sourced from each Viertel's own startpage in the old repo per the
+  approved mapping table (`/mar/marstart.html` →
+  `src/content/docs/xeniapolis/maerkte/idee-kontakt-begegnungen.mdx`,
+  `/kon/konstart.html` → `.../kontexte/index.mdx`, `/ins/insstart.html` →
+  `.../inszenierung/index.mdx`, `/zuk/zukstart.html` → `.../zukunft/index.mdx`,
+  `/wer/werstart.html` → `.../wertschoepfung/index.mdx`,
+  `/pot/potstart.html` → `.../potenziale/index.mdx`, `/fue/fuestart.html` →
+  `.../fuehrung/index.mdx`), verbatim, each minus its own "Weitere
+  Stadtviertel" link list (the same repeated nav-chrome boilerplate dropped
+  for `stadt/annaeherung` above).
+- **`leitsatz` / `steckbrief.prozessansatz`**: both sourced from the same
+  "Prozeßansatz" line in
+  `src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx`
+  (the `/ann/viertel2.html`–`/ann/viertel8.html` rows, each flagged in the
+  mapping table as "Quelle der Steckbrief-Felder des Viertels"), per the
+  glossary's own Leitsatz example — which is in fact `stadt/kontexte`'s own
+  Prozeßansatz sentence ("Erweiterte, kontextuelle Orientierungen haben
+  konsensstiftende Wirkung."), confirming the same pairing rule the pilot
+  used for `stadt/annaeherung`.
+- **`steckbrief.bauform`**: sourced from each Viertel's own "Konzeptionelle
+  Hinweise" text on that same page.
+- **`steckbrief.prozessdokument`**: sourced from each Viertel's own
+  "Prozeßdokument" text there (stopping before "Gestaltungsschwerpunkt für
+  die Konzeption von Wissensstädten", whose own Konzept/Angebote/Perspektive
+  text belongs to the startpage body instead, same split as the pilot).
+  `stadt/zukunft` stops one paragraph earlier still: the source's
+  "Prozeßdokument" text ends "Beiträge zur Gestaltung des Themenparks EXPO
+  2000", the only number found in any of the 7 pages' frontmatter blocks —
+  against "Nummern und URLs stehen nie in der Frontmatter". That sentence is
+  dropped from the frontmatter field; it stays in the startpage body
+  verbatim, [sic] typo included, as the bolded line under this page's own
+  "Gestaltungsschwerpunkt für die Konzeption von Wissensstädten" heading
+  (the source's "Perspektive:" line for this Viertel, a near-duplicate of
+  the "Prozeßdokument:" one with "des Themenparks" run together as
+  "desThemenparks").
+- **Missing fields (all 7)**: `steckbrief.imStadtzentrum` — the mapping
+  table's own note for every `/ann/viertelN.html` row names only
+  "Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument" as source, the same
+  omission already recorded for `stadt/annaeherung` above. Stays at its
+  scaffolded `Platzhalter-Angabe zum Platz im Stadtzentrum.` value.
+- **Not set to `draft: true`**: each of the 7 has exactly one Kapitel
+  (`src/content/leitthema/*/index.mdx`) whose `viertelId` is a required,
+  published reference to it, plus a Rundgang Station under
+  `rundgaenge/besuch-im-zentrum/` referencing it via `ortId`;
+  `stadt/inszenierung` additionally has the Aufsatz
+  `bibliothek/aufsaetze/raeume-und-bedeutung`. Marking any of them Draft for
+  the one missing `imStadtzentrum` field would fail the build the same way
+  the annaeherung cascade would (above). **Spec conflict**: built without
+  `draft: true` here too, missing field named above instead, for the same
+  reason and awaiting the same confirmation.
+- **Not carried over**: two sections that read as the old repo's own
+  migration notes about itself, not transcribed 1996 Xenia prose (no
+  `[sic]`, correct modern spelling, and each names the old repo's own
+  internal file or folder) — `stadt/zukunft`'s former "Nicht migrierte
+  Unterseiten" heading (about `zuk/zukstart.html`'s two dead links, already
+  covered by that project's own `baustelle.html` handling) and the second
+  paragraph of `stadt/inszenierung`'s "Präsentationen und Medienspiegel"
+  section (about `ins/insstart.html`'s Medienspiegel/Präsentationen links
+  having gone to `xeniapolis/archiv/` in that other project, a path that
+  doesn't exist in this one). The heading and its first, genuinely
+  Xenia-voiced paragraph stay on `stadt/inszenierung`.
+- **Bilder (issue #174's own judgement call about Wayback evidence
+  continues to apply here)**: six of the seven startpages
+  (`marstart.html`, `insstart.html`, `zukstart.html`, `werstart.html`,
+  `potstart.html`, `fuestart.html`, confirmed against the live
+  `xeniapolis.de` source and `xeniapolis-source-map.json`'s own `assets`
+  list) carry exactly one image each, the same small "Zum Viertel der X"
+  nav icon pattern as `annbild.gif`/`platz.gif` above (`marbild.gif`,
+  `insbild.gif`, `zukbild.gif`, `werbild.gif`, `potbild.gif`,
+  `fuebild.gif`) — not an Inhaltsbild, already covered by this project's
+  Illustration registry the same way. No image was copied next to any of
+  these six pages' MDX.
+
+  `konstart.html` is the exception: besides its own nav icon
+  (`konbild.gif`), it carries a second, content-sized (399×297) image,
+  `/gifs/b_64er/ewtotal.gif`, placed under the page's own "Präsentation zum
+  Thema" heading — a real Inhaltsbild the old repo's own transcription of
+  this page dropped entirely (its `kontexte/index.mdx` has no "Präsentation"
+  section at all). Copied next to `stadt/kontexte`'s MDX as
+  `eine-welt-fuer-morgen.gif` and embedded right after the intro paragraph.
+  The source page gives it no `ALT` attribute, so its alt text stays the
+  scaffolded `Platzhalter-Alt-Text für die Präsentation zum Thema „Eine Welt
+für morgen“` — the one Alt-Text-Lücke this issue's report criterion
+  expects.
