@@ -1,0 +1,14 @@
+{
+	"summary": { "deferred": 1 },
+	"rows": [
+		{
+			"source": "/ins/aufstz01.html",
+			"status": "deferred",
+			"sourceFile": "docs/xeniapolis/inszenierung/aufstz01.mdx",
+			"target": { "kind": "aufsatz", "id": "bibliothek/aufsaetze/beispiel" },
+			"viertel": "stadt/wertschoepfung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/beispiel.",
+			"unclear": null
+		}
+	]
+}

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+	extractBodyImages,
 	extractRelativeImages,
 	resolveBodyAssetPath,
 	validateViertelTeaserReferences,
@@ -110,6 +111,16 @@ describe('extractRelativeImages', () => {
 	it('collects a relative image path that carries a title, without the title', () => {
 		const body = `![Alt](./foto.jpg "Ein Titel")`
 		expect(extractRelativeImages(body)).toEqual(['./foto.jpg'])
+	})
+})
+
+describe('extractBodyImages', () => {
+	it('collects each image’s alt text alongside its path, in order', () => {
+		const body = '![Eins](eins.jpg) und ![](./zwei.jpg "Ein Titel")'
+		expect(extractBodyImages(body)).toEqual([
+			{ alt: 'Eins', src: 'eins.jpg' },
+			{ alt: '', src: './zwei.jpg' },
+		])
 	})
 })
 

@@ -1,0 +1,14 @@
+{
+	"summary": { "unmapped": 1 },
+	"rows": [
+		{
+			"source": "/xyz/seltsam.html",
+			"status": "unmapped",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Keine Regel für diese Quellseite.",
+			"unclear": null
+		}
+	]
+}
