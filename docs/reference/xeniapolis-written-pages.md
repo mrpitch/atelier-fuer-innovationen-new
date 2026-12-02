@@ -405,3 +405,47 @@ netzwerk-der-wissensstaedte.png` copied twice under two different names —
   and `besuch-in-der-umgebung.png` (for the Rundgang, `/ann/umgeb1.html`) —
   since the old repo reuses that one image for both source pages and this
   project copies an image next to each document that embeds it.
+
+## Wertschöpfung Essays und Bios (issue #178)
+
+Written: 25 `bibliothek/aufsaetze/*` Aufsätze — the two Essays
+(`forschungsarbeit`, `projektgeschichte`) and 23 Partner-/Team-Bios, each
+with `viertelId: stadt/wertschoepfung`. `bibliothek/meta.json` lists all 25,
+grouped with the two existing placeholder Aufsätze, in the old repo's own
+"Mitwirkende" then "Partner" order (`wertschoepfung/mitwirkende.mdx`).
+
+- **Body**: each sourced verbatim from its own mapped file under
+  `wertschoepfung/` (mapping table), `[sic]` markers kept
+  (`alfred-born`, `arno-evers-und-team`, `mathias-neidhart` ×2,
+  `michael-grueter-und-klipp-holzmontage`, `scanline-muenchen`,
+  `brigitte-freytag-schoenwalde`, `thomas-lauxmann`). The mapping table
+  dedupes `/wer/arbeit0.html` and `/wer/plan0.html`, both mapped to the same
+  `forschungsarbeit.mdx` source file — one Aufsatz, not two.
+- **`description`**: freely-authored meta field (not verbatim-bound, same
+  rule the Kapitel/Abschnitt `description`s already use), reusing the old
+  repo's own transcribed `description` as-is where it already carries no
+  digit, and dropping just the year where it does, same as `stadt/zukunft`'s
+  EXPO 2000 precedent: `projektgeschichte` ("seit Frühjahr" instead of "seit
+  Frühjahr 1993"), `michael-grueter-und-klipp-holzmontage` ("CeBIT" instead
+  of "CeBIT 95"), `alexander-volkmann` ("seit Juli"),
+  `rainer-michelis` ("Mitarbeiter bei Siemens", dropping "seit 1992"
+  outright), `susann-ritter` ("seit Februar"), `thomas-lauxmann` ("seit
+  März"), `udo-fleckenstein` ("seit Juli"). The body itself keeps every year
+  verbatim (e.g. `helmut-volkmann`'s 1936/1954/1967/1982/1986) — the no-
+  digits rule binds frontmatter only.
+- **Missing fields**: none — `title`, `description` and `viertelId` are all
+  sourced for every one of the 25. No document in this batch needed
+  `draft: true`.
+- **Bilder**: none copied. Every bio's source-map entry lists one portrait
+  GIF asset, but none of the 25 transcribed source files carries an
+  `<Illu>`/`<Slide>` tag (unlike the Leitthema/Rundgänge pages that do) —
+  the same "decorative, not an Inhaltsbild" signal #174's Viertel icon/
+  banner pairs gave, so these portraits stay uncopied, consistent with that
+  precedent.
+- **Not written here**: `/wer/idee0.html` (`die-idee.mdx`, "Zur Entstehung
+  der Idee der Wissensstadt") — the mapping table's own `excluded` status,
+  the issue says so explicitly. `/wer/werist0.html` (`mitwirkende.mdx`) also
+  stays untouched: its mapping target is `seite`/`menschen`, not an Aufsatz,
+  and the issue scopes this batch to Aufsätze only — the existing
+  `src/content/menschen/index.mdx` Platzhalter is unchanged, left for
+  whichever later issue the Menschen Seite itself belongs to.
