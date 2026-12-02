@@ -31,6 +31,17 @@ const { kindOfPath, splitDocument } = await import('../src/lib/content/index')
 const { deferredOrExcludedWritten, findPageFindings, unmappedRows } =
 	await import('./xeniapolis-gate-rules')
 
+// Reads each page's own raw frontmatter and body with splitDocument, the
+// same way docs-check.mts reads docs/*.md, rather than buildContentGraph's
+// resolved documents: a resolved Viertel's own `hinweis`, a resolved
+// Aufsatz's `toc`, and other derived relations embed a second document's
+// fields inside the first, which would make placeholderFields' generic scan
+// (xeniapolis-gate-rules.ts) misattribute one page's Platzhalter text to
+// every other page that resolves to it. buildContentGraph also doesn't
+// expose one flat list of every document of every kind - Abschnitte and
+// Stationen only come back per parent (getAbschnitteByKapitel,
+// getStationenByRundgang) - while this gate wants every page, parent or
+// not, from one walk.
 function listDocumentFiles(dir: string): string[] {
 	return fs
 		.readdirSync(dir, { recursive: true, withFileTypes: true })
@@ -39,9 +50,11 @@ function listDocumentFiles(dir: string): string[] {
 		.sort()
 }
 
-// The mirror of locations.ts's deriveId for a plain `index.mdx` file (no
-// translation suffix ever reaches this script, since listDocumentFiles only
-// matches that exact file name).
+// A plain `index.mdx` file's document ID: its folder path, the "index"
+// segment dropped (no translation file, `index.<locale>.mdx`, ever reaches
+// this script, since listDocumentFiles only matches the exact name
+// "index.mdx" — so unlike locations.ts's own deriveId, there's no locale
+// suffix to strip here).
 function idOf(relativePath: string): string {
 	const posixPath = relativePath.split(path.sep).join('/')
 	return posixPath === 'index.mdx' ? '' : posixPath.replace(/\/index\.mdx$/, '')
