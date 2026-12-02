@@ -288,3 +288,120 @@ __fixtures__/`) and `thema-karte.test.tsx`/`first-paint.test.ts`'s own
   synthetic `leitthema/ankunft`-shaped IDs are untouched: self-contained test
   data, not the real content graph (`first-paint.test.ts`'s own shape-only
   IDs renamed anyway, for anyone grepping the old slug).
+
+## Rundgänge: Besuch im Zentrum, Erste Annäherung, Besuch in der Umgebung (issue #177)
+
+`rundgaenge/besuch-im-zentrum` (and its 9 Stationen), `rundgaenge/erste-annaeherung`
+(and its 5 Stationen), `rundgaenge/besuch-in-der-umgebung` (and its 1 Station).
+The approved mapping table's own rows for these tours (`/ann/besuch1.html`–
+`/ann/besuch9.html`, `/ann/kurzueb1.html`–`/ann/kurzueb5.html`,
+`/ann/umgeb1.html`) all carry an `unclear` note; none of these left the split
+itself in doubt (see per-Rundgang notes below), so none needed a fresh
+decision beyond what's recorded here.
+
+- **`rundgaenge/besuch-im-zentrum` body**: sourced from
+  `src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx`
+  (source `/ann/besuch9.html`, the mapping's own "Überblick des Rundgangs"),
+  verbatim, minus its `<Illu slug="modell-zentrum">` tag — this project's own
+  illustration registry already covers the Rundgang (same "Illustrationen
+  laufen weiter über den Registry-Weg" rule as every Viertel page). `leitsatz`
+  is one verbatim sentence from the same source paragraph.
+- **The 8 `besuch-im-zentrum` Viertel-Stationen** (`in-der-annaeherung`,
+  `maerkte-kooperation`, `kontexte`, `in-der-inszenierung`, `zukunft`,
+  `wertschoepfung`, `potenziale`, `fuehrung`): each body sourced from the same
+  file's own per-Viertel section (`/ann/besuch1.html`–`/ann/besuch8.html`,
+  the mapping's own "Station des Rundgangs Besuch im Zentrum" note), verbatim,
+  minus each section's own `<Illu slug="modell-…">` tag (same registry
+  exemption, since each Station's Ort is a Viertel already covered via its
+  own Stations-Bühne). Each section's closing bold-italic motto line
+  (e.g. "**_Innovation: Eine immerwährende Herausforderung für die
+  Zukunft._**") is carried into the body as a blockquote, replacing the
+  scaffolded "Hier steht künftig ein Zitat …" placeholder — it is unique
+  per-Viertel prose, not the same sentence as that Viertel's own `leitsatz`/
+  `steckbrief.prozessansatz` (confirmed by comparing the two). The existing
+  folder slugs (`in-der-annaeherung` etc.) and the mapping table's own
+  proposed target ids (`viertel-der-annaeherung` etc.) disagree — kept the
+  existing slugs: `station-detail.real-content.test.tsx` already names
+  `rundgaenge/besuch-im-zentrum/kontexte` by that exact id, so renaming would
+  break a passing test for no content benefit; the mapping table's ids were
+  never meant to be a second authority on top of the schema's own
+  issue-#116 scaffold.
+- **`rundgaenge/besuch-im-zentrum/am-zentrum`**: not in the approved mapping
+  table at all — `/ann/besuch9.html` maps whole to the Rundgang's own
+  overview above, and no other row names a dedicated Zentrum-Station source.
+  Left at its scaffolded Platzhalter body. **Not set to `draft: true`**:
+  `station-detail.real-content.test.tsx` ("has no previous Station at
+  Station 0 of Besuch im Zentrum") and `rundgang-detail.real-content.test.tsx`
+  ("shows Besuch im Zentrum's route as nine Stopps") both require this
+  Station published, numbered 0 — the first published Station standing at
+  the Zentrum is what makes numbering start at 0 at all (`station.ts`). So
+  does `e2e/start-wiederkehr.spec.ts`, which seeds a visit keyed by this
+  exact id and expects a live "Fortsetzen" link. **Spec conflict**: the issue
+  says a Station the source doesn't furnish stands at an Ort only "soweit die
+  Quelle das hergibt", and names unsourced pages for `draft: true` — built
+  without it here, since marking it Draft would both drop Station numbering
+  to start at 1 (failing the cited unit test) and break the e2e fixture;
+  missing field (body) named here instead, the same pattern the pilot's own
+  `stadt/annaeherung` cascade used.
+- **`rundgaenge/erste-annaeherung` body and `leitsatz`**: the mapping table's
+  own report flags this Rundgang as one "without a source page of their
+  own" — none of its 5 Stationen's own source pages is the Rundgang's
+  overview either. Left at its scaffolded Platzhalter values. **Not set to
+  `draft: true`**: `rundgang-detail.real-content.test.tsx` ("shows Erste
+  Annäherung's route as five Routen-Stopps") and several `reading-state`/
+  `navigation` component tests require `graph.getRundgang('rundgaenge/erste-
+annaeherung')` to resolve (a Draft Rundgang is excluded from the production
+  graph). **Spec conflict**: built without `draft: true` here too, missing
+  fields (body, `leitsatz`) named here instead, same reasoning as
+  `stadt/annaeherung`'s own cascade.
+- **The 5 `erste-annaeherung` Stationen** (`staetten-der-begegnung`,
+  `kondratieffs-zyklen`, `aufbruch-zum-kontinent-der-loesungen`,
+  `ateliers-fuer-innovatoren`, `netzwerk-der-wissensstaedte`): each body
+  sourced verbatim from its own mapped file (`/ann/kurzueb1.html` →
+  `annaeherung/staetten-der-begegnung.mdx`, `/ann/kurzueb2.html` →
+  `annaeherung/kondratieffs-zyklen.mdx`, `/ann/kurzueb3.html` →
+  `annaeherung/aufbruch-zum-kontinent-der-loesungen.mdx`, `/ann/kurzueb4.html`
+  → `fuehrung/ateliers-fuer-innovatoren.mdx`, `/ann/kurzueb5.html` →
+  `fuehrung/xenia-im-netzwerk-der-wissensstaedte.mdx`), minus each file's own
+  "Zurück:"/"Weiter:" nav-link line (the same repeated nav-chrome convention
+  dropped for the Viertel startpages). The mapping table's own proposed id
+  for the last one, `xenia-im-netzwerk-der-wissensstaedte`, disagrees with
+  the existing folder slug `netzwerk-der-wissensstaedte` — kept the existing
+  slug, same reasoning as the `besuch-im-zentrum` Stationen above.
+- **`rundgaenge/besuch-in-der-umgebung` body and `leitsatz`**: sourced from
+  `src/content/docs/xeniapolis/annaeherung/umgebung.mdx` (source
+  `/ann/umgeb1.html`), verbatim, minus its `<Illu slug="illustration-xenia-
+im-netzwerk-der-wissensstaedte">` tag (its image is copied instead, see
+  Bilder below). `leitsatz` is the source's own first sentence, also used
+  verbatim in the body (same "one sourced sentence in two fields" pattern as
+  `stadt/annaeherung`'s `leitsatz`/`steckbrief.prozessansatz`).
+- **`rundgaenge/besuch-in-der-umgebung/die-umgebung-der-wissensstadt`**: the
+  mapping table's own `unclear` note for `/ann/umgeb1.html` says this
+  explicitly — "Die Quelle kennt für diesen Rundgang nur die
+  Überblicksseite, keine Stationsseiten." No field in this Station has a
+  source. **Set to `draft: true`**, missing field (body) named here: unlike
+  `am-zentrum` above, nothing in the real content graph or its tests
+  requires this Station published — `getStationenByRundgang` simply returns
+  an empty list for this Rundgang, and no test asserts otherwise (confirmed:
+  `pnpm build` and `pnpm test:e2e` both stay green with this Station Draft).
+- **Bilder**: `/ann/besuch1.html`–`/ann/besuch9.html`'s own `modell-…` model
+  illustrations (one per Viertel plus one for the Zentrum) all represent a
+  Viertel or the Zentrum, so, same as every Viertel/Zentrum nav icon in
+  #173/#175, they're already covered via the registry — none copied. The
+  other four tours' own `<Illu>`/`<Slide>` images are each a unique,
+  per-page illustration (not a Viertel/Zentrum/Rundgang stand-in), the same
+  role the Leitthema's own per-Abschnitt `<Illu>`/`<Slide>` images had in
+  #176 — each copied next to its target MDX and renamed to the target's own
+  slug, with the old repo's own `illus.json`/`slides.json` `name` field used
+  verbatim as alt text: `staetten-der-begegnung.png` (from
+  `illustration-ansicht.png`, alt "Städte des Wissens als Stätten der
+  Begegnung"), `kondratieffs-zyklen.svg` (from `public/slides/kondratieffs-
+zyklen.svg` — the identical file #176 already copied once, under a
+  different name, for the unrelated Leitthema Abschnitt
+  `kondratieff-zyklen-analyse-und-projektion`), `aufbruch-zum-kontinent-der-
+loesungen.png`, `ateliers-fuer-innovatoren.png`, and `illustration-xenia-im-
+netzwerk-der-wissensstaedte.png` copied twice under two different names —
+  `netzwerk-der-wissensstaedte.png` (for the Station, `/ann/kurzueb5.html`)
+  and `besuch-in-der-umgebung.png` (for the Rundgang, `/ann/umgeb1.html`) —
+  since the old repo reuses that one image for both source pages and this
+  project copies an image next to each document that embeds it.
