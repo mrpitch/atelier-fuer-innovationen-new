@@ -3,18 +3,11 @@
 // placeholder findings come out. No file system access — xeniapolis-gate.mts
 // does the reading and writing.
 
-import type { ContentKind } from '../src/lib/content/index'
+import type { BodyImage, ContentKind } from '../src/lib/content/index'
+import { extractBodyImages } from '../src/lib/content/index'
+import type { Row as MappingRow } from './import-xeniapolis-mapping'
 
-export interface MappingTarget {
-	readonly kind: string
-	readonly id: string
-}
-
-export interface MappingRow {
-	readonly source: string
-	readonly status: string
-	readonly target: MappingTarget | null
-}
+export type { MappingRow }
 
 export interface MappingTable {
 	readonly rows: readonly MappingRow[]
@@ -33,7 +26,7 @@ export function unmappedRows(table: MappingTable): readonly MappingRow[] {
 // Schritt von #170 deckt MOSAIK ab", the same reasoning covers Dossier) — so
 // their presence in the content tree is out of this gate's scope: it only
 // watches the kinds #170's own sub-issues actually write.
-const OUT_OF_SCOPE_KINDS = new Set(['dossier', 'mosaikBaustein'])
+const OUT_OF_SCOPE_KINDS = new Set<ContentKind>(['dossier', 'mosaikBaustein'])
 
 // A `deferred` or `excluded` row whose target page exists where #170's own
 // sub-issues could have written it — `writtenIds` is every document ID the
@@ -53,25 +46,11 @@ export function deferredOrExcludedWritten(
 
 const PLACEHOLDER = 'Platzhalter'
 
-// Markdown's image syntax, alt text captured alongside the path this time —
-// body.ts's own extractRelativeImages discards the alt text, since the
-// loader only needs the path to copy and check the file exists.
-const IMAGE_PATTERN = /!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g
-
-export interface BodyImage {
-	readonly alt: string
-	readonly src: string
-}
-
-export function extractBodyImages(body: string): readonly BodyImage[] {
-	return [...body.matchAll(IMAGE_PATTERN)].map(([, alt, src]) => ({ alt, src }))
-}
-
 // An image whose alt text is empty or still the scaffolded Platzhalter
 // value (`stadt/kontexte/index.mdx`'s own `Platzhalter-Alt-Text für…`
 // convention) has none worth reading.
-export function missingAltTexts(body: string): readonly string[] {
-	return extractBodyImages(body)
+export function missingAltTexts(images: readonly BodyImage[]): readonly string[] {
+	return images
 		.filter((image) => image.alt.trim() === '' || image.alt.includes(PLACEHOLDER))
 		.map((image) => image.src)
 }
@@ -94,11 +73,11 @@ export function placeholderFields(frontmatter: unknown, prefix = ''): readonly s
 	return []
 }
 
-// The body's own prose, stripped of its images: a placeholder image's alt
-// text (reported by missingAltTexts on its own) must not also count as a
-// placeholder body.
-function proseWithoutImages(body: string): string {
-	return body.replace(IMAGE_PATTERN, '')
+// The body's own prose, with each image's own alt text (reported by
+// missingAltTexts on its own) taken out first — so a placeholder alt text
+// doesn't also count as a placeholder body.
+function proseWithoutAltText(body: string, images: readonly BodyImage[]): string {
+	return images.reduce((prose, image) => prose.replace(`[${image.alt}]`, ''), body)
 }
 
 export interface PageFindings {
@@ -124,10 +103,11 @@ export function findPageFindings(
 			: {}
 	const draft = data.draft === true
 
+	const images = extractBodyImages(body)
 	const missingFields = placeholderFields(frontmatter)
-	const bodyIsPlaceholder = proseWithoutImages(body).includes(PLACEHOLDER)
+	const bodyIsPlaceholder = proseWithoutAltText(body, images).includes(PLACEHOLDER)
 	const fields = bodyIsPlaceholder ? [...missingFields, 'body'] : missingFields
-	const missingAlt = missingAltTexts(body)
+	const missingAlt = missingAltTexts(images)
 
 	if (fields.length === 0 && missingAlt.length === 0) return undefined
 	return { id, kind, draft, missingFields: fields, missingAltTexts: missingAlt }
