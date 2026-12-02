@@ -7,7 +7,10 @@ import { STORAGE_KEY, VERSION } from '../src/lib/reading-state/store'
 // `pnpm serve:out` (playwright.config.ts starts it as the webServer). Run with `pnpm build` done
 // first: `pnpm build && pnpm test:e2e`.
 
-async function seedStoredVisit(page: Page, id = 'leitthema/ankunft'): Promise<void> {
+async function seedStoredVisit(
+	page: Page,
+	id = 'leitthema/einstimmung-zur-zukunftsgestaltung',
+): Promise<void> {
 	await page.addInitScript(
 		(seed: { key: string; version: number; id: string }) => {
 			localStorage.setItem(
