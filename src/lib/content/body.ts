@@ -53,16 +53,26 @@ export function isRelativeImagePath(src: string): boolean {
 // be a JSX component prop the way a Viertel teaser's ID is. The optional
 // title (quoted) must not be swallowed into the path, or a titled image
 // would silently skip both the existence check and the copy step.
-const IMAGE_PATTERN = /!\[[^\]]*\]\(\s*([^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g
+const IMAGE_PATTERN = /!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g
+
+export interface BodyImage {
+	readonly alt: string
+	readonly src: string
+}
+
+// Every image a body's markdown embeds, in source order, alt text alongside
+// its path — the Xeniapolis completion gate's own missing-alt-text check
+// (issue #179) reads the alt text extractRelativeImages below discards.
+export function extractBodyImages(body: string): BodyImage[] {
+	return [...body.matchAll(IMAGE_PATTERN)].map(([, alt, src]) => ({ alt, src }))
+}
 
 // Every relative image path a body references, in source order — feeds both
 // the loader's existence check and content-images.mts's copy step.
 export function extractRelativeImages(body: string): string[] {
-	const paths: string[] = []
-	for (const match of body.matchAll(IMAGE_PATTERN)) {
-		if (isRelativeImagePath(match[1])) paths.push(match[1])
-	}
-	return paths
+	return extractBodyImages(body)
+		.map((image) => image.src)
+		.filter(isRelativeImagePath)
 }
 
 // A body image's path under the content directory, resolved against its own

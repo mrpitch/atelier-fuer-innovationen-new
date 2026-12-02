@@ -5,7 +5,8 @@
 import 'server-only'
 
 export { BIBLIOTHEK_SEITE_ID } from './bibliothek'
-export { isRelativeImagePath, resolveBodyAssetPath } from './body'
+export type { BodyImage } from './body'
+export { extractBodyImages, isRelativeImagePath, resolveBodyAssetPath } from './body'
 export { CHRONIK_SEITE_ID } from './chronik'
 export { findDocument, urlFromSegments, urlSegments } from './document-route'
 export { ContentValidationError } from './errors'
