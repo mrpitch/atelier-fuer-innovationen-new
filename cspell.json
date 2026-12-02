@@ -336,6 +336,42 @@
 		"Retograd",
 		"bedarfs",
 		"wissens",
-		"Kinde"
+		"Kinde",
+		// The Rundgänge "Besuch im Zentrum", "Erste Annäherung" and "Besuch in
+		// der Umgebung" real body text (issue #177, verbatim from the old
+		// repo, PRODUCT.md). Old-spelling/compound forms: "lanfristiger" (für
+		// "langfristiger"), "symetrische" (für "symmetrische"), "zusätzli che"
+		// (a line-broken "zusätzliche"), "Begegnungsprozeß", "bißchen",
+		// "Arbeitsprozeß", "Prozeßdynamik", "mußte". Proper nouns / loanwords:
+		// "Horizon" (the source's own "Eine Tour d`Horizon", backtick kept
+		// verbatim), "Mythopos", "Reflektion".
+		// The old repo's own unflagged typos, not ours to flag retroactively:
+		// "Gesachichte" (für "Geschichte"), "ythen" (the "M;ythen" semicolon
+		// typo for "Mythen"), "Kondrtieffs" (für "Kondratieffs"),
+		// "Kristalisationskern" (für "Kristallisationskern"), "verstandlich"
+		// (für "verständlich"), "riffartigen", "zzurück" (für "zurück"),
+		// "erlangbaren", "uund" (für "und"), "Kongreteilnehmer" (für
+		// "Kongreßteilnehmer").
+		"lanfristiger",
+		"symetrische",
+		"zusätzli",
+		"Begegnungsprozeß",
+		"bißchen",
+		"Arbeitsprozeß",
+		"Prozeßdynamik",
+		"mußte",
+		"Horizon",
+		"Mythopos",
+		"Reflektion",
+		"Gesachichte",
+		"ythen",
+		"Kondrtieffs",
+		"Kristalisationskern",
+		"verstandlich",
+		"riffartigen",
+		"zzurück",
+		"erlangbaren",
+		"uund",
+		"Kongreteilnehmer"
 	]
 }
