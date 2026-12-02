@@ -372,6 +372,46 @@
 		"zzurück",
 		"erlangbaren",
 		"uund",
-		"Kongreteilnehmer"
+		"Kongreteilnehmer",
+		// The Wertschöpfung Essays and Bios (issue #178, verbatim from the old
+		// repo, PRODUCT.md): proper nouns naming the project's own partners,
+		// team members and a company abbreviation, none of them German
+		// dictionary words.
+		"Evers",
+		"Freytag",
+		"Egloff",
+		"Schwaiger",
+		"Berwig",
+		"Brunner",
+		"Laurent",
+		"Feldmeier",
+		"Mathias",
+		"Grüter",
+		"Michelis",
+		"Reiners",
+		"Susann",
+		"Lauxmann",
+		"Preiser",
+		"IMEX",
+		// "Luxembourg" is the old repo's own French spelling of Luxemburg, not
+		// ours to correct retroactively (verbatim, PRODUCT.md).
+		"Luxembourg",
+		// English loanwords in the same batch's verbatim body text.
+		"Relations",
+		"Groupware",
+		"Scenario",
+		"technical",
+		// Compound words the German dictionary doesn't carry, none marked
+		// `[sic]` by the old repo's own transcription, so not retroactively
+		// flagged either, same reasoning as the #175/#176 comments above.
+		"firmeninterne",
+		"Junginnovatoren",
+		// The old repo's own "hab disch"-Arbeitstechniken quote (dialect for
+		// "hab' dich", a decisive, hands-on work ethic), kept verbatim.
+		"disch",
+		// The old repo's own unflagged typo for "Mathias" (für "Mathias
+		// Neidhart"), not ours to flag retroactively: only its first
+		// occurrence in `mathias-neidhart`'s body carries `[sic]` there.
+		"Mathis"
 	]
 }
