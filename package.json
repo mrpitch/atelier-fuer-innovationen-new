@@ -19,11 +19,12 @@
 		"illustration:export": "node scripts/illustration-export.mts",
 		"docs:check": "node scripts/docs-check.mts",
 		"import:xeniapolis": "node scripts/import-xeniapolis.mts",
+		"xeniapolis:check": "node scripts/xeniapolis-gate.mts",
 		"pages:check": "node scripts/pages-check.mts",
 		"links:check": "lychee --offline --no-progress --root-dir \"$PWD/out\" 'out/**/*.html'",
 		"docs:lint": "markdownlint-cli2",
 		"docs:index": "npx tsx \"$HOME/.claude/skills/docs/scripts/generate-index.ts\" docs",
-		"check": "pnpm format:check && pnpm lint && pnpm spellcheck && pnpm typecheck && pnpm test && pnpm content:check && pnpm docs:check && pnpm docs:lint",
+		"check": "pnpm format:check && pnpm lint && pnpm spellcheck && pnpm typecheck && pnpm test && pnpm content:check && pnpm xeniapolis:check && pnpm docs:check && pnpm docs:lint",
 		"prepare": "husky",
 		"afk": "~/Dev/home/tools/sandcastle/bin/sandcastle-run",
 		"sandcastle:build": "DOCKER_BUILDKIT=1 docker build --build-arg AGENT_UID=$(id -u) --build-arg AGENT_GID=$(id -g) --build-arg PLAYWRIGHT_VERSION=$(grep -m1 -oE '^  playwright-core@[^:(]+' pnpm-lock.yaml | cut -d@ -f2) -t sandcastle:atelier-fuer-innovationen-new -f .sandcastle/Dockerfile ."
