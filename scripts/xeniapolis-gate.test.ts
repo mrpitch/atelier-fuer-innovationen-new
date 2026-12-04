@@ -84,6 +84,38 @@ describe('xeniapolis:check', () => {
 		expect(report).not.toMatch(/^- `\/`/m)
 	})
 
+	it('lists a page that leaves a required field empty, apart from a Platzhalter field', () => {
+		const reportFile = freshReportFile()
+
+		const result = runGate(
+			path.join(fixtures, 'report/content'),
+			path.join(fixtures, 'report/xeniapolis-import-mapping.json'),
+			reportFile,
+		)
+
+		expect(result.status, result.stderr).toBe(0)
+		const report = fs.readFileSync(reportFile, 'utf8')
+		expect(report).toMatch(/^- `leere-felder` \(seite\)\n {2}- missing field: `description`/m)
+		expect(report).toContain('- Platzhalter field: `description`')
+	})
+
+	it('reports a Platzhalter alt text as Platzhalter and an empty alt text as missing', () => {
+		const reportFile = freshReportFile()
+
+		const result = runGate(
+			path.join(fixtures, 'report/content'),
+			path.join(fixtures, 'report/xeniapolis-import-mapping.json'),
+			reportFile,
+		)
+
+		expect(result.status, result.stderr).toBe(0)
+		const report = fs.readFileSync(reportFile, 'utf8')
+		expect(report).toContain('Platzhalter alt text: `./bild.gif`')
+		expect(report).not.toContain('missing alt text: `./bild.gif`')
+		expect(report).toContain('missing alt text: `./leer.gif`')
+		expect(report).not.toContain('Platzhalter alt text: `./leer.gif`')
+	})
+
 	it('stays green against the real mapping table and content tree', () => {
 		const result = runGate(
 			path.join(repoRoot, 'src/content'),
