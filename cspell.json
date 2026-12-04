@@ -13,7 +13,11 @@
 		// The same, as a flow sequence Prettier wrapped over several lines.
 		"/^\\s*[a-zA-Z]+Ids\\s*:\\s*\\[[^\\]]*\\]/gm",
 		// JSX tags and their props aren't prose either: `<ViertelCard id="01" />`.
-		"/<[^>]+>/g"
+		"/<[^>]+>/g",
+		// The word right before a `[sic]` marker (PRODUCT.md's Verbatim rule): the
+		// source misspelled it and the transcription keeps it, flagged rather than
+		// silently fixed or added to the dictionary.
+		"/\\S+(?=\\s\\[sic\\])/g"
 	],
 	"words": [
 		// docs/reference/glossary.md headwords.
@@ -122,6 +126,292 @@
 		// template shows for "Städte des Wissens" — same gap as "Lead" above,
 		// a fixture-only word `spellcheck` never sees.
 		"Cities",
-		"Knowledge"
+		"Knowledge",
+		// The Zentrum's and the Viertel Annäherung's real body and Steckbrief
+		// text (issue #173, verbatim from the old repo, PRODUCT.md): pre-1996-
+		// reform spelling ("Prozeßdokument") and words the German dictionary
+		// doesn't carry ("Anreger", "Vitalisierung"), none of them marked
+		// `[sic]` on this specific line by the old repo's own transcription
+		// (the authority this import copies from verbatim), so not ours to
+		// flag retroactively. "Wissenstadt" (missing the genitive "s" of
+		// "Wissensstadt") is one such case: the same old repo's own
+		// medienspiegel.mdx does mark it `[sic]` when quoting an external
+		// press title, but not here, where it reads as Volkmann's own usage.
+		"Anreger",
+		"Vitalisierung",
+		"Prozeßdokument",
+		"Wissenstadt",
+		// The 7 remaining Viertel's real body and Steckbrief text (issue #175,
+		// verbatim from the old repo, PRODUCT.md): the same pre-1996-reform
+		// "ß" spelling as the pilot above ("Prozeß", "Abstimmprozeß",
+		// "Abstimmungsprozeß", "Prozeßgestaltung", "läßt", "Anschlußprozesse",
+		// "zusammengefaßt", "gestallt" — "gestallt" is the old repo's own
+		// unflagged typo for "gestaltet", not ours to flag retroactively, same
+		// as "Wissenstadt" above) and words the German dictionary doesn't
+		// carry ("informationale", "Traversen", "Szenariotechnik", "zueigen",
+		// "Futursystemen", "sinnvermittelnde", "mußevolle"). "vitueller",
+		// "Ausställungsgelände" and "ausgeschückt" are further old-repo typos
+		// (für "virtueller", "Ausstellungsgelände", likely "ausgeschmückt"),
+		// also unflagged there and left as-is for the same reason.
+		"Prozeß",
+		"Abstimmprozeß",
+		"Abstimmungsprozeß",
+		"Prozeßgestaltung",
+		"läßt",
+		"Anschlußprozesse",
+		"zusammengefaßt",
+		"gestallt",
+		"informationale",
+		"Traversen",
+		"Szenariotechnik",
+		"zueigen",
+		"Futursystemen",
+		"sinnvermittelnde",
+		"mußevolle",
+		"vitueller",
+		"Ausställungsgelände",
+		"ausgeschückt",
+		// The Leitthema "Eine Welt für morgen"'s 8 Kapitel and 64 Abschnitte
+		// (issue #176, verbatim from the old repo, PRODUCT.md): pre-1996-reform
+		// "ß" spelling not already covered by the pilot/#175 additions above.
+		"Abschluß",
+		"Anlaß",
+		"Aufgabenaufriß",
+		"Bewußtsein",
+		"Dokumentenaufriß",
+		"Einfluß",
+		"Einflußfaktoren",
+		"Einflußnahmen",
+		"Gedankenprozeß",
+		"Gestaltungsprozeß",
+		"Gewißheit",
+		"Idealprozeß",
+		"Meßbarkeit",
+		"Mißbrauch",
+		"Prozeßablauf",
+		"Prozeßfortschritt",
+		"Prozeßgeschehen",
+		"Prozeßgeschehens",
+		"Prozeßinszenierung",
+		"Prozeßstadium",
+		"Prozeßverlauf",
+		"Schlußfolgerungen",
+		"Verläßlichkeit",
+		"Wandlungsprozeß",
+		"Weltkongreß",
+		"beeinflußt",
+		"bewußt",
+		"bewußte",
+		"gewiß",
+		"hinterläßt",
+		"müßten",
+		"sodaß",
+		"umfaßt",
+		"unbewußt",
+		// "zu viel" written as one word and "linker Hand"/"rechter Hand" as the
+		// older adverbs "linkerhand"/"rechterhand": old-style German the same
+		// pilot/#175 precedent leaves as-is, not a typo.
+		"zuviel",
+		"linkerhand",
+		"rechterhand",
+		// Compound words and technical coinages the German dictionary doesn't
+		// carry (issue #176, verbatim): none marked `[sic]` by the old repo's
+		// own transcription, so not retroactively flagged here either, same
+		// reasoning as the pilot/#175 comments above.
+		"Trapezschema",
+		"Fokusthema",
+		"Fokusthemas",
+		"Fokusthemen",
+		"Fokusaspekte",
+		"Applikationenszenario",
+		"Potentialeportfolio",
+		"Chaosansatz",
+		"Chaoschance",
+		"Chaoschancen",
+		"Chaosrisiken",
+		"Chaosrisiko",
+		"Megadriften",
+		"Megaszenario",
+		"Megaszenarien",
+		"Autobahnennetz",
+		"Elektronisierung",
+		"Informatisierung",
+		"Telematisierung",
+		"Konsensbereitschaft",
+		"Dysfunktionalitäten",
+		"Ressourcenzumessung",
+		"Wirk",
+		"Wirkgeschehen",
+		"Wirkzusammenhänge",
+		"Innerorganisatorisch",
+		"Innovativität",
+		"Explorationsstudien",
+		"Futurentwicklungen",
+		"Meilensteindokumente",
+		"Konkretionen",
+		"Sollvorstellungen",
+		"Skizzierung",
+		"Sinnorientierung",
+		"Projektierungsarbeit",
+		"Bifurkationsstelle",
+		"Aggregationen",
+		"Vorgehensalternativen",
+		"konsensgetragene",
+		"informationalen",
+		"informationaler",
+		"informationales",
+		"inkremental",
+		"inkrementale",
+		"inkrementalen",
+		"inkrementaler",
+		"revolvierenden",
+		"revolvierender",
+		"extrapolativ",
+		"synergetischen",
+		"Faszilitäten",
+		"Wissenstädte",
+		"Informationenmarkt",
+		"akzeptierbar",
+		"angelisteten",
+		"anzuskizzieren",
+		"herüberzupaddeln",
+		"erspürt",
+		"Sozio",
+		"Meso",
+		"Präsentations",
+		"ökono",
+		// "Hegelsche" (from "Hegel", the philosopher): compound matching still
+		// flags the bare "-sche" suffix even with the whole word listed, so
+		// both are here.
+		"Hegelsche",
+		"sche",
+		"Metaplanung",
+		// English loanwords quoted as the old repo's own metaphor labels
+		// (issue #176): the rescue-boat "lean"/"keen" pun and the "Lean"
+		// management movement it puns on — the same gap as "Lead"/"Valley"/
+		// "Cities"/"Knowledge" above, not a German dictionary word either way.
+		"lean",
+		"keen",
+		"Lean",
+		// Proper nouns and cited works/authors in the Leitthema's own body text
+		// (issue #176, verbatim): Abraham Maslow, Neil Postman, the Dierkes/
+		// Hoffmann/Marz and Kroy literature citations, Tommaso Campanella and
+		// Athanasius Kircher (the old repo's own "Anastasius Kircher" misnomer,
+		// left as-is for the same reason as its retroactively-unflagged typos),
+		// the Gottlieb Duttweiler Institute's seat Rüschlikon, futurist Willis
+		// Harman, Frederic Vester and his "Ökolopoly" simulation, the English
+		// "Synectics" creativity method, the Latin gloss "Industria", the "VIP
+		// Venture Idea Pool" project name, and children's book author Ali
+		// Mitgutsch.
+		"Maslow",
+		"Neil",
+		"Dierkes",
+		"Marz",
+		"Kroy",
+		"Campanella",
+		"Anastasius",
+		"Kircher",
+		"Rüschlikon",
+		"Harman",
+		"Vester",
+		"Ökolopoly",
+		"Synectics",
+		"Industria",
+		"Idea",
+		"Mitgutsch",
+		// The old repo's own unflagged typos (issue #176, verbatim, PRODUCT.md):
+		// none marked `[sic]` there, so not ours to flag retroactively, same as
+		// "gestallt" etc. above — "Letzere" (für "Letztere"), "Gipfer" (für
+		// "Gipfel"), "Versöhung" (für "Versöhnung"), "schütz" (für "schützt"),
+		// "Zuhöhrer" (für "Zuhörer"), "Wissenskukturen" (für "Wissenskulturen"),
+		// "Retograd" (für "Retrograd"), "bedarfs" (uncapitalized "Bedarfs"),
+		// "wissens" (für "wissend"). "Kinde" is not a typo: the archaic dative
+		// of "Kind".
+		"Letzere",
+		"Gipfer",
+		"Versöhung",
+		"schütz",
+		"Zuhöhrer",
+		"Wissenskukturen",
+		"Retograd",
+		"bedarfs",
+		"wissens",
+		"Kinde",
+		// The Rundgänge "Besuch im Zentrum", "Erste Annäherung" and "Besuch in
+		// der Umgebung" real body text (issue #177, verbatim from the old
+		// repo, PRODUCT.md). Old-spelling/compound forms: "lanfristiger" (für
+		// "langfristiger"), "symetrische" (für "symmetrische"), "zusätzli che"
+		// (a line-broken "zusätzliche"), "Begegnungsprozeß", "bißchen",
+		// "Arbeitsprozeß", "Prozeßdynamik", "mußte". Proper nouns / loanwords:
+		// "Horizon" (the source's own "Eine Tour d`Horizon", backtick kept
+		// verbatim), "Mythopos", "Reflektion".
+		// The old repo's own unflagged typos, not ours to flag retroactively:
+		// "Gesachichte" (für "Geschichte"), "ythen" (the "M;ythen" semicolon
+		// typo for "Mythen"), "Kondrtieffs" (für "Kondratieffs"),
+		// "Kristalisationskern" (für "Kristallisationskern"), "verstandlich"
+		// (für "verständlich"), "riffartigen", "zzurück" (für "zurück"),
+		// "erlangbaren", "uund" (für "und"), "Kongreteilnehmer" (für
+		// "Kongreßteilnehmer").
+		"lanfristiger",
+		"symetrische",
+		"zusätzli",
+		"Begegnungsprozeß",
+		"bißchen",
+		"Arbeitsprozeß",
+		"Prozeßdynamik",
+		"mußte",
+		"Horizon",
+		"Mythopos",
+		"Reflektion",
+		"Gesachichte",
+		"ythen",
+		"Kondrtieffs",
+		"Kristalisationskern",
+		"verstandlich",
+		"riffartigen",
+		"zzurück",
+		"erlangbaren",
+		"uund",
+		"Kongreteilnehmer",
+		// The Wertschöpfung Essays and Bios (issue #178, verbatim from the old
+		// repo, PRODUCT.md): proper nouns naming the project's own partners,
+		// team members and a company abbreviation, none of them German
+		// dictionary words.
+		"Evers",
+		"Freytag",
+		"Egloff",
+		"Schwaiger",
+		"Berwig",
+		"Brunner",
+		"Laurent",
+		"Feldmeier",
+		"Mathias",
+		"Grüter",
+		"Michelis",
+		"Reiners",
+		"Susann",
+		"Lauxmann",
+		"Preiser",
+		"IMEX",
+		// "Luxembourg" is the old repo's own French spelling of Luxemburg, not
+		// ours to correct retroactively (verbatim, PRODUCT.md).
+		"Luxembourg",
+		// English loanwords in the same batch's verbatim body text.
+		"Relations",
+		"Groupware",
+		"Scenario",
+		"technical",
+		// Compound words the German dictionary doesn't carry, none marked
+		// `[sic]` by the old repo's own transcription, so not retroactively
+		// flagged either, same reasoning as the #175/#176 comments above.
+		"firmeninterne",
+		"Junginnovatoren",
+		// The old repo's own "hab disch"-Arbeitstechniken quote (dialect for
+		// "hab' dich", a decisive, hands-on work ethic), kept verbatim.
+		"disch",
+		// The old repo's own unflagged typo for "Mathias" (für "Mathias
+		// Neidhart"), not ours to flag retroactively: only its first
+		// occurrence in `mathias-neidhart`'s body carries `[sic]` there.
+		"Mathis"
 	]
 }

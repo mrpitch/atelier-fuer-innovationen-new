@@ -1,0 +1,3906 @@
+{
+	"summary": {
+		"chrome": 35,
+		"deferred": 138,
+		"excluded": 2,
+		"http-error": 32,
+		"migrated": 134,
+		"under-construction": 1
+	},
+	"rows": [
+		{
+			"source": "/",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Site root frameset — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/ann/annstart.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/index.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/annaeherung"
+			},
+			"viertel": null,
+			"note": "Startseite des Viertels.",
+			"unclear": null
+		},
+		{
+			"source": "/ann/besuch1.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/besuch-im-zentrum/in-der-annaeherung"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Besuch im Zentrum.",
+			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/besuch2.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/besuch-im-zentrum/maerkte-kooperation"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Besuch im Zentrum.",
+			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/besuch3.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/besuch-im-zentrum/kontexte"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Besuch im Zentrum.",
+			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/besuch4.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/besuch-im-zentrum/in-der-inszenierung"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Besuch im Zentrum.",
+			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/besuch5.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/besuch-im-zentrum/zukunft"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Besuch im Zentrum.",
+			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/besuch6.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/besuch-im-zentrum/wertschoepfung"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Besuch im Zentrum.",
+			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/besuch7.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/besuch-im-zentrum/potenziale"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Besuch im Zentrum.",
+			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/besuch8.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/besuch-im-zentrum/fuehrung"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Besuch im Zentrum.",
+			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/besuch9.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"target": {
+				"kind": "rundgang",
+				"id": "rundgaenge/besuch-im-zentrum"
+			},
+			"viertel": null,
+			"note": "Überblick des Rundgangs.",
+			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/kurzueb1.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/staetten-der-begegnung.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/erste-annaeherung/staetten-der-begegnung"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Erste Annäherung.",
+			"unclear": null
+		},
+		{
+			"source": "/ann/kurzueb2.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/kondratieffs-zyklen.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/erste-annaeherung/kondratieffs-zyklen"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Erste Annäherung.",
+			"unclear": null
+		},
+		{
+			"source": "/ann/kurzueb3.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/aufbruch-zum-kontinent-der-loesungen.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Erste Annäherung.",
+			"unclear": null
+		},
+		{
+			"source": "/ann/kurzueb4.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/fuehrung/ateliers-fuer-innovatoren.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/erste-annaeherung/ateliers-fuer-innovatoren"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Erste Annäherung.",
+			"unclear": null
+		},
+		{
+			"source": "/ann/kurzueb5.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/fuehrung/xenia-im-netzwerk-der-wissensstaedte.mdx",
+			"target": {
+				"kind": "station",
+				"id": "rundgaenge/erste-annaeherung/netzwerk-der-wissensstaedte"
+			},
+			"viertel": null,
+			"note": "Station des Rundgangs Erste Annäherung.",
+			"unclear": null
+		},
+		{
+			"source": "/ann/umgeb1.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/umgebung.mdx",
+			"target": {
+				"kind": "rundgang",
+				"id": "rundgaenge/besuch-in-der-umgebung"
+			},
+			"viertel": null,
+			"note": "Überblick des Rundgangs Besuch in der Umgebung.",
+			"unclear": "Die Quelle kennt für diesen Rundgang nur die Überblicksseite, keine Stationsseiten."
+		},
+		{
+			"source": "/ann/viertel0.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"target": {
+				"kind": "zentrum",
+				"id": "stadt/zentrum"
+			},
+			"viertel": null,
+			"note": "Quelle der Steckbrief-Felder des Zentrums.",
+			"unclear": "Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/viertel1.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/annaeherung"
+			},
+			"viertel": null,
+			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
+			"unclear": "Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/viertel2.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/maerkte-kooperation"
+			},
+			"viertel": null,
+			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
+			"unclear": "Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/viertel3.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/kontexte"
+			},
+			"viertel": null,
+			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
+			"unclear": "Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/viertel4.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/inszenierung"
+			},
+			"viertel": null,
+			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
+			"unclear": "Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/viertel5.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/zukunft"
+			},
+			"viertel": null,
+			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
+			"unclear": "Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/viertel6.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/wertschoepfung"
+			},
+			"viertel": null,
+			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
+			"unclear": "Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/viertel7.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/potenziale"
+			},
+			"viertel": null,
+			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
+			"unclear": "Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/viertel8.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/fuehrung"
+			},
+			"viertel": null,
+			"note": "Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).",
+			"unclear": "Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann/viertel9.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"target": {
+				"kind": "seite",
+				"id": "stadt"
+			},
+			"viertel": null,
+			"note": "Überblick über die Stadtviertel: Startseite des Stadt-Bereichs.",
+			"unclear": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx fasst 10 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/ann_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/ann_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/baustelle.html",
+			"status": "under-construction",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Shared \"under construction\" placeholder — no content to migrate; the five interactive features that linked to it (Gästebuch, Xenia-Tribune, Xenia-Ideenbox, Xenia-Weblink, Xenia-Newsgroup) plus zukstart.html's two sub-pages (Das XENIA-System, Der Arbeitsprozeß) are recorded as never-built plans in xeniapolis/archiv/nie-gebaute-features.mdx.",
+			"unclear": null
+		},
+		{
+			"source": "/fue/fuestart.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/fuehrung/index.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/fuehrung"
+			},
+			"viertel": null,
+			"note": "Startseite des Viertels.",
+			"unclear": null
+		},
+		{
+			"source": "/fue/netzw0.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/fuehrung/netzwerk-der-innovatoren.mdx",
+			"target": {
+				"kind": "ereignis",
+				"id": "chronik/erlangen-1997"
+			},
+			"viertel": null,
+			"note": "Xenia-Partner im Netzwerk für Innovatoren: Ereignis Erlangen 1997 der Chronik.",
+			"unclear": null
+		},
+		{
+			"source": "/fue_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/fue_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/index.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Site root frameset — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz0.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/praesentationen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/praesentationen"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/praesentationen. Präsentationen: Veröffentlichungsübersicht als Dossier „Präsentationen“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/aufstz01.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/01-staedte-erleben-und-wissen-gewinnen.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/staedte-erleben-und-wissen-gewinnen"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/staedte-erleben-und-wissen-gewinnen. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz02.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/02-impressionen-zum-leitbild.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/impressionen-zum-leitbild-staedte-des-wissens-als-staetten-der-begegnung"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/impressionen-zum-leitbild-staedte-des-wissens-als-staetten-der-begegnung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz03.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/03-ueber-datenautobahnen-spricht-man-nicht.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/ueber-datenautobahnen-spricht-man-nicht-man-benutzt-sie"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/ueber-datenautobahnen-spricht-man-nicht-man-benutzt-sie. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz04.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/04-wandel-der-innovationskultur.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/wandel-der-innovationskultur-mit-der-stadt-des-wissens-als-staette-der-begegnung"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/wandel-der-innovationskultur-mit-der-stadt-des-wissens-als-staette-der-begegnung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz05.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/05-staedte-des-wissens-metropolen-der-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/staedte-des-wissens-metropolen-der-informationsgesellschaft"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/staedte-des-wissens-metropolen-der-informationsgesellschaft. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz06.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/06-zukunft-und-kulturelles-gedaechtnis.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/zukunft-und-kulturelles-gedaechtnis-staedte-des-wissens-als-staetten-der-begegnung"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/zukunft-und-kulturelles-gedaechtnis-staedte-des-wissens-als-staetten-der-begegnung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz08.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/08-der-grosse-basar.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/der-grosse-basar"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/der-grosse-basar. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz09.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/09-die-stadt-des-wissens-als-staette-der-begegnung.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/die-stadt-des-wissens-als-staette-der-begegnung"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-stadt-des-wissens-als-staette-der-begegnung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz10.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/10-die-wiederbelebung-der-polis-mit-den-staedten-des-wissens.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-mit-den-staedten-des-wissens-als-staetten-der-begegnung"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-wiederbelebung-der-polis-mit-den-staedten-des-wissens-als-staetten-der-begegnung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz11.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/11-die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz13.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/13-technologiemanagement-in-der-informationsindustrie.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/technologiemanagement-in-der-informationsindustrie"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/technologiemanagement-in-der-informationsindustrie. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz14.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/14-wieviel-umweltschutz-braucht-die-wirtschaft.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/wieviel-umweltschutz-braucht-die-wirtschaft"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/wieviel-umweltschutz-braucht-die-wirtschaft. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz15.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/15-die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz17.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/17-die-zukunft-unternehmen.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/die-zukunft-unternehmen"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-zukunft-unternehmen. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz18.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/18-verantwortung-im-umgang-mit-technologie.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/verantwortung-im-umgang-mit-technologie"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/verantwortung-im-umgang-mit-technologie. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz19.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/19-gefragt-sind-visionen-keine-ideologien.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/gefragt-sind-visionen-keine-ideologien"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/gefragt-sind-visionen-keine-ideologien. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz20.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/20-vom-nutzen-der-zukunftsforschung.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/vom-nutzen-der-zukunftsforschung"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/vom-nutzen-der-zukunftsforschung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz21.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/21-mehr-als-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/mehr-als-informationsgesellschaft"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/mehr-als-informationsgesellschaft. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz23.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/23-die-gastgeschenke.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/die-gastgeschenke"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-gastgeschenke. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz24.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/24-die-wiederbelebung-der-polis-manuskript.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-unveroeffentlichtes-manuskript"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-wiederbelebung-der-polis-unveroeffentlichtes-manuskript. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz25.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/25-information-als-wertschoepfungs-gestaltungs-und-operationsfaktor.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/information-als-wertschoepfungs-gestaltungs-und-operationsfaktor"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/information-als-wertschoepfungs-gestaltungs-und-operationsfaktor. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz26.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/26-chancen-denken-lernen.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/chancen-denken-lernen"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/chancen-denken-lernen. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstzb1.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/abakus.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/der-strategische-abakus"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/der-strategische-abakus. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstzb2.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/informationsmarkt.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/der-informationsmarkt"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/der-informationsmarkt. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstze5.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/cities-of-knowledge.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/cities-of-knowledge"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/cities-of-knowledge. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/cebit0.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit-95.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/cebit1.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit/01-die-ausstellung.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/cebit2.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit/02-impressionen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/cebit3.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit/03-stimmen-zu-xenia.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/cebit4.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit/04-das-goldene-buch.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/cebit5.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit/05-rueckblick-zfe-aktuell.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/impression",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/insstart.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/inszenierung/index.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/inszenierung"
+			},
+			"viertel": null,
+			"note": "Startseite des Viertels.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/meilen0.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/medienspiegel.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/radio0.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/medienspiegel.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/telepol0.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/index.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/web0.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/medienspiegel.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun0.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/medienspiegel.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun01.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/01-tempo-spinner-vom-dienst.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun02.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/02-manager-magazin-das-letzte-experiment.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun03.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/03-manager-magazin-lizenz-zum-spinnen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun04.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/04-merchants-of-vision.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun05.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/05-hannoversche-allgemeine-der-hauptberufliche-visionaer.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun06.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/06-sueddeutsche-orakel-und-navigation.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun07a.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/07-sni-in-nrw-staedte-des-wissens.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun08.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/08-handelsblatt-stadt-der-1000-kreuzungen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun09.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/09-hannoversche-allgemeine-wissensstadt-zur-expo-2000.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun10.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/10-hannoversche-allgemeine-chancen-2000.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun11.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/11-neue-presse-in-der-stadt-des-wissens-lernen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun12.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/12-neue-presse-xenia-soll-bleiben.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun13.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/13-neue-presse-frust-ueber-expo-zankerei.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun15.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/15-screen-multimedia-allgegenwaertiger-campus.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun18.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/18-spiegel-meine-chaos-chance.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun19.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/19-spiegel-editorial.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun20.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/20-spiegel-hochdotiertes-missverstaendnis.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun21.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/21-muenchner-merkur-mit-bauklotzen-aus-der-krise.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun22.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/22-wiener-kurier-ich-bin-hier-der-spinner.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun23.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/23-badische-zeitung-ergebnis-von-zehn-jahren-denkarbeit.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun24.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/24-kleine-zeitung-spinner-vom-dienst.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins/zeitun25.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/25-sueddeutsche-ein-mann-spinnt.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/ins_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/ins_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ann/annstart.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt1.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1.mdx",
+			"target": {
+				"kind": "kapitel",
+				"id": "leitthema/einstimmung-zur-zukunftsgestaltung"
+			},
+			"viertel": "stadt/annaeherung",
+			"note": "Kapitel 1 des Leitthemas, gesetzt im Viertel annaeherung.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt1a.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1a.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/wandel-der-beschaeftigungsstruktur"
+			},
+			"viertel": "stadt/annaeherung",
+			"note": "Abschnitt 1.1 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt1b.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1b.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/das-informationale-babylon"
+			},
+			"viertel": "stadt/annaeherung",
+			"note": "Abschnitt 1.2 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt1c.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1c.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/beschuetzte-weisheit-geordnetes-staatswesen"
+			},
+			"viertel": "stadt/annaeherung",
+			"note": "Abschnitt 1.3 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt1d.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1d.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/die-mission-des-hl-franziskus"
+			},
+			"viertel": "stadt/annaeherung",
+			"note": "Abschnitt 1.4 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt1e.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1e.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/unternehmerische-engagements-im-visionaeren-vorfeld"
+			},
+			"viertel": "stadt/annaeherung",
+			"note": "Abschnitt 1.5 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt1f.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1f.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/xenia-stadt-des-wissens-und-staette-der-begegnung"
+			},
+			"viertel": "stadt/annaeherung",
+			"note": "Abschnitt 1.6 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt1g.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1g.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/potentiale-einer-stadt-des-wissens-nutzen"
+			},
+			"viertel": "stadt/annaeherung",
+			"note": "Abschnitt 1.7 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt1h.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1h.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/das-vor-bild-der-erfinderunternehmer"
+			},
+			"viertel": "stadt/annaeherung",
+			"note": "Abschnitt 1.8 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt2.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "kapitel",
+				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft"
+			},
+			"viertel": "stadt/maerkte-kooperation",
+			"note": "Kapitel 2 des Leitthemas, gesetzt im Viertel maerkte-kooperation.",
+			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/kon/ewelt2a.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/spektrum-von-guetern-und-leistungen-in-der-gesellschaftlichen-entwicklung"
+			},
+			"viertel": "stadt/maerkte-kooperation",
+			"note": "Abschnitt 2.1 des Leitthemas.",
+			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/kon/ewelt2b.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/innovative-durchbrueche-fuer-komparative-vorteile"
+			},
+			"viertel": "stadt/maerkte-kooperation",
+			"note": "Abschnitt 2.2 des Leitthemas.",
+			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/kon/ewelt2c.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/eine-welt-und-ihre-probleme"
+			},
+			"viertel": "stadt/maerkte-kooperation",
+			"note": "Abschnitt 2.3 des Leitthemas.",
+			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/kon/ewelt2d.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/der-wandel-der-gesellschaft-im-zeitalter-der-industrialisierung"
+			},
+			"viertel": "stadt/maerkte-kooperation",
+			"note": "Abschnitt 2.4 des Leitthemas.",
+			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/kon/ewelt2e.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/kondratieff-zyklen-analyse-und-projektion"
+			},
+			"viertel": "stadt/maerkte-kooperation",
+			"note": "Abschnitt 2.5 des Leitthemas.",
+			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/kon/ewelt2f.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/die-schichten-der-wirtschaftlichen-entwicklung"
+			},
+			"viertel": "stadt/maerkte-kooperation",
+			"note": "Abschnitt 2.6 des Leitthemas.",
+			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/kon/ewelt2g.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/antriebskraefte-der-gestaltung-und-verschuettete-quellen"
+			},
+			"viertel": "stadt/maerkte-kooperation",
+			"note": "Abschnitt 2.7 des Leitthemas.",
+			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/kon/ewelt2h.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/das-team-das-wie-ein-erfinderunternehmer-handelt"
+			},
+			"viertel": "stadt/maerkte-kooperation",
+			"note": "Abschnitt 2.8 des Leitthemas.",
+			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		},
+		{
+			"source": "/kon/ewelt3.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3.mdx",
+			"target": {
+				"kind": "kapitel",
+				"id": "leitthema/eine-welt-im-wandel"
+			},
+			"viertel": "stadt/kontexte",
+			"note": "Kapitel 3 des Leitthemas, gesetzt im Viertel kontexte.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt3a.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3a.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/eine-welt-im-wandel/das-satori-konzept"
+			},
+			"viertel": "stadt/kontexte",
+			"note": "Abschnitt 3.1 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt3b.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3b.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/eine-welt-im-wandel/eine-welt-der-probleme-und-revolutionen"
+			},
+			"viertel": "stadt/kontexte",
+			"note": "Abschnitt 3.2 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt3c.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3c.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/eine-welt-im-wandel/die-gestaltungsfelder-der-problemloesungsgesellschaft"
+			},
+			"viertel": "stadt/kontexte",
+			"note": "Abschnitt 3.3 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt3d.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3d.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/eine-welt-im-wandel/aufbruch-zum-kontinent-der-loesungen"
+			},
+			"viertel": "stadt/kontexte",
+			"note": "Abschnitt 3.4 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt3e.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3e.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/eine-welt-im-wandel/die-erste-globale-revolution"
+			},
+			"viertel": "stadt/kontexte",
+			"note": "Abschnitt 3.5 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt3f.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3f.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/eine-welt-im-wandel/megatrends-der-erfordernisse"
+			},
+			"viertel": "stadt/kontexte",
+			"note": "Abschnitt 3.6 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt3g.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3g.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/eine-welt-im-wandel/gedanken"
+			},
+			"viertel": "stadt/kontexte",
+			"note": "Abschnitt 3.7 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt3h.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3h.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/eine-welt-im-wandel/eine-programmatische-skizzierung"
+			},
+			"viertel": "stadt/kontexte",
+			"note": "Abschnitt 3.8 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt4.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4.mdx",
+			"target": {
+				"kind": "kapitel",
+				"id": "leitthema/die-wiederbelebung-der-polis"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Kapitel 4 des Leitthemas, gesetzt im Viertel inszenierung.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt4a.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4a.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/die-wiederbelebung-der-polis/lebensqualitaet-skala-der-beduerfnisse-und-der-beduerfnisbefriedigung"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Abschnitt 4.1 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt4b.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4b.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/die-wiederbelebung-der-polis/staedte-potentiale-und-probleme"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Abschnitt 4.2 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt4c.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4c.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/die-wiederbelebung-der-polis/die-wiederbelebung-der-polis"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Abschnitt 4.3 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt4d.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4d.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/die-wiederbelebung-der-polis/xenia-platz-der-zukunft"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Abschnitt 4.4 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt4e.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4e.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/die-wiederbelebung-der-polis/visionen-innovationen-paradigmen"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Abschnitt 4.5 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt4f.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4f.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/die-wiederbelebung-der-polis/gedankenkreise-fuer-eine-heisse-kreative-mischung"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Abschnitt 4.6 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt4g.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4g.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/die-wiederbelebung-der-polis/potential-defizit-balance-rechnung"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Abschnitt 4.7 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt4h.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4h.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/die-wiederbelebung-der-polis/eine-welt-kommt-in-bewegung"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Abschnitt 4.8 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt5.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5.mdx",
+			"target": {
+				"kind": "kapitel",
+				"id": "leitthema/wandel-chaos-und-chance"
+			},
+			"viertel": "stadt/zukunft",
+			"note": "Kapitel 5 des Leitthemas, gesetzt im Viertel zukunft.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt5a.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5a.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/wandel-chaos-und-chance/das-individuum-in-der-gemeinschaft"
+			},
+			"viertel": "stadt/zukunft",
+			"note": "Abschnitt 5.1 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt5b.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5b.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/wandel-chaos-und-chance/verantwortungsstrategien-auspraegungen-und-wirkungen"
+			},
+			"viertel": "stadt/zukunft",
+			"note": "Abschnitt 5.2 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt5c.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5c.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/wandel-chaos-und-chance/bifurkationen-bei-alternativen-weltmodellen"
+			},
+			"viertel": "stadt/zukunft",
+			"note": "Abschnitt 5.3 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt5d.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5d.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/wandel-chaos-und-chance/der-weg-ist-das-ziel"
+			},
+			"viertel": "stadt/zukunft",
+			"note": "Abschnitt 5.4 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt5e.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5e.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/wandel-chaos-und-chance/xenia-stadtplan-der-modernen-viertel"
+			},
+			"viertel": "stadt/zukunft",
+			"note": "Abschnitt 5.5 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt5f.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5f.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/wandel-chaos-und-chance/gestaltungsfelder-und-leitvorhaben"
+			},
+			"viertel": "stadt/zukunft",
+			"note": "Abschnitt 5.6 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt5g.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5g.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/wandel-chaos-und-chance/kontextwissen-und-faktenwissen"
+			},
+			"viertel": "stadt/zukunft",
+			"note": "Abschnitt 5.7 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt5h.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5h.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/wandel-chaos-und-chance/das-xenia-konzept"
+			},
+			"viertel": "stadt/zukunft",
+			"note": "Abschnitt 5.8 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt6.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6.mdx",
+			"target": {
+				"kind": "kapitel",
+				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Kapitel 6 des Leitthemas, gesetzt im Viertel wertschoepfung.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt6a.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6a.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/xenia-system-im-ueberblick"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Abschnitt 6.1 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt6b.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6b.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/wissensrepraesentation-in-urbanem-ambiente"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Abschnitt 6.2 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt6c.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6c.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/kontext-und-fokus-als-komplementaere-regulatoren"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Abschnitt 6.3 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt6d.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6d.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/die-thematisch-methodische-inszenierung"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Abschnitt 6.4 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt6e.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6e.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/das-fokusthema"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Abschnitt 6.5 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt6f.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6f.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/der-innovative-support"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Abschnitt 6.6 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt6g.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6g.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/mehrfach-weiterverwendbare-wissensbausteine"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Abschnitt 6.7 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt6h.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6h.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/das-netzwerk-fuer-innovatoren"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Abschnitt 6.8 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt7.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7.mdx",
+			"target": {
+				"kind": "kapitel",
+				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation"
+			},
+			"viertel": "stadt/potenziale",
+			"note": "Kapitel 7 des Leitthemas, gesetzt im Viertel potenziale.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt7a.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7a.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-xenia-konzept-vorbereitete-komplexe"
+			},
+			"viertel": "stadt/potenziale",
+			"note": "Abschnitt 7.1 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt7b.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7b.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/handlungsszenario-wissensstaedte-und-oder-datenautobahnen"
+			},
+			"viertel": "stadt/potenziale",
+			"note": "Abschnitt 7.2 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt7c.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7c.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/kontextszenario-die-leerstelle"
+			},
+			"viertel": "stadt/potenziale",
+			"note": "Abschnitt 7.3 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt7d.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7d.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-leitbild-entstehung-und-perspektiven-der-erweiterung"
+			},
+			"viertel": "stadt/potenziale",
+			"note": "Abschnitt 7.4 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt7e.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7e.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-applikationenszenario"
+			},
+			"viertel": "stadt/potenziale",
+			"note": "Abschnitt 7.5 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt7f.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7f.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-portfolio-fuer-innovationen"
+			},
+			"viertel": "stadt/potenziale",
+			"note": "Abschnitt 7.6 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt7g.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7g.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-potentialeportfolio"
+			},
+			"viertel": "stadt/potenziale",
+			"note": "Abschnitt 7.7 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt7h.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7h.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-unternehmerische-programm"
+			},
+			"viertel": "stadt/potenziale",
+			"note": "Abschnitt 7.8 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt8.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8.mdx",
+			"target": {
+				"kind": "kapitel",
+				"id": "leitthema/perspektiven-fuer-ein-netzwerk"
+			},
+			"viertel": "stadt/fuehrung",
+			"note": "Kapitel 8 des Leitthemas, gesetzt im Viertel fuehrung.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt8a.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8a.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/perspektiven-fuer-ein-netzwerk/innovative-herausforderungen-aus-sicht-der-fuehrung"
+			},
+			"viertel": "stadt/fuehrung",
+			"note": "Abschnitt 8.1 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt8b.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8b.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/perspektiven-fuer-ein-netzwerk/expo-2000-mehr-markttransparenz-fuer-innovationen"
+			},
+			"viertel": "stadt/fuehrung",
+			"note": "Abschnitt 8.2 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt8c.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8c.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/perspektiven-fuer-ein-netzwerk/kybernetischer-ansatz-zur-systembeherrschung"
+			},
+			"viertel": "stadt/fuehrung",
+			"note": "Abschnitt 8.3 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt8d.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8d.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/perspektiven-fuer-ein-netzwerk/xenia-festival-futur"
+			},
+			"viertel": "stadt/fuehrung",
+			"note": "Abschnitt 8.4 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt8e.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8e.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/perspektiven-fuer-ein-netzwerk/wege-zur-informationsgesellschaft"
+			},
+			"viertel": "stadt/fuehrung",
+			"note": "Abschnitt 8.5 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt8f.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8f.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/perspektiven-fuer-ein-netzwerk/makro-gestaltungspotentiale-des-wandels"
+			},
+			"viertel": "stadt/fuehrung",
+			"note": "Abschnitt 8.6 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt8g.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8g.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/perspektiven-fuer-ein-netzwerk/halb-voll-oder-halb-leer"
+			},
+			"viertel": "stadt/fuehrung",
+			"note": "Abschnitt 8.7 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ewelt8h.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8h.mdx",
+			"target": {
+				"kind": "abschnitt",
+				"id": "leitthema/perspektiven-fuer-ein-netzwerk/unternehmerische-perspektiven-mit-xenia"
+			},
+			"viertel": "stadt/fuehrung",
+			"note": "Abschnitt 8.8 des Leitthemas.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/fue/fuestart.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/ins/insstart.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon/konstart.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon1_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon1_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon2_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon2_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon3_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon3_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon4_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon4_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon5_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon5_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon6_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon6_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon7_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon7_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon8_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/kon8_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/konstart.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/kontexte/index.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/kontexte"
+			},
+			"viertel": null,
+			"note": "Startseite des Viertels.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/mar/marstart.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/pot/potstart.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/wer/werstart.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/zen/zenstart.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/kon/zuk/zukstart.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/kon_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/kon_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/mar/marstart.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/maerkte/idee-kontakt-begegnungen.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/maerkte-kooperation"
+			},
+			"viertel": null,
+			"note": "Startseite des Viertels.",
+			"unclear": null
+		},
+		{
+			"source": "/mar_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/mar_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/menu1.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/pot/inh0.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/register.mdx",
+			"target": {
+				"kind": "seite",
+				"id": "bibliothek/mosaik-register"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: seite bibliothek/mosaik-register. MOSAIK-Inhaltsverzeichnis als Seite im Bibliothek-Bereich.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/lit0.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/literatur.mdx",
+			"target": {
+				"kind": "seite",
+				"id": "bibliothek/mosaik-literatur"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: seite bibliothek/mosaik-literatur. MOSAIK-Literaturverzeichnis als Seite im Bibliothek-Bereich.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk01.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-01.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/innovationsmanagement"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/innovationsmanagement. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk02.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-02.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/kondratieffs-zyklen"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/kondratieffs-zyklen. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk03.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-03.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/technologien"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/technologien. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk04.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-04.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/methodik"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/methodik. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk05.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-05.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/lebensqualitaet"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/lebensqualitaet. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk06.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-06.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/urbanitaet"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/urbanitaet. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk07.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-07.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/wagnis-ideen"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/wagnis-ideen. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk08.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-08.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/gesellschaft"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/gesellschaft. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk09.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-09.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/polis"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/polis. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk10.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-10.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/lernen"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/lernen. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk11.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-11.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/gruppe"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/gruppe. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk12.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-12.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/leitbild"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/leitbild. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk13.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-13.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/ateliers-fuer-innovatoren"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/ateliers-fuer-innovatoren. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk14.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-14.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/fokus-und-kontext"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/fokus-und-kontext. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk15.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-15.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/satori"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/satori. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk16.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-16.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/wissensstadt"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/wissensstadt. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/msk17.html",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-17.mdx",
+			"target": {
+				"kind": "mosaikBaustein",
+				"id": "bibliothek/mosaik-bausteine/erfinderunternehmer"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/erfinderunternehmer. MOSAIK-Baustein.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+		},
+		{
+			"source": "/pot/potstart.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/potenziale/index.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/potenziale"
+			},
+			"viertel": null,
+			"note": "Startseite des Viertels.",
+			"unclear": null
+		},
+		{
+			"source": "/pot_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/pot_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/1.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/01-nachbildungen-von-gestalten.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/10.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/10-abstrakte-gestaltgebung.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/11.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/11-abstrakte-vernetzung.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/12.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/12-abstrakte-ensembles.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/2.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/02-flaechenhafte-darstellungen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/3.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/03-referentielle-strukturierungen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/4.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/04-behaelterartige-anordnungsformen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/5.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/05-aussenarchitektur.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/6.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/06-bauliche-ensembles.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/7.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/07-strassen-und-plaetze.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/8.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/08-landschaften-und-parkanlagen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/9.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/09-kontextfirmament.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/Stadtv/annb.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/Stadtv/fueb.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/Stadtv/koob.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/Stadtv/resb.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/Stadtv/werb.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/Stadtv/zenb.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/ann.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/annaeherung.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/atelier.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/atelier-fuer-innovatoren.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/atelier.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/buch.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/gaestebuch.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/fue.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/fuehrung.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/history.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/projekthistorie.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/innovato.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/index.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/innovato.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/ins.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/inszenierung.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/kon.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/kontext.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/koo.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/kooperation.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/kulturen.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/kulturen-des-wissens.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/kulturen.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/leitbild.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/leitbild.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/leitbild.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/messe.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/01-platz-der-zukunft.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr10.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/10-braess.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr11.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/11-hiltrud-schroeder.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr12.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/12-eckhart-bartels.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr13.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/13-junge-besucher.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr14.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/14-engelbert-und-volkmann.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr15.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/15-messeigel.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr2.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/02-besucher-chancen-2000.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr3.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/03-franz-alt.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr4.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/04-rita-suessmuth.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr5.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/05-ruettgers.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr6.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/06-willy-leonhard.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr7.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/07-mediencafe-halle-15.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr8.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/08-chinesische-wissenschaftsdelegation.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/mr9.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/09-ensemble-der-medien.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/netzwerk.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-der-staedte-des-wissens.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/netzwerk.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/partner.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/kooperationspartner.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/publikat.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/publikationen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/publikationen.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/res.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/ressourcen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwer1.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/01-xenia-wissensstadt.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwer2.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/02-netzwerk-der-innovatoren.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwer3.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/03-staedte-des-wissens.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwer4.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/04-wiederbelebung-der-polis.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwer5.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/05-gestaltungsfelder.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwer6.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/06-leitvorhaben-und-projekte.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwer7.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/07-ressourcen-der-zukunftsgestaltung.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwer8.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/08-unternehmerische-herausforderungen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwer9.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/09-arbeiten-im-atelier.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwerpu.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/index.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/schwerpu.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/skizze.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/programmatische-skizzierung.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/wer.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/wertschoepfung.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/wissens.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/wissensa.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/index.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/wissensa.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/wissenss.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensstadt-am-wege-zur-informationsgesellschaft.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/wissenss.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/wissensstadt.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/xenia.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/willkommen.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/xeniaiueb.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/xeniaueb.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/uebersicht.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/xeniaueb.html",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/telepol/zen.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/zentrum.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/telepol/zuk.htm",
+			"status": "deferred",
+			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/zukunft.mdx",
+			"target": {
+				"kind": "dossier",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+			},
+			"viertel": null,
+			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+		},
+		{
+			"source": "/wer/arbeit0.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/forschungsarbeit.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/forschungsarbeit"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Essay des Viertels Wertschöpfung.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/gesch0.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/projektgeschichte.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/projektgeschichte"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Essay des Viertels Wertschöpfung.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/idee0.html",
+			"status": "excluded",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/die-idee.mdx",
+			"target": null,
+			"viertel": null,
+			"note": "Die Idee-Seite („Zur Entstehung der Idee der Wissensstadt“) wird in einer eigenen Session gestaltet und übernommen.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/palfred.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/palfred.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/alfred-born"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/pallcad.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pallcad.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/all-cad-computergrafik"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/parch.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/parch.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/maria-laurent-und-ralf-feldmeier"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/parno.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/parno.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/arno-evers-und-team"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/parthur.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/parthur.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/arthur-engelbert-und-team"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/pegloff.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pegloff.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/egloff-schwaiger"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/pfrank.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pfrank.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/hans-juergen-frank-und-mediahouse"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/pgabi.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pgabi.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/gabi-brunner"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/plan0.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/forschungsarbeit.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/forschungsarbeit"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Essay des Viertels Wertschöpfung.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/pmath.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pmath.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/mathias-neidhart"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/pmedinst.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pmedinst.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/medieninstitut-muenchen"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/pmicha.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pmicha.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/michael-grueter-und-klipp-holzmontage"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/pscanl.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pscanl.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/scanline-muenchen"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/walex.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/walex.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/alexander-volkmann"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/wcaro.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wcaro.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/carolin-lasse"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/werist0.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/mitwirkende.mdx",
+			"target": {
+				"kind": "seite",
+				"id": "menschen"
+			},
+			"viertel": null,
+			"note": "Übersicht der Mitwirkenden, Einstieg in die Bios.",
+			"unclear": "Seite „Menschen“ oder Aufsatz des Viertels Wertschöpfung."
+		},
+		{
+			"source": "/wer/werstart.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/index.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/wertschoepfung"
+			},
+			"viertel": null,
+			"note": "Startseite des Viertels.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/wflo.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wflo.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/florian-berwig"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/wfrei.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wfrei.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/brigitte-freytag-schoenwalde"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/wmagn.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wmagn.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/magnus-volkmann"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/wrein.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wrein.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/rainer-michelis"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/wsusa.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wsusa.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/susann-ritter"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/wthl.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wthl.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/thomas-lauxmann"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/wudo.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wudo.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/udo-fleckenstein"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/wuli.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wuli.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/uli-preiser"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/wvolk.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wvolk.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/helmut-volkmann"
+			},
+			"viertel": "stadt/wertschoepfung",
+			"note": "Bio einer Person oder eines Partners.",
+			"unclear": null
+		},
+		{
+			"source": "/wer_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/wer_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/zen/impress.html",
+			"status": "excluded",
+			"sourceFile": "src/content/docs/impressum.mdx",
+			"target": null,
+			"viertel": null,
+			"note": "Impressum wird neu geschrieben, nicht aus der Quelle übernommen (außerhalb von #170).",
+			"unclear": null
+		},
+		{
+			"source": "/zen/zenstart.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/index.mdx",
+			"target": {
+				"kind": "zentrum",
+				"id": "stadt/zentrum"
+			},
+			"viertel": null,
+			"note": "Zentrum.",
+			"unclear": null
+		},
+		{
+			"source": "/zuk/zukstart.html",
+			"status": "migrated",
+			"sourceFile": "src/content/docs/xeniapolis/zukunft/index.mdx",
+			"target": {
+				"kind": "viertel",
+				"id": "stadt/zukunft"
+			},
+			"viertel": null,
+			"note": "Startseite des Viertels.",
+			"unclear": null
+		},
+		{
+			"source": "/zuk_frame.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/zuk_menu.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Frame/menu navigation chrome — superseded by Fumadocs layout, not migrated as content.",
+			"unclear": null
+		},
+		{
+			"source": "/~mib/agora/agorazuxenia.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/~mib/agora/azuxenia.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		},
+		{
+			"source": "/~mib/agora/azxenia.htm",
+			"status": "http-error",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Source returns HTTP 404 — nothing to migrate.",
+			"unclear": null
+		}
+	]
+}

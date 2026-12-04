@@ -42,7 +42,10 @@ describe('firstPaintScript', () => {
 	})
 
 	it('sets data-returning for a Themen-Weg Kapitel visit', () => {
-		const raw = JSON.stringify({ version: VERSION, visits: { 'leitthema/ankunft': 1 } })
+		const raw = JSON.stringify({
+			version: VERSION,
+			visits: { 'leitthema/einstimmung-zur-zukunftsgestaltung': 1 },
+		})
 
 		const setAttribute = vi.fn()
 		runScript(() => raw, setAttribute)
@@ -50,17 +53,19 @@ describe('firstPaintScript', () => {
 		expect(setAttribute).toHaveBeenCalledWith('data-returning', '')
 	})
 
-	it.each(['stadt/annaeherung', 'leitthema/ankunft/abschnitt', 'themen/ort', 'rundgaenge/besuch'])(
-		'leaves Erstbesuch for a stored visit that cannot give Wiederkehr content (%s)',
-		(id) => {
-			const raw = JSON.stringify({ version: VERSION, visits: { [id]: 1 } })
+	it.each([
+		'stadt/annaeherung',
+		'leitthema/einstimmung-zur-zukunftsgestaltung/abschnitt',
+		'themen/ort',
+		'rundgaenge/besuch',
+	])('leaves Erstbesuch for a stored visit that cannot give Wiederkehr content (%s)', (id) => {
+		const raw = JSON.stringify({ version: VERSION, visits: { [id]: 1 } })
 
-			const setAttribute = vi.fn()
-			runScript(() => raw, setAttribute)
+		const setAttribute = vi.fn()
+		runScript(() => raw, setAttribute)
 
-			expect(setAttribute).not.toHaveBeenCalled()
-		},
-	)
+		expect(setAttribute).not.toHaveBeenCalled()
+	})
 
 	it('leaves Erstbesuch when storage is empty', () => {
 		const setAttribute = vi.fn()

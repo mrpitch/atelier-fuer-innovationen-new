@@ -1,0 +1,150 @@
+import { spawnSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { afterEach, describe, expect, it } from 'vitest'
+
+// The gate as a black box (issue #179): an approved mapping table and the
+// finished content tree go in, a pass/fail and a completion report come out.
+// Nothing here reaches into the gate's own rule module.
+const scriptsDir = path.dirname(fileURLToPath(import.meta.url))
+const repoRoot = path.resolve(scriptsDir, '..')
+const scriptPath = path.join(scriptsDir, 'xeniapolis-gate.mts')
+const fixtures = path.join(scriptsDir, '__fixtures__/xeniapolis-gate')
+
+const tmpFiles: string[] = []
+
+function freshReportFile() {
+	const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'xeniapolis-gate-')), 'report.md')
+	tmpFiles.push(path.dirname(file))
+	return file
+}
+
+afterEach(() => {
+	for (const dir of tmpFiles.splice(0)) fs.rmSync(dir, { recursive: true, force: true })
+})
+
+function runGate(contentDir: string, mappingFile: string, reportFile: string) {
+	return spawnSync('node', [scriptPath, contentDir, mappingFile, reportFile], {
+		encoding: 'utf8',
+	})
+}
+
+describe('xeniapolis:check', () => {
+	it('exits non-zero and names the row when one stays unmapped', () => {
+		const result = runGate(
+			path.join(fixtures, 'report/content'),
+			path.join(fixtures, 'unmapped/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+		)
+
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('/xyz/seltsam.html')
+		expect(result.stderr).toContain('unmapped')
+	})
+
+	it('exits non-zero and names the target when a deferred page was written into its scope', () => {
+		const result = runGate(
+			path.join(fixtures, 'written/content'),
+			path.join(fixtures, 'written/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+		)
+
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('bibliothek/aufsaetze/beispiel')
+	})
+
+	it('exits non-zero and names the target when an excluded page with a target was written', () => {
+		const result = runGate(
+			path.join(fixtures, 'excluded-written/content'),
+			path.join(fixtures, 'excluded-written/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+		)
+
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('bibliothek/aufsaetze/beispiel')
+		expect(result.stderr).toContain('excluded')
+	})
+
+	it('stays green when a deferred Mosaik Seite (bibliothek/mosaik-register) already exists, out of #170’s own scope', () => {
+		const result = runGate(
+			path.join(fixtures, 'mosaik-seite/content'),
+			path.join(fixtures, 'mosaik-seite/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+		)
+
+		expect(result.status, result.stderr).toBe(0)
+	})
+
+	it('stays green when a deferred Mosaik-Baustein target already exists, out of #170’s own scope', () => {
+		const result = runGate(
+			path.join(fixtures, 'out-of-scope/content'),
+			path.join(fixtures, 'out-of-scope/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+		)
+
+		expect(result.status, result.stderr).toBe(0)
+	})
+
+	it('writes a report naming each page’s missing fields and missing alt texts, leaving a finished page out', () => {
+		const reportFile = freshReportFile()
+
+		const result = runGate(
+			path.join(fixtures, 'report/content'),
+			path.join(fixtures, 'report/xeniapolis-import-mapping.json'),
+			reportFile,
+		)
+
+		expect(result.status, result.stderr).toBe(0)
+		const report = fs.readFileSync(reportFile, 'utf8')
+		expect(report).toContain('entwurf-seite')
+		expect(report).toContain('steckbrief.prozessansatz')
+		expect(report).toContain('description')
+		expect(report).toContain('./bild.gif')
+		expect(report).not.toMatch(/^- `\/`/m)
+	})
+
+	it('lists a page that leaves a required field empty, apart from a Platzhalter field', () => {
+		const reportFile = freshReportFile()
+
+		const result = runGate(
+			path.join(fixtures, 'report/content'),
+			path.join(fixtures, 'report/xeniapolis-import-mapping.json'),
+			reportFile,
+		)
+
+		expect(result.status, result.stderr).toBe(0)
+		const report = fs.readFileSync(reportFile, 'utf8')
+		expect(report).toMatch(/^- `leere-felder` \(seite\)\n {2}- missing field: `description`/m)
+		expect(report).toContain('- Platzhalter field: `description`')
+	})
+
+	it('reports a Platzhalter alt text as Platzhalter and an empty alt text as missing', () => {
+		const reportFile = freshReportFile()
+
+		const result = runGate(
+			path.join(fixtures, 'report/content'),
+			path.join(fixtures, 'report/xeniapolis-import-mapping.json'),
+			reportFile,
+		)
+
+		expect(result.status, result.stderr).toBe(0)
+		const report = fs.readFileSync(reportFile, 'utf8')
+		expect(report).toContain('Platzhalter alt text: `./bild.gif`')
+		expect(report).not.toContain('missing alt text: `./bild.gif`')
+		expect(report).toContain('missing alt text: `./leer.gif`')
+		expect(report).not.toContain('Platzhalter alt text: `./leer.gif`')
+	})
+
+	it('stays green against the real mapping table and content tree', () => {
+		const result = runGate(
+			path.join(repoRoot, 'src/content'),
+			path.join(repoRoot, 'docs/reference/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+		)
+
+		expect(result.status, result.stderr).toBe(0)
+	})
+})

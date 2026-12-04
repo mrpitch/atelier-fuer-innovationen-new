@@ -1,0 +1,14 @@
+{
+	"summary": { "excluded": 1 },
+	"rows": [
+		{
+			"source": "/ins/aufstz01.html",
+			"status": "excluded",
+			"sourceFile": "docs/xeniapolis/inszenierung/aufstz01.mdx",
+			"target": { "kind": "aufsatz", "id": "bibliothek/aufsaetze/beispiel" },
+			"viertel": "stadt/wertschoepfung",
+			"note": "Außerhalb von #170, trotzdem mit Ziel.",
+			"unclear": null
+		}
+	]
+}
