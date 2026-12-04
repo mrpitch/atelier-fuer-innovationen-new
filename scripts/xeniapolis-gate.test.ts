@@ -56,6 +56,28 @@ describe('xeniapolis:check', () => {
 		expect(result.stderr).toContain('bibliothek/aufsaetze/beispiel')
 	})
 
+	it('exits non-zero and names the target when an excluded page with a target was written', () => {
+		const result = runGate(
+			path.join(fixtures, 'excluded-written/content'),
+			path.join(fixtures, 'excluded-written/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+		)
+
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('bibliothek/aufsaetze/beispiel')
+		expect(result.stderr).toContain('excluded')
+	})
+
+	it('stays green when a deferred Mosaik Seite (bibliothek/mosaik-register) already exists, out of #170’s own scope', () => {
+		const result = runGate(
+			path.join(fixtures, 'mosaik-seite/content'),
+			path.join(fixtures, 'mosaik-seite/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+		)
+
+		expect(result.status, result.stderr).toBe(0)
+	})
+
 	it('stays green when a deferred Mosaik-Baustein target already exists, out of #170’s own scope', () => {
 		const result = runGate(
 			path.join(fixtures, 'out-of-scope/content'),

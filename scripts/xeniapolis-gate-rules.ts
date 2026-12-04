@@ -19,14 +19,18 @@ export function unmappedRows(table: MappingTable): readonly MappingRow[] {
 	return table.rows.filter((row) => row.status === 'unmapped')
 }
 
-// Dossier and Mosaik-Baustein targets belong to a separate content-model
-// epic (issue #190 and its own siblings) with their own pre-existing
-// placeholder scaffolding, predating #170 and never written by any of its
-// sub-issues (import-xeniapolis-mapping.ts's own MOSAIK_UNCLEAR note: "Kein
-// Schritt von #170 deckt MOSAIK ab", the same reasoning covers Dossier) — so
-// their presence in the content tree is out of this gate's scope: it only
-// watches the kinds #170's own sub-issues actually write.
+// Dossier and Mosaik targets belong to a separate content-model epic (issue
+// #190 and its own siblings) with their own pre-existing placeholder
+// scaffolding, predating #170 and never written by any of its sub-issues
+// (import-xeniapolis-mapping.ts's own MOSAIK_UNCLEAR note: "Kein Schritt von
+// #170 deckt MOSAIK ab", the same reasoning covers Dossier) — so their
+// presence in the content tree is out of this gate's scope: it only watches
+// what #170's own sub-issues actually write. Mosaik covers its Bausteine by
+// kind and its two Seiten, `bibliothek/mosaik-register` and
+// `bibliothek/mosaik-literatur`, by ID: both are `seite` rows, so the kind
+// alone can't tell them from a Seite #170 does write.
 const OUT_OF_SCOPE_KINDS = new Set<ContentKind>(['dossier', 'mosaikBaustein'])
+const OUT_OF_SCOPE_ID_PREFIX = 'bibliothek/mosaik-'
 
 // A `deferred` or `excluded` row whose target page exists where #170's own
 // sub-issues could have written it — `writtenIds` is every document ID the
@@ -40,6 +44,7 @@ export function deferredOrExcludedWritten(
 			(row.status === 'deferred' || row.status === 'excluded') &&
 			row.target !== null &&
 			!OUT_OF_SCOPE_KINDS.has(row.target.kind) &&
+			!row.target.id.startsWith(OUT_OF_SCOPE_ID_PREFIX) &&
 			writtenIds.has(row.target.id),
 	)
 }
