@@ -67,6 +67,9 @@ const findings = documentFiles
 	})
 	.filter((finding) => finding !== undefined)
 
+// The generated report's own review date: bump it when the generator's text is reviewed, so a rerun stays byte-identical.
+const LAST_REVIEWED = '2026-12-04'
+
 const code = (text: string) => `\`${text}\``
 
 const report = [
@@ -76,6 +79,7 @@ const report = [
 	'description: Abschluss-Gate of the Xeniapolis import (#179) - every page that still holds its scaffolded Platzhalter value in a field or an image alt text.',
 	'tags: [xeniapolis, import, migration, draft]',
 	'status: draft',
+	`last_reviewed: ${LAST_REVIEWED}`,
 	'---',
 	'',
 	'# Xeniapolis completion report',

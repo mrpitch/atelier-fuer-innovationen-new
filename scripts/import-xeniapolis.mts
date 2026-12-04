@@ -24,6 +24,8 @@ const { kindMismatches, mapInventory, parentsWithoutSource } =
 const INVENTORY = 'docs/reference/xeniapolis-source-map.json'
 const TABLE_FILE = 'xeniapolis-import-mapping.json'
 const REPORT_FILE = 'xeniapolis-import-report.md'
+// The generated report's own review date: bump it when the generator's text is reviewed, so a rerun stays byte-identical.
+const LAST_REVIEWED = '2026-12-04'
 
 const args = process.argv.slice(2)
 const outIndex = args.indexOf('--out')
@@ -73,6 +75,7 @@ const report = [
 	'description: Report of the Xeniapolis importer dry run (#172) - status counts, pages whose mapping is unclear, and gaps in the source.',
 	'tags: [xeniapolis, import, migration, mapping]',
 	'status: draft',
+	`last_reviewed: ${LAST_REVIEWED}`,
 	'---',
 	'',
 	'# Xeniapolis import report',
