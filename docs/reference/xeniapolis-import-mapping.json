@@ -35,7 +35,7 @@
 			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/viertel-der-annaeherung"
+				"id": "rundgaenge/besuch-im-zentrum/in-der-annaeherung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -47,7 +47,7 @@
 			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/viertel-der-maerkte-und-kooperation"
+				"id": "rundgaenge/besuch-im-zentrum/maerkte-kooperation"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -59,7 +59,7 @@
 			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/viertel-der-kontexte"
+				"id": "rundgaenge/besuch-im-zentrum/kontexte"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -71,7 +71,7 @@
 			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/viertel-der-inszenierung"
+				"id": "rundgaenge/besuch-im-zentrum/in-der-inszenierung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -83,7 +83,7 @@
 			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/viertel-der-zukunft"
+				"id": "rundgaenge/besuch-im-zentrum/zukunft"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -95,7 +95,7 @@
 			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/viertel-der-wertschoepfung"
+				"id": "rundgaenge/besuch-im-zentrum/wertschoepfung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -107,7 +107,7 @@
 			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/viertel-der-potentiale"
+				"id": "rundgaenge/besuch-im-zentrum/potenziale"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -119,7 +119,7 @@
 			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/besuch-im-zentrum/viertel-der-fuehrung"
+				"id": "rundgaenge/besuch-im-zentrum/fuehrung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
@@ -191,7 +191,7 @@
 			"sourceFile": "src/content/docs/xeniapolis/fuehrung/xenia-im-netzwerk-der-wissensstaedte.mdx",
 			"target": {
 				"kind": "station",
-				"id": "rundgaenge/erste-annaeherung/xenia-im-netzwerk-der-wissensstaedte"
+				"id": "rundgaenge/erste-annaeherung/netzwerk-der-wissensstaedte"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Erste Annäherung.",
@@ -373,12 +373,12 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/fuehrung/netzwerk-der-innovatoren.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/netzwerk-der-innovatoren"
+				"kind": "ereignis",
+				"id": "chronik/erlangen-1997"
 			},
-			"viertel": "stadt/fuehrung",
-			"note": "Partner im Netzwerk für Innovatoren.",
-			"unclear": "Aufsatz des Viertels Führung oder Text des Themas „Netzwerk der Innovatoren“."
+			"viertel": null,
+			"note": "Xenia-Partner im Netzwerk für Innovatoren: Ereignis Erlangen 1997 der Chronik.",
+			"unclear": null
 		},
 		{
 			"source": "/fue_frame.html",

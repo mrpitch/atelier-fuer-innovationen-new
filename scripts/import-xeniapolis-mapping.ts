@@ -61,6 +61,27 @@ const DOSSIER_CEBIT = `${DOSSIER_DIR}/xenia-auf-der-cebit-95`
 const DOSSIER_TELEPOLIS = `${DOSSIER_DIR}/xenia-in-telepolis-95`
 const DOSSIER_PRAESENTATIONEN = `${DOSSIER_DIR}/praesentationen`
 
+// The written Stationen of "Besuch im Zentrum", one per Viertel in source
+// order (/ann/besuch1-8.html): their folder slugs are fixed by the content
+// tree and rundgaenge/besuch-im-zentrum/meta.json, not derived from the
+// source section titles ("Das Viertel der Annäherung …").
+const BESUCH_STATION_SLUGS = [
+	'in-der-annaeherung',
+	'maerkte-kooperation',
+	'kontexte',
+	'in-der-inszenierung',
+	'zukunft',
+	'wertschoepfung',
+	'potenziale',
+	'fuehrung',
+]
+
+// The one "Erste Annäherung" Station whose written folder isn't named after
+// its source file (xeniapolis-written-pages.md: the existing slug was kept).
+const KURZUEBERBLICK_STATION_SLUGS: Record<string, string> = {
+	'/ann/kurzueb5.html': 'netzwerk-der-wissensstaedte',
+}
+
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
 
 function slugify(text: string): string {
@@ -288,7 +309,7 @@ function decideContent(
 			status: 'migrated',
 			target: {
 				kind: 'station',
-				id: `${rundgang}/${slugs.claim(rundgang, slugify(afterColon(record.title)))}`,
+				id: `${rundgang}/${slugs.claim(rundgang, BESUCH_STATION_SLUGS[Number(match[1]) - 1] ?? slugify(afterColon(record.title)))}`,
 			},
 			note: 'Station des Rundgangs Besuch im Zentrum.',
 		}
@@ -300,7 +321,10 @@ function decideContent(
 		const rundgang = `${RUNDGAENGE_DIR}/erste-annaeherung`
 		return {
 			status: 'migrated',
-			target: { kind: 'station', id: `${rundgang}/${slugs.claim(rundgang, baseName(sourceFile))}` },
+			target: {
+				kind: 'station',
+				id: `${rundgang}/${slugs.claim(rundgang, KURZUEBERBLICK_STATION_SLUGS[source] ?? baseName(sourceFile))}`,
+			},
 			note: 'Station des Rundgangs Erste Annäherung.',
 		}
 	}
@@ -382,16 +406,13 @@ function decideContent(
 		}
 	}
 
-	if (source === '/fue/netzw0.html' && sourceFile !== null) {
+	// The Partner notice of the Xenia event in Erlangen (1997) is an Ereignis of
+	// the Chronik, tied to the Thema "Netzwerk der Innovatoren".
+	if (source === '/fue/netzw0.html') {
 		return {
 			status: 'migrated',
-			target: {
-				kind: 'aufsatz',
-				id: `${AUFSATZ_DIR}/${slugs.claimOnce(sourceFile, 'bibliothek', baseName(sourceFile))}`,
-			},
-			viertel: 'stadt/fuehrung',
-			note: 'Partner im Netzwerk für Innovatoren.',
-			unclear: 'Aufsatz des Viertels Führung oder Text des Themas „Netzwerk der Innovatoren“.',
+			target: { kind: 'ereignis', id: 'chronik/erlangen-1997' },
+			note: 'Xenia-Partner im Netzwerk für Innovatoren: Ereignis Erlangen 1997 der Chronik.',
 		}
 	}
 
