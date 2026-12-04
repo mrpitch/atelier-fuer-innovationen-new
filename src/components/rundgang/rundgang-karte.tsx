@@ -18,14 +18,16 @@ interface RundgangKarteProps extends React.ComponentProps<'div'> {
 // Xenia / Rundgang / Rundgang-Karte (Figma 36581:7693, issue #131): one
 // Rundgang's own compact card on the Startseite's Rundgänge section — unlike
 // the Rundgänge-Hub's own Rundgang-Eintrag, no illustration, Kennzeichen,
-// Leitsatz or Station badges, just its number, "n Stationen · n Min.", title
-// and route, and the one "Rundgang starten" action. Figma also draws a short
-// descriptive line (the "Text" property) that neither this issue's field
-// list nor the Rundgang content model carries — left out rather than
-// hand-typed. The Route line itself is left out entirely when no Station
-// stands at an Ort (`rundgang.routeOrte` empty): "Annäherung → Kontexte →
-// Zukunft"-style examples in Figma don't correspond to any real Rundgang's
-// actual Stationen, none of which name an Ort outside "Besuch im Zentrum".
+// Leitsatz or Station badges, just its number, "n Stationen · n Min.", title,
+// the one-sentence description, route and the one "Rundgang starten" action.
+// The description reuses `rundgang.description` (issue #153) — the same
+// field the Rundgang-Eintrag's own card already shows (rundgang-eintrag.tsx)
+// — rather than a field of its own: Figma's "Text" property and the
+// Rundgang's `description` are the same one-sentence summary. The Route line
+// itself is left out entirely when no Station stands at an Ort
+// (`rundgang.routeOrte` empty): "Annäherung → Kontexte → Zukunft"-style
+// examples in Figma don't correspond to any real Rundgang's actual Stationen,
+// none of which name an Ort outside "Besuch im Zentrum".
 function RundgangKarte({ rundgang, stationen, className, ...props }: RundgangKarteProps) {
 	const [firstStation] = stationen
 	const stationenText =
@@ -50,6 +52,7 @@ function RundgangKarte({ rundgang, stationen, className, ...props }: RundgangKar
 				})}
 			</p>
 			<h3 className="heading-md text-primary">{rundgang.title}</h3>
+			<p className="text-base text-muted-foreground">{rundgang.description}</p>
 			{rundgang.routeOrte.length > 0 && (
 				<p className="border-t border-border pt-4 font-mono text-xs text-primary">
 					{rundgang.routeOrte.join(t('rundgang.karte.routeSeparator'))}
