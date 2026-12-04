@@ -4,6 +4,7 @@ title: Xeniapolis written pages
 description: Tracks each page the Xeniapolis import has written into the content tree so far (epic #170) — which required fields are sourced from the old repo and which stay Platzhalter, and why.
 tags: [xeniapolis, import, migration, content, draft]
 status: draft
+last_reviewed: 2026-12-04
 ---
 
 # Xeniapolis written pages

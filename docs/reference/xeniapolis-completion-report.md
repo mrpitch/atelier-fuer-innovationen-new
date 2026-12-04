@@ -4,6 +4,7 @@ title: Xeniapolis completion report
 description: Abschluss-Gate of the Xeniapolis import (#179) - every page that still holds its scaffolded Platzhalter value in a field or an image alt text.
 tags: [xeniapolis, import, migration, draft]
 status: draft
+last_reviewed: 2026-12-04
 ---
 
 # Xeniapolis completion report

@@ -4,6 +4,7 @@ title: Xeniapolis import report
 description: Report of the Xeniapolis importer dry run (#172) - status counts, pages whose mapping is unclear, and gaps in the source.
 tags: [xeniapolis, import, migration, mapping]
 status: draft
+last_reviewed: 2026-12-04
 ---
 
 # Xeniapolis import report
