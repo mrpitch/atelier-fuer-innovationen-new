@@ -412,6 +412,9 @@
 		// The old repo's own unflagged typo for "Mathias" (für "Mathias
 		// Neidhart"), not ours to flag retroactively: only its first
 		// occurrence in `mathias-neidhart`'s body carries `[sic]` there.
-		"Mathis"
+		"Mathis",
+		// A frontmatter key (issue #124), lowercase like every other one here;
+		// first used in real content by issue #153's Start Zitat.
+		"zusatz"
 	]
 }

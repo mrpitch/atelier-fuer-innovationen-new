@@ -35,8 +35,14 @@ test('shows a Lesezeichen per started Rundgang and Themen-Weg, each opening its 
 	await expect(page.getByRole('link', { name: 'Fortsetzen' })).toBeVisible()
 	await expect(page.getByRole('link', { name: 'Weiterlesen' })).toBeVisible()
 	// The Hero (T01 Erstbesuch) still ships beside the new block (issue #202:
-	// "on top of the built T01 Erstbesuch"), not replaced by it.
-	await expect(page.getByRole('heading', { name: 'Start', exact: true })).toBeVisible()
+	// "on top of the built T01 Erstbesuch"), not replaced by it. The Hero's h1
+	// is the Start document's own `heading` (issue #153), not its `title`.
+	await expect(
+		page.getByRole('heading', {
+			name: 'Städte des Wissens als Stätten der Begegnung.',
+			exact: true,
+		}),
+	).toBeVisible()
 })
 
 test('is the current T01 Erstbesuch, with no "Willkommen zurück" and no layout shift, without progress', async ({
