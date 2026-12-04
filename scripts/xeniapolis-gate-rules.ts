@@ -4,7 +4,7 @@
 // does the reading and writing.
 
 import type { BodyImage, ContentKind } from '../src/lib/content/index'
-import { extractBodyImages } from '../src/lib/content/index'
+import { extractBodyImages, FRONTMATTER_SCHEMAS } from '../src/lib/content/index'
 import type { Row as MappingRow } from './import-xeniapolis-mapping'
 
 export type { MappingRow }
@@ -46,13 +46,59 @@ export function deferredOrExcludedWritten(
 
 const PLACEHOLDER = 'Platzhalter'
 
-// An image whose alt text is empty or still the scaffolded Platzhalter
-// value (`stadt/kontexte/index.mdx`'s own `Platzhalter-Alt-Text für…`
-// convention) has none worth reading.
+// An image with no alt text at all. The epic leaves a missing alt text
+// empty rather than scaffolding one, so an empty alt is its own finding,
+// apart from a Platzhalter (placeholderAltTexts below).
 export function missingAltTexts(images: readonly BodyImage[]): readonly string[] {
-	return images
-		.filter((image) => image.alt.trim() === '' || image.alt.includes(PLACEHOLDER))
-		.map((image) => image.src)
+	return images.filter((image) => image.alt.trim() === '').map((image) => image.src)
+}
+
+// An image whose alt text is still the scaffolded Platzhalter value
+// (`stadt/kontexte/index.mdx`'s own `Platzhalter-Alt-Text für…` convention).
+export function placeholderAltTexts(images: readonly BodyImage[]): readonly string[] {
+	return images.filter((image) => image.alt.includes(PLACEHOLDER)).map((image) => image.src)
+}
+
+function valueAt(data: unknown, keys: readonly PropertyKey[]): unknown {
+	return keys.reduce<unknown>(
+		(value, key) =>
+			value !== null && typeof value === 'object'
+				? (value as Record<PropertyKey, unknown>)[key]
+				: undefined,
+		data,
+	)
+}
+
+function isEmpty(value: unknown): boolean {
+	return (
+		value === undefined ||
+		value === null ||
+		(typeof value === 'string' && value.trim() === '') ||
+		(Array.isArray(value) && value.length === 0)
+	)
+}
+
+// Every field the page's own content type requires (its frontmatter schema)
+// that the page leaves empty or absent, as a dotted path. A Platzhalter value
+// is not empty — placeholderFields reports that. Other schema violations
+// (wrong type, a failed reference) belong to content:check, not this gate.
+export function emptyRequiredFields(kind: ContentKind, frontmatter: unknown): readonly string[] {
+	const result = FRONTMATTER_SCHEMAS[kind].safeParse(frontmatter)
+	if (result.success) return []
+	const paths = result.error.issues
+		.filter((issue) => isEmpty(valueAt(frontmatter, issue.path)))
+		.map((issue) =>
+			issue.path.reduce<string>(
+				(dotted, key) =>
+					typeof key === 'number'
+						? `${dotted}[${key}]`
+						: dotted === ''
+							? String(key)
+							: `${dotted}.${String(key)}`,
+				'',
+			),
+		)
+	return [...new Set(paths)]
 }
 
 // Every frontmatter field still holding its scaffolded Platzhalter value, as
@@ -84,13 +130,20 @@ export interface PageFindings {
 	readonly id: string
 	readonly kind: ContentKind
 	readonly draft: boolean
+	// Required fields the page leaves empty or absent.
 	readonly missingFields: readonly string[]
+	// Fields (and `body`) still holding their scaffolded Platzhalter value.
+	readonly placeholderFields: readonly string[]
+	// Images with an empty alt text.
 	readonly missingAltTexts: readonly string[]
+	// Images whose alt text is a Platzhalter.
+	readonly placeholderAltTexts: readonly string[]
 }
 
-// A page's missing fields and missing alt texts, or undefined once it holds
-// no Platzhalter signal at all — the Gesamtreport lists only the former
-// ("jeden Entwurf", #179).
+// A page's empty or absent required fields, Platzhalter fields and body,
+// missing alt texts and Platzhalter alt texts, or undefined once it holds
+// none of them — the Gesamtreport lists only the former ("jeden Entwurf",
+// #179).
 export function findPageFindings(
 	id: string,
 	kind: ContentKind,
@@ -104,11 +157,23 @@ export function findPageFindings(
 	const draft = data.draft === true
 
 	const images = extractBodyImages(body)
-	const missingFields = placeholderFields(frontmatter)
 	const bodyIsPlaceholder = proseWithoutAltText(body, images).includes(PLACEHOLDER)
-	const fields = bodyIsPlaceholder ? [...missingFields, 'body'] : missingFields
-	const missingAlt = missingAltTexts(images)
+	const findings: PageFindings = {
+		id,
+		kind,
+		draft,
+		missingFields: emptyRequiredFields(kind, frontmatter),
+		placeholderFields: bodyIsPlaceholder
+			? [...placeholderFields(frontmatter), 'body']
+			: placeholderFields(frontmatter),
+		missingAltTexts: missingAltTexts(images),
+		placeholderAltTexts: placeholderAltTexts(images),
+	}
 
-	if (fields.length === 0 && missingAlt.length === 0) return undefined
-	return { id, kind, draft, missingFields: fields, missingAltTexts: missingAlt }
+	const hasFinding =
+		findings.missingFields.length > 0 ||
+		findings.placeholderFields.length > 0 ||
+		findings.missingAltTexts.length > 0 ||
+		findings.placeholderAltTexts.length > 0
+	return hasFinding ? findings : undefined
 }
