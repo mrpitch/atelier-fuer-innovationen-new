@@ -37,6 +37,16 @@ describe('written Xeniapolis content through the content loader', () => {
 
 		expect(unreachable).toEqual([])
 	})
+
+	it('has a page for every migrated row of the mapping table that names a target', () => {
+		const written = new Set(documentIds())
+		const missing = rows
+			.filter((row) => row.status === 'migrated' && row.target !== null)
+			.map((row) => row.target?.id ?? '')
+			.filter((id) => !written.has(id))
+
+		expect(missing).toEqual([])
+	})
 })
 
 // The old repo is a separate checkout: set XENIAPOLIS_OLD_REPO to its path to
@@ -65,12 +75,17 @@ describe.skipIf(oldRepo === undefined)('written Xeniapolis bodies against the ol
 			targetCounts.set(row.target.id, (targetCounts.get(row.target.id) ?? 0) + 1)
 		}
 	}
+	// chronik/erlangen-1997 takes its metadata from its mapped source
+	// (fuehrung/netzwerk-der-innovatoren.mdx, the event notice) but its body
+	// from the Führung start page, so its mapped source doesn't hold its words.
+	const BODY_FROM_ANOTHER_SOURCE = new Set(['chronik/erlangen-1997'])
 	const singleSource = rows.filter(
 		(row) =>
 			row.status === 'migrated' &&
 			row.sourceFile !== null &&
 			row.target !== null &&
 			targetCounts.get(row.target.id) === 1 &&
+			!BODY_FROM_ANOTHER_SOURCE.has(row.target.id) &&
 			fs.existsSync(path.join(contentDir, row.target.id, 'index.mdx')),
 	)
 

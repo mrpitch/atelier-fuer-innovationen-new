@@ -142,7 +142,7 @@ describe('import:xeniapolis dry run', () => {
 		})
 		expect(byId.get('/ann/besuch1.html')?.target).toEqual({
 			kind: 'station',
-			id: 'rundgaenge/besuch-im-zentrum/viertel-der-annaeherung',
+			id: 'rundgaenge/besuch-im-zentrum/in-der-annaeherung',
 		})
 		expect(byId.get('/ann/kurzueb2.html')?.target).toEqual({
 			kind: 'station',
