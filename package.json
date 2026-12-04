@@ -2,8 +2,9 @@
 	"name": "atelier-fuer-innovationen-new",
 	"version": "0.11.0",
 	"private": true,
+	"type": "module",
 	"scripts": {
-		"dev": "next dev",
+		"dev": "pnpm content:images && next dev",
 		"build": "pnpm content:images && next build && pnpm pages:check",
 		"start": "next start",
 		"serve:out": "node scripts/serve-out.mts",
