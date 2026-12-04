@@ -223,6 +223,42 @@ describe('import:xeniapolis dry run', () => {
 		}
 	})
 
+	it('leaves the same files with the same bytes when it runs again into the same --out folder', () => {
+		const outDir = runFixture().outDir
+		const before = Object.fromEntries(
+			fs
+				.readdirSync(outDir)
+				.map((name) => [name, fs.readFileSync(path.join(outDir, name), 'utf8')]),
+		)
+
+		const result = runImporter(oldRepo, outDir)
+
+		expect(result.status, result.stderr).toBe(0)
+		const after = Object.fromEntries(
+			fs
+				.readdirSync(outDir)
+				.map((name) => [name, fs.readFileSync(path.join(outDir, name), 'utf8')]),
+		)
+		expect(after).toEqual(before)
+	})
+
+	// The real old repo is a separate checkout: set XENIAPOLIS_OLD_REPO to its path.
+	it.skipIf(process.env.XENIAPOLIS_OLD_REPO === undefined)(
+		'regenerates the committed mapping table and report from the real old repo byte for byte',
+		() => {
+			const outDir = freshOutDir()
+
+			const result = runImporter(process.env.XENIAPOLIS_OLD_REPO ?? '', outDir)
+
+			expect(result.status, result.stderr).toBe(0)
+			for (const name of ['xeniapolis-import-mapping.json', 'xeniapolis-import-report.md']) {
+				expect(fs.readFileSync(path.join(outDir, name), 'utf8')).toBe(
+					fs.readFileSync(path.join(repoRoot, 'docs/reference', name), 'utf8'),
+				)
+			}
+		},
+	)
+
 	it('exits non-zero, still writes the table and names the page when a page stays unmapped', () => {
 		const outDir = freshOutDir()
 

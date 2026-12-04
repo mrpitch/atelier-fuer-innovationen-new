@@ -1,0 +1,108 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { describe, expect, it } from 'vitest'
+
+import { buildContentGraph, deriveId, splitDocument } from '@/lib/content'
+
+// The Xeniapolis import's written content, read the way the site reads it
+// (epic #170): through the content layer's own loader, with its validation,
+// not through the gate's own file walk.
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const contentDir = path.join(repoRoot, 'src/content')
+const mappingFile = path.join(repoRoot, 'docs/reference/xeniapolis-import-mapping.json')
+
+interface Row {
+	status: string
+	sourceFile: string | null
+	target: { kind: string; id: string } | null
+}
+
+const rows: readonly Row[] = JSON.parse(fs.readFileSync(mappingFile, 'utf8')).rows
+
+function documentIds(): string[] {
+	return fs
+		.readdirSync(contentDir, { recursive: true, withFileTypes: true })
+		.filter((entry) => entry.isFile() && entry.name === 'index.mdx')
+		.map((entry) => deriveId(path.relative(contentDir, path.join(entry.parentPath, entry.name))))
+}
+
+describe('written Xeniapolis content through the content loader', () => {
+	// development: true keeps Drafts in, so a written Entwurf is validated too.
+	const graph = buildContentGraph(contentDir, { development: true })
+
+	it('loads and validates every written page, each one reachable in the graph', () => {
+		const unreachable = documentIds().filter((id) => graph.getBreadcrumbs(id).length === 0)
+
+		expect(unreachable).toEqual([])
+	})
+})
+
+// The old repo is a separate checkout: set XENIAPOLIS_OLD_REPO to its path to
+// run the checks that read it. Without it they skip.
+const oldRepo = process.env.XENIAPOLIS_OLD_REPO
+
+// A page's prose as an ordered list of words, with what the import takes out
+// or rewrites left out: images, link targets, `[sic]` marks, Markdown
+// punctuation.
+function words(markdown: string): string[] {
+	return (
+		markdown
+			.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+			.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+			.replaceAll('[sic]', '')
+			.match(/[^\s*_#>|\\-]+/g) ?? []
+	)
+}
+
+describe.skipIf(oldRepo === undefined)('written Xeniapolis bodies against the old repo', () => {
+	// Written pages that cite one source each; a page fed by several sources
+	// (Viertel, Zentrum) is a composition, not a copy.
+	const targetCounts = new Map<string, number>()
+	for (const row of rows) {
+		if (row.status === 'migrated' && row.target !== null) {
+			targetCounts.set(row.target.id, (targetCounts.get(row.target.id) ?? 0) + 1)
+		}
+	}
+	const singleSource = rows.filter(
+		(row) =>
+			row.status === 'migrated' &&
+			row.sourceFile !== null &&
+			row.target !== null &&
+			targetCounts.get(row.target.id) === 1 &&
+			fs.existsSync(path.join(contentDir, row.target.id, 'index.mdx')),
+	)
+
+	it('keeps every written word of a single-source page, in order, with nothing added or reworded', () => {
+		const changed: string[] = []
+
+		for (const row of singleSource) {
+			const target = row.target?.id ?? ''
+			const writtenFile = path.join(target, 'index.mdx')
+			const written = splitDocument(
+				writtenFile,
+				fs.readFileSync(path.join(contentDir, writtenFile), 'utf8'),
+			).body
+			// A body still scaffolded with Platzhalter has no source text to hold up.
+			if (written.includes('Platzhalter')) continue
+			const source = splitDocument(
+				row.sourceFile ?? '',
+				fs.readFileSync(path.join(oldRepo ?? '', row.sourceFile ?? ''), 'utf8'),
+			).body
+
+			const sourceWords = words(source)
+			let cursor = 0
+			for (const word of words(written)) {
+				const found = sourceWords.indexOf(word, cursor)
+				if (found === -1) {
+					changed.push(`${target}: "${word}" is not in ${row.sourceFile} after word ${cursor}`)
+					break
+				}
+				cursor = found + 1
+			}
+		}
+
+		expect(changed).toEqual([])
+	})
+})
