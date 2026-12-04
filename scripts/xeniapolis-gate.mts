@@ -27,7 +27,7 @@ const reportFile = path.resolve(
 	process.argv[4] ?? path.join(repoRoot, 'docs/reference/xeniapolis-completion-report.md'),
 )
 
-const { kindOfPath, splitDocument } = await import('../src/lib/content/index')
+const { deriveId, kindOfPath, splitDocument } = await import('../src/lib/content/index')
 const { deferredOrExcludedWritten, findPageFindings, unmappedRows } =
 	await import('./xeniapolis-gate-rules')
 
@@ -50,18 +50,8 @@ function listDocumentFiles(dir: string): string[] {
 		.sort()
 }
 
-// A plain `index.mdx` file's document ID: its folder path, the "index"
-// segment dropped (no translation file, `index.<locale>.mdx`, ever reaches
-// this script, since listDocumentFiles only matches the exact name
-// "index.mdx" — so unlike locations.ts's own deriveId, there's no locale
-// suffix to strip here).
-function idOf(relativePath: string): string {
-	const posixPath = relativePath.split(path.sep).join('/')
-	return posixPath === 'index.mdx' ? '' : posixPath.replace(/\/index\.mdx$/, '')
-}
-
 const documentFiles = listDocumentFiles(contentDir)
-const writtenIds = new Set(documentFiles.map(idOf))
+const writtenIds = new Set(documentFiles.map(deriveId))
 
 const table = JSON.parse(fs.readFileSync(mappingFile, 'utf8'))
 
@@ -70,7 +60,7 @@ const leaked = deferredOrExcludedWritten(table, writtenIds)
 
 const findings = documentFiles
 	.map((relativePath) => {
-		const id = idOf(relativePath)
+		const id = deriveId(relativePath)
 		const raw = fs.readFileSync(path.join(contentDir, relativePath), 'utf8')
 		const { frontmatter, body } = splitDocument(relativePath, raw)
 		return findPageFindings(id, kindOfPath(relativePath), frontmatter, body)
