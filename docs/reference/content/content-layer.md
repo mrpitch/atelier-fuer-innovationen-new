@@ -161,7 +161,7 @@ German is the default locale: no file suffix, no URL prefix ([ADR-0001](../../ad
 
 ## Illustrations
 
-Each Viertel, the Zentrum, each Thema and each Rundgang has an illustration, looked up by the owning document's ID in `src/components/ui/illustration.tsx` (the same pattern as the [icon registry](../components/icon-registry.md)). Content never names an illustration file.
+Each Viertel, the Zentrum, each Thema and each Rundgang has an illustration, looked up by the owning document's ID in `src/components/ui/illustration.tsx` (the same pattern as the [icon registry](../components/icon-registry.md)). Content never names an illustration file. This covers only those four kinds, one illustration each: a Leitthema Abschnitt's or a Rundgang Station's own content image is not in scope here and follows the general body-image rule above (Bodies: "Images sit next to their MDX file") instead.
 
 ## Site data and Menus
 

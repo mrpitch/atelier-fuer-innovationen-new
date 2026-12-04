@@ -23,6 +23,7 @@ interface Row {
 	target: { kind: string; id: string } | null
 	viertel: string | null
 	note: string
+	unclear: string | null
 }
 
 const tmpDirs: string[] = []
@@ -183,6 +184,24 @@ describe('import:xeniapolis dry run', () => {
 		const idee = byId.get('/wer/idee0.html')
 		expect(idee?.status).toBe('excluded')
 		expect(idee?.note.length).toBeGreaterThan(0)
+	})
+
+	it('names the Zentrum Steckbrief gap instead of letting the row read as fully carried over, while keeping it migrated since stadt/zentrum is written', () => {
+		const { byId, outDir } = runFixture()
+
+		const row = byId.get('/ann/viertel0.html')
+		expect(row).toMatchObject({
+			status: 'migrated',
+			target: { kind: 'zentrum', id: 'stadt/zentrum' },
+		})
+		// The row's own text must say this content was NOT carried over, not just
+		// name it as a source (issue #209: the old note read as if it had been).
+		expect(row?.note).toContain('nicht übernommen')
+		expect(row?.unclear).toContain('nicht übernommen')
+
+		expect(readReport(outDir)).toContain(
+			'/ann/viertel0.html` → `zentrum stadt/zentrum`: Anders als bei den 8 Vierteln',
+		)
 	})
 
 	it('writes nothing into the content folder, only the table and the report into --out', () => {
