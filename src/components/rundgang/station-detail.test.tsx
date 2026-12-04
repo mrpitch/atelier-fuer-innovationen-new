@@ -36,6 +36,16 @@ describe('StationDetail', () => {
 		expect(html).toContain('aus dem Stadtführer')
 	})
 
+	it('ends in the site Footer, below the Stationsnavigation, and has no site Header', async () => {
+		const html = await render('rundgaenge/besuch-im-zentrum/im-ersten-viertel')
+
+		expect(html).toContain('data-slot="footer"')
+		expect(html.indexOf('data-slot="footer"')).toBeGreaterThan(
+			html.indexOf('data-slot="stationsnavigation"'),
+		)
+		expect(html).not.toContain('data-slot="header"')
+	})
+
 	it('renders the Erstbesuch markup: only the current Station "aktuell", every other one "offen" (issue #196)', async () => {
 		const html = await render('rundgaenge/besuch-im-zentrum/im-ersten-viertel')
 		const nav = html.slice(html.indexOf('data-slot="stationsnavigation"'))
