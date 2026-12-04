@@ -16,6 +16,26 @@ text from the old repo; a field with no source in the approved mapping table
 ([`xeniapolis-import-mapping.json`](xeniapolis-import-mapping.json)) stays at
 its scaffolded `Platzhalter-…` value and is named in "Missing fields" below.
 
+## Bilder-Richtlinie (issue #209)
+
+Epic #170 says illustrations go through the Illustration-Registry-Weg and
+are not migrated — true, but only for the one illustration each Viertel,
+the Zentrum, each Thema and each Rundgang has (`content-layer.md`,
+"Illustrations"): a nav icon or model image standing for one of those four
+document kinds is covered by `src/components/ui/illustration.tsx` and is
+never copied, the same judgement call made for every `…bild.gif`/`modell-…`
+asset below. A Leitthema Abschnitt's or a Rundgang Station's own
+`<Illu>`/`<Slide>` tag is a different thing: a real, unique Inhaltsbild for
+that one document, not a stand-in for its Viertel/Zentrum/Rundgang. It
+follows the general body-image rule instead (`content-layer.md`, "Bodies":
+copied next to its own MDX, referenced relatively) — the same rule any
+other body image on the site follows. That is the roughly 60 images #176
+and #177 copied (Leitthema Abschnitte, Rundgänge, `kondratieffs-zyklen.svg`
+included): expected under the narrower rule, not a gap against it. Nothing
+here is migrated through the Illustration registry, and nothing here is
+exempt from the Verbatim-Regel; they're simply not the same four document
+kinds the registry covers.
+
 ## stadt/zentrum (issue #173)
 
 - **Body**: sourced from `src/content/docs/xeniapolis/index.mdx` (source
@@ -32,7 +52,16 @@ its scaffolded `Platzhalter-…` value and is named in "Missing fields" below.
   page as the Zentrum's Steckbrief source, but the Zentrum has no Steckbrief
   field to hold it (`kartei-design-system.md`: "epic #92 specs it as the
   Viertel composition … without Steckbrief and Aufsätze"). Left for a content-
-  model follow-up, not fabricated or dropped silently.
+  model follow-up, not fabricated or dropped silently. **Issue #209**: the
+  mapping table's own row for `/ann/viertel0.html` used to read as if this
+  content had landed somewhere ("Quelle der Steckbrief-Felder des
+  Zentrums.") while staying `migrated` — true in the narrow sense that
+  `stadt/zentrum` is written, but not in the sense a reader would take from
+  that note. Its `note` and `unclear` now say plainly that this part of the
+  source was _not_ carried over and why, instead of only naming it as a
+  source; the row stays `migrated` (not `deferred`) because `stadt/zentrum`
+  genuinely is written — `xeniapolis-gate.mts` fails a `deferred`/`excluded`
+  row whose target already exists in the tree.
 - **Bilder (issue #174)**: `/zen/zenstart.html`'s only image asset,
   `/gifs/b_icons/platz.gif`, is the Stadtplatz image map (`usemap`) whose
   clickable areas link to each Viertel's frame — pure navigation chrome, not
