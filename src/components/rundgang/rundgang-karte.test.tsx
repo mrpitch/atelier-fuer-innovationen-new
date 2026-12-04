@@ -19,7 +19,7 @@ function render(rundgangId: string) {
 }
 
 describe('RundgangKarte', () => {
-	it('shows the number, title, Stationen count, duration and route', () => {
+	it('shows the number, title, Stationen count, duration, description and route', () => {
 		const rundgang = graph.getRundgang('rundgaenge/mit-route')
 		if (!rundgang) throw new Error('fixture missing rundgaenge/mit-route')
 
@@ -30,6 +30,7 @@ describe('RundgangKarte', () => {
 		expect(html).toContain('Testrundgang mit Route')
 		expect(html).toContain(`${rundgang.stationenCount} Stationen`)
 		expect(html).toContain(`${rundgang.durationMinutes} Min.`)
+		expect(html).toContain(rundgang.description)
 		expect(html).toContain('Zentrum → Erste Viertel')
 	})
 
