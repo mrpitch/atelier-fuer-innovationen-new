@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type * as React from 'react'
 
+import { SiteFooter } from '@/components/layout/site-footer'
 import { RundgangLeiste } from '@/components/navigation/rundgang-leiste'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
 import { StationsnavigationStatus } from '@/components/reading-state/stationsnavigation-status'
@@ -31,9 +32,13 @@ interface StationDetailProps extends React.ComponentProps<'div'> {
 }
 
 // A Station's own page content, walking mode (Figma T06, issues #120, #121):
-// its own layout, without the site Header and Footer (page.tsx leaves both
-// out instead of the usual SiteShell) — the Rundgang-Leiste takes their
-// place. Below it, the Stations-Bühne beside the Stadtführer text (tagline,
+// its own layout, without the site Header (page.tsx leaves SiteShell out) —
+// the Rundgang-Leiste takes its place — but with the site Footer below.
+// Leiste, Stations-Bühne and Stationsnavigation sit in one frame capped at
+// 1280px (Container's width) and, from `xl`, exactly one viewport tall: the
+// Stations-Bühne and the text scroll inside it, so the illustration and the
+// Stationsnavigation stay in view; the Footer follows below the frame. Under
+// `xl` the page scrolls as a whole. In the frame: the Stations-Bühne beside the Stadtführer text (tagline,
 // title, MDX body) and — at an Ort — the Gangart switch into the Leitthema's
 // own Lesen Gangart, then the Stationsnavigation; shared between the
 // dedicated German route and the catch-all route's localized rendering
@@ -54,67 +59,71 @@ async function StationDetail({ station, locale, ...props }: StationDetailProps) 
 	return (
 		<div data-slot="station-detail" {...props}>
 			<VisitRecorder pageId={station.id} />
-			<RundgangLeiste rundgang={rundgang} station={station} stationen={stationen} />
-			<div className="flex flex-col xl:flex-row">
-				<StationsBuehne
-					station={station}
-					rundgang={rundgang}
-					ort={ort}
-					viertel={graph.viertel}
-					zentrum={graph.zentrum}
-				/>
-				<div className="flex flex-1 flex-col gap-5 px-5 py-12 xl:px-16 xl:py-20">
-					<Tagline>
-						{t('station.stadtfuehrerTagline', {
-							number: station.number,
-							total: station.lastNumber,
-						})}
-					</Tagline>
-					{/* 40px, 48px from `xl`: the H1 size drawn in Figma T06's Station frame;
+			<div className="mx-auto flex w-full max-w-7xl flex-col xl:h-dvh">
+				<RundgangLeiste rundgang={rundgang} station={station} stationen={stationen} />
+				<div className="flex w-full flex-col xl:min-h-0 xl:flex-1 xl:flex-row">
+					<StationsBuehne
+						station={station}
+						rundgang={rundgang}
+						ort={ort}
+						viertel={graph.viertel}
+						zentrum={graph.zentrum}
+						className="xl:overflow-y-auto"
+					/>
+					<div className="flex flex-1 flex-col gap-5 px-5 py-12 xl:overflow-y-auto xl:px-16 xl:py-20">
+						<Tagline>
+							{t('station.stadtfuehrerTagline', {
+								number: station.number,
+								total: station.lastNumber,
+							})}
+						</Tagline>
+						{/* 40px, 48px from `xl`: the H1 size drawn in Figma T06's Station frame;
 					    no heading token matches it. */}
-					<h1 className="font-heading text-[40px] leading-none tracking-[-0.02em] text-foreground xl:text-[48px]">
-						{station.title}
-					</h1>
-					<RichText>
-						<Body components={bodyImageComponents(station.id)} />
-					</RichText>
-					{gangart && (
-						<div className="flex flex-col items-start gap-4">
-							{gangart.aktion && (
-								<Item variant="outline">
-									<ItemMedia>
-										<Illustration
-											id={gangart.aktion.illustrationId}
-											label={gangart.aktion.illustrationLabel}
-										/>
-									</ItemMedia>
-									<ItemContent>
-										<ItemTitle>{gangart.aktion.title}</ItemTitle>
-										<ItemDescription>{t('station.gangartWechseln')}</ItemDescription>
-									</ItemContent>
-									<ItemActions>
-										<Link
-											href={gangart.aktion.aktionHref}
-											className={buttonVariants({ variant: 'secondary', size: 'sm' })}
-										>
-											{gangart.aktion.aktionLabel}
-											<Icon iconName="arrowRight" data-icon="inline-end" />
-										</Link>
-									</ItemActions>
-								</Item>
-							)}
-							<Link
-								href={gangart.erkundenHref}
-								className={buttonVariants({ variant: 'link', size: 'sm' })}
-							>
-								{gangart.erkundenLabel}
-								<Icon iconName="arrowRight" data-icon="inline-end" />
-							</Link>
-						</div>
-					)}
+						<h1 className="font-heading text-[40px] leading-none tracking-[-0.02em] text-foreground xl:text-[48px]">
+							{station.title}
+						</h1>
+						<RichText>
+							<Body components={bodyImageComponents(station.id)} />
+						</RichText>
+						{gangart && (
+							<div className="flex flex-col items-start gap-4">
+								{gangart.aktion && (
+									<Item variant="outline">
+										<ItemMedia>
+											<Illustration
+												id={gangart.aktion.illustrationId}
+												label={gangart.aktion.illustrationLabel}
+											/>
+										</ItemMedia>
+										<ItemContent>
+											<ItemTitle>{gangart.aktion.title}</ItemTitle>
+											<ItemDescription>{t('station.gangartWechseln')}</ItemDescription>
+										</ItemContent>
+										<ItemActions>
+											<Link
+												href={gangart.aktion.aktionHref}
+												className={buttonVariants({ variant: 'secondary', size: 'sm' })}
+											>
+												{gangart.aktion.aktionLabel}
+												<Icon iconName="arrowRight" data-icon="inline-end" />
+											</Link>
+										</ItemActions>
+									</Item>
+								)}
+								<Link
+									href={gangart.erkundenHref}
+									className={buttonVariants({ variant: 'link', size: 'sm' })}
+								>
+									{gangart.erkundenLabel}
+									<Icon iconName="arrowRight" data-icon="inline-end" />
+								</Link>
+							</div>
+						)}
+					</div>
 				</div>
+				<StationsnavigationStatus rundgang={rundgang} stationen={stationen} current={station} />
 			</div>
-			<StationsnavigationStatus rundgang={rundgang} stationen={stationen} current={station} />
+			<SiteFooter />
 		</div>
 	)
 }
