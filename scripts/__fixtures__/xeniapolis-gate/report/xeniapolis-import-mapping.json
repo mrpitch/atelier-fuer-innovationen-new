@@ -1,0 +1,32 @@
+{
+	"summary": { "excluded": 1, "deferred": 1, "migrated": 1 },
+	"rows": [
+		{
+			"source": "/zen/zenstart.html",
+			"status": "migrated",
+			"sourceFile": "docs/xeniapolis/index.mdx",
+			"target": { "kind": "zentrum", "id": "stadt/zentrum" },
+			"viertel": null,
+			"note": "Zentrum.",
+			"unclear": null
+		},
+		{
+			"source": "/wer/idee0.html",
+			"status": "excluded",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Außerhalb von #170.",
+			"unclear": null
+		},
+		{
+			"source": "/ins/aufstz01.html",
+			"status": "deferred",
+			"sourceFile": "docs/xeniapolis/inszenierung/aufstz01.mdx",
+			"target": { "kind": "aufsatz", "id": "bibliothek/aufsaetze/nicht-geschrieben" },
+			"viertel": "stadt/wertschoepfung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/nicht-geschrieben.",
+			"unclear": null
+		}
+	]
+}

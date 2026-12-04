@@ -53,7 +53,9 @@ import type { ContentKind } from './types'
 // system (plus validateBodyImages' existence check): everything it returns is
 // plain data that the pure modules (viertel.ts, navigation.ts, …) resolve.
 
-const FRONTMATTER_SCHEMAS = {
+// Exported for the Xeniapolis completion gate (scripts/xeniapolis-gate-rules.ts), which asks
+// each type's own schema which required fields a page leaves empty or absent.
+export const FRONTMATTER_SCHEMAS = {
 	seite: seiteFrontmatterSchema,
 	viertel: viertelFrontmatterSchema,
 	zentrum: zentrumFrontmatterSchema,

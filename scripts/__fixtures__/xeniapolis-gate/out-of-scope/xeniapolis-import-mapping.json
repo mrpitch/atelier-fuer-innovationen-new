@@ -1,0 +1,14 @@
+{
+	"summary": { "deferred": 1 },
+	"rows": [
+		{
+			"source": "/pot/msk01.html",
+			"status": "deferred",
+			"sourceFile": "docs/xeniapolis/potenziale/msk01.mdx",
+			"target": { "kind": "mosaikBaustein", "id": "bibliothek/mosaik-bausteine/beispiel" },
+			"viertel": null,
+			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/beispiel.",
+			"unclear": "Kein Schritt von #170 deckt MOSAIK ab."
+		}
+	]
+}
