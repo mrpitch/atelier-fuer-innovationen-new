@@ -77,7 +77,7 @@ export function placeholderFields(frontmatter: unknown, prefix = ''): readonly s
 // missingAltTexts on its own) taken out first — so a placeholder alt text
 // doesn't also count as a placeholder body.
 function proseWithoutAltText(body: string, images: readonly BodyImage[]): string {
-	return images.reduce((prose, image) => prose.replace(`[${image.alt}]`, ''), body)
+	return images.reduce((prose, image) => prose.replaceAll(`[${image.alt}]`, ''), body)
 }
 
 export interface PageFindings {
