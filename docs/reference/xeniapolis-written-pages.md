@@ -31,10 +31,10 @@ follows the general body-image rule instead (`content-layer.md`, "Bodies":
 copied next to its own MDX, referenced relatively) — the same rule any
 other body image on the site follows. That is the roughly 60 images #176
 and #177 copied (Leitthema Abschnitte, Rundgänge, `kondratieffs-zyklen.svg`
-included): expected under the narrower rule, not a gap against it. Nothing
-here is migrated through the Illustration registry, and nothing here is
-exempt from the Verbatim-Regel; they're simply not the same four document
-kinds the registry covers.
+included): expected under the narrower rule, not a gap against it. The
+Verbatim-Regel still binds every one of these images the same way it binds
+any other body image — they're just a different document kind from the
+four the Illustration registry covers.
 
 ## stadt/zentrum (issue #173)
 

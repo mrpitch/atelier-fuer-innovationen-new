@@ -347,7 +347,7 @@ function decideContent(
 			return {
 				status: 'migrated',
 				target: { kind: 'zentrum', id: 'stadt/zentrum' },
-				note: 'Zentrum. Trägt auch den Steckbrief-Text des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument) - nicht übernommen, da `zentrumFrontmatterSchema` kein Steckbrief-Feld hat.',
+				note: 'Zentrum. Trägt auch den Steckbrief-Text des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument) — nicht übernommen, da `zentrumFrontmatterSchema` kein Steckbrief-Feld hat.',
 				unclear: ZENTRUM_STECKBRIEF_UNCLEAR,
 			}
 		}
