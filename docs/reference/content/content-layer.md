@@ -18,7 +18,7 @@ tags:
     seo,
   ]
 status: stable
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-04
 authoritative: true
 ---
 
@@ -182,6 +182,15 @@ Each Viertel, the Zentrum, each Thema and each Rundgang has an illustration, loo
 `pnpm content:check` (`scripts/content-check.mts`) builds the graph from `src/content` (or a directory given as its argument) with production visibility and exits non-zero on the first `ContentValidationError`, printing file, field and reason. `pnpm check` runs it, so does the pre-commit hook when content changes.
 
 The script runs under plain Node, so it imports the graph by relative path and registers `scripts/ts-extension-loader.mjs`: Node's TypeScript support needs file extensions on relative imports, while the graph's files stay extensionless like the rest of the codebase. The hook has no effect on the site build.
+
+## `import:xeniapolis` and `xeniapolis:check`
+
+Two scripts carry the Xeniapolis import (epic #170). Both run under plain Node through `scripts/ts-extension-loader.mjs`, like `content:check`.
+
+- **`pnpm import:xeniapolis <path-to-old-repo> [--out <dir>]`** (`scripts/import-xeniapolis.mts`) is a dry run: it reads the old repo's `docs/reference/xeniapolis-source-map.json` and the transcribed MDX files and writes the mapping table `xeniapolis-import-mapping.json` (one row per source page: `status`, `sourceFile`, `target`, `viertel`) and `xeniapolis-import-report.md` into `--out` (default `docs/reference`). It writes no content. The run is deterministic: a second run writes the same bytes. It exits non-zero when a page stays `unmapped`, a source file is missing, or a target kind disagrees with the location rules.
+- **`pnpm xeniapolis:check [content-dir] [mapping-file] [report-file]`** (`scripts/xeniapolis-gate.mts`, rules in `scripts/xeniapolis-gate-rules.ts`) is the completion gate. It exits non-zero when a mapping row stays `unmapped`, or a `deferred` or `excluded` row's target page exists in the content tree (Dossier and Mosaik-Baustein targets are out of scope). It also writes `docs/reference/xeniapolis-completion-report.md`, listing every page that still holds a `Platzhalter` field or body, or an image whose alt text is empty or a `Platzhalter`. The report is informational and never fails the run. `pnpm check` runs the gate.
+
+[Xeniapolis written pages](../xeniapolis-written-pages.md) tracks, per written page, which fields come from the old repo and which stay `Platzhalter`.
 
 ## Content-graph boundaries
 
