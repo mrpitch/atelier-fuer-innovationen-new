@@ -62,6 +62,7 @@ figma:
   kit:
     fileKey: 4EJ76bQptCoMzeCin5ZeOM
     libraryName: 'shadcn/ui kit for Figma (PRO) - October 2026'
+    # The app file binds only to this library's Style, Mode, Typeset and Tailwind collections. Its local collections were deleted; only max-width/max-w-xl (Tailwind) and its alias container/xl (Style) remain, because Figma can't rebind maxWidth on text nodes.
   app:
     fileKey: ms4MqN4CJhsLTMTKqTSC8p
     componentsPage: '36560:18329' # Components
