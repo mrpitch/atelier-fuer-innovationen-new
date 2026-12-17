@@ -168,7 +168,7 @@ describe('import:xeniapolis dry run', () => {
 			target: { kind: 'aufsatz', id: 'bibliothek/aufsaetze/projektgeschichte' },
 			viertel: 'stadt/wertschoepfung',
 		})
-		expect(byId.get('/wer/werist0.html')).toMatchObject({ status: 'excluded', target: null })
+		expect(byId.get('/wer/werist0.html')?.target).toEqual({ kind: 'seite', id: 'mitwirkende' })
 	})
 
 	it('defers the Bibliothek with a target proposal and excludes the Idee page with a reason', () => {

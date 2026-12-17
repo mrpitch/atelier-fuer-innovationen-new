@@ -3676,12 +3676,15 @@
 		},
 		{
 			"source": "/wer/werist0.html",
-			"status": "excluded",
+			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/mitwirkende.mdx",
-			"target": null,
+			"target": {
+				"kind": "seite",
+				"id": "mitwirkende"
+			},
 			"viertel": null,
-			"note": "Die Seite „Menschen“ gibt es nicht mehr; die Übersicht der Mitwirkenden wird nicht übernommen.",
-			"unclear": null
+			"note": "Übersicht der Mitwirkenden, Einstieg in die Bios.",
+			"unclear": "Seite „Mitwirkende“ oder Aufsatz des Viertels Wertschöpfung."
 		},
 		{
 			"source": "/wer/werstart.html",
