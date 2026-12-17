@@ -39,10 +39,6 @@ describe('MitwirkendeDetail', () => {
 		expect(html).toContain('Werkstudentin')
 		expect(html).toContain('Anna Partner')
 		expect(html).toContain('Zeichnungen für Xenia')
-		expect(html).toContain('href="/bibliothek/team-person"')
-	})
-
-	it('leaves Aufsätze that are not people out', () => {
-		expect(render()).not.toContain('Projektgeschichte')
+		expect(html).toContain('href="/mitwirkende/team-person"')
 	})
 })

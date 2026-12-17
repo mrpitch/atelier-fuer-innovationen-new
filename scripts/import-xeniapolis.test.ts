@@ -155,15 +155,15 @@ describe('import:xeniapolis dry run', () => {
 		})
 	})
 
-	it('maps Wertschöpfung essays and bios to Aufsätze of the Viertel, named after the person', () => {
+	it('maps Wertschöpfung essays to Aufsätze and bios to Personen, named after the person', () => {
 		const { byId } = runFixture()
 
 		expect(byId.get('/wer/palfred.html')).toMatchObject({
 			status: 'migrated',
-			target: { kind: 'aufsatz', id: 'bibliothek/aufsaetze/alfred-born' },
-			viertel: 'stadt/wertschoepfung',
+			target: { kind: 'person', id: 'mitwirkende/alfred-born' },
+			viertel: null,
 		})
-		expect(byId.get('/wer/wmagn.html')?.target?.id).toBe('bibliothek/aufsaetze/magnus-volkmann')
+		expect(byId.get('/wer/wmagn.html')?.target?.id).toBe('mitwirkende/magnus-volkmann')
 		expect(byId.get('/wer/gesch0.html')).toMatchObject({
 			target: { kind: 'aufsatz', id: 'bibliothek/aufsaetze/projektgeschichte' },
 			viertel: 'stadt/wertschoepfung',

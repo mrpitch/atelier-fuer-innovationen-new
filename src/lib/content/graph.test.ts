@@ -2522,4 +2522,27 @@ describe('buildContentGraph', () => {
 			expect(themaGraph.getNext('themen/ein-themen-ort')).toBeUndefined()
 		})
 	})
+
+	describe('Person', () => {
+		it('resolves a Person under /mitwirkende and keeps it out of the Bibliothek', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			const person = graph.getPerson('mitwirkende/eine-person')
+			expect(person).toMatchObject({
+				url: '/mitwirkende/eine-person',
+				gruppe: 'partner',
+				aufgabe: 'Platzhalter-Aufgabe',
+			})
+			expect(graph.resolveUrl('/mitwirkende/eine-person')?.kind).toBe('person')
+			expect(graph.bibliothekEintraege.map((entry) => entry.document.id)).not.toContain(
+				'mitwirkende/eine-person',
+			)
+		})
+
+		it('fails a Person without gruppe, naming the file and the field', () => {
+			expect(() => buildContentGraph(path.join(fixturesDir, 'person-without-gruppe'))).toThrow(
+				/gruppe/,
+			)
+		})
+	})
 })

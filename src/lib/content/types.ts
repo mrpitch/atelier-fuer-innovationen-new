@@ -19,6 +19,7 @@ export type ContentKind =
 	| 'dossier'
 	| 'mosaikBaustein'
 	| 'ereignis'
+	| 'person'
 
 // What every resolved document carries, whatever its type. `url` follows the
 // type's URL rule (ADR-0003); `draft` is only ever true in a development
@@ -188,6 +189,16 @@ export interface Ereignis extends BaseDocument {
 	readonly originalUrl?: string
 }
 
+// A Person (glossary): someone who worked on the project, with their own page
+// under `/mitwirkende/{slug}`. `gruppe` splits the credits page into the Team
+// and the Partner; `aufgabe` is their task, shown beside the name there.
+export type PersonGruppe = 'team' | 'partner'
+
+export interface Person extends BaseDocument {
+	readonly gruppe: PersonGruppe
+	readonly aufgabe: string
+}
+
 // A Chronik timeline item's optional button (issue #187): an Ausstellung
 // item's own Ereignis page ("ereignis"), or the Dossier a Chronik-Eintrag's
 // `dossierId` resolves to ("dossier") — the two cases the Chronik's
@@ -319,6 +330,7 @@ export interface KindMap {
 	readonly dossier: Dossier
 	readonly mosaikBaustein: MosaikBaustein
 	readonly ereignis: Ereignis
+	readonly person: Person
 }
 
 // A set of resolved documents, one list per kind. The German graph, each

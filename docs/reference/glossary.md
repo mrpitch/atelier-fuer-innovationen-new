@@ -180,6 +180,10 @@ _Avoid_: module, Modul, Kachel (for this)
 A dated milestone of the Chronik with its own page, placed on the Chronik's timeline by its year.
 _Avoid_: event
 
+**Person**
+Someone who worked on the project, with their own page under Mitwirkende and a place in the credits as Team or Partner. Not an Aufsatz.
+_Avoid_: Mitwirkender (for the document), Aufsatz (for a biography)
+
 **Chronik-Eintrag**
 One Projekt or Presse milestone of the Chronik Seite's own timeline: a type Badge, meta line, title and text, with no page of its own — unlike an Ereignis, it may point to the Dossier that tells it in full.
 _Avoid_: entry, timeline item
