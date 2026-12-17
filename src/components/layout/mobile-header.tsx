@@ -17,6 +17,7 @@ interface MobileHeaderProps extends React.ComponentProps<'header'> {
 	wortmarke: React.ReactNode
 	menu: readonly MenuLink[]
 	repositoryUrl: string
+	wege?: React.ReactNode
 }
 
 // Xenia / Site / Header (Mobile) (Figma 36622:8752): a 64px navbar with the
@@ -33,7 +34,14 @@ interface MobileHeaderProps extends React.ComponentProps<'header'> {
 // the Wortmarke, the Werkzeugleiste and the burger's combined navbar row:
 // the Werkzeugleiste's own GitHub link hides below that width, this one
 // shows instead — the two share one breakpoint, 428px (werkzeugleiste.tsx).
-function MobileHeader({ wortmarke, menu, repositoryUrl, className, ...props }: MobileHeaderProps) {
+function MobileHeader({
+	wortmarke,
+	menu,
+	repositoryUrl,
+	wege,
+	className,
+	...props
+}: MobileHeaderProps) {
 	const currentPath = usePathname()
 	const [openedAt, setOpenedAt] = useState<string | null>(null)
 	const open = openedAt === currentPath
@@ -80,12 +88,18 @@ function MobileHeader({ wortmarke, menu, repositoryUrl, className, ...props }: M
 					</Button>
 				</div>
 			</div>
+			{/* The header's own edge, as on desktop (header.tsx). */}
+			<div
+				aria-hidden="true"
+				className="absolute inset-x-0 bottom-0 h-1 bg-secondary in-[body:has([data-place-bar])]:hidden"
+			/>
 			<div
 				id={panelId}
 				hidden={!open}
-				className="absolute inset-x-0 top-full z-50 border-b border-border bg-background px-6 pb-4"
+				className="absolute inset-x-0 top-full z-50 border-b-4 border-secondary bg-background px-6 pb-4"
 			>
 				<GithubLink url={repositoryUrl} className="mb-4 min-[428px]:hidden" />
+				{wege}
 				<HeaderMenu
 					menu={menu}
 					currentPath={currentPath}

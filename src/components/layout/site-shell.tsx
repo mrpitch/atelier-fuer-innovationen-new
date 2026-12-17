@@ -3,6 +3,11 @@ import type * as React from 'react'
 import { Header } from '@/components/layout/header'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { Wortmarke } from '@/components/layout/wortmarke'
+import {
+	resolveOrtTitelByStationId,
+	resolveRundgaengeMitStationen,
+} from '@/components/reading-state/rundgaenge-mit-stationen'
+import { WegeMenuStatus } from '@/components/reading-state/wege-menu-status'
 import { contentGraph } from '@/lib/content'
 
 // The site Header and Footer (Kartei design system, Navigation), around
@@ -16,9 +21,25 @@ function SiteShell({ children }: { children: React.ReactNode }) {
 	const headerMenu = graph.getMenu('header')
 	const wortmarke = <Wortmarke site={graph.site} homeUrl={graph.navigation.url} />
 
+	// For "Ihre Wege": resolved once here, a ContentGraph can't cross into the
+	// Client Component.
+	const rundgaenge = resolveRundgaengeMitStationen(graph)
+	const wegeDaten = {
+		rundgaenge,
+		ortTitelByStationId: resolveOrtTitelByStationId(graph, rundgaenge),
+		kapitel: graph.kapitel,
+		leitthema: graph.leitthema,
+	}
+
 	return (
 		<>
-			<Header wortmarke={wortmarke} menu={headerMenu} repositoryUrl={graph.site.repository} />
+			<Header
+				wortmarke={wortmarke}
+				menu={headerMenu}
+				repositoryUrl={graph.site.repository}
+				wege={<WegeMenuStatus daten={wegeDaten} />}
+				wegeMobile={<WegeMenuStatus daten={wegeDaten} className="mb-2 w-full justify-start" />}
+			/>
 			<div data-slot="site-content" className="mx-auto w-full max-w-7xl">
 				{children}
 			</div>

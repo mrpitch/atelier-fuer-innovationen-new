@@ -99,7 +99,10 @@ function Footer({
 						))}
 					</nav>
 				</div>
-				<Separator role="presentation" />
+				<Separator
+					role="presentation"
+					className="relative left-1/2 -translate-x-1/2 bg-secondary data-horizontal:h-1 data-horizontal:w-screen"
+				/>
 				<div className="flex flex-col-reverse items-center gap-12 text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
 					<div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-8">
 						<p className="text-muted-foreground">{copyright}</p>

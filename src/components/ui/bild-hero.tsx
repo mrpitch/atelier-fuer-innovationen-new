@@ -2,6 +2,7 @@ import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
 import type * as React from 'react'
 
+import { fullBleedBackground } from '@/components/ui/full-bleed'
 import { MonoLabel } from '@/components/ui/mono-label'
 
 const zitatVariants = cva('text-[28px] text-foreground', {
@@ -64,6 +65,9 @@ function BildHero({
 		<section
 			data-slot="bild-hero"
 			className={cn(
+				fullBleedBackground,
+				// The 12px secondary edge every Bild-Hero ends in, edge to edge.
+				'before:border-b-12 before:border-secondary',
 				'flex flex-col-reverse gap-10 px-5 pt-12 pb-20 xl:flex-row xl:items-center xl:justify-between xl:gap-20 xl:px-6',
 				className,
 			)}
