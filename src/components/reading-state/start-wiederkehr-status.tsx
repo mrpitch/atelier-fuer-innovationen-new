@@ -157,7 +157,7 @@ function StartWiederkehrStatus({
 			// Rundgänge section already made for the same reason — no Mint token
 			// exists in the Kartei palette (kartei-design-system.md, Open
 			// deviations, "the Rundgänge band is tinted Pappe").
-			className={cn(fullBleedBackground, 'hidden bg-muted/40 wiederkehr:block')}
+			className={cn(fullBleedBackground, 'hidden bg-secondary wiederkehr:block')}
 		>
 			<div className="mb-10">
 				<SectionTitle
