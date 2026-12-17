@@ -3499,10 +3499,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/palfred.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/alfred-born"
+				"kind": "person",
+				"id": "mitwirkende/alfred-born"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3511,10 +3511,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pallcad.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/all-cad-computergrafik"
+				"kind": "person",
+				"id": "mitwirkende/all-cad-computergrafik"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3523,10 +3523,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/parch.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/maria-laurent-und-ralf-feldmeier"
+				"kind": "person",
+				"id": "mitwirkende/maria-laurent-und-ralf-feldmeier"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3535,10 +3535,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/parno.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/arno-evers-und-team"
+				"kind": "person",
+				"id": "mitwirkende/arno-evers-und-team"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3547,10 +3547,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/parthur.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/arthur-engelbert-und-team"
+				"kind": "person",
+				"id": "mitwirkende/arthur-engelbert-und-team"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3559,10 +3559,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pegloff.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/egloff-schwaiger"
+				"kind": "person",
+				"id": "mitwirkende/egloff-schwaiger"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3571,10 +3571,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pfrank.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/hans-juergen-frank-und-mediahouse"
+				"kind": "person",
+				"id": "mitwirkende/hans-juergen-frank-und-mediahouse"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3583,10 +3583,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pgabi.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/gabi-brunner"
+				"kind": "person",
+				"id": "mitwirkende/gabi-brunner"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3607,10 +3607,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pmath.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/mathias-neidhart"
+				"kind": "person",
+				"id": "mitwirkende/mathias-neidhart"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3619,10 +3619,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pmedinst.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/medieninstitut-muenchen"
+				"kind": "person",
+				"id": "mitwirkende/medieninstitut-muenchen"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3631,10 +3631,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pmicha.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/michael-grueter-und-klipp-holzmontage"
+				"kind": "person",
+				"id": "mitwirkende/michael-grueter-und-klipp-holzmontage"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3643,10 +3643,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pscanl.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/scanline-muenchen"
+				"kind": "person",
+				"id": "mitwirkende/scanline-muenchen"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3655,10 +3655,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/walex.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/alexander-volkmann"
+				"kind": "person",
+				"id": "mitwirkende/alexander-volkmann"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3667,10 +3667,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wcaro.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/carolin-lasse"
+				"kind": "person",
+				"id": "mitwirkende/carolin-lasse"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3703,10 +3703,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wflo.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/florian-berwig"
+				"kind": "person",
+				"id": "mitwirkende/florian-berwig"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3715,10 +3715,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wfrei.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/brigitte-freytag-schoenwalde"
+				"kind": "person",
+				"id": "mitwirkende/brigitte-freytag-schoenwalde"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3727,10 +3727,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wmagn.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/magnus-volkmann"
+				"kind": "person",
+				"id": "mitwirkende/magnus-volkmann"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3739,10 +3739,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wrein.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/rainer-michelis"
+				"kind": "person",
+				"id": "mitwirkende/rainer-michelis"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3751,10 +3751,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wsusa.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/susann-ritter"
+				"kind": "person",
+				"id": "mitwirkende/susann-ritter"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3763,10 +3763,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wthl.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/thomas-lauxmann"
+				"kind": "person",
+				"id": "mitwirkende/thomas-lauxmann"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3775,10 +3775,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wudo.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/udo-fleckenstein"
+				"kind": "person",
+				"id": "mitwirkende/udo-fleckenstein"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3787,10 +3787,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wuli.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/uli-preiser"
+				"kind": "person",
+				"id": "mitwirkende/uli-preiser"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},
@@ -3799,10 +3799,10 @@
 			"status": "migrated",
 			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wvolk.mdx",
 			"target": {
-				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/helmut-volkmann"
+				"kind": "person",
+				"id": "mitwirkende/helmut-volkmann"
 			},
-			"viertel": "stadt/wertschoepfung",
+			"viertel": null,
 			"note": "Bio einer Person oder eines Partners.",
 			"unclear": null
 		},

@@ -75,6 +75,12 @@ export function bibliothekUrl(id: string, scope: UrlScope = {}, slug?: string): 
 	return areaUrl('bibliothek', id, scope, slug)
 }
 
+// Person: the Mitwirkende area's own URL plus its own folder slug, the same
+// shape as chronikUrl.
+export function mitwirkendeUrl(id: string, scope: UrlScope = {}, slug?: string): string {
+	return areaUrl('mitwirkende', id, scope, slug)
+}
+
 // Ereignis: the Chronik area's own URL plus its own folder slug, the same
 // shape as bibliothekUrl.
 export function chronikUrl(id: string, scope: UrlScope = {}, slug?: string): string {

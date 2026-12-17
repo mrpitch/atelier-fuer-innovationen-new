@@ -1,7 +1,15 @@
 import type { Translation } from './loader'
 import type { Abschnitt, BaseDocument, ContentSet, Kapitel, Thema, Viertel } from './types'
 import type { UrlScope } from './urls'
-import { abschnittUrl, bibliothekUrl, chronikUrl, kapitelUrl, pathUrl, stationUrl } from './urls'
+import {
+	abschnittUrl,
+	bibliothekUrl,
+	chronikUrl,
+	kapitelUrl,
+	mitwirkendeUrl,
+	pathUrl,
+	stationUrl,
+} from './urls'
 
 // A document translated into a locale (issue #36): title, Short title,
 // description and body come from the translation when it sets them, the
@@ -159,6 +167,15 @@ export function localizeSet(
 		),
 	)
 
+	// Person: the Mitwirkende area's own URL plus the document's own slug.
+	const person = set.person.map((document) =>
+		localizeBase(
+			document,
+			translations.get(document.id),
+			mitwirkendeUrl(document.id, scope, slugOf(document.id)),
+		),
+	)
+
 	const rundgang = localizeAtPath(set.rundgang)
 	const rundgangUrls = new Map(rundgang.map((item) => [item.id, item.url]))
 
@@ -191,5 +208,6 @@ export function localizeSet(
 		dossier,
 		mosaikBaustein,
 		ereignis,
+		person,
 	}
 }

@@ -101,6 +101,11 @@ const THEMA_CHILD_PATTERN = /^themen\/[^/]+$/
 // does for the Stadt area.
 const EREIGNIS_CHILD_PATTERN = /^chronik\/[^/]+$/
 
+// Person: directly inside src/content/mitwirkende/<slug>/. The Mitwirkende
+// credits Seite is mitwirkende/index.mdx, with no further segment, so it
+// falls through to 'seite' below, the same way chronik/index.mdx does.
+const PERSON_CHILD_PATTERN = /^mitwirkende\/[^/]+$/
+
 // The content type a (non-translation) file under src/content belongs to.
 export function kindOfPath(relativePath: string): ContentKind {
 	const dir = relativeDir(relativePath)
@@ -115,6 +120,7 @@ export function kindOfPath(relativePath: string): ContentKind {
 	if (STATION_CHILD_PATTERN.test(dir)) return 'station'
 	if (THEMA_CHILD_PATTERN.test(dir)) return 'thema'
 	if (EREIGNIS_CHILD_PATTERN.test(dir)) return 'ereignis'
+	if (PERSON_CHILD_PATTERN.test(dir)) return 'person'
 	return 'seite'
 }
 

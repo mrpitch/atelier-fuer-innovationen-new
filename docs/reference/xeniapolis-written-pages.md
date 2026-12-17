@@ -438,11 +438,11 @@ netzwerk-der-wissensstaedte.png` copied twice under two different names —
 
 ## Wertschöpfung Essays und Bios (issue #178)
 
-Written: 25 `bibliothek/aufsaetze/*` Aufsätze — the two Essays
-(`forschungsarbeit`, `projektgeschichte`) and 23 Partner-/Team-Bios, each
-with `viertelId: stadt/wertschoepfung`. `bibliothek/meta.json` lists all 25,
-grouped with the two existing placeholder Aufsätze, in the old repo's own
-"Mitwirkende" then "Partner" order (`wertschoepfung/mitwirkende.mdx`).
+Written: the two Essays (`forschungsarbeit`, `projektgeschichte`) as
+`bibliothek/aufsaetze/*` Aufsätze with `viertelId: stadt/wertschoepfung`, and
+23 Partner-/Team-Bios as Personen under `mitwirkende/*` (`gruppe`, `aufgabe`;
+no Viertel, no Bibliothek entry). The Bios were Aufsätze first and moved to
+the Person type afterwards.
 
 - **Body**: each sourced verbatim from its own mapped file under
   `wertschoepfung/` (mapping table), `[sic]` markers kept

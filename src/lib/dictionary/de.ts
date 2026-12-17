@@ -367,6 +367,8 @@ export const de = {
 	'mitwirkende.eyebrow': 'Stand 1996',
 	'mitwirkende.team': 'Das Team',
 	'mitwirkende.partner': 'Mit Partnern',
+	'person.eyebrow.team': 'Mitwirkende · Team',
+	'person.eyebrow.partner': 'Mitwirkende · Partner',
 } as const
 
 export type DictionaryKey = keyof typeof de
