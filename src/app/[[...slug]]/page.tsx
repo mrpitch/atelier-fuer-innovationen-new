@@ -10,6 +10,7 @@ import { EreignisDetail } from '@/components/ereignis/ereignis-detail'
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
 import { SiteShell } from '@/components/layout/site-shell'
 import { LegalDetail } from '@/components/legal/legal-detail'
+import { MitwirkendeDetail } from '@/components/mitwirkende/mitwirkende-detail'
 import { MosaikBausteinDetail } from '@/components/mosaik-baustein/mosaik-baustein-detail'
 import { Breadcrumbs } from '@/components/navigation/breadcrumbs'
 import { PreviousNext } from '@/components/navigation/previous-next'
@@ -28,6 +29,7 @@ import {
 	BIBLIOTHEK_SEITE_ID,
 	CHRONIK_SEITE_ID,
 	contentGraph,
+	MITWIRKENDE_SEITE_ID,
 	RUNDGAENGE_SEITE_ID,
 	SITEMAP_SEITE_ID,
 	STADT_SEITE_ID,
@@ -162,6 +164,19 @@ async function SeitePage({ seite, locale }: { seite: Seite; locale?: string }) {
 			<SiteShell>
 				<main>
 					<ChronikDetail seite={seite} locale={locale} />
+				</main>
+			</SiteShell>
+		)
+	}
+
+	// The Mitwirkende (issue #221) are their own full-page layout — Ortsleiste,
+	// Seitenkopf and the credits of the Team and the Partner — not the generic
+	// Seite shape every other landing Seite below still gets.
+	if (seite.id === MITWIRKENDE_SEITE_ID) {
+		return (
+			<SiteShell>
+				<main>
+					<MitwirkendeDetail seite={seite} locale={locale} />
 				</main>
 			</SiteShell>
 		)
