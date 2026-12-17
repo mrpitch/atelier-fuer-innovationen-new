@@ -9,6 +9,7 @@ import type {
 	MosaikBaustein,
 	NavigationLink,
 	NavigationNode,
+	Person,
 	Rundgang,
 	Station,
 	Thema,
@@ -45,6 +46,8 @@ export interface SitemapInput {
 	readonly stationen: readonly Station[]
 	// Chronik: every Ereignis (issue #190).
 	readonly ereignisse: readonly Ereignis[]
+	// Mitwirkende: every Person.
+	readonly personen: readonly Person[]
 }
 
 // Children are built before the node is returned, so a node's list is
@@ -69,6 +72,7 @@ function node(document: Parameters<typeof toLink>[0], children: MutableNode[] = 
 //     Themen      → Themen
 //     Rundgänge   → Rundgänge, each followed by its Stationen (number order)
 //     Chronik     → Ereignisse (issue #190)
+//     Mitwirkende → Personen
 //
 // An area is the folder its type's documents sit in (stadt, bibliothek,
 // leitthema, themen, rundgaenge, chronik). With no published Seite at that
@@ -147,6 +151,10 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 	attach(
 		'chronik',
 		input.ereignisse.map((item) => node(item)),
+	)
+	attach(
+		'mitwirkende',
+		input.personen.map((item) => node(item)),
 	)
 
 	return root

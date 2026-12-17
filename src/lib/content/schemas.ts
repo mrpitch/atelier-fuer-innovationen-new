@@ -271,6 +271,18 @@ export const ereignisFrontmatterSchema = z.object({
 
 export type EreignisFrontmatter = z.infer<typeof ereignisFrontmatterSchema>
 
+// A Person (glossary) is someone who worked on the project: its own page
+// under `/mitwirkende/{slug}`, listed on the Mitwirkende credits page.
+// `gruppe` splits that page into the Team and the Partner; `aufgabe` is the
+// task shown beside the name.
+export const personFrontmatterSchema = z.object({
+	...baseShape,
+	gruppe: z.enum(['team', 'partner']),
+	aufgabe: z.string().min(1),
+})
+
+export type PersonFrontmatter = z.infer<typeof personFrontmatterSchema>
+
 // A Kapitel (glossary) belongs to one Viertel, by reference (issue #30), the
 // same reference shape as Aufsatz's viertelId. Its number and URL come from
 // that Viertel (kapitel.ts), never from frontmatter. `untertitel` (issue #93)

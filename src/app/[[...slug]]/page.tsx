@@ -15,6 +15,7 @@ import { MosaikBausteinDetail } from '@/components/mosaik-baustein/mosaik-bauste
 import { Breadcrumbs } from '@/components/navigation/breadcrumbs'
 import { PreviousNext } from '@/components/navigation/previous-next'
 import { SitemapHub } from '@/components/navigation/sitemap-hub'
+import { PersonDetail } from '@/components/person/person-detail'
 import { RundgaengeHub } from '@/components/rundgang/rundgaenge-hub'
 import { RundgangDetail } from '@/components/rundgang/rundgang-detail'
 import { StationDetail } from '@/components/rundgang/station-detail'
@@ -266,6 +267,14 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 				<SiteShell>
 					<main>
 						<EreignisDetail ereignis={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'person':
+			return (
+				<SiteShell>
+					<main>
+						<PersonDetail person={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
 			)
