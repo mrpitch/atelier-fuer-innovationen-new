@@ -366,13 +366,13 @@ function decideContent(
 		}
 	}
 
-	// Wertschöpfung: the Menschen overview, the essays and one Aufsatz per bio.
+	// Wertschöpfung: the essays and one Aufsatz per bio. The Menschen overview
+	// has no Seite any more, so its source page is excluded.
 	if (source === '/wer/werist0.html') {
 		return {
-			status: 'migrated',
-			target: { kind: 'seite', id: 'menschen' },
-			note: 'Übersicht der Mitwirkenden, Einstieg in die Bios.',
-			unclear: 'Seite „Menschen“ oder Aufsatz des Viertels Wertschöpfung.',
+			status: 'excluded',
+			target: null,
+			note: 'Die Seite „Menschen“ gibt es nicht mehr; die Übersicht der Mitwirkenden wird nicht übernommen.',
 		}
 	}
 	if (source === '/wer/idee0.html') {
