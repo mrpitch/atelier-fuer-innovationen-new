@@ -56,6 +56,10 @@
 		// lowercase like every other one here.
 		"veranstalter",
 		"anlass",
+		// Frontmatter keys of a Person (mitwirkende/<slug>/), lowercase like every
+		// other one here.
+		"gruppe",
+		"aufgabe",
 		// A frontmatter key (issue #129), lowercase like every other one here;
 		// first used in real content by issue #187's Chronik Seitenkopf.
 		"intro",

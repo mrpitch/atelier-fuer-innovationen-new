@@ -5,8 +5,8 @@ import type * as React from 'react'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { PageSection } from '@/components/stadt/page-section'
 import { MonoLabel } from '@/components/ui/mono-label'
-import type { Mitwirkende, MitwirkendeGruppe, Seite } from '@/lib/content'
-import { contentGraph, mitwirkende } from '@/lib/content'
+import type { Person, PersonGruppe, Seite } from '@/lib/content'
+import { contentGraph, sortPersonen } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
 interface MitwirkendeDetailProps extends React.ComponentProps<'div'> {
@@ -15,7 +15,7 @@ interface MitwirkendeDetailProps extends React.ComponentProps<'div'> {
 }
 
 const GRUPPEN: readonly {
-	gruppe: MitwirkendeGruppe
+	gruppe: PersonGruppe
 	label: 'mitwirkende.team' | 'mitwirkende.partner'
 }[] = [
 	{ gruppe: 'team', label: 'mitwirkende.team' },
@@ -24,7 +24,7 @@ const GRUPPEN: readonly {
 
 // One credit: task and name side by side from `md` up (task right-aligned,
 // baselines shared), stacked and centred below it, name first.
-function Eintrag({ person }: { person: Mitwirkende }) {
+function Eintrag({ person }: { person: Person }) {
 	return (
 		<li className="flex flex-col items-center gap-1 text-center md:grid md:grid-cols-2 md:items-baseline md:gap-8 md:text-left">
 			<span className="order-2 font-mono text-xs text-muted-foreground md:order-1 md:text-right">
@@ -34,7 +34,7 @@ function Eintrag({ person }: { person: Mitwirkende }) {
 				href={person.url}
 				className="heading-sm order-1 text-foreground hover:underline md:order-2"
 			>
-				{person.name}
+				{person.title}
 			</Link>
 		</li>
 	)
@@ -42,11 +42,11 @@ function Eintrag({ person }: { person: Mitwirkende }) {
 
 // `/mitwirkende` (Figma page 5, section D, issue #221): an Ortsleiste, a
 // Seitenkopf and the end credits of everyone who worked on the project, the
-// Team and the Partner, derived from the Aufsätze of the Viertel
-// Wertschöpfung (`mitwirkende()`), never listed by hand.
+// Team and the Partner, derived from the Personen documents
+// (mitwirkende/<slug>/), never listed by hand.
 function MitwirkendeDetail({ seite, className, ...props }: MitwirkendeDetailProps) {
 	const graph = contentGraph()
-	const people = mitwirkende(graph.aufsaetze)
+	const people = sortPersonen(graph.personen)
 
 	return (
 		<div data-slot="mitwirkende-detail" className={cn(className)} {...props}>

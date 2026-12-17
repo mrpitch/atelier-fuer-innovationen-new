@@ -1,41 +1,29 @@
 import { describe, expect, it } from 'vitest'
 
-import { mitwirkende } from './mitwirkende'
-import type { Aufsatz } from './types'
+import { sortPersonen } from './mitwirkende'
+import type { Person } from './types'
 
-function aufsatz(title: string, description: string, viertelId = 'stadt/wertschoepfung') {
+function person(title: string): Person {
 	return {
-		id: `bibliothek/aufsaetze/${title}`,
+		id: `mitwirkende/${title}`,
 		title,
-		description,
-		viertelId,
-		url: `/${title}`,
-	} as Aufsatz
+		gruppe: 'team',
+		aufgabe: 'A',
+		url: `/mitwirkende/${title}`,
+	} as Person
 }
 
-describe('mitwirkende', () => {
-	it('keeps only person Aufsätze of the Viertel Wertschöpfung, split into Team and Partner', () => {
-		const result = mitwirkende([
-			aufsatz('Zora', 'Mitwirkende Zora: Werkstudentin.'),
-			aufsatz('Anna Beck', 'Partner Anna Beck, Berlin: Zeichnungen für Xenia.'),
-			aufsatz('Projektgeschichte', 'Die Arbeitsschwerpunkte des Projekts.'),
-			aufsatz('Fremd', 'Mitwirkender Fremd: Anderes Viertel.', 'stadt/zukunft'),
-		])
+describe('sortPersonen', () => {
+	it('sorts by name with German collation', () => {
+		const result = sortPersonen([person('Udo'), person('Ärmel'), person('Zeno')])
 
-		expect(result.map((p) => [p.name, p.gruppe, p.aufgabe])).toEqual([
-			['Anna Beck', 'partner', 'Zeichnungen für Xenia'],
-			['Zora', 'team', 'Werkstudentin'],
-		])
+		expect(result.map((p) => p.title)).toEqual(['Ärmel', 'Udo', 'Zeno'])
 	})
 
-	it('sorts by name with German collation and links to the Aufsatz', () => {
-		const result = mitwirkende([
-			aufsatz('Udo', 'Mitwirkender Udo: A.'),
-			aufsatz('Ärmel', 'Mitwirkender Ärmel: B.'),
-			aufsatz('Zeno', 'Mitwirkender Zeno: C.'),
-		])
+	it('leaves its input untouched', () => {
+		const input = [person('B'), person('A')]
+		sortPersonen(input)
 
-		expect(result.map((p) => p.name)).toEqual(['Ärmel', 'Udo', 'Zeno'])
-		expect(result[0].url).toBe('/Ärmel')
+		expect(input.map((p) => p.title)).toEqual(['B', 'A'])
 	})
 })

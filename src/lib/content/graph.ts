@@ -47,6 +47,7 @@ import type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMe
 import { resolveMenus } from './menu'
 import { resolveMosaikBausteine } from './mosaik-baustein'
 import { buildNavigation } from './navigation'
+import { resolvePersonen } from './person'
 import { shortTitleOrTitle } from './presentation'
 import { orderRundgaenge, summarizeRundgang } from './rundgang'
 import { stationOrderSchema } from './schemas'
@@ -69,6 +70,7 @@ import type {
 	MosaikBaustein,
 	NavigationLink,
 	NavigationNode,
+	Person,
 	ResolvedDocument,
 	Rundgang,
 	Seite,
@@ -267,6 +269,10 @@ export interface ContentGraph {
 	// Chronik Seite's own `eintraege`, together in `jahr` order.
 	readonly chronikTimeline: readonly ChronikTimelineItem[]
 
+	// Every Person (glossary), each with its own page under /mitwirkende.
+	readonly personen: readonly Person[]
+	getPerson(id: string, locale?: string): Person | undefined
+
 	// Every relative image a published document's body references (translations
 	// included), resolved to its path under the content directory (body.ts) —
 	// content-images.mts copies each one into public/content/ before next
@@ -375,6 +381,7 @@ export function buildContentGraph(
 	// resolve to `/bibliothek/{slug}`, so their published slugs are checked
 	// together for a collision once every one of them has its own URL.
 	const ereignisse = resolveEreignisse(loaded.ereignis, loaded.thema, isVisible)
+	const personen = resolvePersonen(loaded.person, isVisible)
 	const dossiers = resolveDossiers(
 		loadOptionalOrder(contentDir, BIBLIOTHEK_DOSSIERS_DIR, DOSSIER_ORDER_FIELD),
 		loaded.dossier,
@@ -491,6 +498,7 @@ export function buildContentGraph(
 		dossier: dossiers,
 		mosaikBaustein: mosaikBausteine,
 		ereignis: ereignisse,
+		person: personen,
 	}
 	const everyLoaded = listLoaded(loaded)
 	const kindById = new Map<string, ContentKind>(
@@ -607,6 +615,7 @@ export function buildContentGraph(
 			rundgaenge: published(rundgaenge),
 			stationen: published(stationen),
 			ereignisse: published(ereignisse),
+			personen: published(personen),
 		}),
 		getBreadcrumbs: trail.getBreadcrumbs,
 		getPrevious: trail.getPrevious,
@@ -664,6 +673,8 @@ export function buildContentGraph(
 		ereignisse,
 		getEreignis: (id, locale) => find('ereignis', id, locale),
 		chronikTimeline,
+		personen,
+		getPerson: (id, locale) => find('person', id, locale),
 		bodyImages: [...bodyImages],
 	}
 }

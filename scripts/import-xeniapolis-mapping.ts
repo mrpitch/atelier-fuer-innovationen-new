@@ -53,6 +53,7 @@ const VIERTEL = [
 const LEITTHEMA_DIR = 'leitthema'
 const RUNDGAENGE_DIR = 'rundgaenge'
 const AUFSATZ_DIR = 'bibliothek/aufsaetze'
+const PERSON_DIR = 'mitwirkende'
 const DOSSIER_DIR = 'bibliothek/dossiers'
 const MOSAIK_DIR = 'bibliothek/mosaik-bausteine'
 
@@ -398,10 +399,9 @@ function decideContent(
 		return {
 			status: 'migrated',
 			target: {
-				kind: 'aufsatz',
-				id: `${AUFSATZ_DIR}/${slugs.claim('bibliothek', slugify(title))}`,
+				kind: 'person',
+				id: `${PERSON_DIR}/${slugs.claim('mitwirkende', slugify(title))}`,
 			},
-			viertel: 'stadt/wertschoepfung',
 			note: 'Bio einer Person oder eines Partners.',
 		}
 	}

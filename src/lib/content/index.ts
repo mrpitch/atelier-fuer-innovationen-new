@@ -17,8 +17,7 @@ export { buildContentGraph, contentGraph } from './graph'
 export { FRONTMATTER_SCHEMAS } from './loader'
 export { deriveId, kindOfPath } from './locations'
 export type { FlatMenuName, GroupedMenuName, MenuGroupLink, MenuLink, ResolvedMenu } from './menu'
-export type { Mitwirkende, MitwirkendeGruppe } from './mitwirkende'
-export { mitwirkende, MITWIRKENDE_SEITE_ID } from './mitwirkende'
+export { MITWIRKENDE_SEITE_ID, sortPersonen } from './mitwirkende'
 export type { ShortTitled } from './presentation'
 export { shortTitleOrTitle, siteWordmark } from './presentation'
 export { RUNDGAENGE_SEITE_ID, STADT_SEITE_ID, THEMEN_SEITE_ID } from './rundgang'
@@ -42,6 +41,8 @@ export type {
 	NavigationLink,
 	NavigationNode,
 	Ort,
+	Person,
+	PersonGruppe,
 	ResolvedDocument,
 	Rundgang,
 	Seite,
