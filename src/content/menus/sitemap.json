@@ -18,7 +18,7 @@
 	{ "label": "Lesen", "entries": [{ "id": "bibliothek" }] },
 	{
 		"label": "Projekt",
-		"entries": [{ "id": "idee" }, { "id": "chronik" }, { "id": "menschen" }]
+		"entries": [{ "id": "idee" }, { "id": "chronik" }]
 	},
 	{
 		"label": "Service",
