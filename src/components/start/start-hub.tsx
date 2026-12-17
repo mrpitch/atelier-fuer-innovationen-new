@@ -2,14 +2,13 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
-import { fullBleedBackground } from '@/components/layout/full-bleed'
 import { HeroSection7 } from '@/components/pro-blocks/landing-page/hero-sections/hero-section-7'
 import { TestimonialsSection1 } from '@/components/pro-blocks/landing-page/testimonials-sections/testimonials-section-1'
 import {
 	resolveOrtTitelByStationId,
 	resolveRundgaengeMitStationen,
 } from '@/components/reading-state/rundgaenge-mit-stationen'
-import { StartWiederkehrStatus } from '@/components/reading-state/start-wiederkehr-status'
+import { StartHeroFortsetzenStatus } from '@/components/reading-state/start-hero-fortsetzen-status'
 import { RundgangKarte } from '@/components/rundgang/rundgang-karte'
 import { PageSection } from '@/components/stadt/page-section'
 import { SectionTitle } from '@/components/stadt/section-title'
@@ -17,6 +16,7 @@ import { Stadtplan } from '@/components/stadt/stadtplan'
 import { StartBibliothek } from '@/components/start/start-bibliothek'
 import { ThemaKarte } from '@/components/thema/thema-karte'
 import { buttonVariants } from '@/components/ui/button'
+import { fullBleedBackground } from '@/components/ui/full-bleed'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
 import type { Seite } from '@/lib/content'
@@ -81,38 +81,48 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 		return { thema: item, kapitel, viertel: graph.getViertelOfKapitel(kapitel) }
 	})
 	const rundgaengeTagline = t('start.rundgaenge.tagline')
-	// Resolved once for the "Willkommen zurück" block (StartWiederkehrStatus,
-	// issue #202) — a ContentGraph lookup that can't cross into that Client
-	// Component.
+	// Resolved once for the hero's resume button (StartHeroFortsetzenStatus) — a
+	// ContentGraph lookup that can't cross into that Client Component.
 	const rundgaengeMitStationen = resolveRundgaengeMitStationen(graph)
 	const ortTitelByStationId = resolveOrtTitelByStationId(graph, rundgaengeMitStationen)
 
 	return (
 		<div data-slot="start-hub" className={cn(className)} {...props}>
-			<StartWiederkehrStatus
-				rundgaenge={rundgaengeMitStationen}
-				ortTitelByStationId={ortTitelByStationId}
-				kapitel={graph.kapitel}
-				leitthema={leitthema}
-			/>
-
 			<HeroSection7
+				className={cn(fullBleedBackground, 'bg-secondary')}
 				tagline={seite.tagline}
 				heading={seite.heading ?? seite.title}
 				intro={seite.intro}
 				actions={
-					<>
-						{heroStation && (
-							<Link href={heroStation.url} className={buttonVariants({ variant: 'default' })}>
-								{t('start.hero.rundgangAction')}
-							</Link>
-						)}
-						{stadt && (
-							<Link href={stadt.url} className={buttonVariants({ variant: 'secondary' })}>
-								{t('start.hero.stadtplanAction')}
-							</Link>
-						)}
-					</>
+					<StartHeroFortsetzenStatus
+						daten={{
+							rundgaenge: rundgaengeMitStationen,
+							ortTitelByStationId,
+							kapitel: graph.kapitel,
+							leitthema,
+						}}
+						stadtplanAction={
+							stadt && (
+								<Link href={stadt.url} className={buttonVariants({ variant: 'secondary' })}>
+									{t('start.hero.stadtplanAction')}
+								</Link>
+							)
+						}
+						erstbesuchActions={
+							<>
+								{heroStation && (
+									<Link href={heroStation.url} className={buttonVariants({ variant: 'default' })}>
+										{t('start.hero.rundgangAction')}
+									</Link>
+								)}
+								{stadt && (
+									<Link href={stadt.url} className={buttonVariants({ variant: 'secondary' })}>
+										{t('start.hero.stadtplanAction')}
+									</Link>
+								)}
+							</>
+						}
+					/>
 				}
 			/>
 
