@@ -136,7 +136,7 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 
 			<PageSection
 				data-slot="start-rundgaenge-section"
-				className={cn(fullBleedBackground, 'bg-muted/40')}
+				className={cn(fullBleedBackground, 'bg-secondary')}
 			>
 				{/* The same tagline doubles as the section's own accessible heading
 				    (Figma shows no visible one, "Show Heading: false" — the
