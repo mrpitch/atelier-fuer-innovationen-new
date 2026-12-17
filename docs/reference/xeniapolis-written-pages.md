@@ -475,7 +475,7 @@ grouped with the two existing placeholder Aufsätze, in the old repo's own
 - **Not written here**: `/wer/idee0.html` (`die-idee.mdx`, "Zur Entstehung
   der Idee der Wissensstadt") — the mapping table's own `excluded` status,
   the issue says so explicitly. `/wer/werist0.html` (`mitwirkende.mdx`) also
-  stays untouched: its mapping target is `seite`/`menschen`, not an Aufsatz,
+  stays untouched: its mapping target is `seite`/`mitwirkende`, not an Aufsatz,
   and the issue scopes this batch to Aufsätze only — the existing
-  `src/content/menschen/index.mdx` Platzhalter is unchanged, left for
-  whichever later issue the Menschen Seite itself belongs to.
+  `src/content/mitwirkende/index.mdx` Seite (formerly `menschen`, issue #221)
+  builds its list from these Aufsätze.

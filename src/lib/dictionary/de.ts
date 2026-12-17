@@ -364,6 +364,9 @@ export const de = {
 	'chronik.timeline.zurAusstellung': 'Zur Ausstellung',
 	'chronik.timeline.dossier': 'Dossier: {typ}',
 	'chronik.timeline.ereignisMeta': '{zeitraum} · {ort}',
+	'mitwirkende.eyebrow': 'Stand 1996',
+	'mitwirkende.team': 'Das Team',
+	'mitwirkende.partner': 'Mit Partnern',
 } as const
 
 export type DictionaryKey = keyof typeof de
