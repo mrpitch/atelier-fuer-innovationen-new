@@ -2,9 +2,9 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
-import { fullBleedBackground } from '@/components/layout/full-bleed'
 import { BildHero } from '@/components/ui/bild-hero'
 import { buttonVariants } from '@/components/ui/button'
+import { fullBleedBackground } from '@/components/ui/full-bleed'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
 import type { Seite } from '@/lib/content'
@@ -86,7 +86,7 @@ async function StadtplanHub({ seite, locale, className, ...props }: StadtplanHub
 
 			<PageSection
 				data-slot="stadt-tabelle-section"
-				className={cn(fullBleedBackground, 'bg-muted')}
+				className={cn(fullBleedBackground, 'bg-secondary')}
 			>
 				<StadtTabelle data={buildStadtTabelle(graph, viertel, zentrum)} />
 			</PageSection>
