@@ -12,6 +12,10 @@ interface HeaderProps extends React.ComponentProps<'header'> {
 	wortmarke: React.ReactNode
 	menu: readonly MenuLink[]
 	repositoryUrl: string
+	// "Ihre Wege" (WegeMenuStatus), once for the desktop row and once for the
+	// mobile panel, which styles it as a full-width row.
+	wege?: React.ReactNode
+	wegeMobile?: React.ReactNode
 }
 
 // Xenia / Site / Header (Figma 36577:16643): the Wortmarke, the header Menu
@@ -19,27 +23,43 @@ interface HeaderProps extends React.ComponentProps<'header'> {
 // #163). Stays a Server Component — HeaderNav and the Werkzeugleiste's
 // Darstellung control are the only parts that need the browser. From 1024px
 // up (`lg`); below it the mobile header takes over.
-function Header({ wortmarke, menu, repositoryUrl, className, ...props }: HeaderProps) {
+function Header({
+	wortmarke,
+	menu,
+	repositoryUrl,
+	wege,
+	wegeMobile,
+	className,
+	...props
+}: HeaderProps) {
 	return (
 		<>
 			<header
 				data-slot="header"
-				className={cn('hidden h-16 items-center bg-background lg:flex', className)}
+				className={cn('relative hidden h-16 items-center bg-background lg:flex', className)}
 				{...props}
 			>
 				<Container className="flex items-center justify-between gap-12">
 					{wortmarke}
 					<div className="flex items-center gap-4">
 						<HeaderNav menu={menu} />
+						{wege}
 						<Separator orientation="vertical" role="presentation" />
 						<Werkzeugleiste repositoryUrl={repositoryUrl} />
 					</div>
 				</Container>
+				{/* The header's own edge, secondary and edge to edge. A page with a Place bar
+				    draws the same line under that bar instead (PlaceBar), so this one hides. */}
+				<div
+					aria-hidden="true"
+					className="absolute inset-x-0 bottom-0 h-1 bg-secondary in-[body:has([data-place-bar])]:hidden"
+				/>
 			</header>
 			<MobileHeader
 				wortmarke={wortmarke}
 				menu={menu}
 				repositoryUrl={repositoryUrl}
+				wege={wegeMobile}
 				className="lg:hidden"
 			/>
 		</>
