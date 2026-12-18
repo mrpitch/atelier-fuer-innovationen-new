@@ -49,9 +49,10 @@ describe('written Xeniapolis content through the content loader', () => {
 	})
 })
 
-// The old repo is a separate checkout: set XENIAPOLIS_OLD_REPO to its path to
-// run the checks that read it. Without it they skip.
-const oldRepo = process.env.XENIAPOLIS_OLD_REPO
+// The transcribed source pages live in this repo, under
+// docs/reference/xeniapolis-source/ (issue #241); a row's `sourceFile` is
+// relative to the repo root.
+const sourceRoot = repoRoot
 
 // A page's prose as an ordered list of words, with what the import takes out
 // or rewrites left out: images, link targets, `[sic]` marks, Markdown
@@ -66,7 +67,7 @@ function words(markdown: string): string[] {
 	)
 }
 
-describe.skipIf(oldRepo === undefined)('written Xeniapolis bodies against the old repo', () => {
+describe('written Xeniapolis bodies against the source pages', () => {
 	// Written pages that cite one source each; a page fed by several sources
 	// (Viertel, Zentrum) is a composition, not a copy.
 	const targetCounts = new Map<string, number>()
@@ -78,7 +79,9 @@ describe.skipIf(oldRepo === undefined)('written Xeniapolis bodies against the ol
 	// chronik/erlangen-1997 takes its metadata from its mapped source
 	// (fuehrung/netzwerk-der-innovatoren.mdx, the event notice) but its body
 	// from the Führung start page, so its mapped source doesn't hold its words.
-	const BODY_FROM_ANOTHER_SOURCE = new Set(['chronik/erlangen-1997'])
+	// mitwirkende is the credits Seite written in #221: its body is this repo's own
+	// sentence, the list comes from the Aufsätze.
+	const BODY_FROM_ANOTHER_SOURCE = new Set(['chronik/erlangen-1997', 'mitwirkende'])
 	const singleSource = rows.filter(
 		(row) =>
 			row.status === 'migrated' &&
@@ -103,7 +106,7 @@ describe.skipIf(oldRepo === undefined)('written Xeniapolis bodies against the ol
 			if (written.includes('Platzhalter')) continue
 			const source = splitDocument(
 				row.sourceFile ?? '',
-				fs.readFileSync(path.join(oldRepo ?? '', row.sourceFile ?? ''), 'utf8'),
+				fs.readFileSync(path.join(sourceRoot, row.sourceFile ?? ''), 'utf8'),
 			).body
 
 			const sourceWords = words(source)

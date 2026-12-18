@@ -12,7 +12,17 @@ const config = {
 	],
 	// Every staged .mdx, content and fixtures alike (content-layer.md): Prettier excludes
 	// *.mdx (.prettierignore), so ESLint and cspell are its only pre-commit checks.
-	'*.mdx': ['eslint --fix --max-warnings 0 --no-warn-ignored', 'cspell --no-progress'],
+	// The source texts under docs/reference/xeniapolis-source/ are verbatim copies, old spelling
+	// included (issue #241), so cspell skips them; the content spellcheck covers src/content only.
+	'*.mdx': (files) => {
+		const checked = files.filter((file) => !file.includes('docs/reference/xeniapolis-source/'))
+		if (checked.length === 0) return []
+		const args = checked.map((file) => JSON.stringify(file)).join(' ')
+		return [
+			`eslint --fix --max-warnings 0 --no-warn-ignored ${args}`,
+			`cspell --no-progress ${args}`,
+		]
+	},
 	// Content graph inputs (About the architecture): content itself, plus the meta.json, Menus
 	// and site data the loader will read alongside it as the Wissensstadt content types arrive.
 	// A function, so content:check runs once per commit against the real content directory,

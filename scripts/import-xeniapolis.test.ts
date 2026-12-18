@@ -75,7 +75,10 @@ describe('import:xeniapolis dry run', () => {
 	it('gives every inventory page exactly one row and leaves none unmapped', () => {
 		const { rows } = runFixture()
 		const inventory = JSON.parse(
-			fs.readFileSync(path.join(oldRepo, 'docs/reference/xeniapolis-source-map.json'), 'utf8'),
+			fs.readFileSync(
+				path.join(oldRepo, 'docs/reference/xeniapolis-source/xeniapolis-source-map.json'),
+				'utf8',
+			),
 		) as { url: string }[]
 		const inventoryPaths = inventory.map((record) => new URL(record.url).pathname).sort()
 
@@ -83,12 +86,15 @@ describe('import:xeniapolis dry run', () => {
 		expect(rows.filter((row) => row.status === 'unmapped')).toEqual([])
 	})
 
-	it('keeps the inventory status for chrome, errors and the Baustelle page', () => {
+	it('keeps the inventory status for chrome and errors, and excludes the Baustelle page', () => {
 		const { byId } = runFixture()
 
 		expect(byId.get('/index.html')?.status).toBe('chrome')
 		expect(byId.get('/kon/ann/annstart.html')?.status).toBe('http-error')
-		expect(byId.get('/baustelle.html')?.status).toBe('under-construction')
+		expect(byId.get('/baustelle.html')?.status).toBe('excluded')
+		expect(byId.get('/baustelle.html')?.note).toBe(
+			'Geteilte Under-construction-Seite, kein Inhalt.',
+		)
 	})
 
 	it('maps Zentrum and the Viertel start pages, including the Märkte page with its old file name', () => {
@@ -261,13 +267,11 @@ describe('import:xeniapolis dry run', () => {
 		expect(after).toEqual(before)
 	})
 
-	// The real old repo is a separate checkout: set XENIAPOLIS_OLD_REPO to its path.
-	it.skipIf(process.env.XENIAPOLIS_OLD_REPO === undefined)(
-		'regenerates the committed mapping table and report from the real old repo byte for byte',
-		() => {
+	it('regenerates the committed mapping table and report from the in-repo source folder byte for byte', () => {
+		{
 			const outDir = freshOutDir()
 
-			const result = runImporter(process.env.XENIAPOLIS_OLD_REPO ?? '', outDir)
+			const result = runImporter(repoRoot, outDir)
 
 			expect(result.status, result.stderr).toBe(0)
 			for (const name of ['xeniapolis-import-mapping.json', 'xeniapolis-import-report.md']) {
@@ -275,8 +279,8 @@ describe('import:xeniapolis dry run', () => {
 					fs.readFileSync(path.join(repoRoot, 'docs/reference', name), 'utf8'),
 				)
 			}
-		},
-	)
+		}
+	})
 
 	it('exits non-zero, still writes the table and names the page when a page stays unmapped', () => {
 		const outDir = freshOutDir()
