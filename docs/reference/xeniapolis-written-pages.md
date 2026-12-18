@@ -548,6 +548,67 @@ stadt/inszenierung`. None of the twelve carries an image, a nav-chrome link
 - **Bilder**: none — no `<Illu>`/`<Slide>`/`<img>` tag anywhere in this
   batch's source files.
 
+## Aufsätze B (issue #232)
+
+Written: 13 Aufsätze under `bibliothek/aufsaetze`: `aufbruch-zum-kontinent-
+der-loesungen` (`/ins/aufstz12`), `die-wiederbelebung-der-polis-unternehmen-
+buerger-und-kommunen-im-gemeinsamen-diskurs` (`/ins/aufstz15`), `die-zukunft-
+unternehmen` (`/ins/aufstz17`), `verantwortung-im-umgang-mit-technologie`
+(`/ins/aufstz18`), `gefragt-sind-visionen-keine-ideologien` (`/ins/aufstz19`),
+`vom-nutzen-der-zukunftsforschung` (`/ins/aufstz20`), `mehr-als-
+informationsgesellschaft` (`/ins/aufstz21`), `die-gastgeschenke`
+(`/ins/aufstz23`), `information-als-wertschoepfungs-gestaltungs-und-
+operationsfaktor` (`/ins/aufstz25`), `chancen-denken-lernen`
+(`/ins/aufstz26`), `der-strategische-abakus` (`/ins/aufstzb1`), `der-
+informationsmarkt` (`/ins/aufstzb2`) and `cities-of-knowledge`
+(`/ins/aufstze5`), all `viertelId: stadt/inszenierung`. All 13 are new
+entries in `bibliothek/meta.json`, appended after the Aufsätze A batch.
+
+- **Body**: each sourced verbatim from its own
+  `xeniapolis-source/archiv/aufsaetze/*.mdx` file (mapping table). None of
+  the 13 carries an image or an internal link in this source folder.
+- **`aufstz12`, `aufstz20`, `aufstz21`**: all three source files hold only a
+  short lead line, the author credit and "... under construction.", matching
+  what #241's sample check found live for `aufstz12` and `aufstz21`
+  (`xeniapolis-written-pages.md`, "Aktualität der Quelltexte") — not a gap,
+  the stub itself is the page's complete, verified text.
+- **`aufstz15` and `aufstz24` are duplicates**: byte-identical body (844
+  lines each, confirmed by diff — same sentence count), only the frontmatter
+  `title`/`description` differ: `aufstz15` is the published anthology
+  version (Leitschuh-Fecht/Burmeister 1994), `aufstz24` its own unpublished
+  manuscript. The Dossier `bibliothek/dossiers/praesentationen` already
+  lists both as separate works (Nr. 10 and 26, the same duplicate
+  "(Volkmann 1994 e)" citation code its own Anm. documents) — but one
+  word-for-word identical body is one Aufsatz, not two. `aufstz24`'s mapping
+  row (`import-xeniapolis-mapping.ts`) targets `aufstz15`'s own page instead
+  of writing a second copy, the same "link instead of duplicate" judgement
+  call Telepolis '95 (#234) made for its own three repeated pages.
+- **`cities-of-knowledge` is the English original of `aufstz05`**
+  (`staedte-des-wissens-metropolen-der-informationsgesellschaft`, written by
+  Aufsätze A): its own description already says so ("die deutsche Fassung
+  steht unter 'Städte des Wissens'"), and `aufsatz.ts`'s `englischeFassungId`
+  field (issue #190, ADR-0005) exists exactly for this pairing. Set on
+  `staedte-des-wissens-metropolen-der-informationsgesellschaft`'s frontmatter
+  (editing a page written by #231, not this batch's own), pointing at
+  `bibliothek/aufsaetze/cities-of-knowledge`.
+- **`cities-of-knowledge` is in English**: `cspell.json`'s own "Content is
+  German only" policy predates this Aufsatz; an `overrides` entry switches
+  its dictionary to `en,de` (English prose, German frontmatter and
+  bibliography) instead of exempting the whole file or silently rewriting
+  it.
+- **Missing fields**: none — `title`, `description` and `viertelId` are all
+  sourced for every one of the 13. No document in this batch needed
+  `draft: true`.
+- **Bilder**: none — no `<Illu>`/`<Slide>`/`<img>` tag anywhere in this
+  batch's source files.
+- **cspell**: ~190 words added (`cspell.json`), the same "typos and
+  old-style spelling the source carries without a `[sic]` mark of its own"
+  rule CeBIT '95 (#235) already used — including words split by the source's
+  own line-wrap hyphenation (e.g. `Computertech`/`nologien`) and by a
+  bold-initial acronym spelled out in the running text (SATORI: `**S**tart,
+**A**nalyse, **T**ranszendenz, **O**ptionen, **R**esultierende,
+**I**nnovationen`), neither marked `[sic]` in the source.
+
 ## MOSAIK (issue #236)
 
 Written: the 17 Mosaik-Bausteine's own body (replacing their scaffolded

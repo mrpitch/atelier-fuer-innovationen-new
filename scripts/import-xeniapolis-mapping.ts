@@ -517,8 +517,31 @@ function decideContent(
 				'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.',
 		}
 	}
-	// Aufsätze A (issue #231): ins/aufstz01-11, aufstz13, aufstz14 (aufstz12 is #232).
-	if (/^\/ins\/aufstz(0[1-6]|08|09|1[01]|1[34])\.html$/.test(source) && sourceFile !== null) {
+	// aufstz24 (issue #232) repeats aufstz15's own body verbatim: the published
+	// anthology version (Leitschuh-Fecht/Burmeister 1994) and its own
+	// unpublished manuscript — the Dossier „Präsentationen“ already lists both
+	// as separate works (Nr. 10/26, the same duplicate „(Volkmann 1994 e)“
+	// citation code its own Anm. documents), but one word-for-word identical
+	// body is one Aufsatz, not two; linked to aufstz15's own target instead of a
+	// second copy, the same TELEPOLIS_LINKED judgement call below
+	// (xeniapolis-written-pages.md).
+	if (source === '/ins/aufstz24.html' && sourceFile !== null) {
+		return {
+			status: 'migrated',
+			target: { kind: 'aufsatz', id: AUFSTZ24_LINKED },
+			viertel: viertelId(3),
+			note: 'Präsentationen: Veröffentlichung als Aufsatz, wortgleich mit aufstz15.',
+			unclear: AUFSTZ24_UNCLEAR,
+		}
+	}
+	// Aufsätze A (issue #231): ins/aufstz01-11, aufstz13, aufstz14. Aufsätze B
+	// (issue #232): aufstz12, 15, 17-21, 23, 25, 26, b1, b2, e5 (16, 22 and 07
+	// are gaps in the old site's own numbering, not migration gaps; aufstz24
+	// is handled above, aufstz0 further above as the Dossier itself).
+	if (
+		/^\/ins\/aufstz(0[1-6]|0[89]|1[0-5]|1[7-9]|2[01]|23|2[56]|b[12]|e5)\.html$/.test(source) &&
+		sourceFile !== null
+	) {
 		const title = context.sourceTitle(sourceFile) ?? record.title
 		const slug = slugs.claim('bibliothek', slugify(title.replace(/^Aufsätze:\s*/, '')))
 		return {
@@ -578,6 +601,13 @@ const STECKBRIEF_UNCLEAR =
 	'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.'
 const DOSSIER_UNCLEAR =
 	'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.'
+
+// aufstz24 (issue #232) links to aufstz15's own, already-claimed target
+// instead of claiming a second one — the same fixed-target idiom
+// TELEPOLIS_LINKED below uses.
+const AUFSTZ24_LINKED = `${AUFSATZ_DIR}/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs`
+const AUFSTZ24_UNCLEAR =
+	'aufstz24 und aufstz15 sind textlich wortgleich (gleiche Satzzahl, byte-gleicher Textkörper bis auf Titel/Beschreibung): die veröffentlichte Fassung und ihr unveröffentlichtes Manuskript. Kein zweiter Textkörper.'
 
 // Telepolis '95 (issue #234): three /telepol/* pages repeat text already
 // migrated verbatim as a Station of the Rundgang "Erste Annäherung" (#177) —
