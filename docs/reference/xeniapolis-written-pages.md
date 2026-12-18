@@ -734,3 +734,53 @@ Gerüst-Einträge #230 scaffolded before the real source pages were known.
   digit-bearing slugs, so each one (`innovato`, `schwerpu`, `xeniaueb`,
   `xenia`, `wissensa`, `wissenss`, `publikat`, `kulturen`, `atelier`, `buch`)
   needed its own dictionary entry.
+
+## CeBIT '95: 6 Dossier-Einträge (issue #235)
+
+6 Dossier-Einträge under `bibliothek/dossiers/xenia-auf-der-cebit-95/`, one
+per `/ins/cebit0.html`–`/ins/cebit5.html`: `cebit0` (Überblick), `cebit1`
+(Die Ausstellung), `cebit2` (Impressionen von der Messe), `cebit3` (Stimmen
+zu Xenia), `cebit4` (Das Goldene Buch der Stadt Xenia), `cebit5` (Rückblick
+auf die Ausstellung). Replaces the 5 invented `cebitN` Gerüst-Einträge #230
+scaffolded (`cebit0`, `cebit1`, `cebit2`, `cebit4`, `cebit5`); `cebit3` never
+had one, so this is the first row to name it. `CEBIT_SLUGS` in
+`import-xeniapolis-mapping.ts` names all six target slugs.
+
+- **Body**: each sourced verbatim from its own file under
+  `xeniapolis-source/archiv/cebit/` (`cebit0` from `cebit-95.mdx` itself),
+  `[sic]` markers kept (`cebit0`'s `symboliiserte`, `Atmosphähre`; `cebit5`'s
+  table, `verfübar`, `immatrielle`, two year ranges).
+- **`cebit0`'s own two link lists**: `/ins/cebit0.html` closes with two
+  Linklisten (Überschrift + Markdown-Link + Kurzbeschreibung je Zeile) to
+  the other five pages of this group — reine Navigation to sibling pages,
+  the same "Weitere Stadtviertel" nav-chrome pattern dropped for the Viertel
+  startpages in #173/#175, not carried into the body.
+- **`cebit2`'s two dropped captions**: `/ins/cebit2.html` notes twice, in
+  italics, that a particular photo "ist in der Quelle nicht mehr abrufbar" —
+  an old-repo migration note about its own archive, not 1996 Xenia prose,
+  the same category as Telepolis's own `TELEPOLIS_BILD_FEHLT` notes (#234),
+  dropped the same way.
+- **`cebit4` has an empty body**: `/ins/cebit4.html` ("Das Goldene Buch der
+  Stadt Xenia") is, in the source, nothing but seven `<Illu>` images with no
+  text of its own at all — after dropping the images (Bilder-Richtlinie
+  above), no body text remains. The same "an empty body is a valid outcome
+  when the source has none" precedent already shipped elsewhere in this
+  content tree (`leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft`,
+  issue #176's Kapitel 2), not specific to this page.
+- **Missing fields**: none — `title`, `typ`, `quelle` are sourced or freely
+  authored (not verbatim-bound) for all six; `minuten` is set for five, left
+  unset only on `cebit4` (no text to time).
+- **Bilder**: every one of the six pages binds its own Inhaltsbild(er) via
+  `<Illu>`; none of their `cebit95-*` registry slugs is migrated anywhere
+  else in this repo, and (the same sandbox limitation as Telepolis's
+  `TELEPOLIS_ILLU_DROPPED` and Medienspiegel's `ZEITUNGEN_ILLU_DROPPED`,
+  #233/#234) neither the old illustration registry nor its binary assets are
+  mounted here — import line and every tag dropped without a substitute,
+  `CEBIT_ILLU_UNCLEAR` absorbing the resulting source-gate gap on all six
+  rows. No page has a missing-alt-text gap: no image is embedded anywhere in
+  this batch, dropped or otherwise.
+- **cspell**: this group's body text (verbatim, PRODUCT.md) carries several
+  typos and old-style spellings without a `[sic]` mark of their own — not
+  corrected, added to `cspell.json`'s dictionary instead, the same
+  "preserve, don't invent `[sic]`, add to the dictionary instead" choice
+  Telepolis's `authorisierte`/`Guangzhon` already made (#234).
