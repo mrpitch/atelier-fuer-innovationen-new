@@ -26,7 +26,7 @@ afterEach(() => {
 	for (const dir of tmpFiles.splice(0)) fs.rmSync(dir, { recursive: true, force: true })
 })
 
-function runGate(scenario: string, oldRepoDir: string) {
+function runGate(scenario: string, sourceRoot: string) {
 	const reportFile = freshFile('report.md')
 	const sourceReportFile = freshFile('source-report.md')
 	const args = [
@@ -34,7 +34,7 @@ function runGate(scenario: string, oldRepoDir: string) {
 		path.join(fixtures, scenario, 'content'),
 		path.join(fixtures, scenario, 'xeniapolis-import-mapping.json'),
 		reportFile,
-		oldRepoDir,
+		sourceRoot,
 		sourceReportFile,
 	]
 	const result = spawnSync('node', args, { encoding: 'utf8' })

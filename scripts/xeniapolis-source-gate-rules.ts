@@ -1,7 +1,7 @@
 // Pure rules for the Xeniapolis source-text gate (issue #229, epic #228): one
 // mapping row and the raw body text of its source page and its migrated
 // target go in, a per-page sentence coverage comes out. No file system
-// access — xeniapolis-gate.mts reads the old repo and the content tree and
+// access — xeniapolis-gate.mts reads the source folder and the content tree and
 // feeds this module their body text.
 import type { Row as MappingRow, Target } from './import-xeniapolis-mapping'
 
@@ -140,7 +140,7 @@ export function pageCoverage(sourceBody: string, targetBody: string): PageCovera
 }
 
 // Every row this gate can compare: one with both a source file (so there is
-// something to read from the old repo) and a target already written into
+// something to read from the source folder) and a target already written into
 // the content tree. `writtenIds` is the same set xeniapolis-gate.mts's own
 // deferredOrExcludedWritten check uses, so a Dossier or Mosaik-Baustein row
 // is compared exactly when its own pre-existing scaffolding already exists

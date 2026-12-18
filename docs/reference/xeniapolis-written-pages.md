@@ -488,3 +488,4 @@ Die Dateien unter `xeniapolis-source/` wurden am 2026-12-18 byte-identisch aus d
 - Telepolis (`mr2`, `mr13`, `schwer6`) und Zentrum (`zenstart`): keine Abweichung im Text; es fehlt nur die Navigationsleiste.
 - Themenstartseiten (`annstart`, `konstart`, `werstart`): **Abweichung.** Die Live-Seiten tragen deutlich mehr Fließtext als `annaeherung/index.mdx`, `kontexte/index.mdx` und `wertschoepfung/index.mdx`. Die alten Startseiten sind gekürzte oder neu geschriebene Übersichten, keine Abschrift. Die vollständigen Texte klärt #238.
 - `aufstz12` hat live nur Titel, Autor und den Hinweis "under construction"; die Kopie entspricht dem.
+- `maerkte/kontakt-und-begegnung.mdx` des alten Repos hat keine Quellseite: Es beschreibt die nie gebauten Angebote, auf die `/baustelle.html` verwies. Es wird nicht kopiert und hat keine Zeile.
