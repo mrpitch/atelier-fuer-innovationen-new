@@ -1,11 +1,10 @@
 {
 	"summary": {
 		"chrome": 35,
-		"deferred": 138,
-		"excluded": 2,
+		"deferred": 139,
+		"excluded": 3,
 		"http-error": 32,
-		"migrated": 134,
-		"under-construction": 1
+		"migrated": 134
 	},
 	"rows": [
 		{
@@ -20,7 +19,7 @@
 		{
 			"source": "/ann/annstart.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/index.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/annaeherung"
@@ -32,115 +31,115 @@
 		{
 			"source": "/ann/besuch1.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/besuch-im-zentrum/in-der-annaeherung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
-			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ann/besuch2.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/besuch-im-zentrum/maerkte-kooperation"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
-			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ann/besuch3.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/besuch-im-zentrum/kontexte"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
-			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ann/besuch4.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/besuch-im-zentrum/in-der-inszenierung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
-			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ann/besuch5.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/besuch-im-zentrum/zukunft"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
-			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ann/besuch6.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/besuch-im-zentrum/wertschoepfung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
-			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ann/besuch7.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/besuch-im-zentrum/potenziale"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
-			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ann/besuch8.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/besuch-im-zentrum/fuehrung"
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Besuch im Zentrum.",
-			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ann/besuch9.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx",
 			"target": {
 				"kind": "rundgang",
 				"id": "rundgaenge/besuch-im-zentrum"
 			},
 			"viertel": null,
 			"note": "Überblick des Rundgangs.",
-			"unclear": "src/content/docs/xeniapolis/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/annaeherung/besuch-in-der-wissensstadt.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ann/kurzueb1.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/staetten-der-begegnung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/staetten-der-begegnung.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/erste-annaeherung/staetten-der-begegnung"
@@ -152,7 +151,7 @@
 		{
 			"source": "/ann/kurzueb2.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/kondratieffs-zyklen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/kondratieffs-zyklen.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/erste-annaeherung/kondratieffs-zyklen"
@@ -164,7 +163,7 @@
 		{
 			"source": "/ann/kurzueb3.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/aufbruch-zum-kontinent-der-loesungen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/aufbruch-zum-kontinent-der-loesungen.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen"
@@ -176,7 +175,7 @@
 		{
 			"source": "/ann/kurzueb4.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/fuehrung/ateliers-fuer-innovatoren.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/fuehrung/ateliers-fuer-innovatoren.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/erste-annaeherung/ateliers-fuer-innovatoren"
@@ -188,7 +187,7 @@
 		{
 			"source": "/ann/kurzueb5.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/fuehrung/xenia-im-netzwerk-der-wissensstaedte.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/fuehrung/xenia-im-netzwerk-der-wissensstaedte.mdx",
 			"target": {
 				"kind": "station",
 				"id": "rundgaenge/erste-annaeherung/netzwerk-der-wissensstaedte"
@@ -200,7 +199,7 @@
 		{
 			"source": "/ann/umgeb1.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/umgebung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/umgebung.mdx",
 			"target": {
 				"kind": "rundgang",
 				"id": "rundgaenge/besuch-in-der-umgebung"
@@ -212,7 +211,7 @@
 		{
 			"source": "/ann/viertel0.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "zentrum",
 				"id": "stadt/zentrum"
@@ -224,7 +223,7 @@
 		{
 			"source": "/ann/viertel1.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/annaeherung"
@@ -236,7 +235,7 @@
 		{
 			"source": "/ann/viertel2.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/maerkte-kooperation"
@@ -248,7 +247,7 @@
 		{
 			"source": "/ann/viertel3.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/kontexte"
@@ -260,7 +259,7 @@
 		{
 			"source": "/ann/viertel4.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/inszenierung"
@@ -272,7 +271,7 @@
 		{
 			"source": "/ann/viertel5.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/zukunft"
@@ -284,7 +283,7 @@
 		{
 			"source": "/ann/viertel6.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/wertschoepfung"
@@ -296,7 +295,7 @@
 		{
 			"source": "/ann/viertel7.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/potenziale"
@@ -308,7 +307,7 @@
 		{
 			"source": "/ann/viertel8.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/fuehrung"
@@ -320,14 +319,14 @@
 		{
 			"source": "/ann/viertel9.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx",
 			"target": {
 				"kind": "seite",
 				"id": "stadt"
 			},
 			"viertel": null,
 			"note": "Überblick über die Stadtviertel: Startseite des Stadt-Bereichs.",
-			"unclear": "src/content/docs/xeniapolis/annaeherung/die-stadtviertel-der-wissensstadt.mdx fasst 10 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/annaeherung/die-stadtviertel-der-wissensstadt.mdx fasst 10 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ann_frame.html",
@@ -349,17 +348,17 @@
 		},
 		{
 			"source": "/baustelle.html",
-			"status": "under-construction",
+			"status": "excluded",
 			"sourceFile": null,
 			"target": null,
 			"viertel": null,
-			"note": "Shared \"under construction\" placeholder — no content to migrate; the five interactive features that linked to it (Gästebuch, Xenia-Tribune, Xenia-Ideenbox, Xenia-Weblink, Xenia-Newsgroup) plus zukstart.html's two sub-pages (Das XENIA-System, Der Arbeitsprozeß) are recorded as never-built plans in xeniapolis/archiv/nie-gebaute-features.mdx.",
+			"note": "Geteilte Under-construction-Seite, kein Inhalt.",
 			"unclear": null
 		},
 		{
 			"source": "/fue/fuestart.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/fuehrung/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/fuehrung/index.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/fuehrung"
@@ -371,7 +370,7 @@
 		{
 			"source": "/fue/netzw0.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/fuehrung/netzwerk-der-innovatoren.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/fuehrung/netzwerk-der-innovatoren.mdx",
 			"target": {
 				"kind": "ereignis",
 				"id": "chronik/erlangen-1997"
@@ -410,7 +409,7 @@
 		{
 			"source": "/ins/aufstz0.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/praesentationen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/praesentationen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/praesentationen"
@@ -422,7 +421,7 @@
 		{
 			"source": "/ins/aufstz01.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/01-staedte-erleben-und-wissen-gewinnen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/01-staedte-erleben-und-wissen-gewinnen.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/staedte-erleben-und-wissen-gewinnen"
@@ -434,7 +433,7 @@
 		{
 			"source": "/ins/aufstz02.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/02-impressionen-zum-leitbild.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/02-impressionen-zum-leitbild.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/impressionen-zum-leitbild-staedte-des-wissens-als-staetten-der-begegnung"
@@ -446,7 +445,7 @@
 		{
 			"source": "/ins/aufstz03.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/03-ueber-datenautobahnen-spricht-man-nicht.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/03-ueber-datenautobahnen-spricht-man-nicht.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/ueber-datenautobahnen-spricht-man-nicht-man-benutzt-sie"
@@ -458,7 +457,7 @@
 		{
 			"source": "/ins/aufstz04.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/04-wandel-der-innovationskultur.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/04-wandel-der-innovationskultur.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/wandel-der-innovationskultur-mit-der-stadt-des-wissens-als-staette-der-begegnung"
@@ -470,7 +469,7 @@
 		{
 			"source": "/ins/aufstz05.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/05-staedte-des-wissens-metropolen-der-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/05-staedte-des-wissens-metropolen-der-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/staedte-des-wissens-metropolen-der-informationsgesellschaft"
@@ -482,7 +481,7 @@
 		{
 			"source": "/ins/aufstz06.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/06-zukunft-und-kulturelles-gedaechtnis.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/06-zukunft-und-kulturelles-gedaechtnis.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/zukunft-und-kulturelles-gedaechtnis-staedte-des-wissens-als-staetten-der-begegnung"
@@ -494,7 +493,7 @@
 		{
 			"source": "/ins/aufstz08.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/08-der-grosse-basar.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/08-der-grosse-basar.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/der-grosse-basar"
@@ -506,7 +505,7 @@
 		{
 			"source": "/ins/aufstz09.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/09-die-stadt-des-wissens-als-staette-der-begegnung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/09-die-stadt-des-wissens-als-staette-der-begegnung.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-stadt-des-wissens-als-staette-der-begegnung"
@@ -518,7 +517,7 @@
 		{
 			"source": "/ins/aufstz10.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/10-die-wiederbelebung-der-polis-mit-den-staedten-des-wissens.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/10-die-wiederbelebung-der-polis-mit-den-staedten-des-wissens.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-mit-den-staedten-des-wissens-als-staetten-der-begegnung"
@@ -530,7 +529,7 @@
 		{
 			"source": "/ins/aufstz11.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/11-die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/11-die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur"
@@ -540,9 +539,21 @@
 			"unclear": null
 		},
 		{
+			"source": "/ins/aufstz12.html",
+			"status": "deferred",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/12-aufbruch-zum-kontinent-der-loesungen.mdx",
+			"target": {
+				"kind": "aufsatz",
+				"id": "bibliothek/aufsaetze/aufbruch-zum-kontinent-der-loesungen"
+			},
+			"viertel": "stadt/inszenierung",
+			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/aufbruch-zum-kontinent-der-loesungen. Präsentationen: Veröffentlichung als Aufsatz.",
+			"unclear": null
+		},
+		{
 			"source": "/ins/aufstz13.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/13-technologiemanagement-in-der-informationsindustrie.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/13-technologiemanagement-in-der-informationsindustrie.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/technologiemanagement-in-der-informationsindustrie"
@@ -554,7 +565,7 @@
 		{
 			"source": "/ins/aufstz14.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/14-wieviel-umweltschutz-braucht-die-wirtschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/14-wieviel-umweltschutz-braucht-die-wirtschaft.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/wieviel-umweltschutz-braucht-die-wirtschaft"
@@ -566,7 +577,7 @@
 		{
 			"source": "/ins/aufstz15.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/15-die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/15-die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs"
@@ -578,7 +589,7 @@
 		{
 			"source": "/ins/aufstz17.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/17-die-zukunft-unternehmen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/17-die-zukunft-unternehmen.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-zukunft-unternehmen"
@@ -590,7 +601,7 @@
 		{
 			"source": "/ins/aufstz18.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/18-verantwortung-im-umgang-mit-technologie.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/18-verantwortung-im-umgang-mit-technologie.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/verantwortung-im-umgang-mit-technologie"
@@ -602,7 +613,7 @@
 		{
 			"source": "/ins/aufstz19.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/19-gefragt-sind-visionen-keine-ideologien.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/19-gefragt-sind-visionen-keine-ideologien.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/gefragt-sind-visionen-keine-ideologien"
@@ -614,7 +625,7 @@
 		{
 			"source": "/ins/aufstz20.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/20-vom-nutzen-der-zukunftsforschung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/20-vom-nutzen-der-zukunftsforschung.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/vom-nutzen-der-zukunftsforschung"
@@ -626,7 +637,7 @@
 		{
 			"source": "/ins/aufstz21.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/21-mehr-als-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/21-mehr-als-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/mehr-als-informationsgesellschaft"
@@ -638,7 +649,7 @@
 		{
 			"source": "/ins/aufstz23.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/23-die-gastgeschenke.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/23-die-gastgeschenke.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-gastgeschenke"
@@ -650,7 +661,7 @@
 		{
 			"source": "/ins/aufstz24.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/24-die-wiederbelebung-der-polis-manuskript.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/24-die-wiederbelebung-der-polis-manuskript.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-unveroeffentlichtes-manuskript"
@@ -662,7 +673,7 @@
 		{
 			"source": "/ins/aufstz25.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/25-information-als-wertschoepfungs-gestaltungs-und-operationsfaktor.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/25-information-als-wertschoepfungs-gestaltungs-und-operationsfaktor.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/information-als-wertschoepfungs-gestaltungs-und-operationsfaktor"
@@ -674,7 +685,7 @@
 		{
 			"source": "/ins/aufstz26.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/26-chancen-denken-lernen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/26-chancen-denken-lernen.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/chancen-denken-lernen"
@@ -686,7 +697,7 @@
 		{
 			"source": "/ins/aufstzb1.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/abakus.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/abakus.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/der-strategische-abakus"
@@ -698,7 +709,7 @@
 		{
 			"source": "/ins/aufstzb2.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/informationsmarkt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/informationsmarkt.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/der-informationsmarkt"
@@ -710,7 +721,7 @@
 		{
 			"source": "/ins/aufstze5.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/aufsaetze/cities-of-knowledge.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/cities-of-knowledge.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/cities-of-knowledge"
@@ -722,7 +733,7 @@
 		{
 			"source": "/ins/cebit0.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit-95.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit-95.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
@@ -734,7 +745,7 @@
 		{
 			"source": "/ins/cebit1.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit/01-die-ausstellung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/01-die-ausstellung.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
@@ -746,7 +757,7 @@
 		{
 			"source": "/ins/cebit2.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit/02-impressionen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/02-impressionen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
@@ -758,7 +769,7 @@
 		{
 			"source": "/ins/cebit3.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit/03-stimmen-zu-xenia.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/03-stimmen-zu-xenia.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
@@ -770,7 +781,7 @@
 		{
 			"source": "/ins/cebit4.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit/04-das-goldene-buch.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/04-das-goldene-buch.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
@@ -782,7 +793,7 @@
 		{
 			"source": "/ins/cebit5.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/cebit/05-rueckblick-zfe-aktuell.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/05-rueckblick-zfe-aktuell.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
@@ -803,7 +814,7 @@
 		{
 			"source": "/ins/insstart.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/inszenierung/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/inszenierung/index.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/inszenierung"
@@ -815,7 +826,7 @@
 		{
 			"source": "/ins/meilen0.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/medienspiegel.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -827,7 +838,7 @@
 		{
 			"source": "/ins/radio0.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/medienspiegel.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -839,7 +850,7 @@
 		{
 			"source": "/ins/telepol0.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/index.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -851,7 +862,7 @@
 		{
 			"source": "/ins/web0.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/medienspiegel.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -863,7 +874,7 @@
 		{
 			"source": "/ins/zeitun0.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/medienspiegel.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -875,7 +886,7 @@
 		{
 			"source": "/ins/zeitun01.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/01-tempo-spinner-vom-dienst.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/01-tempo-spinner-vom-dienst.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -887,7 +898,7 @@
 		{
 			"source": "/ins/zeitun02.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/02-manager-magazin-das-letzte-experiment.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/02-manager-magazin-das-letzte-experiment.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -899,7 +910,7 @@
 		{
 			"source": "/ins/zeitun03.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/03-manager-magazin-lizenz-zum-spinnen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/03-manager-magazin-lizenz-zum-spinnen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -911,7 +922,7 @@
 		{
 			"source": "/ins/zeitun04.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/04-merchants-of-vision.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/04-merchants-of-vision.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -923,7 +934,7 @@
 		{
 			"source": "/ins/zeitun05.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/05-hannoversche-allgemeine-der-hauptberufliche-visionaer.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/05-hannoversche-allgemeine-der-hauptberufliche-visionaer.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -935,7 +946,7 @@
 		{
 			"source": "/ins/zeitun06.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/06-sueddeutsche-orakel-und-navigation.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/06-sueddeutsche-orakel-und-navigation.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -947,7 +958,7 @@
 		{
 			"source": "/ins/zeitun07a.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/07-sni-in-nrw-staedte-des-wissens.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/07-sni-in-nrw-staedte-des-wissens.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -959,7 +970,7 @@
 		{
 			"source": "/ins/zeitun08.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/08-handelsblatt-stadt-der-1000-kreuzungen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/08-handelsblatt-stadt-der-1000-kreuzungen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -971,7 +982,7 @@
 		{
 			"source": "/ins/zeitun09.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/09-hannoversche-allgemeine-wissensstadt-zur-expo-2000.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/09-hannoversche-allgemeine-wissensstadt-zur-expo-2000.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -983,7 +994,7 @@
 		{
 			"source": "/ins/zeitun10.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/10-hannoversche-allgemeine-chancen-2000.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/10-hannoversche-allgemeine-chancen-2000.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -995,7 +1006,7 @@
 		{
 			"source": "/ins/zeitun11.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/11-neue-presse-in-der-stadt-des-wissens-lernen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/11-neue-presse-in-der-stadt-des-wissens-lernen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1007,7 +1018,7 @@
 		{
 			"source": "/ins/zeitun12.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/12-neue-presse-xenia-soll-bleiben.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/12-neue-presse-xenia-soll-bleiben.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1019,7 +1030,7 @@
 		{
 			"source": "/ins/zeitun13.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/13-neue-presse-frust-ueber-expo-zankerei.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/13-neue-presse-frust-ueber-expo-zankerei.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1031,7 +1042,7 @@
 		{
 			"source": "/ins/zeitun15.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/15-screen-multimedia-allgegenwaertiger-campus.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/15-screen-multimedia-allgegenwaertiger-campus.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1043,7 +1054,7 @@
 		{
 			"source": "/ins/zeitun18.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/18-spiegel-meine-chaos-chance.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/18-spiegel-meine-chaos-chance.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1055,7 +1066,7 @@
 		{
 			"source": "/ins/zeitun19.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/19-spiegel-editorial.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/19-spiegel-editorial.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1067,7 +1078,7 @@
 		{
 			"source": "/ins/zeitun20.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/20-spiegel-hochdotiertes-missverstaendnis.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/20-spiegel-hochdotiertes-missverstaendnis.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1079,7 +1090,7 @@
 		{
 			"source": "/ins/zeitun21.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/21-muenchner-merkur-mit-bauklotzen-aus-der-krise.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/21-muenchner-merkur-mit-bauklotzen-aus-der-krise.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1091,7 +1102,7 @@
 		{
 			"source": "/ins/zeitun22.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/22-wiener-kurier-ich-bin-hier-der-spinner.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/22-wiener-kurier-ich-bin-hier-der-spinner.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1103,7 +1114,7 @@
 		{
 			"source": "/ins/zeitun23.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/23-badische-zeitung-ergebnis-von-zehn-jahren-denkarbeit.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/23-badische-zeitung-ergebnis-von-zehn-jahren-denkarbeit.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1115,7 +1126,7 @@
 		{
 			"source": "/ins/zeitun24.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/24-kleine-zeitung-spinner-vom-dienst.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/24-kleine-zeitung-spinner-vom-dienst.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1127,7 +1138,7 @@
 		{
 			"source": "/ins/zeitun25.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/zeitungen/25-sueddeutsche-ein-mann-spinnt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/25-sueddeutsche-ein-mann-spinnt.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
@@ -1166,7 +1177,7 @@
 		{
 			"source": "/kon/ewelt1.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1.mdx",
 			"target": {
 				"kind": "kapitel",
 				"id": "leitthema/einstimmung-zur-zukunftsgestaltung"
@@ -1178,7 +1189,7 @@
 		{
 			"source": "/kon/ewelt1a.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1a.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1a.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/wandel-der-beschaeftigungsstruktur"
@@ -1190,7 +1201,7 @@
 		{
 			"source": "/kon/ewelt1b.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1b.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1b.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/das-informationale-babylon"
@@ -1202,7 +1213,7 @@
 		{
 			"source": "/kon/ewelt1c.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1c.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1c.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/beschuetzte-weisheit-geordnetes-staatswesen"
@@ -1214,7 +1225,7 @@
 		{
 			"source": "/kon/ewelt1d.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1d.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1d.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/die-mission-des-hl-franziskus"
@@ -1226,7 +1237,7 @@
 		{
 			"source": "/kon/ewelt1e.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1e.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1e.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/unternehmerische-engagements-im-visionaeren-vorfeld"
@@ -1238,7 +1249,7 @@
 		{
 			"source": "/kon/ewelt1f.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1f.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1f.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/xenia-stadt-des-wissens-und-staette-der-begegnung"
@@ -1250,7 +1261,7 @@
 		{
 			"source": "/kon/ewelt1g.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1g.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1g.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/potentiale-einer-stadt-des-wissens-nutzen"
@@ -1262,7 +1273,7 @@
 		{
 			"source": "/kon/ewelt1h.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt1h.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt1h.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/einstimmung-zur-zukunftsgestaltung/das-vor-bild-der-erfinderunternehmer"
@@ -1274,115 +1285,115 @@
 		{
 			"source": "/kon/ewelt2.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "kapitel",
 				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft"
 			},
 			"viertel": "stadt/maerkte-kooperation",
 			"note": "Kapitel 2 des Leitthemas, gesetzt im Viertel maerkte-kooperation.",
-			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/kon/ewelt2a.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/spektrum-von-guetern-und-leistungen-in-der-gesellschaftlichen-entwicklung"
 			},
 			"viertel": "stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.1 des Leitthemas.",
-			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/kon/ewelt2b.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/innovative-durchbrueche-fuer-komparative-vorteile"
 			},
 			"viertel": "stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.2 des Leitthemas.",
-			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/kon/ewelt2c.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/eine-welt-und-ihre-probleme"
 			},
 			"viertel": "stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.3 des Leitthemas.",
-			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/kon/ewelt2d.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/der-wandel-der-gesellschaft-im-zeitalter-der-industrialisierung"
 			},
 			"viertel": "stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.4 des Leitthemas.",
-			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/kon/ewelt2e.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/kondratieff-zyklen-analyse-und-projektion"
 			},
 			"viertel": "stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.5 des Leitthemas.",
-			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/kon/ewelt2f.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/die-schichten-der-wirtschaftlichen-entwicklung"
 			},
 			"viertel": "stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.6 des Leitthemas.",
-			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/kon/ewelt2g.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/antriebskraefte-der-gestaltung-und-verschuettete-quellen"
 			},
 			"viertel": "stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.7 des Leitthemas.",
-			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/kon/ewelt2h.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft/das-team-das-wie-ein-erfinderunternehmer-handelt"
 			},
 			"viertel": "stadt/maerkte-kooperation",
 			"note": "Abschnitt 2.8 des Leitthemas.",
-			"unclear": "src/content/docs/xeniapolis/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/reference/xeniapolis-source/kontexte/konstellationen-beim-uebergang-zur-informationsgesellschaft.mdx fasst 9 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/kon/ewelt3.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3.mdx",
 			"target": {
 				"kind": "kapitel",
 				"id": "leitthema/eine-welt-im-wandel"
@@ -1394,7 +1405,7 @@
 		{
 			"source": "/kon/ewelt3a.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3a.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3a.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/eine-welt-im-wandel/das-satori-konzept"
@@ -1406,7 +1417,7 @@
 		{
 			"source": "/kon/ewelt3b.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3b.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3b.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/eine-welt-im-wandel/eine-welt-der-probleme-und-revolutionen"
@@ -1418,7 +1429,7 @@
 		{
 			"source": "/kon/ewelt3c.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3c.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3c.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/eine-welt-im-wandel/die-gestaltungsfelder-der-problemloesungsgesellschaft"
@@ -1430,7 +1441,7 @@
 		{
 			"source": "/kon/ewelt3d.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3d.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3d.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/eine-welt-im-wandel/aufbruch-zum-kontinent-der-loesungen"
@@ -1442,7 +1453,7 @@
 		{
 			"source": "/kon/ewelt3e.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3e.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3e.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/eine-welt-im-wandel/die-erste-globale-revolution"
@@ -1454,7 +1465,7 @@
 		{
 			"source": "/kon/ewelt3f.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3f.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3f.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/eine-welt-im-wandel/megatrends-der-erfordernisse"
@@ -1466,7 +1477,7 @@
 		{
 			"source": "/kon/ewelt3g.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3g.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3g.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/eine-welt-im-wandel/gedanken"
@@ -1478,7 +1489,7 @@
 		{
 			"source": "/kon/ewelt3h.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt3h.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt3h.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/eine-welt-im-wandel/eine-programmatische-skizzierung"
@@ -1490,7 +1501,7 @@
 		{
 			"source": "/kon/ewelt4.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4.mdx",
 			"target": {
 				"kind": "kapitel",
 				"id": "leitthema/die-wiederbelebung-der-polis"
@@ -1502,7 +1513,7 @@
 		{
 			"source": "/kon/ewelt4a.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4a.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4a.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/die-wiederbelebung-der-polis/lebensqualitaet-skala-der-beduerfnisse-und-der-beduerfnisbefriedigung"
@@ -1514,7 +1525,7 @@
 		{
 			"source": "/kon/ewelt4b.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4b.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4b.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/die-wiederbelebung-der-polis/staedte-potentiale-und-probleme"
@@ -1526,7 +1537,7 @@
 		{
 			"source": "/kon/ewelt4c.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4c.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4c.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/die-wiederbelebung-der-polis/die-wiederbelebung-der-polis"
@@ -1538,7 +1549,7 @@
 		{
 			"source": "/kon/ewelt4d.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4d.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4d.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/die-wiederbelebung-der-polis/xenia-platz-der-zukunft"
@@ -1550,7 +1561,7 @@
 		{
 			"source": "/kon/ewelt4e.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4e.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4e.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/die-wiederbelebung-der-polis/visionen-innovationen-paradigmen"
@@ -1562,7 +1573,7 @@
 		{
 			"source": "/kon/ewelt4f.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4f.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4f.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/die-wiederbelebung-der-polis/gedankenkreise-fuer-eine-heisse-kreative-mischung"
@@ -1574,7 +1585,7 @@
 		{
 			"source": "/kon/ewelt4g.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4g.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4g.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/die-wiederbelebung-der-polis/potential-defizit-balance-rechnung"
@@ -1586,7 +1597,7 @@
 		{
 			"source": "/kon/ewelt4h.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt4h.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt4h.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/die-wiederbelebung-der-polis/eine-welt-kommt-in-bewegung"
@@ -1598,7 +1609,7 @@
 		{
 			"source": "/kon/ewelt5.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5.mdx",
 			"target": {
 				"kind": "kapitel",
 				"id": "leitthema/wandel-chaos-und-chance"
@@ -1610,7 +1621,7 @@
 		{
 			"source": "/kon/ewelt5a.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5a.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5a.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/wandel-chaos-und-chance/das-individuum-in-der-gemeinschaft"
@@ -1622,7 +1633,7 @@
 		{
 			"source": "/kon/ewelt5b.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5b.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5b.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/wandel-chaos-und-chance/verantwortungsstrategien-auspraegungen-und-wirkungen"
@@ -1634,7 +1645,7 @@
 		{
 			"source": "/kon/ewelt5c.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5c.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5c.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/wandel-chaos-und-chance/bifurkationen-bei-alternativen-weltmodellen"
@@ -1646,7 +1657,7 @@
 		{
 			"source": "/kon/ewelt5d.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5d.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5d.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/wandel-chaos-und-chance/der-weg-ist-das-ziel"
@@ -1658,7 +1669,7 @@
 		{
 			"source": "/kon/ewelt5e.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5e.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5e.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/wandel-chaos-und-chance/xenia-stadtplan-der-modernen-viertel"
@@ -1670,7 +1681,7 @@
 		{
 			"source": "/kon/ewelt5f.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5f.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5f.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/wandel-chaos-und-chance/gestaltungsfelder-und-leitvorhaben"
@@ -1682,7 +1693,7 @@
 		{
 			"source": "/kon/ewelt5g.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5g.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5g.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/wandel-chaos-und-chance/kontextwissen-und-faktenwissen"
@@ -1694,7 +1705,7 @@
 		{
 			"source": "/kon/ewelt5h.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt5h.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt5h.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/wandel-chaos-und-chance/das-xenia-konzept"
@@ -1706,7 +1717,7 @@
 		{
 			"source": "/kon/ewelt6.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6.mdx",
 			"target": {
 				"kind": "kapitel",
 				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren"
@@ -1718,7 +1729,7 @@
 		{
 			"source": "/kon/ewelt6a.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6a.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6a.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/xenia-system-im-ueberblick"
@@ -1730,7 +1741,7 @@
 		{
 			"source": "/kon/ewelt6b.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6b.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6b.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/wissensrepraesentation-in-urbanem-ambiente"
@@ -1742,7 +1753,7 @@
 		{
 			"source": "/kon/ewelt6c.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6c.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6c.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/kontext-und-fokus-als-komplementaere-regulatoren"
@@ -1754,7 +1765,7 @@
 		{
 			"source": "/kon/ewelt6d.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6d.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6d.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/die-thematisch-methodische-inszenierung"
@@ -1766,7 +1777,7 @@
 		{
 			"source": "/kon/ewelt6e.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6e.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6e.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/das-fokusthema"
@@ -1778,7 +1789,7 @@
 		{
 			"source": "/kon/ewelt6f.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6f.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6f.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/der-innovative-support"
@@ -1790,7 +1801,7 @@
 		{
 			"source": "/kon/ewelt6g.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6g.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6g.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/mehrfach-weiterverwendbare-wissensbausteine"
@@ -1802,7 +1813,7 @@
 		{
 			"source": "/kon/ewelt6h.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt6h.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt6h.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-system-und-atelier-fuer-innovatoren/das-netzwerk-fuer-innovatoren"
@@ -1814,7 +1825,7 @@
 		{
 			"source": "/kon/ewelt7.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7.mdx",
 			"target": {
 				"kind": "kapitel",
 				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation"
@@ -1826,7 +1837,7 @@
 		{
 			"source": "/kon/ewelt7a.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7a.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7a.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-xenia-konzept-vorbereitete-komplexe"
@@ -1838,7 +1849,7 @@
 		{
 			"source": "/kon/ewelt7b.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7b.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7b.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/handlungsszenario-wissensstaedte-und-oder-datenautobahnen"
@@ -1850,7 +1861,7 @@
 		{
 			"source": "/kon/ewelt7c.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7c.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7c.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/kontextszenario-die-leerstelle"
@@ -1862,7 +1873,7 @@
 		{
 			"source": "/kon/ewelt7d.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7d.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7d.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-leitbild-entstehung-und-perspektiven-der-erweiterung"
@@ -1874,7 +1885,7 @@
 		{
 			"source": "/kon/ewelt7e.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7e.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7e.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-applikationenszenario"
@@ -1886,7 +1897,7 @@
 		{
 			"source": "/kon/ewelt7f.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7f.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7f.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-portfolio-fuer-innovationen"
@@ -1898,7 +1909,7 @@
 		{
 			"source": "/kon/ewelt7g.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7g.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7g.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-potentialeportfolio"
@@ -1910,7 +1921,7 @@
 		{
 			"source": "/kon/ewelt7h.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt7h.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt7h.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/xenia-selbst-eine-fundamentale-innovation/das-unternehmerische-programm"
@@ -1922,7 +1933,7 @@
 		{
 			"source": "/kon/ewelt8.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8.mdx",
 			"target": {
 				"kind": "kapitel",
 				"id": "leitthema/perspektiven-fuer-ein-netzwerk"
@@ -1934,7 +1945,7 @@
 		{
 			"source": "/kon/ewelt8a.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8a.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8a.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/perspektiven-fuer-ein-netzwerk/innovative-herausforderungen-aus-sicht-der-fuehrung"
@@ -1946,7 +1957,7 @@
 		{
 			"source": "/kon/ewelt8b.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8b.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8b.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/perspektiven-fuer-ein-netzwerk/expo-2000-mehr-markttransparenz-fuer-innovationen"
@@ -1958,7 +1969,7 @@
 		{
 			"source": "/kon/ewelt8c.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8c.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8c.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/perspektiven-fuer-ein-netzwerk/kybernetischer-ansatz-zur-systembeherrschung"
@@ -1970,7 +1981,7 @@
 		{
 			"source": "/kon/ewelt8d.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8d.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8d.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/perspektiven-fuer-ein-netzwerk/xenia-festival-futur"
@@ -1982,7 +1993,7 @@
 		{
 			"source": "/kon/ewelt8e.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8e.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8e.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/perspektiven-fuer-ein-netzwerk/wege-zur-informationsgesellschaft"
@@ -1994,7 +2005,7 @@
 		{
 			"source": "/kon/ewelt8f.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8f.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8f.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/perspektiven-fuer-ein-netzwerk/makro-gestaltungspotentiale-des-wandels"
@@ -2006,7 +2017,7 @@
 		{
 			"source": "/kon/ewelt8g.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8g.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8g.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/perspektiven-fuer-ein-netzwerk/halb-voll-oder-halb-leer"
@@ -2018,7 +2029,7 @@
 		{
 			"source": "/kon/ewelt8h.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/ewelt8h.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/ewelt8h.mdx",
 			"target": {
 				"kind": "abschnitt",
 				"id": "leitthema/perspektiven-fuer-ein-netzwerk/unternehmerische-perspektiven-mit-xenia"
@@ -2201,7 +2212,7 @@
 		{
 			"source": "/kon/konstart.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/kontexte/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/kontexte/index.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/kontexte"
@@ -2276,7 +2287,7 @@
 		{
 			"source": "/mar/marstart.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/maerkte/idee-kontakt-begegnungen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/maerkte/idee-kontakt-begegnungen.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/maerkte-kooperation"
@@ -2315,7 +2326,7 @@
 		{
 			"source": "/pot/inh0.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/register.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/register.mdx",
 			"target": {
 				"kind": "seite",
 				"id": "bibliothek/mosaik-register"
@@ -2327,7 +2338,7 @@
 		{
 			"source": "/pot/lit0.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/literatur.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/literatur.mdx",
 			"target": {
 				"kind": "seite",
 				"id": "bibliothek/mosaik-literatur"
@@ -2339,7 +2350,7 @@
 		{
 			"source": "/pot/msk01.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-01.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-01.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/innovationsmanagement"
@@ -2351,7 +2362,7 @@
 		{
 			"source": "/pot/msk02.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-02.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-02.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/kondratieffs-zyklen"
@@ -2363,7 +2374,7 @@
 		{
 			"source": "/pot/msk03.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-03.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-03.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/technologien"
@@ -2375,7 +2386,7 @@
 		{
 			"source": "/pot/msk04.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-04.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-04.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/methodik"
@@ -2387,7 +2398,7 @@
 		{
 			"source": "/pot/msk05.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-05.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-05.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/lebensqualitaet"
@@ -2399,7 +2410,7 @@
 		{
 			"source": "/pot/msk06.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-06.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-06.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/urbanitaet"
@@ -2411,7 +2422,7 @@
 		{
 			"source": "/pot/msk07.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-07.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-07.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/wagnis-ideen"
@@ -2423,7 +2434,7 @@
 		{
 			"source": "/pot/msk08.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-08.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-08.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/gesellschaft"
@@ -2435,7 +2446,7 @@
 		{
 			"source": "/pot/msk09.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-09.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-09.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/polis"
@@ -2447,7 +2458,7 @@
 		{
 			"source": "/pot/msk10.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-10.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-10.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/lernen"
@@ -2459,7 +2470,7 @@
 		{
 			"source": "/pot/msk11.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-11.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-11.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/gruppe"
@@ -2471,7 +2482,7 @@
 		{
 			"source": "/pot/msk12.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-12.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-12.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/leitbild"
@@ -2483,7 +2494,7 @@
 		{
 			"source": "/pot/msk13.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-13.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-13.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/ateliers-fuer-innovatoren"
@@ -2495,7 +2506,7 @@
 		{
 			"source": "/pot/msk14.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-14.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-14.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/fokus-und-kontext"
@@ -2507,7 +2518,7 @@
 		{
 			"source": "/pot/msk15.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-15.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-15.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/satori"
@@ -2519,7 +2530,7 @@
 		{
 			"source": "/pot/msk16.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-16.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-16.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/wissensstadt"
@@ -2531,7 +2542,7 @@
 		{
 			"source": "/pot/msk17.html",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/mosaik/msk-17.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-17.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/erfinderunternehmer"
@@ -2543,7 +2554,7 @@
 		{
 			"source": "/pot/potstart.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/potenziale/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/potenziale/index.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/potenziale"
@@ -2573,7 +2584,7 @@
 		{
 			"source": "/telepol/1.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/01-nachbildungen-von-gestalten.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/01-nachbildungen-von-gestalten.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2585,7 +2596,7 @@
 		{
 			"source": "/telepol/10.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/10-abstrakte-gestaltgebung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/10-abstrakte-gestaltgebung.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2597,7 +2608,7 @@
 		{
 			"source": "/telepol/11.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/11-abstrakte-vernetzung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/11-abstrakte-vernetzung.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2609,7 +2620,7 @@
 		{
 			"source": "/telepol/12.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/12-abstrakte-ensembles.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/12-abstrakte-ensembles.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2621,7 +2632,7 @@
 		{
 			"source": "/telepol/2.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/02-flaechenhafte-darstellungen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/02-flaechenhafte-darstellungen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2633,7 +2644,7 @@
 		{
 			"source": "/telepol/3.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/03-referentielle-strukturierungen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/03-referentielle-strukturierungen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2645,7 +2656,7 @@
 		{
 			"source": "/telepol/4.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/04-behaelterartige-anordnungsformen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/04-behaelterartige-anordnungsformen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2657,7 +2668,7 @@
 		{
 			"source": "/telepol/5.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/05-aussenarchitektur.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/05-aussenarchitektur.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2669,7 +2680,7 @@
 		{
 			"source": "/telepol/6.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/06-bauliche-ensembles.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/06-bauliche-ensembles.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2681,7 +2692,7 @@
 		{
 			"source": "/telepol/7.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/07-strassen-und-plaetze.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/07-strassen-und-plaetze.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2693,7 +2704,7 @@
 		{
 			"source": "/telepol/8.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/08-landschaften-und-parkanlagen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/08-landschaften-und-parkanlagen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2705,7 +2716,7 @@
 		{
 			"source": "/telepol/9.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/09-kontextfirmament.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/09-kontextfirmament.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2771,7 +2782,7 @@
 		{
 			"source": "/telepol/ann.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/annaeherung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/annaeherung.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2783,7 +2794,7 @@
 		{
 			"source": "/telepol/atelier.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/atelier-fuer-innovatoren.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/atelier-fuer-innovatoren.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2804,7 +2815,7 @@
 		{
 			"source": "/telepol/buch.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/gaestebuch.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/gaestebuch.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2816,7 +2827,7 @@
 		{
 			"source": "/telepol/fue.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/fuehrung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/fuehrung.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2828,7 +2839,7 @@
 		{
 			"source": "/telepol/history.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/projekthistorie.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/projekthistorie.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2840,7 +2851,7 @@
 		{
 			"source": "/telepol/innovato.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/index.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2861,7 +2872,7 @@
 		{
 			"source": "/telepol/ins.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/inszenierung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/inszenierung.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2873,7 +2884,7 @@
 		{
 			"source": "/telepol/kon.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/kontext.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/kontext.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2885,7 +2896,7 @@
 		{
 			"source": "/telepol/koo.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/kooperation.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/kooperation.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2897,7 +2908,7 @@
 		{
 			"source": "/telepol/kulturen.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/kulturen-des-wissens.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/kulturen-des-wissens.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2918,7 +2929,7 @@
 		{
 			"source": "/telepol/leitbild.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/leitbild.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/leitbild.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2939,7 +2950,7 @@
 		{
 			"source": "/telepol/messe.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/01-platz-der-zukunft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/01-platz-der-zukunft.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2951,7 +2962,7 @@
 		{
 			"source": "/telepol/mr10.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/10-braess.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/10-braess.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2963,7 +2974,7 @@
 		{
 			"source": "/telepol/mr11.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/11-hiltrud-schroeder.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/11-hiltrud-schroeder.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2975,7 +2986,7 @@
 		{
 			"source": "/telepol/mr12.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/12-eckhart-bartels.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/12-eckhart-bartels.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2987,7 +2998,7 @@
 		{
 			"source": "/telepol/mr13.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/13-junge-besucher.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/13-junge-besucher.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -2999,7 +3010,7 @@
 		{
 			"source": "/telepol/mr14.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/14-engelbert-und-volkmann.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/14-engelbert-und-volkmann.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3011,7 +3022,7 @@
 		{
 			"source": "/telepol/mr15.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/15-messeigel.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/15-messeigel.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3023,7 +3034,7 @@
 		{
 			"source": "/telepol/mr2.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/02-besucher-chancen-2000.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/02-besucher-chancen-2000.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3035,7 +3046,7 @@
 		{
 			"source": "/telepol/mr3.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/03-franz-alt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/03-franz-alt.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3047,7 +3058,7 @@
 		{
 			"source": "/telepol/mr4.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/04-rita-suessmuth.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/04-rita-suessmuth.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3059,7 +3070,7 @@
 		{
 			"source": "/telepol/mr5.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/05-ruettgers.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/05-ruettgers.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3071,7 +3082,7 @@
 		{
 			"source": "/telepol/mr6.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/06-willy-leonhard.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/06-willy-leonhard.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3083,7 +3094,7 @@
 		{
 			"source": "/telepol/mr7.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/07-mediencafe-halle-15.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/07-mediencafe-halle-15.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3095,7 +3106,7 @@
 		{
 			"source": "/telepol/mr8.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/08-chinesische-wissenschaftsdelegation.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/08-chinesische-wissenschaftsdelegation.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3107,7 +3118,7 @@
 		{
 			"source": "/telepol/mr9.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/09-ensemble-der-medien.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/09-ensemble-der-medien.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3119,7 +3130,7 @@
 		{
 			"source": "/telepol/netzwerk.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-der-staedte-des-wissens.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-der-staedte-des-wissens.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3140,7 +3151,7 @@
 		{
 			"source": "/telepol/partner.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/kooperationspartner.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/kooperationspartner.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3152,7 +3163,7 @@
 		{
 			"source": "/telepol/publikat.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/netzwerk-fuer-innovatoren/publikationen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/publikationen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3173,7 +3184,7 @@
 		{
 			"source": "/telepol/res.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/ressourcen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/ressourcen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3185,7 +3196,7 @@
 		{
 			"source": "/telepol/schwer1.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/01-xenia-wissensstadt.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/01-xenia-wissensstadt.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3197,7 +3208,7 @@
 		{
 			"source": "/telepol/schwer2.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/02-netzwerk-der-innovatoren.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/02-netzwerk-der-innovatoren.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3209,7 +3220,7 @@
 		{
 			"source": "/telepol/schwer3.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/03-staedte-des-wissens.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/03-staedte-des-wissens.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3221,7 +3232,7 @@
 		{
 			"source": "/telepol/schwer4.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/04-wiederbelebung-der-polis.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/04-wiederbelebung-der-polis.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3233,7 +3244,7 @@
 		{
 			"source": "/telepol/schwer5.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/05-gestaltungsfelder.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/05-gestaltungsfelder.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3245,7 +3256,7 @@
 		{
 			"source": "/telepol/schwer6.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/06-leitvorhaben-und-projekte.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/06-leitvorhaben-und-projekte.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3257,7 +3268,7 @@
 		{
 			"source": "/telepol/schwer7.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/07-ressourcen-der-zukunftsgestaltung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/07-ressourcen-der-zukunftsgestaltung.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3269,7 +3280,7 @@
 		{
 			"source": "/telepol/schwer8.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/08-unternehmerische-herausforderungen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/08-unternehmerische-herausforderungen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3281,7 +3292,7 @@
 		{
 			"source": "/telepol/schwer9.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/09-arbeiten-im-atelier.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/09-arbeiten-im-atelier.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3293,7 +3304,7 @@
 		{
 			"source": "/telepol/schwerpu.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/themenschwerpunkte/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/index.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3314,7 +3325,7 @@
 		{
 			"source": "/telepol/skizze.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/programmatische-skizzierung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/programmatische-skizzierung.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3326,7 +3337,7 @@
 		{
 			"source": "/telepol/wer.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/wertschoepfung.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/wertschoepfung.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3347,7 +3358,7 @@
 		{
 			"source": "/telepol/wissensa.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensarchitekturen/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/index.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3368,7 +3379,7 @@
 		{
 			"source": "/telepol/wissenss.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/wissensstadt-am-wege-zur-informationsgesellschaft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensstadt-am-wege-zur-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3398,7 +3409,7 @@
 		{
 			"source": "/telepol/xenia.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/willkommen.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/willkommen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3419,7 +3430,7 @@
 		{
 			"source": "/telepol/xeniaueb.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/uebersicht.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/uebersicht.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3440,7 +3451,7 @@
 		{
 			"source": "/telepol/zen.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/zentrum.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/zentrum.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3452,7 +3463,7 @@
 		{
 			"source": "/telepol/zuk.htm",
 			"status": "deferred",
-			"sourceFile": "src/content/docs/xeniapolis/archiv/telepolis/stadtviertel/zukunft.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/zukunft.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
@@ -3464,7 +3475,7 @@
 		{
 			"source": "/wer/arbeit0.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/forschungsarbeit.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/forschungsarbeit.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/forschungsarbeit"
@@ -3476,7 +3487,7 @@
 		{
 			"source": "/wer/gesch0.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/projektgeschichte.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/projektgeschichte.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/projektgeschichte"
@@ -3488,7 +3499,7 @@
 		{
 			"source": "/wer/idee0.html",
 			"status": "excluded",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/die-idee.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/die-idee.mdx",
 			"target": null,
 			"viertel": null,
 			"note": "Die Idee-Seite („Zur Entstehung der Idee der Wissensstadt“) wird in einer eigenen Session gestaltet und übernommen.",
@@ -3497,7 +3508,7 @@
 		{
 			"source": "/wer/palfred.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/palfred.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/palfred.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/alfred-born"
@@ -3509,7 +3520,7 @@
 		{
 			"source": "/wer/pallcad.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pallcad.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pallcad.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/all-cad-computergrafik"
@@ -3521,7 +3532,7 @@
 		{
 			"source": "/wer/parch.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/parch.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/parch.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/maria-laurent-und-ralf-feldmeier"
@@ -3533,7 +3544,7 @@
 		{
 			"source": "/wer/parno.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/parno.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/parno.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/arno-evers-und-team"
@@ -3545,7 +3556,7 @@
 		{
 			"source": "/wer/parthur.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/parthur.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/parthur.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/arthur-engelbert-und-team"
@@ -3557,7 +3568,7 @@
 		{
 			"source": "/wer/pegloff.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pegloff.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pegloff.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/egloff-schwaiger"
@@ -3569,7 +3580,7 @@
 		{
 			"source": "/wer/pfrank.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pfrank.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pfrank.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/hans-juergen-frank-und-mediahouse"
@@ -3581,7 +3592,7 @@
 		{
 			"source": "/wer/pgabi.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pgabi.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pgabi.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/gabi-brunner"
@@ -3593,7 +3604,7 @@
 		{
 			"source": "/wer/plan0.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/forschungsarbeit.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/forschungsarbeit.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/forschungsarbeit"
@@ -3605,7 +3616,7 @@
 		{
 			"source": "/wer/pmath.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pmath.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pmath.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/mathias-neidhart"
@@ -3617,7 +3628,7 @@
 		{
 			"source": "/wer/pmedinst.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pmedinst.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pmedinst.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/medieninstitut-muenchen"
@@ -3629,7 +3640,7 @@
 		{
 			"source": "/wer/pmicha.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pmicha.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pmicha.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/michael-grueter-und-klipp-holzmontage"
@@ -3641,7 +3652,7 @@
 		{
 			"source": "/wer/pscanl.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/pscanl.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/pscanl.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/scanline-muenchen"
@@ -3653,7 +3664,7 @@
 		{
 			"source": "/wer/walex.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/walex.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/walex.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/alexander-volkmann"
@@ -3665,7 +3676,7 @@
 		{
 			"source": "/wer/wcaro.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wcaro.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wcaro.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/carolin-lasse"
@@ -3677,7 +3688,7 @@
 		{
 			"source": "/wer/werist0.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/mitwirkende.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/mitwirkende.mdx",
 			"target": {
 				"kind": "seite",
 				"id": "mitwirkende"
@@ -3689,7 +3700,7 @@
 		{
 			"source": "/wer/werstart.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/index.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/wertschoepfung"
@@ -3701,7 +3712,7 @@
 		{
 			"source": "/wer/wflo.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wflo.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wflo.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/florian-berwig"
@@ -3713,7 +3724,7 @@
 		{
 			"source": "/wer/wfrei.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wfrei.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wfrei.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/brigitte-freytag-schoenwalde"
@@ -3725,7 +3736,7 @@
 		{
 			"source": "/wer/wmagn.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wmagn.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wmagn.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/magnus-volkmann"
@@ -3737,7 +3748,7 @@
 		{
 			"source": "/wer/wrein.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wrein.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wrein.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/rainer-michelis"
@@ -3749,7 +3760,7 @@
 		{
 			"source": "/wer/wsusa.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wsusa.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wsusa.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/susann-ritter"
@@ -3761,7 +3772,7 @@
 		{
 			"source": "/wer/wthl.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wthl.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wthl.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/thomas-lauxmann"
@@ -3773,7 +3784,7 @@
 		{
 			"source": "/wer/wudo.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wudo.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wudo.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/udo-fleckenstein"
@@ -3785,7 +3796,7 @@
 		{
 			"source": "/wer/wuli.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wuli.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wuli.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/uli-preiser"
@@ -3797,7 +3808,7 @@
 		{
 			"source": "/wer/wvolk.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/wertschoepfung/wvolk.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/wertschoepfung/wvolk.mdx",
 			"target": {
 				"kind": "person",
 				"id": "mitwirkende/helmut-volkmann"
@@ -3827,7 +3838,7 @@
 		{
 			"source": "/zen/impress.html",
 			"status": "excluded",
-			"sourceFile": "src/content/docs/impressum.mdx",
+			"sourceFile": null,
 			"target": null,
 			"viertel": null,
 			"note": "Impressum wird neu geschrieben, nicht aus der Quelle übernommen (außerhalb von #170).",
@@ -3836,7 +3847,7 @@
 		{
 			"source": "/zen/zenstart.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/index.mdx",
 			"target": {
 				"kind": "zentrum",
 				"id": "stadt/zentrum"
@@ -3848,7 +3859,7 @@
 		{
 			"source": "/zuk/zukstart.html",
 			"status": "migrated",
-			"sourceFile": "src/content/docs/xeniapolis/zukunft/index.mdx",
+			"sourceFile": "docs/reference/xeniapolis-source/zukunft/index.mdx",
 			"target": {
 				"kind": "viertel",
 				"id": "stadt/zukunft"

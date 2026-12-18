@@ -6,6 +6,8 @@ import {
 	normalizeText,
 	pageCoverage,
 	rowsToCompare,
+	rowsWithoutNote,
+	sourceFileProblems,
 	splitSentences,
 } from './xeniapolis-source-gate-rules'
 
@@ -168,5 +170,57 @@ describe('findSourceFinding', () => {
 		const exceptionRow = { ...row, unclear: 'Ein Dossier listet Einträge ohne eigenen Textkörper.' }
 		const finding = findSourceFinding(exceptionRow, 'Satz eins. Satz zwei fehlt.', 'Satz eins.')
 		expect(finding?.exception).toBe('Ein Dossier listet Einträge ohne eigenen Textkörper.')
+	})
+})
+
+describe('sourceFileProblems', () => {
+	const sourceRow = (source: string, sourceFile: string | null) =>
+		({
+			source,
+			status: 'deferred',
+			sourceFile,
+			target: null,
+			viertel: null,
+			note: 'x',
+			unclear: null,
+		}) as const
+
+	it('reports nothing when every sourceFile exists and every file has a row', () => {
+		const rows = [sourceRow('/a.html', 'dir/a.mdx'), sourceRow('/n.html', null)]
+		expect(
+			sourceFileProblems({ rows }, (file) => file === 'dir/a.mdx', new Set(['dir/a.mdx'])),
+		).toEqual([])
+	})
+
+	it('reports a sourceFile that does not exist', () => {
+		const rows = [sourceRow('/a.html', 'dir/a.mdx')]
+		expect(sourceFileProblems({ rows }, () => false, new Set())).toEqual([
+			'/a.html: source file dir/a.mdx is missing',
+		])
+	})
+
+	it('reports a file in the source folder that no row names', () => {
+		const rows = [sourceRow('/a.html', 'dir/a.mdx')]
+		expect(
+			sourceFileProblems({ rows }, () => true, new Set(['dir/a.mdx', 'dir/stray.mdx'])),
+		).toEqual(['dir/stray.mdx: source file has no mapping row'])
+	})
+
+	it('accepts several rows that share one source file', () => {
+		const rows = [sourceRow('/a.html', 'dir/a.mdx'), sourceRow('/b.html', 'dir/a.mdx')]
+		expect(
+			sourceFileProblems({ rows }, (file) => file === 'dir/a.mdx', new Set(['dir/a.mdx'])),
+		).toEqual([])
+	})
+})
+
+describe('rowsWithoutNote', () => {
+	it('lists a row without a sourceFile and without a note', () => {
+		const rows = [
+			{ source: '/c.html', status: 'chrome', sourceFile: null, note: '  ' },
+			{ source: '/d.html', status: 'chrome', sourceFile: null, note: 'Chrome.' },
+			{ source: '/e.html', status: 'deferred', sourceFile: 'x.mdx', note: '' },
+		] as const
+		expect(rowsWithoutNote({ rows: rows as never }).map((row) => row.source)).toEqual(['/c.html'])
 	})
 })

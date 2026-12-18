@@ -1,0 +1,14 @@
+{
+	"summary": { "chrome": 1 },
+	"rows": [
+		{
+			"source": "/q/chrome.html",
+			"status": "chrome",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Navigationsrahmen, kein Quelltext.",
+			"unclear": null
+		}
+	]
+}

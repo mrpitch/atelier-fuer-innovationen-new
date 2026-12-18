@@ -2,20 +2,21 @@
 // approved mapping table and the finished content tree, then writes a report
 // of every page that still holds placeholder content. The same run also
 // carries the source-text gate (issue #229, epic #228): a sentence-level
-// comparison of each source page against its migrated target, when an old
-// repo checkout is given.
+// comparison of each source page against its migrated target. The source
+// pages live in this repo under docs/reference/xeniapolis-source/ (issue
+// #241), so the gate runs without an external path.
 //
-//   pnpm xeniapolis:check [content-dir] [mapping-file] [report-file] [old-repo] [source-report-file]
+//   pnpm xeniapolis:check [content-dir] [mapping-file] [report-file] [source-root] [source-report-file]
 //
-// Exits non-zero when a row of the mapping table stays `unmapped`, or a
+// Exits non-zero when a row of the mapping table stays `unmapped`, a
 // `deferred`/`excluded` row's target was written where #170's own sub-issues
-// could have written it. The report is informational: a page with missing
-// fields, Platzhalter or missing alt texts doesn't fail the run, only the two checks above
-// do. The source-text gate is informational too, by design (#229: "Treffer
+// could have written it, a row's `sourceFile` is missing, a file in the
+// source folder has no row, or a row without a `sourceFile` has no `note`.
+// The report is informational: a page with missing fields, Platzhalter or
+// missing alt texts doesn't fail the run, only the checks above do. The sentence comparison is informational too, by design (#229: "Treffer
 // erscheinen vorerst nur als Bericht, nicht als Fehler") — it never
-// contributes to the exit code, and is skipped entirely when `old-repo` is
-// omitted, since the old repo's transcribed MDX lives outside this repo (the
-// same precondition `import:xeniapolis` already has).
+// contributes to the exit code. `source-root` is the directory the mapping's
+// `sourceFile` paths are relative to and defaults to the repo root.
 import fs from 'node:fs'
 import { register } from 'node:module'
 import path from 'node:path'
@@ -33,15 +34,18 @@ const mappingFile = path.resolve(
 const reportFile = path.resolve(
 	process.argv[4] ?? path.join(repoRoot, 'docs/reference/xeniapolis-completion-report.md'),
 )
-const oldRepoDir = process.argv[5] === undefined ? undefined : path.resolve(process.argv[5])
+const sourceRoot = path.resolve(process.argv[5] ?? repoRoot)
 const sourceReportFile = path.resolve(
 	process.argv[6] ?? path.join(repoRoot, 'docs/reference/xeniapolis-source-gate-report.md'),
 )
 
+const INVENTORY_NAME = 'xeniapolis-source-map.json'
+
 const { deriveId, kindOfPath, splitDocument } = await import('../src/lib/content/index')
 const { deferredOrExcludedWritten, findPageFindings, unmappedRows } =
 	await import('./xeniapolis-gate-rules')
-const { findSourceFinding, rowsToCompare } = await import('./xeniapolis-source-gate-rules')
+const { findSourceFinding, rowsToCompare, rowsWithoutNote, sourceFileProblems } =
+	await import('./xeniapolis-source-gate-rules')
 
 // Reads each page's own raw frontmatter and body with splitDocument, the
 // same way docs-check.mts reads docs/*.md, rather than buildContentGraph's
@@ -131,18 +135,29 @@ const report = [
 fs.mkdirSync(path.dirname(reportFile), { recursive: true })
 fs.writeFileSync(reportFile, report)
 
-// The source-text gate (issue #229, epic #228) needs the old repo's own
-// transcribed MDX, which lives outside this repo (the same precondition
-// `import:xeniapolis` already has) — so it only runs, and only writes its
-// own report, when a checkout is given. CI's bare `pnpm xeniapolis:check`
-// skips it, same as today.
-if (oldRepoDir === undefined) {
-	console.log('xeniapolis:check: no old-repo path given, skipping the source-text gate (#229)')
-} else {
+// The source-text gate (issue #229, epic #228) compares the transcribed MDX
+// under docs/reference/xeniapolis-source/ with the content tree (issue #241).
+const SOURCE_DIR = 'docs/reference/xeniapolis-source'
+const sourceFolder = path.join(sourceRoot, SOURCE_DIR)
+const sourceFilesOnDisk = new Set(
+	fs.existsSync(sourceFolder)
+		? fs
+				.readdirSync(sourceFolder, { recursive: true, withFileTypes: true })
+				.filter((entry) => entry.isFile() && entry.name !== INVENTORY_NAME)
+				.map((entry) =>
+					path
+						.relative(sourceRoot, path.join(entry.parentPath, entry.name))
+						.split(path.sep)
+						.join('/'),
+				)
+		: [],
+)
+
+{
 	const sourceFindings = rowsToCompare(table, writtenIds)
 		.map((row) => {
 			if (row.sourceFile === null || row.target === null) return undefined
-			const sourcePath = path.join(oldRepoDir, row.sourceFile)
+			const sourcePath = path.join(sourceRoot, row.sourceFile)
 			if (!fs.existsSync(sourcePath)) return undefined
 			const { body: sourceBody } = splitDocument(
 				row.sourceFile,
@@ -171,7 +186,7 @@ if (oldRepoDir === undefined) {
 		),
 		'# Xeniapolis source-text gate report',
 		'',
-		`Generated by ${code('pnpm xeniapolis:check')} from ${code(path.relative(repoRoot, mappingFile))}, every ${code('index.mdx')} under ${code(path.relative(repoRoot, contentDir))} and the old repo's own transcribed MDX at ${code(path.relative(repoRoot, oldRepoDir))}. Each row with a source file and an already-written target (Dossier and Mosaik-Baustein included) is compared sentence by sentence, normalized text, navigation lines excluded. A row the mapping table already marks ${code('unclear')} is listed under Ausnahmen with that note as its own justification, not under Treffer — the table already explains why a 1:1 match can't hold there. Neither section fails the run.`,
+		`Generated by ${code('pnpm xeniapolis:check')} from ${code(path.relative(repoRoot, mappingFile))}, every ${code('index.mdx')} under ${code(path.relative(repoRoot, contentDir))} and the transcribed MDX under ${code(path.relative(repoRoot, sourceFolder))}. Each row with a source file and an already-written target (Dossier and Mosaik-Baustein included) is compared sentence by sentence, normalized text, navigation lines excluded. A row the mapping table already marks ${code('unclear')} is listed under Ausnahmen with that note as its own justification, not under Treffer — the table already explains why a 1:1 match can't hold there. Neither section fails the run.`,
 		'',
 		'## Treffer',
 		'',
@@ -192,6 +207,12 @@ if (oldRepoDir === undefined) {
 }
 
 const failures = [
+	...sourceFileProblems(
+		table,
+		(file) => fs.existsSync(path.join(sourceRoot, file)),
+		sourceFilesOnDisk,
+	),
+	...rowsWithoutNote(table).map((row) => `${row.source}: no sourceFile and no note`),
 	...unmapped.map((row) => `${row.source}: unmapped`),
 	...leaked.map((row) => `${row.target?.id}: ${row.status} page is written into the content tree`),
 ]
