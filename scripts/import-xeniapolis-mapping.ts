@@ -285,6 +285,7 @@ function decideContent(
 				status: 'migrated',
 				target: { kind: 'viertel', id: viertelId(index) },
 				note: 'Startseite des Viertels.',
+				unclear: STARTSEITE_UNCLEAR[match[1]],
 			}
 		}
 	}
@@ -599,6 +600,37 @@ function decideContent(
 
 const STECKBRIEF_UNCLEAR =
 	'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.'
+
+// Every Viertel-Startseite's own copy ends on the same "Weitere Stadtviertel"
+// nav block (#173/#175): a link-only bullet list (already excluded by the
+// source gate's own `isNavigationLine`) introduced by one prose sentence the
+// gate can't tell from real content on its own. Dropped as page chrome,
+// superseded by the real Stadtplan/Ortsleiste navigation (#238).
+const WEITERE_STADTVIERTEL_UNCLEAR =
+	'Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" zählt als reiner Navigations-Treffer.'
+
+// The six Themenstartseiten whose live.txt companion (#243) carries more
+// Fließtext than the old repo's own copy (#241): the extra prose is written
+// into the target body (#238); what's left over per page is each one's own
+// navigation-only residue, named here so the source gate buckets it under
+// Ausnahmen instead of Treffer.
+const STARTSEITE_UNCLEAR: Record<string, string> = {
+	ann: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung trägt darüber hinaus denselben "Was ist Xenia"/"Was bietet Xenia"-Textblock wie /zen/zenstart.html (dort bereits migriert, #237); eine zweite Kopie auf dieser Seite würde den Inhalt nur duplizieren, darum nicht erneut übernommen.`,
+	kon: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung listet zusätzlich eine Gliederung der Themenschwerpunkte als Linkliste zu den Leitthema-Kapiteln – ebenfalls reine Navigation, nicht in den Textkörper übernommen.`,
+	ins: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung listet zusätzlich Medienspiegel- und Präsentations-Rubriken (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, Xenia in der Beschreibung, CeBIT, Telepolis) als Linkliste – ebenfalls reine Navigation, nicht in den Textkörper übernommen.`,
+	zuk: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung verweist außerdem auf "Das XENIA-System" und "Der Arbeitsprozeß" – laut Kopie nie mit eigenem Inhalt gefüllte Baustelle-Seiten (vgl. deren "Nicht migrierte Unterseiten"), darum nicht übernommen.`,
+	wer: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung listet zusätzlich Projektfragen ("Wie entstand Xenia?", "Was ist bisher geschehen?", "Was wird gemacht?", "Wie geht es weiter?", "Wer ist Xenia?") als Linkliste zu anderen Seiten – ebenfalls reine Navigation, nicht in den Textkörper übernommen.`,
+	pot: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung listet zusätzlich die MOSAIK-Bausteine als Linkliste und ein Inhaltsverzeichnis der Webseite – ebenfalls reine Navigation, nicht in den Textkörper übernommen.`,
+	fue: WEITERE_STADTVIERTEL_UNCLEAR,
+	// mar/marstart.html's own copy has no "Weitere Stadtviertel" block and no
+	// live.txt companion, but its Perspektive-Satz (#238, ergänzt aus
+	// die-stadtviertel-der-wissensstadt.mdx) trägt kein eigenes Satzzeichen
+	// und verschmilzt im naiven Satztrenner mit der folgenden Linkliste
+	// "Kontakte und Begegnung" zu einem Lauftext-Satz, den der Quelltext so
+	// nicht noch einmal bildet — die Wörter selbst stehen unverändert im
+	// Zieltext, nur der Satztrenner findet die Grenze nicht wieder.
+	mar: 'Die ergänzte Perspektive-Zeile ("Netzwerk kooperierender Einheiten einer sich entfaltenden Informationsindustrie") trägt im Quelltext kein Satzzeichen und verschmilzt mit der folgenden Linkliste "Kontakte und Begegnung" zu einem Lauftext-Satz, den der naive Satztrenner nicht wortgleich wiederfindet; die Wörter selbst stehen unverändert im Zieltext.',
+}
 const DOSSIER_UNCLEAR =
 	'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.'
 
