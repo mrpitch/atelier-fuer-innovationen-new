@@ -195,13 +195,23 @@ export function findSourceFinding(
 	}
 }
 
+// The live text a source file may carry beside it (issue #243): where the copy
+// of a Themenstartseite is a shortened or rewritten overview, the verbatim text
+// of the live page sits next to it as `<name>.live.txt`. The companion needs no
+// mapping row of its own — the row that names `<name>.mdx` covers it — and the
+// gate reads both together. A file that is not `.mdx` has no companion.
+export function liveCompanion(sourceFile: string): string | null {
+	return sourceFile.endsWith('.mdx') ? sourceFile.replace(/\.mdx$/, '.live.txt') : null
+}
+
 // The two directions of the source folder's integrity (issue #241): every
 // `sourceFile` a row names exists, and every file in the folder is named by a
 // row. A file may be named by several rows: one transcribed page can stand for
 // several source pages (the Medienspiegel). `exists` answers whether a
 // `sourceFile` is there; `folderFiles` is every file under the source folder,
 // as paths relative to the source root, in the same form as `sourceFile`. A
-// row with no `sourceFile` has nothing to check here.
+// row with no `sourceFile` has nothing to check here. A `.live.txt` companion
+// (see liveCompanion) counts as named when its `.mdx` file is.
 export function sourceFileProblems(
 	table: MappingTable,
 	exists: (sourceFile: string) => boolean,
@@ -216,8 +226,10 @@ export function sourceFileProblems(
 			problems.push(`${row.source}: source file ${row.sourceFile} is missing`)
 		}
 	}
+	const companions = new Set([...named].map(liveCompanion).filter((file) => file !== null))
 	for (const file of [...folderFiles].sort()) {
-		if (!named.has(file)) problems.push(`${file}: source file has no mapping row`)
+		if (!named.has(file) && !companions.has(file))
+			problems.push(`${file}: source file has no mapping row`)
 	}
 	return problems
 }

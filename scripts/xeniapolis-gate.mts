@@ -44,7 +44,7 @@ const INVENTORY_NAME = 'xeniapolis-source-map.json'
 const { deriveId, kindOfPath, splitDocument } = await import('../src/lib/content/index')
 const { deferredOrExcludedWritten, findPageFindings, unmappedRows } =
 	await import('./xeniapolis-gate-rules')
-const { findSourceFinding, rowsToCompare, rowsWithoutNote, sourceFileProblems } =
+const { findSourceFinding, liveCompanion, rowsToCompare, rowsWithoutNote, sourceFileProblems } =
 	await import('./xeniapolis-source-gate-rules')
 
 // Reads each page's own raw frontmatter and body with splitDocument, the
@@ -159,10 +159,13 @@ const sourceFilesOnDisk = new Set(
 			if (row.sourceFile === null || row.target === null) return undefined
 			const sourcePath = path.join(sourceRoot, row.sourceFile)
 			if (!fs.existsSync(sourcePath)) return undefined
-			const { body: sourceBody } = splitDocument(
-				row.sourceFile,
-				fs.readFileSync(sourcePath, 'utf8'),
-			)
+			const { body: copyBody } = splitDocument(row.sourceFile, fs.readFileSync(sourcePath, 'utf8'))
+			// The verbatim live text beside the copy (issue #243) is part of the source.
+			const companion = liveCompanion(row.sourceFile)
+			const livePath = companion === null ? null : path.join(sourceRoot, companion)
+			const liveBody =
+				livePath !== null && fs.existsSync(livePath) ? fs.readFileSync(livePath, 'utf8') : ''
+			const sourceBody = liveBody === '' ? copyBody : `${copyBody}\n\n${liveBody}`
 			return findSourceFinding(row, sourceBody, bodyById.get(row.target.id) ?? '')
 		})
 		.filter((finding) => finding !== undefined)
