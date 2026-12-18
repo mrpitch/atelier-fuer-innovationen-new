@@ -1,10 +1,10 @@
 {
 	"summary": {
 		"chrome": 35,
-		"deferred": 107,
+		"deferred": 81,
 		"excluded": 3,
 		"http-error": 32,
-		"migrated": 166
+		"migrated": 192
 	},
 	"rows": [
 		{
@@ -825,27 +825,27 @@
 		},
 		{
 			"source": "/ins/meilen0.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/meilen0"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ins/radio0.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/radio0"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ins/telepol0.html",
@@ -861,291 +861,291 @@
 		},
 		{
 			"source": "/ins/web0.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/web0"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ins/zeitun0.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun0"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "docs/reference/xeniapolis-source/archiv/medienspiegel.mdx fasst 4 Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
 		},
 		{
 			"source": "/ins/zeitun01.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/01-tempo-spinner-vom-dienst.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun01"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun02.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/02-manager-magazin-das-letzte-experiment.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun02"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun03.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/03-manager-magazin-lizenz-zum-spinnen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun03"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun04.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/04-merchants-of-vision.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun04"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun05.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/05-hannoversche-allgemeine-der-hauptberufliche-visionaer.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun05"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun06.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/06-sueddeutsche-orakel-und-navigation.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun06"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun07a.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/07-sni-in-nrw-staedte-des-wissens.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun07a"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun08.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/08-handelsblatt-stadt-der-1000-kreuzungen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun08"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun09.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/09-hannoversche-allgemeine-wissensstadt-zur-expo-2000.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun09"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun10.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/10-hannoversche-allgemeine-chancen-2000.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun10"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun11.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/11-neue-presse-in-der-stadt-des-wissens-lernen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun11"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun12.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/12-neue-presse-xenia-soll-bleiben.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun12"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun13.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/13-neue-presse-frust-ueber-expo-zankerei.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun13"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun15.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/15-screen-multimedia-allgegenwaertiger-campus.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun15"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun18.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/18-spiegel-meine-chaos-chance.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun18"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Die Quelle bindet ein eigenes `<Illu>`-Inhaltsbild ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor (anders als der Text, #241), darum nicht übernommen."
 		},
 		{
 			"source": "/ins/zeitun19.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/19-spiegel-editorial.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun19"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun20.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/20-spiegel-hochdotiertes-missverstaendnis.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun20"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun21.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/21-muenchner-merkur-mit-bauklotzen-aus-der-krise.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun21"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": "Die Quelle bindet ein eigenes `<Illu>`-Inhaltsbild ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor (anders als der Text, #241), darum nicht übernommen."
 		},
 		{
 			"source": "/ins/zeitun22.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/22-wiener-kurier-ich-bin-hier-der-spinner.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun22"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun23.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/23-badische-zeitung-ergebnis-von-zehn-jahren-denkarbeit.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun23"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun24.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/24-kleine-zeitung-spinner-vom-dienst.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun24"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun25.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/zeitungen/25-sueddeutsche-ein-mann-spinnt.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-im-spiegel-der-presse/zeitun25"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-im-spiegel-der-presse. Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
+			"unclear": null
 		},
 		{
 			"source": "/ins_frame.html",

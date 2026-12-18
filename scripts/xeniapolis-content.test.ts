@@ -63,6 +63,9 @@ function words(markdown: string): string[] {
 	return (
 		markdown
 			.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+			// Link text may itself carry one nested `[sic]` (e.g. the medienspiegel
+			// Zeitungen list, issue #233): a bare `[^\]]*` capture would stop at
+			// that inner `]` and miss the outer one.
 			.replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
 			.replaceAll('[sic]', '')
 			.match(/[^\s*_#>|\\-]+/g) ?? []
