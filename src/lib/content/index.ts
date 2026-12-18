@@ -33,7 +33,7 @@ export type {
 	ContentDocument,
 	ContentKind,
 	Dossier,
-	DossierInhaltEintrag,
+	DossierEintrag,
 	Ereignis,
 	Hinweis,
 	Kapitel,

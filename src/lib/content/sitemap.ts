@@ -4,6 +4,7 @@ import type {
 	Abschnitt,
 	Aufsatz,
 	Dossier,
+	DossierEintrag,
 	Ereignis,
 	Kapitel,
 	MosaikBaustein,
@@ -32,9 +33,12 @@ export interface SitemapInput {
 	// Stadt: the Zentrum, then every Viertel in number order.
 	readonly zentrum: Zentrum | undefined
 	readonly viertel: readonly Viertel[]
-	// Bibliothek: every Aufsatz, Dossier and Mosaik-Baustein (issue #190).
+	// Bibliothek: every Aufsatz, Dossier and Mosaik-Baustein (issue #190),
+	// each Dossier followed by its own Dossier-Einträge (issue #230, number
+	// order).
 	readonly aufsaetze: readonly Aufsatz[]
 	readonly dossiers: readonly Dossier[]
+	readonly dossierEintraege: readonly DossierEintrag[]
 	readonly mosaikBausteine: readonly MosaikBaustein[]
 	// Leitthema: each Kapitel in Kapitel number order, with its own Abschnitte.
 	readonly kapitel: readonly Kapitel[]
@@ -67,7 +71,8 @@ function node(document: Parameters<typeof toLink>[0], children: MutableNode[] = 
 //   Seite tree (Navigation order), where each area's Seite is followed by —
 //   after its own Seite children — its type's documents:
 //     Stadt       → Zentrum, then Viertel (number order)
-//     Bibliothek  → Aufsätze, then Dossiers, then Mosaik-Bausteine (issue #190)
+//     Bibliothek  → Aufsätze, then Dossiers (each with its Dossier-Einträge,
+//                   number order, issue #230), then Mosaik-Bausteine (issue #190)
 //     Leitthema   → Kapitel (number order), each followed by its Abschnitte
 //     Themen      → Themen
 //     Rundgänge   → Rundgänge, each followed by its Stationen (number order)
@@ -119,7 +124,14 @@ export function listSitemap(input: SitemapInput): NavigationNode {
 	])
 	attach('bibliothek', [
 		...input.aufsaetze.map((item) => node(item)),
-		...input.dossiers.map((item) => node(item)),
+		...input.dossiers.map((dossier) =>
+			node(
+				dossier,
+				input.dossierEintraege
+					.filter((eintrag) => eintrag.dossierId === dossier.id)
+					.map((eintrag) => node(eintrag)),
+			),
+		),
 		...input.mosaikBausteine.map((item) => node(item)),
 	])
 	attach(

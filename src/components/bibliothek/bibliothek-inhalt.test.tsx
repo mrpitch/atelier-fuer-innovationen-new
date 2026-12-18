@@ -38,7 +38,19 @@ const dossier: Dossier = {
 	draft: false,
 	typ: 'Ausstellung',
 	zeitraum: 'März 1995',
-	inhalt: [{ nummer: 1, titel: 'Erste Seite', typ: 'Originalseite' }],
+	inhalt: [
+		{
+			id: 'bibliothek/dossiers/ein-dossier/erste-seite',
+			url: '/mein-dossier/1',
+			title: 'Erste Seite',
+			description: 'Platzhalter für Tests.',
+			body: '',
+			draft: false,
+			typ: 'Originalseite',
+			dossierId: 'bibliothek/dossiers/ein-dossier',
+			number: 1,
+		},
+	],
 	umfang: '1 Originalseite',
 	number: 1,
 }
