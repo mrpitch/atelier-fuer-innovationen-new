@@ -38,7 +38,7 @@ The content is laid out as a **Wissensstadt** the visitor walks through: one Zen
 
 ## Brand Commitments
 
-- Xenia is the visible name. The wordmark is "Xenia · Städte des Wissens".
+- Xeniapolis is the visible name. The wordmark is "Xeniapolis · Städte des Wissens", with the Grundriss mark before it.
 - Atelier für Innovationen is the publisher, named in the footer and the Impressum, not as the site's headline brand.
 - Readers are addressed formally, with "Sie".
 
