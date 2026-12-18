@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
 import { Lead } from '@/components/ui/lead'
 import { RichText } from '@/components/ui/rich-text'
-import type { Dossier, DossierInhaltEintrag } from '@/lib/content'
+import type { Dossier, DossierEintrag } from '@/lib/content'
 import { contentGraph, shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { displayUrl } from '@/lib/utils/display-url'
@@ -67,17 +67,19 @@ function ZumDossierRail({ items }: { items: readonly ZumDossierCard[] }) {
 	)
 }
 
-function DossierInhaltItem({ eintrag }: { eintrag: DossierInhaltEintrag }) {
+// Links to the Eintrag's own page (issue #230: every Dossier-Eintrag is its
+// own page now, reachable from here).
+function DossierInhaltItem({ eintrag }: { eintrag: DossierEintrag }) {
 	return (
 		<li>
-			<Item variant="outline">
+			<Item render={<Link href={eintrag.url} />} variant="outline">
 				<ItemContent>
 					<div className="flex items-start gap-4">
 						<span className="shrink-0 font-heading text-2xl text-muted-foreground">
-							{formatTwoDigits(eintrag.nummer)}
+							{formatTwoDigits(eintrag.number)}
 						</span>
 						<div className="flex flex-col gap-1">
-							<ItemTitle>{eintrag.titel}</ItemTitle>
+							<ItemTitle>{eintrag.title}</ItemTitle>
 							{eintrag.quelle && (
 								<ItemDescription>{t('dossier.quelle', { quelle: eintrag.quelle })}</ItemDescription>
 							)}
@@ -177,7 +179,7 @@ async function DossierDetail({ dossier, locale, ...props }: DossierDetailProps) 
 					<RailHeading>{t('dossier.inhaltHeading')}</RailHeading>
 					<ul className="flex flex-col gap-3">
 						{dossier.inhalt.map((eintrag) => (
-							<DossierInhaltItem key={eintrag.nummer} eintrag={eintrag} />
+							<DossierInhaltItem key={eintrag.number} eintrag={eintrag} />
 						))}
 					</ul>
 				</section>

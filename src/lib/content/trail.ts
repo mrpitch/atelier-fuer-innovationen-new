@@ -15,9 +15,10 @@ export interface Trail {
 
 // The document a breadcrumb trail continues with above this one: where the
 // reader reaches it from (ADR-0003). A Kapitel is read inside its Viertel, an
-// Abschnitt inside its Kapitel, a Station inside its Rundgang; every other
-// type continues with its folder, whose own Seite (Stadt, Themen, Rundgänge,
-// …) joins the trail if there is a published one.
+// Abschnitt inside its Kapitel, a Station inside its Rundgang, a
+// Dossier-Eintrag inside its Dossier (issue #230); every other type
+// continues with its folder, whose own Seite (Stadt, Themen, Rundgänge, …)
+// joins the trail if there is a published one.
 function logicalParent(entry: ContentDocument): string | undefined {
 	switch (entry.kind) {
 		case 'kapitel':
@@ -26,6 +27,8 @@ function logicalParent(entry: ContentDocument): string | undefined {
 			return entry.document.kapitelId
 		case 'station':
 			return entry.document.rundgangId
+		case 'dossierEintrag':
+			return entry.document.dossierId
 		default:
 			return parentId(entry.document.id)
 	}
@@ -67,8 +70,10 @@ function ortsleisteThemenOrder(set: ContentSet): ContentSet['thema'] {
 // "← Vorheriger Aufsatz"/"Nächster Aufsatz →" buttons walk this). Dossiers
 // walk their resolved `number` order (bibliothek/dossiers/meta.json, issue
 // #184) — the Ortsleiste's "Xenia in Telepolis ’95 →" button on a Dossier
-// page walks this. The Zentrum and every other type have none: a
-// one-document "sequence" never has a previous or a next.
+// page walks this. Dossier-Einträge only their own Dossier's, the same split
+// Stationen make for their own Rundgang (issue #230). The Zentrum and every
+// other type have none: a one-document "sequence" never has a previous or a
+// next.
 export function buildTrail(
 	set: ContentSet,
 	entries: readonly ContentDocument[],
@@ -97,6 +102,10 @@ export function buildTrail(
 	addSequence(set.mosaikBaustein, set.mosaikBaustein.map(toLink))
 	addSequence(set.aufsatz, set.aufsatz.map(toLink))
 	addSequence(set.dossier, set.dossier.map(toLink))
+	for (const dossier of set.dossier) {
+		const eintraege = set.dossierEintrag.filter((eintrag) => eintrag.dossierId === dossier.id)
+		addSequence(eintraege, eintraege.map(toLink))
+	}
 
 	function sequenceFor(id: string): readonly NavigationLink[] | undefined {
 		return byId.get(id)?.kind === 'seite' ? siblingsOf(id) : sequenceById.get(id)

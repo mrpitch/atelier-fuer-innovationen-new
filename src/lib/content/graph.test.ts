@@ -786,6 +786,115 @@ describe('buildContentGraph', () => {
 		})
 	})
 
+	describe('Dossier-Eintrag (issue #230)', () => {
+		it('gives every Dossier-Eintrag its own URL, number and body, computing the Umfang from them', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			const dossier = graph.getDossier('bibliothek/dossiers/ein-dossier')
+			expect(dossier?.inhalt.map((eintrag) => [eintrag.id, eintrag.url, eintrag.number])).toEqual([
+				['bibliothek/dossiers/ein-dossier/erste-seite', '/bibliothek/ein-dossier/1', 1],
+				['bibliothek/dossiers/ein-dossier/presseartikel', '/bibliothek/ein-dossier/2', 2],
+				['bibliothek/dossiers/ein-dossier/zweite-seite', '/bibliothek/ein-dossier/3', 3],
+			])
+			expect(dossier?.inhalt.every((eintrag) => eintrag.dossierId === dossier.id)).toBe(true)
+
+			const eintrag = graph.getDossierEintrag('bibliothek/dossiers/ein-dossier/presseartikel')
+			expect(eintrag?.body).toContain('Testinhalt.')
+			expect(eintrag?.quelle).toBe('Beispielzeitung')
+			expect(eintrag?.minuten).toBe(10)
+			expect(graph.getDossierEintraegeByDossier('bibliothek/dossiers/ein-dossier')).toEqual(
+				dossier?.inhalt,
+			)
+		})
+
+		it('builds a Dossier with no Dossier-Eintrag at all, Umfang empty', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-order-valid'))
+
+			const dossier = graph.getDossier('bibliothek/dossiers/erstes-dossier')
+			expect(dossier?.inhalt).toEqual([])
+			expect(dossier?.umfang).toBe('')
+			expect(graph.getDossierEintraegeByDossier('bibliothek/dossiers/erstes-dossier')).toEqual([])
+		})
+
+		it('orders and numbers Dossier-Einträge by the optional per-Dossier meta.json, Drafts excluded without gaps', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-eintrag-order-valid'))
+
+			const eintraege = graph.getDossierEintraegeByDossier('bibliothek/dossiers/ein-dossier')
+			expect(eintraege.map((eintrag) => [eintrag.id, eintrag.number])).toEqual([
+				['bibliothek/dossiers/ein-dossier/zweiter', 1],
+				['bibliothek/dossiers/ein-dossier/erster', 2],
+			])
+		})
+
+		it('walks previous/next within one Dossier, in its resolved meta.json order', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-eintrag-order-valid'))
+
+			expect(graph.getNext('bibliothek/dossiers/ein-dossier/zweiter')?.id).toBe(
+				'bibliothek/dossiers/ein-dossier/erster',
+			)
+			expect(graph.getPrevious('bibliothek/dossiers/ein-dossier/erster')?.id).toBe(
+				'bibliothek/dossiers/ein-dossier/zweiter',
+			)
+			expect(graph.getPrevious('bibliothek/dossiers/ein-dossier/zweiter')).toBeUndefined()
+			expect(graph.getNext('bibliothek/dossiers/ein-dossier/erster')).toBeUndefined()
+		})
+
+		it("walks breadcrumbs from a Dossier-Eintrag up to its Dossier, not crossing into another Dossier's", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'dossier-eintrag-order-valid'))
+
+			const breadcrumbs = graph.getBreadcrumbs('bibliothek/dossiers/ein-dossier/erster')
+			expect(breadcrumbs.map((link) => link.id)).toEqual([
+				'',
+				'bibliothek/dossiers/ein-dossier',
+				'bibliothek/dossiers/ein-dossier/erster',
+			])
+		})
+
+		it('falls back to the loader order, numbered from 1, when a Dossier sets no meta.json', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'bibliothek-valid'))
+
+			expect(
+				graph
+					.getDossierEintraegeByDossier('bibliothek/dossiers/ein-dossier')
+					.map((eintrag) => eintrag.number),
+			).toEqual([1, 2, 3])
+		})
+
+		it('fails when a Dossier-Eintrag order omits an actual child, naming the file and the ID', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'dossier-eintrag-order-missing-child'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(
+					path.join('bibliothek', 'dossiers', 'ein-dossier', 'meta.json'),
+				)
+				expect(validationError.field).toBe('bibliothek/dossiers/ein-dossier/zweiter')
+				expect(validationError.reason).toMatch(/missing/i)
+			}
+		})
+
+		it('fails a published Dossier-Eintrag inside a Draft Dossier, naming both files', () => {
+			expect.assertions(4)
+
+			try {
+				buildContentGraph(path.join(fixturesDir, 'draft-ref-dossier-eintrag'))
+			} catch (error) {
+				expect(error).toBeInstanceOf(ContentValidationError)
+				const validationError = error as ContentValidationError
+				expect(validationError.file).toBe(
+					path.join('bibliothek', 'dossiers', 'entwurf-dossier', 'ein-eintrag', 'index.mdx'),
+				)
+				expect(validationError.field).toBe('(parent)')
+				expect(validationError.reason).toContain(
+					path.join('bibliothek', 'dossiers', 'entwurf-dossier', 'index.mdx'),
+				)
+			}
+		})
+	})
+
 	describe('Mosaik-Baustein order from bibliothek/mosaik-bausteine/meta.json (issue #185)', () => {
 		it('orders and numbers Mosaik-Bausteine by the optional meta.json, Drafts excluded without gaps, and walks the same order as previous/next', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'mosaik-baustein-order-valid'))

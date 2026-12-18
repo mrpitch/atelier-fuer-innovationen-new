@@ -11,12 +11,14 @@ import {
 import { validateViertelTeaserReferences } from './body'
 import { buildChronikTimeline, CHRONIK_SEITE_ID, validateChronikEintraege } from './chronik'
 import { flattenSet, lookupSet } from './documents'
-import { resolveDossiers } from './dossier'
+import { orderDossiers, summarizeDossier } from './dossier'
+import { orderDossierEintraege } from './dossier-eintrag'
 import { resolveEreignisse } from './ereignis'
 import {
 	ABSCHNITT_ORDER_FIELD,
 	BIBLIOTHEK_ORDER_FIELD,
 	ContentValidationError,
+	DOSSIER_EINTRAG_ORDER_FIELD,
 	DOSSIER_ORDER_FIELD,
 	MOSAIK_BAUSTEIN_ORDER_FIELD,
 	RUNDGANG_ORDER_FIELD,
@@ -64,6 +66,7 @@ import type {
 	ContentKind,
 	ContentSet,
 	Dossier,
+	DossierEintrag,
 	Ereignis,
 	Kapitel,
 	KindMap,
@@ -81,7 +84,7 @@ import type {
 	Viertel,
 	Zentrum,
 } from './types'
-import { pathUrl } from './urls'
+import { bibliothekUrl, pathUrl } from './urls'
 import { orderViertel, resolveHinweise, resolveZentrum } from './viertel'
 
 // Compiles a document's MDX body through Next's MDX pipeline (ADR-0002) — the
@@ -193,6 +196,12 @@ export interface ContentGraph {
 	// derived from each Dossier's optional Viertel reference, the same way
 	// getAufsaetzeByViertel is.
 	getDossiersByViertel(viertelId: string): readonly Dossier[]
+	// A Dossier's published Dossier-Einträge, ordered by its own meta.json
+	// when it sets one, or the loader's own read order otherwise (issue
+	// #230) — "Inhalt des Dossiers" is this list, never listed by hand on the
+	// Dossier itself.
+	getDossierEintraegeByDossier(dossierId: string): readonly DossierEintrag[]
+	getDossierEintrag(id: string, locale?: string): DossierEintrag | undefined
 	// Every Mosaik-Baustein (glossary, issue #190), each with its Abschnitt
 	// references checked and its label and Viertel derived from them.
 	readonly mosaikBausteine: readonly MosaikBaustein[]
@@ -382,13 +391,36 @@ export function buildContentGraph(
 	// together for a collision once every one of them has its own URL.
 	const ereignisse = resolveEreignisse(loaded.ereignis, loaded.thema, isVisible)
 	const personen = resolvePersonen(loaded.person, isVisible)
-	const dossiers = resolveDossiers(
+	// Dossier and Dossier-Eintrag (issue #230): the same two-step split
+	// Rundgang/Station make below — a Dossier's own Dossier-Einträge need its
+	// shell (id, draft, and, once visible, url) resolved first, since a
+	// Dossier-Eintrag's URL and Draft-parent check both depend on it; only
+	// then can summarizeDossier compute this Dossier's own Umfang from them.
+	const orderedDossiers = orderDossiers(
 		loadOptionalOrder(contentDir, BIBLIOTHEK_DOSSIERS_DIR, DOSSIER_ORDER_FIELD),
 		loaded.dossier,
 		loaded.ereignis,
 		loaded.viertel,
 		isVisible,
 	)
+	const dossierEintragDocuments = groupByParent(loaded.dossierEintrag)
+	const eintraegeByDossier = new Map<string, readonly DossierEintrag[]>()
+	const dossiers: Dossier[] = []
+	let dossierNumber = 0
+	for (const document of orderedDossiers) {
+		const eintraege = orderDossierEintraege(
+			document,
+			isVisible(document) ? { id: document.id, url: bibliothekUrl(document.id) } : undefined,
+			loadOptionalOrder(contentDir, document.id, DOSSIER_EINTRAG_ORDER_FIELD),
+			dossierEintragDocuments.get(document.id) ?? [],
+			isVisible,
+		)
+		if (!isVisible(document)) continue
+		dossierNumber += 1
+		eintraegeByDossier.set(document.id, eintraege)
+		dossiers.push(summarizeDossier(document, eintraege, dossierNumber))
+	}
+	const dossierEintraege = dossiers.flatMap((item) => eintraegeByDossier.get(item.id) ?? [])
 	const mosaikBausteine = resolveMosaikBausteine(
 		loadOptionalOrder(contentDir, BIBLIOTHEK_MOSAIK_DIR, MOSAIK_BAUSTEIN_ORDER_FIELD),
 		loaded.mosaikBaustein,
@@ -496,6 +528,7 @@ export function buildContentGraph(
 		rundgang: rundgaenge,
 		station: stationen,
 		dossier: dossiers,
+		dossierEintrag: dossierEintraege,
 		mosaikBaustein: mosaikBausteine,
 		ereignis: ereignisse,
 		person: personen,
@@ -608,6 +641,7 @@ export function buildContentGraph(
 			viertel: published(viertel),
 			aufsaetze: published(aufsaetze),
 			dossiers: published(dossiers),
+			dossierEintraege: published(dossierEintraege),
 			mosaikBausteine: published(mosaikBausteine),
 			kapitel: published(kapitel),
 			abschnitte: published(abschnitte),
@@ -635,6 +669,8 @@ export function buildContentGraph(
 			dossiers.find((dossier) => dossier.ereignisId === ereignisId),
 		getDossiersByViertel: (viertelId) =>
 			dossiers.filter((dossier) => dossier.viertelId === viertelId),
+		getDossierEintraegeByDossier: (dossierId) => eintraegeByDossier.get(dossierId) ?? [],
+		getDossierEintrag: (id, locale) => find('dossierEintrag', id, locale),
 		mosaikBausteine,
 		getMosaikBaustein: (id, locale) => find('mosaikBaustein', id, locale),
 		getMosaikBausteineByViertel: (viertelId) =>
