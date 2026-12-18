@@ -43,25 +43,24 @@ four the Illustration registry covers.
   navigation chrome and the Siemens AG, 1996 copyright footer (the old
   repo's own source map: "Pure navigation chrome … no unique prose"); neither
   is reproduced here, nor is the old Siemens contact address.
-- **Missing fields**: none — `zentrumFrontmatterSchema` has no field beyond
-  `title`/`description`/`shortTitle`/`draft`, and both are already the
-  Viertel-scaffold's final values, not Xeniapolis-sourced.
-- **Not carried over**: `die-stadtviertel-der-wissensstadt.mdx`'s own
-  "Das Zentrum der Wissenstadt" Steckbrief-shaped text (Prozeßansatz,
-  Konzeptionelle Hinweise, Prozeßdokument) — the mapping table flags this
-  page as the Zentrum's Steckbrief source, but the Zentrum has no Steckbrief
-  field to hold it (`kartei-design-system.md`: "epic #92 specs it as the
-  Viertel composition … without Steckbrief and Aufsätze"). Left for a content-
-  model follow-up, not fabricated or dropped silently. **Issue #209**: the
-  mapping table's own row for `/ann/viertel0.html` used to read as if this
-  content had landed somewhere ("Quelle der Steckbrief-Felder des
-  Zentrums.") while staying `migrated` — true in the narrow sense that
-  `stadt/zentrum` is written, but not in the sense a reader would take from
-  that note. Its `note` and `unclear` now say plainly that this part of the
-  source was _not_ carried over and why, instead of only naming it as a
-  source; the row stays `migrated` (not `deferred`) because `stadt/zentrum`
-  genuinely is written — `xeniapolis-gate.mts` fails a `deferred`/`excluded`
-  row whose target already exists in the tree.
+- **`steckbrief` (issue #237)**: sourced from `die-stadtviertel-der-
+wissensstadt.mdx`'s own "Das Zentrum der Wissenstadt" section (source
+  `/ann/viertel0.html`) — `prozessansatz` its "Prozeßansatz:" line,
+  `bauform` its "Konzeptionelle Hinweise:" text, `prozessdokument` its
+  "Prozeßdokument:" text, the same three-way split the 8 Viertel already use.
+  `zentrumSteckbriefSchema` has no `imStadtzentrum` counterpart: the Zentrum
+  is the Stadtzentrum, so it has no place within it to name. **Issue #209**:
+  the mapping table's own row for `/ann/viertel0.html` used to say this
+  content was _not_ carried over, pending this content-model follow-up; its
+  `note` and `unclear` now read the same way a Viertel Steckbrief source
+  row's do, since `zentrumFrontmatterSchema` has a Steckbrief field to hold
+  it. The Steckbrief itself is not rendered on `/stadt/zentrum`
+  (`kartei-design-system.md`: "epic #92 specs it as the Viertel composition
+  … without Steckbrief and Aufsätze") — this issue only extends the content
+  model, not that page's layout.
+- **Missing fields**: none — `title`/`description`/`shortTitle`/`draft` are
+  already the Viertel-scaffold's final values, not Xeniapolis-sourced, and
+  `steckbrief` is sourced above.
 - **Bilder (issue #174)**: `/zen/zenstart.html`'s only image asset,
   `/gifs/b_icons/platz.gif`, is the Stadtplatz image map (`usemap`) whose
   clickable areas link to each Viertel's frame — pure navigation chrome, not
@@ -475,10 +474,9 @@ the Person type afterwards.
 - **Not written here**: `/wer/idee0.html` (`die-idee.mdx`, "Zur Entstehung
   der Idee der Wissensstadt") — the mapping table's own `excluded` status,
   the issue says so explicitly. `/wer/werist0.html` (`mitwirkende.mdx`) also
-  stays untouched: its mapping target is `seite`/`mitwirkende`, not an Aufsatz,
-  and the issue scopes this batch to Aufsätze only — the existing
-  `src/content/mitwirkende/index.mdx` Seite (formerly `menschen`, issue #221)
-  builds its list from these Aufsätze.
+  stayed untouched here: its mapping target is `seite`/`mitwirkende`, not an
+  Aufsatz, and this issue scopes this batch to Aufsätze only — written
+  instead as part of "Zentrum und Wer ist Xenia" below (issue #237).
 
 ## Aktualität der Quelltexte (issue #241)
 
@@ -635,3 +633,36 @@ Stadtvierteln der Wissensstadt` (the source file this entry names,
 - **Reihenfolge**: `bibliothek/dossiers/xenia-im-spiegel-der-presse/meta.json` legt die 26 fest (ohne die Datei würde die alphabetische Lese-Reihenfolge `meilen0`, `radio0`, `web0`, `zeitun0…` ergeben, nicht die Quellenreihenfolge).
 - **Spec conflict**: `content-layer.md`s "Derived, never written" gilt für Frontmatter-Felder, Menu-Labels und Komponenten (Zahlen, URLs, Zählwerte), nicht für wortgetreuen Body-Fließtext; es gibt in der Komponenten-Registry (`src/mdx-components.tsx`) keine Graph-fähige Link-Komponente für interne Querverweise in Prosa, nur `ViertelTeaser` und die Bild-Auflösung. `zeitun0`s 22 umgeschriebene Linkziele (oben) sind darum literale `/bibliothek/xenia-im-spiegel-der-presse/<Position>`-Pfade, nicht graph-abgeleitet — bei einer künftigen Umordnung von `meta.json` würde keiner dieser Links brechen (jede Zahl 1–26 bleibt gültig), aber einzelne könnten auf den falschen Artikel zeigen, ungeprüft von Lint/Test/`links:check`. Eine eigene Link-Komponente dafür zu bauen, geht über den Auftrag von #233 (reine Inhaltsübernahme) hinaus; nicht gebaut.
 - **Dossier-Text**: `index.mdx`s eigener Absatz nannte „ein Interview mit der Projektleitung“ (das erfundene `presse05`-Gerüst) und ist auf die reale Zusammensetzung angepasst; `zeitraum` von `1991–1996` auf `1991–1997` erweitert (die `web0`-Quelle nennt eine Internet-Veranstaltung vom Juni 1997).
+
+## Zentrum und Wer ist Xenia (issue #237)
+
+The Zentrum's own `steckbrief` field (source `/ann/viertel0.html`), see the
+"stadt/zentrum" section above, and `src/content/mitwirkende/index.mdx`'s
+body (source `/wer/werist0.html`).
+
+- **Body**: `mitwirkende/index.mdx`'s body is now the source's own opening
+  paragraph (Helmut Volkmann's one-man start, the Werkstudenten, Frau
+  Freytag-Schönwalde's documentation work, Thomas Lauxmann joining since
+  summer 1995) and its closing sentence about Freunde und Förderer in der
+  Siemens-Abteilung, both verbatim, `[sic]` kept (`gewesem`). The source's own
+  "## Mitwirkende" and "## Partner" link lists in between are not
+  transcribed: every list line is nothing but a markdown link to an old
+  `/docs/xeniapolis/wertschoepfung/…` path, which the source-text gate's own
+  navigation-line rule already treats as chrome, not a sentence — the real
+  list the Mitwirkende Seite shows is generated from the Personen documents
+  instead (`mitwirkende-detail.tsx`, issue #221), never duplicated by hand.
+- **Not rendered**: the Mitwirkende Seite's own layout
+  (`src/app/[[...slug]]/page.tsx`) is one of the dedicated-layout Seiten that
+  never renders its MDX body (`MitwirkendeDetail` shows only `intro` and the
+  generated Personen list) — the same "written, not rendered" situation the
+  Zentrum's new `steckbrief` field is in, not a gap specific to this page.
+- **Content model**: `zentrumSteckbriefSchema` (`src/lib/content/schemas.ts`)
+  — the same three fields a Viertel's Steckbrief has, minus
+  `imStadtzentrum`. Optional on `zentrumFrontmatterSchema`, since the schema
+  can't tell the one real Zentrum document from the many fixture Zentrum
+  documents other components' tests load alongside their own content.
+- **Missing fields**: none for either target.
+- **Bilder**: none on either source page — `/ann/viertel0.html`'s only asset
+  is the Zentrum's own nav icon (`icon-zentrum`, already covered by the
+  Illustration registry, the same exemption every other Viertel/Zentrum nav
+  icon in #173/#175 gets); `/wer/werist0.html` carries no image at all.

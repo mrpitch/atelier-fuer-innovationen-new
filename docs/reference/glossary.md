@@ -71,7 +71,7 @@ A one-sentence statement set apart from the body text. Three kinds share the fie
 _Avoid_: Zitat (for a Leitsatz), motto (for the Viertel's, use Leitsatz)
 
 **Steckbrief**
-The short profile of a Viertel: its Prozessansatz, Bauform, Prozessdokument and its place in the Stadtzentrum.
+The short profile of a Viertel or the Zentrum: its Prozessansatz, Bauform and Prozessdokument. A Viertel's Steckbrief additionally names its place in the Stadtzentrum; the Zentrum's doesn't, since it is the Stadtzentrum.
 _Avoid_: Profil, fact sheet
 
 **Zentrum**
