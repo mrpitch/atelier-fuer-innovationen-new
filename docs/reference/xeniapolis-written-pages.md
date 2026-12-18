@@ -489,3 +489,58 @@ Die Dateien unter `xeniapolis-source/` wurden am 2026-12-18 byte-identisch aus d
 - Themenstartseiten (`annstart`, `konstart`, `werstart`): **Abweichung.** Die Live-Seiten tragen deutlich mehr Fließtext als `annaeherung/index.mdx`, `kontexte/index.mdx` und `wertschoepfung/index.mdx`. Die alten Startseiten sind gekürzte oder neu geschriebene Übersichten, keine Abschrift. Die vollständigen Texte klärt #238.
 - `aufstz12` hat live nur Titel, Autor und den Hinweis "under construction"; die Kopie entspricht dem.
 - `maerkte/kontakt-und-begegnung.mdx` des alten Repos hat keine Quellseite: Es beschreibt die nie gebauten Angebote, auf die `/baustelle.html` verwies. Es wird nicht kopiert und hat keine Zeile.
+
+## Aufsätze A (issue #231)
+
+Geschrieben: die 12 Aufsätze `bibliothek/aufsaetze/staedte-erleben-und-wissen-gewinnen`,
+`…/impressionen-zum-leitbild-staedte-des-wissens-als-staetten-der-begegnung`,
+`…/ueber-datenautobahnen-spricht-man-nicht-man-benutzt-sie`,
+`…/wandel-der-innovationskultur-mit-der-stadt-des-wissens-als-staette-der-begegnung`,
+`…/staedte-des-wissens-metropolen-der-informationsgesellschaft`,
+`…/zukunft-und-kulturelles-gedaechtnis-staedte-des-wissens-als-staetten-der-begegnung`,
+`…/der-grosse-basar`, `…/die-stadt-des-wissens-als-staette-der-begegnung`,
+`…/die-wiederbelebung-der-polis-mit-den-staedten-des-wissens-als-staetten-der-begegnung`,
+`…/die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur`,
+`…/technologiemanagement-in-der-informationsindustrie` and
+`…/wieviel-umweltschutz-braucht-die-wirtschaft` (`/ins/aufstz01`–`06`, `08`–`11`, `13`, `14`),
+plus the Dossier `bibliothek/dossiers/praesentationen` (`/ins/aufstz0`, the
+Veröffentlichungsübersicht).
+
+- **Body (the 12 Aufsätze)**: each sourced verbatim from its own
+  `xeniapolis-source/archiv/aufsaetze/*.mdx` file (mapping table), `viertelId:
+stadt/inszenierung`. None of the twelve carries an image, a nav-chrome link
+  line or a `[sic]` marker in this source folder, so no line was dropped or
+  flagged beyond the copy itself.
+- **`aufstz07`**: no mapping row and no source file under
+  `xeniapolis-source/archiv/aufsaetze/` or in `xeniapolis-source-map.json` —
+  a gap in the old site's own numbering (`aufstz07`, `16` and `22` are all
+  absent there), not a migration gap. Nothing to write.
+- **`aufstz12`**: `#232`'s own page (`bibliothek/aufsaetze/aufbruch-zum-kontinent-der-loesungen`),
+  not written here.
+- **`bibliothek/dossiers/praesentationen`**: the mapping row's own `unclear`
+  note says a Dossier lists entries without its own body text, and that the
+  full texts of its cited works may neither be merged nor shortened into it —
+  exactly the shape `dossierFrontmatterSchema`'s `inhalt` already has
+  (`nummer`/`titel`/`typ`/`quelle`, no reference field at all, issue #190).
+  Every one of the 27 works `aufstz0.html` lists (23 Veröffentlichungen, 4
+  Unveröffentlichte Manuskripte) became one `inhalt` entry, `titel`/`quelle`
+  verbatim from the source list, `typ` "Aufsatz" (22), "Dokument" (the
+  zfe-aktuell Beilage, matching the same work's own `typ` on the
+  `xenia-auf-der-cebit-95` Dossier) or "Manuskript" (the 4 unveröffentlichte).
+  The body carries the source's own intro sentence and its "Anm."
+  footnote about the (Volkmann …) codes' own duplicate assignment, both
+  verbatim; `[sic]` kept on the two Manuskript entries the source already
+  marks. **Not linked**: no `inhalt` entry and no body sentence links to a
+  real page — the schema's own entries carry no reference field, no existing
+  Dossier body links to one either, and most of the 27 works (15, 17-21,
+  23-26, both unnumbered Aufsätze, `cities-of-knowledge`) aren't written yet,
+  so a link would dangle. `#230`'s own "Dossier-Eintrag als eigene Seite"
+  (`feat/230-dossier-eintrag-seite`, unmerged) would let a Dossier's entries
+  resolve to real child pages instead — not used here, since it isn't on this
+  branch and has no real content of its own yet either.
+- **Missing fields**: none — `title`, `description` and `viertelId`
+  (Aufsätze) or `title`, `description`, `typ`, `zeitraum`, `inhalt`
+  (the Dossier) are all sourced. No document in this batch needed
+  `draft: true`.
+- **Bilder**: none — no `<Illu>`/`<Slide>`/`<img>` tag anywhere in this
+  batch's source files.
