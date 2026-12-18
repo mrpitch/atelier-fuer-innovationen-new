@@ -166,9 +166,23 @@ export const viertelFrontmatterSchema = z.object({
 
 export type ViertelFrontmatter = z.infer<typeof viertelFrontmatterSchema>
 
-// The Zentrum isn't a Viertel (glossary) and has no Leitsatz, Steckbrief or
-// number — its frontmatter is the same shape as a Seite's.
-export const zentrumFrontmatterSchema = z.object(baseShape)
+// The Zentrum's own Steckbrief (issue #237): the same shape as a Viertel's,
+// minus `imStadtzentrum` — the Zentrum is the Stadtzentrum, so it has no
+// place within it to name.
+export const zentrumSteckbriefSchema = viertelSteckbriefSchema.omit({ imStadtzentrum: true })
+
+export type ZentrumSteckbrief = z.infer<typeof zentrumSteckbriefSchema>
+
+// The Zentrum isn't a Viertel (glossary) and has no Leitsatz or number — its
+// frontmatter is the Seite's shared shape plus its own Steckbrief. Optional
+// (issue #237): the schema can't tell the one real Zentrum document from the
+// many fixture Zentrum documents other components' tests load alongside
+// their own content, the same reasoning `seiteFrontmatterSchema`'s own
+// Start-only fields use above.
+export const zentrumFrontmatterSchema = z.object({
+	...baseShape,
+	steckbrief: zentrumSteckbriefSchema.optional(),
+})
 
 export type ZentrumFrontmatter = z.infer<typeof zentrumFrontmatterSchema>
 
