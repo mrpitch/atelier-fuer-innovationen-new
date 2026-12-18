@@ -1,7 +1,7 @@
-import type { ViertelSteckbrief, Zitat } from './schemas'
+import type { ViertelSteckbrief, ZentrumSteckbrief, Zitat } from './schemas'
 import type { TocEintrag } from './toc'
 
-export type { Site, ViertelSteckbrief, Zitat } from './schemas'
+export type { Site, ViertelSteckbrief, ZentrumSteckbrief, Zitat } from './schemas'
 export type { TocEintrag } from './toc'
 
 // Every content type (glossary), named as the discriminant `kind` carries it
@@ -93,8 +93,12 @@ export interface Viertel extends BaseDocument {
 	readonly number: number
 }
 
-// The Zentrum: its own type, not a Viertel, with no number.
-export type Zentrum = BaseDocument
+// The Zentrum: its own type, not a Viertel, with no number. `steckbrief`
+// (issue #237) is optional for the same reason `zentrumFrontmatterSchema`
+// leaves it optional — only the one real Zentrum document sets it.
+export interface Zentrum extends BaseDocument {
+	readonly steckbrief?: ZentrumSteckbrief
+}
 
 // Wherever a Station can stand (glossary: Ort): a Viertel or the Zentrum.
 // Named once here instead of writing out the union at every call site.

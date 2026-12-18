@@ -54,5 +54,6 @@ export type {
 	Viertel,
 	ViertelSteckbrief,
 	Zentrum,
+	ZentrumSteckbrief,
 	Zitat,
 } from './types'
