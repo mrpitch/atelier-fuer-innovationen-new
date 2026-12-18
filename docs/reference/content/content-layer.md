@@ -18,7 +18,7 @@ tags:
     seo,
   ]
 status: stable
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-18
 authoritative: true
 ---
 
@@ -188,10 +188,12 @@ The script runs under plain Node, so it imports the graph by relative path and r
 
 ## `import:xeniapolis` and `xeniapolis:check`
 
-Two scripts carry the Xeniapolis import (epic #170). Both run under plain Node through `scripts/ts-extension-loader.mjs`, like `content:check`.
+Two scripts carry the Xeniapolis import (epic #170) and its own source-text gate (epic #228). Both run under plain Node through `scripts/ts-extension-loader.mjs`, like `content:check`.
 
 - **`pnpm import:xeniapolis <path-to-old-repo> [--out <dir>]`** (`scripts/import-xeniapolis.mts`) is a dry run: it reads the old repo's `docs/reference/xeniapolis-source-map.json` and the transcribed MDX files and writes the mapping table `xeniapolis-import-mapping.json` (one row per source page: `status`, `sourceFile`, `target`, `viertel`) and `xeniapolis-import-report.md` into `--out` (default `docs/reference`). It writes no content. The run is deterministic: a second run writes the same bytes. It exits non-zero when a page stays `unmapped`, a source file is missing, or a target kind disagrees with the location rules.
-- **`pnpm xeniapolis:check [content-dir] [mapping-file] [report-file]`** (`scripts/xeniapolis-gate.mts`, rules in `scripts/xeniapolis-gate-rules.ts`) is the completion gate. It exits non-zero when a mapping row stays `unmapped`, or a `deferred` or `excluded` row's target page exists in the content tree (Dossier and Mosaik-Baustein targets are out of scope). It also writes `docs/reference/xeniapolis-completion-report.md`, listing every page that leaves a required field empty or absent, still holds a `Platzhalter` field or body, has an image with an empty alt text (missing alt text), or has an image whose alt text is a `Platzhalter`. Each is its own line in the report. The report is informational and never fails the run. `pnpm check` runs the gate.
+- **`pnpm xeniapolis:check [content-dir] [mapping-file] [report-file] [old-repo] [source-report-file]`** (`scripts/xeniapolis-gate.mts`) runs two gates over the same mapping table and content tree:
+  - The **completion gate** (issue #179, rules in `scripts/xeniapolis-gate-rules.ts`) exits non-zero when a mapping row stays `unmapped`, or a `deferred` or `excluded` row's target page exists in the content tree (Dossier and Mosaik-Baustein targets are out of scope here). It also writes `docs/reference/xeniapolis-completion-report.md`, listing every page that leaves a required field empty or absent, still holds a `Platzhalter` field or body, has an image with an empty alt text (missing alt text), or has an image whose alt text is a `Platzhalter`. The report is informational and never fails the run.
+  - The **source-text gate** (issue #229, rules in `scripts/xeniapolis-source-gate-rules.ts`) compares, sentence by sentence, each mapping row's source page (read from `old-repo`, the same old-repo checkout `import:xeniapolis` needs) against its already-written target's body — Dossier and Mosaik-Baustein included, unlike the completion gate. Text is normalized and navigation/menu lines (a pager like "Zurück / Nächste", a link-only menu row) are excluded first, so neither produces a false miss. A row the mapping table already marks `unclear` is reported as an exception, with that note as its own justification, instead of as a finding. It writes `docs/reference/xeniapolis-source-gate-report.md` when `old-repo` is given; omitting `old-repo` (the default, since the old repo lives outside this repo) skips this gate entirely, so `pnpm check`'s bare `pnpm xeniapolis:check` run is unaffected. Always informational, never fails the run.
 
 [Xeniapolis written pages](../xeniapolis-written-pages.md) tracks, per written page, which fields come from the old repo and which stay `Platzhalter`.
 
