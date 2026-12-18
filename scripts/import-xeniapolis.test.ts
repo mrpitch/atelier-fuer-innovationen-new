@@ -201,21 +201,24 @@ describe('import:xeniapolis dry run', () => {
 		})
 	})
 
-	it('names the Zentrum Steckbrief gap instead of letting the row read as fully carried over, while keeping it migrated since stadt/zentrum is written', () => {
+	it('names the Zentrum Steckbrief source the same way it names a Viertel Steckbrief source, now that zentrumFrontmatterSchema carries one (issue #237)', () => {
 		const { byId, outDir } = runFixture()
 
 		const row = byId.get('/ann/viertel0.html')
 		expect(row).toMatchObject({
 			status: 'migrated',
 			target: { kind: 'zentrum', id: 'stadt/zentrum' },
+			note: 'Zentrum. Quelle der Steckbrief-Felder des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).',
+			unclear:
+				'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.',
 		})
-		// The row's own text must say this content was NOT carried over, not just
-		// name it as a source (issue #209: the old note read as if it had been).
-		expect(row?.note).toContain('nicht übernommen')
-		expect(row?.unclear).toContain('nicht übernommen')
+		// The note no longer says this content was left out (issue #209's fix,
+		// superseded once #237 gave the Zentrum its own Steckbrief field).
+		expect(row?.note).not.toContain('nicht übernommen')
+		expect(row?.unclear).not.toContain('nicht übernommen')
 
 		expect(readReport(outDir)).toContain(
-			'/ann/viertel0.html` → `zentrum stadt/zentrum`: Anders als bei den 8 Vierteln',
+			'/ann/viertel0.html` → `zentrum stadt/zentrum`: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums',
 		)
 	})
 
