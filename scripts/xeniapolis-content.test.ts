@@ -56,16 +56,28 @@ const sourceRoot = repoRoot
 
 // A page's prose as an ordered list of words, with what the import takes out
 // or rewrites left out: images, link targets, `[sic]` marks, Markdown
-// punctuation.
+// punctuation. A link's own text may itself hold a bracketed `[sic]` (issue
+// #236, the Mosaik-Register's own internal links), so the link pattern below
+// allows one level of nested `[…]` inside the label.
 function words(markdown: string): string[] {
 	return (
 		markdown
 			.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-			.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+			.replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
 			.replaceAll('[sic]', '')
 			.match(/[^\s*_#>|\\-]+/g) ?? []
 	)
 }
+
+describe('words', () => {
+	it('keeps a link’s own text when its label holds a nested [sic], dropping only the href', () => {
+		expect(words('[Atelier uznd [sic] Innovatoren](/alt/pfad)')).toEqual([
+			'Atelier',
+			'uznd',
+			'Innovatoren',
+		])
+	})
+})
 
 describe('written Xeniapolis bodies against the source pages', () => {
 	// Written pages that cite one source each; a page fed by several sources

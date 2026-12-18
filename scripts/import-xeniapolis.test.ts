@@ -180,7 +180,7 @@ describe('import:xeniapolis dry run', () => {
 	it('defers the Bibliothek with a target proposal and excludes the Idee page with a reason', () => {
 		const { byId } = runFixture()
 
-		for (const source of ['/ins/zeitun1.html', '/telepol/zuk.htm', '/pot/msk01.html']) {
+		for (const source of ['/ins/zeitun1.html', '/telepol/zuk.htm']) {
 			const row = byId.get(source)
 			expect(row?.status, source).toBe('deferred')
 			expect(row?.target, source).not.toBeNull()
@@ -190,6 +190,15 @@ describe('import:xeniapolis dry run', () => {
 		const idee = byId.get('/wer/idee0.html')
 		expect(idee?.status).toBe('excluded')
 		expect(idee?.note.length).toBeGreaterThan(0)
+	})
+
+	it('maps a MOSAIK-Baustein page as migrated, with its own source title (issue #236)', () => {
+		const { byId } = runFixture()
+
+		expect(byId.get('/pot/msk01.html')).toMatchObject({
+			status: 'migrated',
+			target: { kind: 'mosaikBaustein', id: 'bibliothek/mosaik-bausteine/platzhalter' },
+		})
 	})
 
 	it('names the Zentrum Steckbrief gap instead of letting the row read as fully carried over, while keeping it migrated since stadt/zentrum is written', () => {
