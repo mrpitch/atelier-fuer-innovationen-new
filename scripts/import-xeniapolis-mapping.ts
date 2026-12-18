@@ -432,8 +432,23 @@ function decideContent(
 		}
 	}
 
-	// Bibliothek: deferred, with the target it would get.
-	if (/^\/ins\/(meilen0|radio0|web0|zeitun[a-z0-9]+)\.html$/.test(source)) {
+	// Medienspiegel (issue #233): meilen0, zeitun0 and radio0/web0 are the
+	// Medienspiegel's own overview sections (medienspiegel.mdx), zeitun01-25
+	// each a dedicated Zeitungsartikel; every one of them is now a written
+	// Dossier-Eintrag of its own, named after its old URL's own basename. Only
+	// this exact, closed set (every page the source inventory actually has):
+	// a future Medienspiegel page the inventory doesn't list yet still falls
+	// through to the generic `deferred` rule below.
+	match = /^\/ins\/(meilen0|radio0|web0|zeitun[a-z0-9]+)\.html$/.exec(source)
+	if (match) {
+		if (MEDIENSPIEGEL_WRITTEN.has(match[1])) {
+			return {
+				status: 'migrated',
+				target: { kind: 'dossierEintrag', id: `${DOSSIER_PRESSE}/${match[1]}` },
+				note: 'Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.',
+				...(ZEITUNGEN_ILLU_DROPPED.has(match[1]) ? { unclear: ZEITUNGEN_ILLU_UNCLEAR } : {}),
+			}
+		}
 		return deferred(
 			'dossier',
 			DOSSIER_PRESSE,
@@ -524,6 +539,52 @@ const STECKBRIEF_UNCLEAR =
 	'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.'
 const DOSSIER_UNCLEAR =
 	'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.'
+// Two of the four Zeitungsartikel (issue #233) whose source file carries a
+// real, unique `<Illu slug="…">` Inhaltsbild of its own (not a Viertel/
+// Zentrum/Rundgang nav icon) reuse a registry slug already migrated for a
+// Rundgang-Station — `illustration-aufbruch-zum-kontinent-der-loesungen`
+// and `illustration-ateliers-fuer-innovatoren`, both copied again here under
+// each new document's own name, same precedent as the double copy of
+// `illustration-xenia-im-netzwerk-der-wissensstaedte` in #177. `zeitun18`'s
+// two images and `zeitun21`'s one use their own registry slugs that aren't
+// migrated anywhere else in this repo; neither the old illustration registry
+// nor its binary assets are mounted in this sandbox for those, so their tag
+// and import line are dropped rather than guessed at.
+const ZEITUNGEN_ILLU_DROPPED = new Set(['zeitun18', 'zeitun21'])
+// The 26 Medienspiegel pages issue #233 actually wrote, named after their old
+// URL's own basename: meilen0, zeitun0 (the Medienspiegel's own overview
+// sections), zeitun01-25 (zeitun07a instead of zeitun07, zeitun14/16/17 never
+// existed as their own pages), radio0, web0.
+const MEDIENSPIEGEL_WRITTEN = new Set([
+	'meilen0',
+	'zeitun0',
+	'zeitun01',
+	'zeitun02',
+	'zeitun03',
+	'zeitun04',
+	'zeitun05',
+	'zeitun06',
+	'zeitun07a',
+	'zeitun08',
+	'zeitun09',
+	'zeitun10',
+	'zeitun11',
+	'zeitun12',
+	'zeitun13',
+	'zeitun15',
+	'zeitun18',
+	'zeitun19',
+	'zeitun20',
+	'zeitun21',
+	'zeitun22',
+	'zeitun23',
+	'zeitun24',
+	'zeitun25',
+	'radio0',
+	'web0',
+])
+const ZEITUNGEN_ILLU_UNCLEAR =
+	'Die Quelle bindet ein eigenes `<Illu>`-Inhaltsbild ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor (anders als der Text, #241), darum nicht übernommen.'
 
 function deferred(kind: ContentKind, id: string, note: string): Decision {
 	return {
