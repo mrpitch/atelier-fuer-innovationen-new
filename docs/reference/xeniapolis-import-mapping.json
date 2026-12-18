@@ -1,10 +1,10 @@
 {
 	"summary": {
 		"chrome": 35,
-		"deferred": 20,
+		"deferred": 14,
 		"excluded": 3,
 		"http-error": 32,
-		"migrated": 253
+		"migrated": 259
 	},
 	"rows": [
 		{
@@ -732,75 +732,75 @@
 		},
 		{
 			"source": "/ins/cebit0.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit-95.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit0"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos. Die Quelle listet zudem zwei Linklisten zu den übrigen fünf Seiten dieser Gruppe — reine Navigation, keine eigene Prosa, darum ebenfalls nicht übernommen."
 		},
 		{
 			"source": "/ins/cebit1.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/01-die-ausstellung.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit1"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos."
 		},
 		{
 			"source": "/ins/cebit2.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/02-impressionen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit2"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos. Die Quelle vermerkt an zwei Stellen zudem selbst, dass das jeweilige Bild in der Quelle nicht mehr abrufbar ist — ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht übernommen."
 		},
 		{
 			"source": "/ins/cebit3.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/03-stimmen-zu-xenia.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit3"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos."
 		},
 		{
 			"source": "/ins/cebit4.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/04-das-goldene-buch.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit4"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos. Die Quelle besteht ausschließlich aus sieben Bildern ohne eigenen Text; nach deren Entfernung bleibt kein Textkörper."
 		},
 		{
 			"source": "/ins/cebit5.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/05-rueckblick-zfe-aktuell.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit5"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-auf-der-cebit-95. Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
+			"unclear": "Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos."
 		},
 		{
 			"source": "/ins/impression",

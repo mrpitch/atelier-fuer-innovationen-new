@@ -455,12 +455,17 @@ function decideContent(
 			'Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.',
 		)
 	}
-	if (/^\/ins\/cebit\d\.html$/.test(source)) {
-		return deferred(
-			'dossier',
-			DOSSIER_CEBIT,
-			'Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.',
-		)
+	// CeBIT '95 (issue #235): every /ins/cebit*.html page becomes its own
+	// written Dossier-Eintrag, slugs already scaffolded by issue #230
+	// (cebit0, cebit1, cebit2, cebit4, cebit5) plus cebit3, which #230 never
+	// scaffolded. Replaces those 5 invented Gerüst-Einträge entirely.
+	if (source in CEBIT_SLUGS) {
+		return {
+			status: 'migrated',
+			target: { kind: 'dossierEintrag', id: `${DOSSIER_CEBIT}/${CEBIT_SLUGS[source]}` },
+			note: 'Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.',
+			unclear: cebitUnclear(source),
+		}
 	}
 	// Telepolis '95 (issue #234): the exhibition's own text, now written in
 	// full. /ins/telepol0.html is the Dossier's own body; three /telepol/*
@@ -720,6 +725,55 @@ const TELEPOLIS_BILD_UNCLEAR =
 // wieder ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von
 // 1996, darum ebenfalls nicht in den Textkörper übernommen.
 const TELEPOLIS_KOOPERATION_UNCLEAR = `${TELEPOLIS_ILLU_UNCLEAR} Die Quelle vermerkt zudem, dass sie an dieser Stelle dasselbe Bild zeigt wie die Seite zum Stadtviertel der Kontexte — ebenfalls ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht in den Textkörper übernommen.`
+
+// CeBIT '95 (issue #235): the six /ins/cebit*.html pages' own target slugs.
+// cebit0, cebit1, cebit2, cebit4 and cebit5 are the folders issue #230
+// already scaffolded (Gerüst-Einträge, now replaced); cebit3 ("Stimmen zu
+// Xenia") never got one, so this is the first row that names it.
+const CEBIT_SLUGS: Record<string, string> = {
+	'/ins/cebit0.html': 'cebit0',
+	'/ins/cebit1.html': 'cebit1',
+	'/ins/cebit2.html': 'cebit2',
+	'/ins/cebit3.html': 'cebit3',
+	'/ins/cebit4.html': 'cebit4',
+	'/ins/cebit5.html': 'cebit5',
+}
+// Every one of the six pages binds its own Inhaltsbild(er) via `<Illu>`; none
+// of their `cebit95-*` registry slugs is migrated anywhere else in this
+// repo, and (as with TELEPOLIS_ILLU_DROPPED/ZEITUNGEN_ILLU_DROPPED above)
+// neither the old illustration registry nor its binary assets are mounted in
+// this sandbox — import line and every tag are dropped rather than guessed
+// at.
+const CEBIT_ILLU_UNCLEAR =
+	'Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos.'
+// `/ins/cebit0.html` closes with two Linklisten zu den übrigen fünf Seiten
+// dieser Gruppe (Überschrift + Markdown-Link + Kurzbeschreibung je Zeile) —
+// reine Navigation zu Geschwister-Seiten, keine eigene Prosa, darum nicht in
+// den Textkörper übernommen (derselbe "Weitere Stadtviertel"-Verzicht wie bei
+// den Viertel-Startseiten, #173/#175).
+const CEBIT_UEBERBLICK_UNCLEAR = `${CEBIT_ILLU_UNCLEAR} Die Quelle listet zudem zwei Linklisten zu den übrigen fünf Seiten dieser Gruppe — reine Navigation, keine eigene Prosa, darum ebenfalls nicht übernommen.`
+// `/ins/cebit2.html` vermerkt an zwei Stellen selbst, dass das jeweilige Bild
+// in der Quelle nicht mehr abrufbar ist — ein Hinweis auf die alte Quelle
+// selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht übernommen (the
+// same TELEPOLIS_BILD_UNCLEAR judgement above, for this group's own page).
+const CEBIT_BILD_FEHLT_UNCLEAR = `${CEBIT_ILLU_UNCLEAR} Die Quelle vermerkt an zwei Stellen zudem selbst, dass das jeweilige Bild in der Quelle nicht mehr abrufbar ist — ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht übernommen.`
+// `/ins/cebit4.html` ("Das Goldene Buch der Stadt Xenia") besteht in der
+// Quelle ausschließlich aus sieben `<Illu>`-Bildern ohne eigenen Text; nach
+// deren Entfernung bleibt kein Textkörper.
+const CEBIT_GOLDENES_BUCH_UNCLEAR = `${CEBIT_ILLU_UNCLEAR} Die Quelle besteht ausschließlich aus sieben Bildern ohne eigenen Text; nach deren Entfernung bleibt kein Textkörper.`
+
+function cebitUnclear(source: string): string {
+	switch (source) {
+		case '/ins/cebit0.html':
+			return CEBIT_UEBERBLICK_UNCLEAR
+		case '/ins/cebit2.html':
+			return CEBIT_BILD_FEHLT_UNCLEAR
+		case '/ins/cebit4.html':
+			return CEBIT_GOLDENES_BUCH_UNCLEAR
+		default:
+			return CEBIT_ILLU_UNCLEAR
+	}
+}
 
 // Two of the four Zeitungsartikel (issue #233) whose source file carries a
 // real, unique `<Illu slug="…">` Inhaltsbild of its own (not a Viertel/
