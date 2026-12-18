@@ -1453,6 +1453,34 @@
 		// Old-style spelling with inserted "h" (issue #234, verbatim,
 		// PRODUCT.md), not a scaffolded typo.
 		"authorisierten",
-		"authorisierte"
+		"authorisierte",
+		// CeBIT '95 (issue #235) body text, verbatim from the old repo
+		// (PRODUCT.md): typos and old-style spelling the source carries
+		// without a `[sic]` mark of its own, so they're not exempted by the
+		// `ignoreRegExpList` rule above and need their own dictionary entry
+		// instead of being silently corrected.
+		"viaduktartigen",
+		"Wissensstaädte",
+		"Zylus",
+		"ensteht",
+		"Aufbruchsstimmung",
+		"ügelt",
+		"Diszplin",
+		"Umgebeung",
+		"steuerbareren",
+		"muth",
+		"FUTURION",
+		"eingestzt",
+		"Orginaldokument",
+		"Inszinierung",
+		"gesundheit",
+		"kommunikation",
+		"Kommunika",
+		"tionsnetze",
+		"Schiffahrt",
+		"erlebar",
+		"amgefordert",
+		"vielfätige",
+		"biherige"
 	]
 }
