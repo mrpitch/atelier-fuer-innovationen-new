@@ -66,6 +66,12 @@ describe('normalizeText', () => {
 	it('collapses whitespace and strips markdown emphasis and tags', () => {
 		expect(normalizeText('Ein  <Illu slug="x">  *betonter*   Satz.')).toBe('Ein betonter Satz.')
 	})
+
+	it('keeps a link whose own label holds a nested [sic], dropping only the href', () => {
+		expect(normalizeText('[eine welt: Atelier uznd [sic] Innovatoren](/alt/pfad)')).toBe(
+			'eine welt: Atelier uznd [sic] Innovatoren',
+		)
+	})
 })
 
 describe('pageCoverage', () => {
