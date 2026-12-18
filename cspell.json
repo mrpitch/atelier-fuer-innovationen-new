@@ -1388,6 +1388,71 @@
 		"Vercelloni",
 		"Vergilio",
 		"Witte",
-		"Zamp"
+		"Zamp",
+		// Telepolis '95 (issue #234, verbatim from the old repo, PRODUCT.md): the
+		// Dossier-Eintrag's own `quelle` field reuses the old URL's path
+		// basename, same reasoning as "cebit"/"telep"/"zeitun" above — these are
+		// the first ones that are letters-only, old-site abbreviations rather
+		// than digit-bearing slugs, so they need their own entry.
+		"innovato",
+		"schwerpu",
+		"xeniaueb",
+		"xenia",
+		"wissensa",
+		"wissenss",
+		"publikat",
+		"kulturen",
+		"atelier",
+		"buch",
+		// The Dossier's own `index.mdx` names the 404 old-site paths and missing
+		// images it didn't carry over (issue #234): literal path fragments in
+		// backtick code spans, not prose.
+		"Stadtv",
+		"agora",
+		"wissenbi",
+		"bild",
+		"mrbilder",
+		"bartels",
+		"agorazuxenia",
+		// Telepolis '95 body text (issue #234, verbatim, PRODUCT.md): compound
+		// words and old pre-reform spelling ("Meßwerte", "Prozeßansatz",
+		// "Prozeßmethodik", "Aufriß") the German dictionary doesn't carry.
+		"Studioambiente",
+		"Gestaltgebung",
+		"fassadenartige",
+		"Veranstaltungsfacilitäten",
+		"schreinartige",
+		"Meßwerte",
+		"aperspektivischer",
+		"gewordende",
+		"occidentalen",
+		"steingewordenen",
+		"informationstechnologischen",
+		"Schnellbahnennetz",
+		"Mediencafe",
+		"kulissenhafte",
+		"tabellenartiger",
+		"Aufriß",
+		"Prozeßansatz",
+		"Simultanitäten",
+		"Prozeßmethodik",
+		// Telepolis '95 (issue #234): proper nouns from the Messerückblick's own
+		// photo captions and the Netzwerk für Innovatoren's Projekthistorie,
+		// verbatim.
+		"Braess",
+		"Guangzhon",
+		"Gerling",
+		"Rueschlikon",
+		"Technopolis",
+		"Süssmuth",
+		// The Gästebuch's own one-line body (issue #234, verbatim): lowercase
+		// labels, not the capitalized dictionary word, same styling choice as
+		// the MOSAIK-Register's own lowercase entry labels above.
+		"adresse",
+		"siemens",
+		// Old-style spelling with inserted "h" (issue #234, verbatim,
+		// PRODUCT.md), not a scaffolded typo.
+		"authorisierten",
+		"authorisierte"
 	]
 }

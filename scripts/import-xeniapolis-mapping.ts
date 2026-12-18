@@ -462,7 +462,41 @@ function decideContent(
 			'Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.',
 		)
 	}
-	if (source === '/ins/telepol0.html' || source.startsWith('/telepol/')) {
+	// Telepolis '95 (issue #234): the exhibition's own text, now written in
+	// full. /ins/telepol0.html is the Dossier's own body; three /telepol/*
+	// pages (leitbild, skizze, netzwerk) repeat text already migrated
+	// verbatim as a Station of the Rundgang "Erste Annäherung" (#177) and link
+	// to that target instead of a second copy; every other /telepol/*.htm page
+	// becomes its own written Dossier-Eintrag, named after the slug its
+	// pre-existing scaffold (#230) already uses.
+	if (source === '/ins/telepol0.html') {
+		return {
+			status: 'migrated',
+			target: { kind: 'dossier', id: DOSSIER_TELEPOLIS },
+			note: 'Telepolis: Übersichtstext als Dossier „Xenia in Telepolis ’95“.',
+			unclear:
+				'Die Quelldatei ist die eigene Migrationsübersicht des alten Repos über sein Archiv (Rechtschreib- und [sic]-Konvention, nicht übernommene Seiten, fehlende Bilder) — keine XENIA-Prosa von 1996. Das Dossier beschreibt dieselben Fakten in eigenen Worten, nicht wortgetreu übernommen.',
+		}
+	}
+	if (source in TELEPOLIS_LINKED) {
+		return {
+			status: 'migrated',
+			target: { kind: 'station', id: TELEPOLIS_LINKED[source] },
+			note: 'Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“, verlinkt statt doppelt übernommen.',
+			unclear: TELEPOLIS_LINKED_UNCLEAR,
+		}
+	}
+	if (source in TELEPOLIS_SLUGS) {
+		return {
+			status: 'migrated',
+			target: { kind: 'dossierEintrag', id: `${DOSSIER_TELEPOLIS}/${TELEPOLIS_SLUGS[source]}` },
+			note: 'Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.',
+			...(TELEPOLIS_ILLU_DROPPED.has(source) ? { unclear: TELEPOLIS_ILLU_UNCLEAR } : {}),
+			...(TELEPOLIS_BILD_FEHLT.has(source) ? { unclear: TELEPOLIS_BILD_UNCLEAR } : {}),
+			...(source === '/telepol/koo.htm' ? { unclear: TELEPOLIS_KOOPERATION_UNCLEAR } : {}),
+		}
+	}
+	if (source.startsWith('/telepol/')) {
 		return deferred(
 			'dossier',
 			DOSSIER_TELEPOLIS,
@@ -539,6 +573,154 @@ const STECKBRIEF_UNCLEAR =
 	'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.'
 const DOSSIER_UNCLEAR =
 	'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.'
+
+// Telepolis '95 (issue #234): three /telepol/* pages repeat text already
+// migrated verbatim as a Station of the Rundgang "Erste Annäherung" (#177) —
+// the exhibition's own leitbild/skizze/netzwerk pages, not a fourth copy.
+const TELEPOLIS_LINKED: Record<string, string> = {
+	'/telepol/leitbild.htm': `${RUNDGAENGE_DIR}/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen`,
+	'/telepol/skizze.htm': `${RUNDGAENGE_DIR}/erste-annaeherung/kondratieffs-zyklen`,
+	'/telepol/netzwerk.htm': `${RUNDGAENGE_DIR}/erste-annaeherung/netzwerk-der-wissensstaedte`,
+}
+const TELEPOLIS_LINKED_UNCLEAR =
+	'Der Quelltext trägt eigene [sic]-Marken, Fußnotenziffern und Großschreibung „XENIA“, die die bereits migrierte Station des Rundgangs nicht wiederholt (#177); kein zweiter Textkörper.'
+// The real, written Dossier-Eintrag pages (issue #234): every other
+// /telepol/*.htm page, named after the slug its pre-existing scaffold (#230)
+// already uses — fixed by the content tree, not derived from the source's
+// own file or title.
+const TELEPOLIS_SLUGS: Record<string, string> = {
+	'/telepol/1.htm': 'nachbildungen-von-gestalten',
+	'/telepol/2.htm': 'flaechenhafte-darstellungen',
+	'/telepol/3.htm': 'referentielle-strukturierungen',
+	'/telepol/4.htm': 'behaelterartige-anordnungsformen',
+	'/telepol/5.htm': 'aussenarchitektur',
+	'/telepol/6.htm': 'bauliche-ensembles',
+	'/telepol/7.htm': 'strassen-und-plaetze',
+	'/telepol/8.htm': 'landschaften-und-parkanlagen',
+	'/telepol/9.htm': 'kontextfirmament',
+	'/telepol/10.htm': 'abstrakte-gestaltgebung',
+	'/telepol/11.htm': 'abstrakte-vernetzung',
+	'/telepol/12.htm': 'abstrakte-ensembles',
+	'/telepol/wissensa.htm': 'wissensarchitekturen',
+	'/telepol/schwer1.htm': 'xenia-wissensstadt',
+	'/telepol/schwer2.htm': 'netzwerk-der-innovatoren',
+	'/telepol/schwer3.htm': 'staedte-des-wissens',
+	'/telepol/schwer4.htm': 'wiederbelebung-der-polis',
+	'/telepol/schwer5.htm': 'gestaltungsfelder',
+	'/telepol/schwer6.htm': 'leitvorhaben-und-projekte',
+	'/telepol/schwer7.htm': 'ressourcen-der-zukunftsgestaltung',
+	'/telepol/schwer8.htm': 'unternehmerische-herausforderungen',
+	'/telepol/schwer9.htm': 'arbeiten-im-atelier',
+	'/telepol/schwerpu.htm': 'themenschwerpunkte',
+	'/telepol/innovato.htm': 'netzwerk-fuer-innovatoren',
+	'/telepol/buch.htm': 'gaestebuch',
+	'/telepol/history.htm': 'projekthistorie',
+	'/telepol/partner.htm': 'kooperationspartner',
+	'/telepol/publikat.htm': 'publikationen',
+	'/telepol/messe.htm': 'platz-der-zukunft',
+	'/telepol/mr2.htm': 'besucher-chancen-2000',
+	'/telepol/mr3.htm': 'franz-alt',
+	'/telepol/mr4.htm': 'rita-suessmuth',
+	'/telepol/mr5.htm': 'ruettgers',
+	'/telepol/mr6.htm': 'willy-leonhard',
+	'/telepol/mr7.htm': 'mediencafe-halle-15',
+	'/telepol/mr8.htm': 'chinesische-wissenschaftsdelegation',
+	'/telepol/mr9.htm': 'ensemble-der-medien',
+	'/telepol/mr10.htm': 'braess',
+	'/telepol/mr11.htm': 'hiltrud-schroeder',
+	'/telepol/mr12.htm': 'eckhart-bartels',
+	'/telepol/mr13.htm': 'junge-besucher',
+	'/telepol/mr14.htm': 'engelbert-und-volkmann',
+	'/telepol/mr15.htm': 'messeigel',
+	'/telepol/ann.htm': 'stadtviertel-annaeherung',
+	'/telepol/fue.htm': 'stadtviertel-fuehrung',
+	'/telepol/ins.htm': 'stadtviertel-inszenierung',
+	'/telepol/kon.htm': 'stadtviertel-kontext',
+	'/telepol/koo.htm': 'stadtviertel-kooperation',
+	'/telepol/res.htm': 'stadtviertel-ressourcen',
+	'/telepol/wer.htm': 'stadtviertel-wertschoepfung',
+	'/telepol/zen.htm': 'stadtviertel-zentrum',
+	'/telepol/zuk.htm': 'stadtviertel-zukunft',
+	'/telepol/atelier.htm': 'atelier-fuer-innovatoren',
+	'/telepol/kulturen.htm': 'kulturen-des-wissens',
+	'/telepol/xeniaueb.htm': 'uebersicht',
+	'/telepol/xenia.htm': 'willkommen',
+	'/telepol/wissenss.htm': 'wissensstadt-am-wege-zur-informationsgesellschaft',
+}
+// Every /telepol/*.htm page whose source file carries its own `<Illu>`/
+// `<Slide>` Inhaltsbild: a Dossier-Eintrag embeds an existing image as a
+// plain markdown image, never the `<Illu>`/`<Slide>` component, so the
+// import line is always dropped — `atelier.htm` and `3.htm` reuse an already
+// migrated registry asset (`illustration-ateliers-fuer-innovatoren`,
+// `kondratieffs-zyklen`) as that plain image; every other page's slug is
+// telepolis-only, and (as with `ZEITUNGEN_ILLU_DROPPED` below) neither the
+// old illustration registry nor its binary assets are mounted in this
+// sandbox, so the tag itself is dropped too, rather than guessed at.
+const TELEPOLIS_ILLU_DROPPED = new Set([
+	'/telepol/atelier.htm',
+	'/telepol/3.htm',
+	'/telepol/4.htm',
+	'/telepol/5.htm',
+	'/telepol/6.htm',
+	'/telepol/7.htm',
+	'/telepol/8.htm',
+	'/telepol/9.htm',
+	'/telepol/10.htm',
+	'/telepol/11.htm',
+	'/telepol/12.htm',
+	'/telepol/wissensa.htm',
+	'/telepol/messe.htm',
+	'/telepol/mr2.htm',
+	'/telepol/mr4.htm',
+	'/telepol/mr5.htm',
+	'/telepol/mr6.htm',
+	'/telepol/mr7.htm',
+	'/telepol/mr8.htm',
+	'/telepol/mr9.htm',
+	'/telepol/mr10.htm',
+	'/telepol/mr11.htm',
+	'/telepol/mr13.htm',
+	'/telepol/mr14.htm',
+	'/telepol/mr15.htm',
+	'/telepol/ann.htm',
+	'/telepol/fue.htm',
+	'/telepol/ins.htm',
+	'/telepol/kon.htm',
+	'/telepol/koo.htm',
+	'/telepol/res.htm',
+	'/telepol/wer.htm',
+	'/telepol/zen.htm',
+	'/telepol/zuk.htm',
+	'/telepol/kulturen.htm',
+	'/telepol/schwerpu.htm',
+	'/telepol/xeniaueb.htm',
+	'/telepol/xenia.htm',
+	'/telepol/wissenss.htm',
+])
+const TELEPOLIS_ILLU_UNCLEAR =
+	'Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst.'
+// `/telepol/1.htm`, `2.htm`, `mr3.htm` (Franz Alt) und `mr12.htm` (Eckhart
+// Bartels) tragen in der Quelle selbst den Hinweis, dass ihr Bild
+// (`wissenbi/bild01.gif`, `wissenbi/bild02.gif`, `mrbilder/alt.gif`,
+// `mrbilder/bartels.gif`) auf xeniapolis.de nicht abrufbar ist — eine
+// Migrationsnotiz über die alte Quelle selbst, keine XENIA-Prosa von 1996,
+// darum nicht in den Textkörper übernommen (Dossier-`index.mdx` nennt alle
+// vier Bilder bereits).
+const TELEPOLIS_BILD_FEHLT = new Set([
+	'/telepol/1.htm',
+	'/telepol/2.htm',
+	'/telepol/mr3.htm',
+	'/telepol/mr12.htm',
+])
+const TELEPOLIS_BILD_UNCLEAR =
+	'Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht).'
+// `/telepol/koo.htm` trägt neben dem generischen Illu-Lücke-Hinweis eine
+// zweite, eigene Migrationsnotiz: Die Quelle vermerkt, dass sie an dieser
+// Stelle dasselbe Bild zeigt wie die Seite zum Stadtviertel der Kontexte —
+// wieder ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von
+// 1996, darum ebenfalls nicht in den Textkörper übernommen.
+const TELEPOLIS_KOOPERATION_UNCLEAR = `${TELEPOLIS_ILLU_UNCLEAR} Die Quelle vermerkt zudem, dass sie an dieser Stelle dasselbe Bild zeigt wie die Seite zum Stadtviertel der Kontexte — ebenfalls ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht in den Textkörper übernommen.`
+
 // Two of the four Zeitungsartikel (issue #233) whose source file carries a
 // real, unique `<Illu slug="…">` Inhaltsbild of its own (not a Viertel/
 // Zentrum/Rundgang nav icon) reuse a registry slug already migrated for a
