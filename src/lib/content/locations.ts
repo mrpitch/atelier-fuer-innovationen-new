@@ -70,6 +70,9 @@ const AUFSATZ_CHILD_PATTERN = /^bibliothek\/aufsaetze\/[^/]+$/
 // whose own meta.json gives Dossier its number (content-layer.md).
 export const BIBLIOTHEK_DOSSIERS_DIR = 'bibliothek/dossiers'
 const DOSSIER_CHILD_PATTERN = new RegExp(`^${BIBLIOTHEK_DOSSIERS_DIR}/[^/]+$`)
+// A Dossier-Eintrag (issue #230): one level deeper than its Dossier, the
+// same shape Abschnitt and Station take under their own parent.
+const DOSSIER_EINTRAG_CHILD_PATTERN = new RegExp(`^${BIBLIOTHEK_DOSSIERS_DIR}/[^/]+/[^/]+$`)
 // Exported for loader.ts's loadOptionalOrder (issue #185): the one folder
 // whose own meta.json gives Mosaik-Baustein its number, the same optional
 // fallback the Dossiers' own gives them (content-layer.md).
@@ -112,6 +115,7 @@ export function kindOfPath(relativePath: string): ContentKind {
 	const stadtSlug = STADT_CHILD_PATTERN.exec(dir)?.[1]
 	if (stadtSlug !== undefined) return stadtSlug === ZENTRUM_SLUG ? 'zentrum' : 'viertel'
 	if (AUFSATZ_CHILD_PATTERN.test(dir)) return 'aufsatz'
+	if (DOSSIER_EINTRAG_CHILD_PATTERN.test(dir)) return 'dossierEintrag'
 	if (DOSSIER_CHILD_PATTERN.test(dir)) return 'dossier'
 	if (MOSAIK_BAUSTEIN_CHILD_PATTERN.test(dir)) return 'mosaikBaustein'
 	if (KAPITEL_CHILD_PATTERN.test(dir)) return 'kapitel'
@@ -131,8 +135,9 @@ export function kindOfPath(relativePath: string): ContentKind {
 // falls back to natural order when it's absent), the Dossiers' own number
 // (bibliothek/dossiers/meta.json, issue #184, same optional fallback), the
 // Mosaik-Bausteine's own number (bibliothek/mosaik-bausteine/meta.json, issue
-// #185, same optional fallback), a Kapitel's Abschnitte and a Rundgang's
-// Stationen — and is read by its own
+// #185, same optional fallback), a Kapitel's Abschnitte, a Rundgang's
+// Stationen and a Dossier's own Dossier-Einträge (issue #230, the same
+// optional fallback its own number gets) — and is read by its own
 // order loader (loader.ts's loadOrder/loadOptionalOrder). The generic
 // Seite-order scan skips it, so Navigation's strict Seite-only validation
 // never sees it.
@@ -145,7 +150,8 @@ export function isNonSeiteMetaDir(relativeMetaPath: string): boolean {
 		dir === BIBLIOTHEK_DOSSIERS_DIR ||
 		dir === BIBLIOTHEK_MOSAIK_DIR ||
 		KAPITEL_CHILD_PATTERN.test(dir) ||
-		RUNDGANG_CHILD_PATTERN.test(dir)
+		RUNDGANG_CHILD_PATTERN.test(dir) ||
+		DOSSIER_CHILD_PATTERN.test(dir)
 	)
 }
 

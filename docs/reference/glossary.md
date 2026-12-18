@@ -172,6 +172,10 @@ _Avoid_: library
 A curated collection of original-source entries gathered under one theme, with an Umfang line and a Dauer computed from them.
 _Avoid_: file, folder, Akte
 
+**Dossier-Eintrag**
+One Dossier's own original-source entry, with its own page, body and source link.
+_Avoid_: entry (for this), item
+
 **Mosaik-Baustein**
 A building block drawn from one or more Abschnitte of the Leitthema, labelled by its Kapitel's number and its Abschnitte's own positions (e.g. "4_3").
 _Avoid_: module, Modul, Kachel (for this)
