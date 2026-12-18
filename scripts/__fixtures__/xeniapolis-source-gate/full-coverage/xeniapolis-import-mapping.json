@@ -1,0 +1,14 @@
+{
+	"summary": { "migrated": 1 },
+	"rows": [
+		{
+			"source": "/q/volle-abdeckung.html",
+			"status": "migrated",
+			"sourceFile": "docs/xeniapolis/beispiel.mdx",
+			"target": { "kind": "seite", "id": "beispiel-volle-abdeckung" },
+			"viertel": null,
+			"note": "Beispielseite für den Fall voller Abdeckung.",
+			"unclear": null
+		}
+	]
+}
