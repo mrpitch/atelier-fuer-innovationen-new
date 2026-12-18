@@ -1,7 +1,7 @@
 // Pure rules for the Xeniapolis source-text gate (issue #229, epic #228): one
 // mapping row and the raw body text of its source page and its migrated
 // target go in, a per-page sentence coverage comes out. No file system
-// access — xeniapolis-gate.mts reads the old repo and the content tree and
+// access — xeniapolis-gate.mts reads the source folder and the content tree and
 // feeds this module their body text.
 import type { Row as MappingRow, Target } from './import-xeniapolis-mapping'
 
@@ -140,7 +140,7 @@ export function pageCoverage(sourceBody: string, targetBody: string): PageCovera
 }
 
 // Every row this gate can compare: one with both a source file (so there is
-// something to read from the old repo) and a target already written into
+// something to read from the source folder) and a target already written into
 // the content tree. `writtenIds` is the same set xeniapolis-gate.mts's own
 // deferredOrExcludedWritten check uses, so a Dossier or Mosaik-Baustein row
 // is compared exactly when its own pre-existing scaffolding already exists
@@ -193,4 +193,36 @@ export function findSourceFinding(
 		missingSentences: coverage.missingSentences,
 		coveragePercent: coverage.coveragePercent,
 	}
+}
+
+// The two directions of the source folder's integrity (issue #241): every
+// `sourceFile` a row names exists, and every file in the folder is named by a
+// row. A file may be named by several rows: one transcribed page can stand for
+// several source pages (the Medienspiegel). `exists` answers whether a
+// `sourceFile` is there; `folderFiles` is every file under the source folder,
+// as paths relative to the source root, in the same form as `sourceFile`. A
+// row with no `sourceFile` has nothing to check here.
+export function sourceFileProblems(
+	table: MappingTable,
+	exists: (sourceFile: string) => boolean,
+	folderFiles: ReadonlySet<string>,
+): readonly string[] {
+	const named = new Set<string>()
+	const problems: string[] = []
+	for (const row of table.rows) {
+		if (row.sourceFile === null) continue
+		named.add(row.sourceFile)
+		if (!exists(row.sourceFile)) {
+			problems.push(`${row.source}: source file ${row.sourceFile} is missing`)
+		}
+	}
+	for (const file of [...folderFiles].sort()) {
+		if (!named.has(file)) problems.push(`${file}: source file has no mapping row`)
+	}
+	return problems
+}
+
+// A row with no source text must say why (issue #241).
+export function rowsWithoutNote(table: MappingTable): readonly MappingRow[] {
+	return table.rows.filter((row) => row.sourceFile === null && row.note.trim() === '')
 }
