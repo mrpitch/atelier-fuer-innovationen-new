@@ -12,7 +12,7 @@ last_reviewed: 2026-12-04
 One row per page the import has actually written (not just mapped — see
 [Xeniapolis import report](xeniapolis-import-report.md) for the dry run). A
 page lands here once its body and every sourced field hold real, verbatim
-text from the old repo; a field with no source in the approved mapping table
+text from the source pages under `xeniapolis-source/` (copied from the old repo, issue #241); a field with no source in the approved mapping table
 ([`xeniapolis-import-mapping.json`](xeniapolis-import-mapping.json)) stays at
 its scaffolded `Platzhalter-…` value and is named in "Missing fields" below.
 
@@ -479,3 +479,12 @@ the Person type afterwards.
   and the issue scopes this batch to Aufsätze only — the existing
   `src/content/mitwirkende/index.mdx` Seite (formerly `menschen`, issue #221)
   builds its list from these Aufsätze.
+
+## Aktualität der Quelltexte (issue #241)
+
+Die Dateien unter `xeniapolis-source/` wurden am 2026-12-18 byte-identisch aus dem alten Repo kopiert. Stichprobe gegen die Live-Seiten auf xeniapolis.de, je drei Seiten je Gruppe, Wörter der Live-Seite ohne Treffer im Quelltext:
+
+- Aufsätze (`aufstz05`, `aufstz21`, `aufstze5`), Medienspiegel (`meilen0`, `radio0`, `zeitun0`), CeBIT (`cebit1`, `cebit4`, `cebit5`), MOSAIK (`msk02`, `msk14`, `inh0`): keine Abweichung im Text. Es fehlen nur Seitenrahmen (Navigation, Rubrik-Kopf) und die als einzelne Buchstaben gesetzten Initialen.
+- Telepolis (`mr2`, `mr13`, `schwer6`) und Zentrum (`zenstart`): keine Abweichung im Text; es fehlt nur die Navigationsleiste.
+- Themenstartseiten (`annstart`, `konstart`, `werstart`): **Abweichung.** Die Live-Seiten tragen deutlich mehr Fließtext als `annaeherung/index.mdx`, `kontexte/index.mdx` und `wertschoepfung/index.mdx`. Die alten Startseiten sind gekürzte oder neu geschriebene Übersichten, keine Abschrift. Die vollständigen Texte klärt #238.
+- `aufstz12` hat live nur Titel, Autor und den Hinweis "under construction"; die Kopie entspricht dem.

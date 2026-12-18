@@ -194,3 +194,35 @@ export function findSourceFinding(
 		coveragePercent: coverage.coveragePercent,
 	}
 }
+
+// The two directions of the source folder's integrity (issue #241): every
+// `sourceFile` a row names exists, and every file in the folder is named by a
+// row. A file may be named by several rows: one transcribed page can stand for
+// several source pages (the Medienspiegel). `exists` answers whether a
+// `sourceFile` is there; `folderFiles` is every file under the source folder,
+// as paths relative to the source root, in the same form as `sourceFile`. A
+// row with no `sourceFile` has nothing to check here.
+export function sourceFileProblems(
+	table: MappingTable,
+	exists: (sourceFile: string) => boolean,
+	folderFiles: ReadonlySet<string>,
+): readonly string[] {
+	const named = new Set<string>()
+	const problems: string[] = []
+	for (const row of table.rows) {
+		if (row.sourceFile === null) continue
+		named.add(row.sourceFile)
+		if (!exists(row.sourceFile)) {
+			problems.push(`${row.source}: source file ${row.sourceFile} is missing`)
+		}
+	}
+	for (const file of [...folderFiles].sort()) {
+		if (!named.has(file)) problems.push(`${file}: source file has no mapping row`)
+	}
+	return problems
+}
+
+// A row with no source text must say why (issue #241).
+export function rowsWithoutNote(table: MappingTable): readonly MappingRow[] {
+	return table.rows.filter((row) => row.sourceFile === null && row.note.trim() === '')
+}

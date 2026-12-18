@@ -26,10 +26,17 @@ afterEach(() => {
 	for (const dir of tmpFiles.splice(0)) fs.rmSync(dir, { recursive: true, force: true })
 })
 
-function runGate(contentDir: string, mappingFile: string, reportFile: string) {
-	return spawnSync('node', [scriptPath, contentDir, mappingFile, reportFile], {
-		encoding: 'utf8',
-	})
+function runGate(contentDir: string, mappingFile: string, reportFile: string, sourceRoot?: string) {
+	// Unless a source root is given, an empty one and a throwaway source report keep these runs off the repo's own source folder and report.
+	const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'xeniapolis-gate-root-'))
+	tmpFiles.push(scratch)
+	const emptySourceRoot = sourceRoot ?? scratch
+	const sourceReportFile = path.join(scratch, 'source-report.md')
+	return spawnSync(
+		'node',
+		[scriptPath, contentDir, mappingFile, reportFile, emptySourceRoot, sourceReportFile],
+		{ encoding: 'utf8' },
+	)
 }
 
 describe('xeniapolis:check', () => {
@@ -143,6 +150,7 @@ describe('xeniapolis:check', () => {
 			path.join(repoRoot, 'src/content'),
 			path.join(repoRoot, 'docs/reference/xeniapolis-import-mapping.json'),
 			freshReportFile(),
+			repoRoot,
 		)
 
 		expect(result.status, result.stderr).toBe(0)
