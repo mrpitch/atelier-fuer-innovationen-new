@@ -1,10 +1,9 @@
 {
 	"summary": {
 		"chrome": 35,
-		"deferred": 14,
 		"excluded": 3,
 		"http-error": 32,
-		"migrated": 259
+		"migrated": 273
 	},
 	"rows": [
 		{
@@ -540,14 +539,14 @@
 		},
 		{
 			"source": "/ins/aufstz12.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/12-aufbruch-zum-kontinent-der-loesungen.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/aufbruch-zum-kontinent-der-loesungen"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/aufbruch-zum-kontinent-der-loesungen. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
@@ -576,158 +575,158 @@
 		},
 		{
 			"source": "/ins/aufstz15.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/15-die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz17.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/17-die-zukunft-unternehmen.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-zukunft-unternehmen"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-zukunft-unternehmen. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz18.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/18-verantwortung-im-umgang-mit-technologie.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/verantwortung-im-umgang-mit-technologie"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/verantwortung-im-umgang-mit-technologie. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz19.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/19-gefragt-sind-visionen-keine-ideologien.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/gefragt-sind-visionen-keine-ideologien"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/gefragt-sind-visionen-keine-ideologien. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz20.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/20-vom-nutzen-der-zukunftsforschung.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/vom-nutzen-der-zukunftsforschung"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/vom-nutzen-der-zukunftsforschung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz21.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/21-mehr-als-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/mehr-als-informationsgesellschaft"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/mehr-als-informationsgesellschaft. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz23.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/23-die-gastgeschenke.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-gastgeschenke"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-gastgeschenke. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz24.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/24-die-wiederbelebung-der-polis-manuskript.mdx",
 			"target": {
 				"kind": "aufsatz",
-				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-unveroeffentlichtes-manuskript"
+				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-wiederbelebung-der-polis-unveroeffentlichtes-manuskript. Präsentationen: Veröffentlichung als Aufsatz.",
-			"unclear": null
+			"note": "Präsentationen: Veröffentlichung als Aufsatz, wortgleich mit aufstz15.",
+			"unclear": "aufstz24 und aufstz15 sind textlich wortgleich (gleiche Satzzahl, byte-gleicher Textkörper bis auf Titel/Beschreibung): die veröffentlichte Fassung und ihr unveröffentlichtes Manuskript. Kein zweiter Textkörper."
 		},
 		{
 			"source": "/ins/aufstz25.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/25-information-als-wertschoepfungs-gestaltungs-und-operationsfaktor.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/information-als-wertschoepfungs-gestaltungs-und-operationsfaktor"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/information-als-wertschoepfungs-gestaltungs-und-operationsfaktor. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz26.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/26-chancen-denken-lernen.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/chancen-denken-lernen"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/chancen-denken-lernen. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstzb1.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/abakus.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/der-strategische-abakus"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/der-strategische-abakus. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstzb2.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/informationsmarkt.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/der-informationsmarkt"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/der-informationsmarkt. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstze5.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/cities-of-knowledge.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/cities-of-knowledge"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/cities-of-knowledge. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
