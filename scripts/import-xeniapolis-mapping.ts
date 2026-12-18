@@ -539,12 +539,18 @@ const STECKBRIEF_UNCLEAR =
 	'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.'
 const DOSSIER_UNCLEAR =
 	'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.'
-// The four Zeitungsartikel (issue #233) whose source file carries a real,
-// unique `<Illu slug="…">` Inhaltsbild of its own (not a Viertel/Zentrum/
-// Rundgang nav icon): unlike the transcribed text (#241), neither the old
-// illustration registry nor its binary assets are mounted in this sandbox, so
-// the tag and its import line are dropped rather than guessed at.
-const ZEITUNGEN_ILLU_DROPPED = new Set(['zeitun11', 'zeitun15', 'zeitun18', 'zeitun21'])
+// Two of the four Zeitungsartikel (issue #233) whose source file carries a
+// real, unique `<Illu slug="…">` Inhaltsbild of its own (not a Viertel/
+// Zentrum/Rundgang nav icon) reuse a registry slug already migrated for a
+// Rundgang-Station — `illustration-aufbruch-zum-kontinent-der-loesungen`
+// and `illustration-ateliers-fuer-innovatoren`, both copied again here under
+// each new document's own name, same precedent as the double copy of
+// `illustration-xenia-im-netzwerk-der-wissensstaedte` in #177. `zeitun18`'s
+// two images and `zeitun21`'s one use their own registry slugs that aren't
+// migrated anywhere else in this repo; neither the old illustration registry
+// nor its binary assets are mounted in this sandbox for those, so their tag
+// and import line are dropped rather than guessed at.
+const ZEITUNGEN_ILLU_DROPPED = new Set(['zeitun18', 'zeitun21'])
 // The 26 Medienspiegel pages issue #233 actually wrote, named after their old
 // URL's own basename: meilen0, zeitun0 (the Medienspiegel's own overview
 // sections), zeitun01-25 (zeitun07a instead of zeitun07, zeitun14/16/17 never

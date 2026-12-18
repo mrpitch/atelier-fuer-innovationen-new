@@ -1013,7 +1013,7 @@
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Die Quelle bindet ein eigenes `<Illu>`-Inhaltsbild ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor (anders als der Text, #241), darum nicht übernommen."
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun12.html",
@@ -1049,7 +1049,7 @@
 			},
 			"viertel": null,
 			"note": "Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.",
-			"unclear": "Die Quelle bindet ein eigenes `<Illu>`-Inhaltsbild ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor (anders als der Text, #241), darum nicht übernommen."
+			"unclear": null
 		},
 		{
 			"source": "/ins/zeitun18.html",
