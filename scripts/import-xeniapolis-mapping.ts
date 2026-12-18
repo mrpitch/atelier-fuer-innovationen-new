@@ -447,11 +447,24 @@ function decideContent(
 		)
 	}
 	if (source === '/ins/aufstz0.html') {
-		return deferred(
-			'dossier',
-			DOSSIER_PRAESENTATIONEN,
-			'Präsentationen: Veröffentlichungsübersicht als Dossier „Präsentationen“.',
-		)
+		return {
+			status: 'migrated',
+			target: { kind: 'dossier', id: DOSSIER_PRAESENTATIONEN },
+			note: 'Präsentationen: Veröffentlichungsübersicht als Dossier „Präsentationen“.',
+			unclear:
+				'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.',
+		}
+	}
+	// Aufsätze A (issue #231): ins/aufstz01-11, aufstz13, aufstz14 (aufstz12 is #232).
+	if (/^\/ins\/aufstz(0[1-6]|08|09|1[01]|1[34])\.html$/.test(source) && sourceFile !== null) {
+		const title = context.sourceTitle(sourceFile) ?? record.title
+		const slug = slugs.claim('bibliothek', slugify(title.replace(/^Aufsätze:\s*/, '')))
+		return {
+			status: 'migrated',
+			target: { kind: 'aufsatz', id: `${AUFSATZ_DIR}/${slug}` },
+			viertel: viertelId(3),
+			note: 'Präsentationen: Veröffentlichung als Aufsatz.',
+		}
 	}
 	if (/^\/ins\/aufstz[a-z0-9]+\.html$/.test(source)) {
 		// The inventory title of some pages was copied from a neighbour; the source file's own wins.
