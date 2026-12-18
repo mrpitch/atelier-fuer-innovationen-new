@@ -424,8 +424,23 @@ function decideContent(
 		}
 	}
 
-	// Bibliothek: deferred, with the target it would get.
-	if (/^\/ins\/(meilen0|radio0|web0|zeitun[a-z0-9]+)\.html$/.test(source)) {
+	// Medienspiegel (issue #233): meilen0, zeitun0 and radio0/web0 are the
+	// Medienspiegel's own overview sections (medienspiegel.mdx), zeitun01-25
+	// each a dedicated Zeitungsartikel; every one of them is now a written
+	// Dossier-Eintrag of its own, named after its old URL's own basename. Only
+	// this exact, closed set (every page the source inventory actually has):
+	// a future Medienspiegel page the inventory doesn't list yet still falls
+	// through to the generic `deferred` rule below.
+	match = /^\/ins\/(meilen0|radio0|web0|zeitun[a-z0-9]+)\.html$/.exec(source)
+	if (match) {
+		if (MEDIENSPIEGEL_WRITTEN.has(match[1])) {
+			return {
+				status: 'migrated',
+				target: { kind: 'dossierEintrag', id: `${DOSSIER_PRESSE}/${match[1]}` },
+				note: 'Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.',
+				...(ZEITUNGEN_ILLU_DROPPED.has(match[1]) ? { unclear: ZEITUNGEN_ILLU_UNCLEAR } : {}),
+			}
+		}
 		return deferred(
 			'dossier',
 			DOSSIER_PRESSE,
@@ -509,6 +524,46 @@ const ZENTRUM_STECKBRIEF_UNCLEAR =
 	'Anders als bei den 8 Vierteln ist dieser Teil der Datei (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument fürs Zentrum) nicht übernommen: der Zentrum-Inhaltstyp hat kein Steckbrief-Feld dafür. Bleibt offen für ein Content-Modell-Follow-up, siehe xeniapolis-written-pages.md ("Not carried over").'
 const DOSSIER_UNCLEAR =
 	'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.'
+// The four Zeitungsartikel (issue #233) whose source file carries a real,
+// unique `<Illu slug="…">` Inhaltsbild of its own (not a Viertel/Zentrum/
+// Rundgang nav icon): unlike the transcribed text (#241), neither the old
+// illustration registry nor its binary assets are mounted in this sandbox, so
+// the tag and its import line are dropped rather than guessed at.
+const ZEITUNGEN_ILLU_DROPPED = new Set(['zeitun11', 'zeitun15', 'zeitun18', 'zeitun21'])
+// The 26 Medienspiegel pages issue #233 actually wrote, named after their old
+// URL's own basename: meilen0, zeitun0 (the Medienspiegel's own overview
+// sections), zeitun01-25 (zeitun07a instead of zeitun07, zeitun14/16/17 never
+// existed as their own pages), radio0, web0.
+const MEDIENSPIEGEL_WRITTEN = new Set([
+	'meilen0',
+	'zeitun0',
+	'zeitun01',
+	'zeitun02',
+	'zeitun03',
+	'zeitun04',
+	'zeitun05',
+	'zeitun06',
+	'zeitun07a',
+	'zeitun08',
+	'zeitun09',
+	'zeitun10',
+	'zeitun11',
+	'zeitun12',
+	'zeitun13',
+	'zeitun15',
+	'zeitun18',
+	'zeitun19',
+	'zeitun20',
+	'zeitun21',
+	'zeitun22',
+	'zeitun23',
+	'zeitun24',
+	'zeitun25',
+	'radio0',
+	'web0',
+])
+const ZEITUNGEN_ILLU_UNCLEAR =
+	'Die Quelle bindet ein eigenes `<Illu>`-Inhaltsbild ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor (anders als der Text, #241), darum nicht übernommen.'
 const MOSAIK_UNCLEAR =
 	'Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig.'
 
