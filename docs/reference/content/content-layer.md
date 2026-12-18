@@ -74,7 +74,7 @@ A document's type is decided by where its file sits under `src/content`, not by 
 
 ## Document IDs
 
-A document's ID is its path under `src/content` without extension or locale suffix. `index.mdx` stands for its folder: `src/content/idee/index.mdx` is `idee`, and the root `src/content/index.mdx` is `''`. A translation (`index.<locale>.mdx`) shares its German document's ID. IDs are unique across types because paths are, and an ID is also the document's folder, which is what relative body image paths resolve against.
+A document's ID is its path under `src/content` without extension or locale suffix. `index.mdx` stands for its folder: `src/content/impressum/index.mdx` is `impressum`, and the root `src/content/index.mdx` is `''`. A translation (`index.<locale>.mdx`) shares its German document's ID. IDs are unique across types because paths are, and an ID is also the document's folder, which is what relative body image paths resolve against.
 
 ## URLs
 
@@ -101,7 +101,7 @@ A reference may instead name a document of **any** type: a Menu entry's `id`, or
 Order lives in one place per folder: a `meta.json` that is a bare JSON array of child IDs and nothing else, with full IDs (`eltern/erstes`, not `erstes`).
 
 ```json
-["idee", "impressum", "datenschutz"]
+["impressum", "datenschutz"]
 ```
 
 - **Strict.** When a `meta.json` exists, every child appears exactly once. A duplicate, an unknown ID or an unlisted child fails, naming the `meta.json` and the ID, so order can't drift silently. One reconciliation function handles every order file.

@@ -9,5 +9,5 @@
 		]
 	},
 	{ "label": "Lesen", "entries": [{ "id": "bibliothek" }] },
-	{ "label": "Projekt", "entries": [{ "id": "idee" }] }
+	{ "label": "Projekt", "entries": [{ "id": "chronik" }, { "id": "mitwirkende" }] }
 ]
