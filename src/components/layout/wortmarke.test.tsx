@@ -6,11 +6,11 @@ import type { Site } from '@/lib/content'
 import { Wortmarke } from './wortmarke'
 
 const site: Site = {
-	name: 'Xenia',
+	name: 'Xeniapolis',
 	tagline: 'Ein Stadtführer',
 	baseUrl: 'https://example.com',
 	repository: 'https://github.com/example/example',
-	copyright: '© Xenia',
+	copyright: '© Xeniapolis',
 }
 
 describe('Wortmarke', () => {
@@ -21,6 +21,7 @@ describe('Wortmarke', () => {
 		expect(html).toContain(site.name)
 		expect(html).toContain(site.tagline)
 		expect(html).toContain('data-slot="wortmarke"')
+		expect(html).toContain('data-slot="logo-marke"')
 	})
 
 	it('omits the tagline when showTagline is false (the Rundgang-Leiste, issue #120)', () => {

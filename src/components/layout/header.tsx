@@ -36,7 +36,7 @@ function Header({
 		<>
 			<header
 				data-slot="header"
-				className={cn('relative hidden h-16 items-center bg-background lg:flex', className)}
+				className={cn('relative hidden h-20 items-center bg-background lg:flex', className)}
 				{...props}
 			>
 				<Container className="flex items-center justify-between gap-12">
