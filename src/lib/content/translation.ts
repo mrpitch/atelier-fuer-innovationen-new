@@ -5,6 +5,7 @@ import {
 	abschnittUrl,
 	bibliothekUrl,
 	chronikUrl,
+	dossierEintragUrl,
 	kapitelUrl,
 	mitwirkendeUrl,
 	pathUrl,
@@ -155,7 +156,22 @@ export function localizeSet(
 
 	const aufsatz = localizeInBibliothek(set.aufsatz)
 	const dossier = localizeInBibliothek(set.dossier)
+	const dossierUrls = new Map(dossier.map((item) => [item.id, item.url]))
 	const mosaikBaustein = localizeInBibliothek(set.mosaikBaustein)
+
+	// Dossier-Eintrag (issue #230): its Dossier's translated URL plus its own
+	// number, the same split Station makes off its Rundgang's.
+	const dossierEintrag = set.dossierEintrag.map((document) =>
+		localizeBase(
+			document,
+			translations.get(document.id),
+			dossierEintragUrl(
+				dossierUrls.get(document.dossierId) ?? '',
+				document.number,
+				slugOf(document.id),
+			),
+		),
+	)
 
 	// Ereignis (issue #190, ADR-0005): the Chronik area's own URL plus the
 	// document's own slug.
@@ -206,6 +222,7 @@ export function localizeSet(
 		rundgang,
 		station,
 		dossier,
+		dossierEintrag,
 		mosaikBaustein,
 		ereignis,
 		person,

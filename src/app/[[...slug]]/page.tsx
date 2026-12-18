@@ -6,6 +6,7 @@ import { AufsatzDetail } from '@/components/aufsatz/aufsatz-detail'
 import { BibliothekListe } from '@/components/bibliothek/bibliothek-liste'
 import { ChronikDetail } from '@/components/chronik/chronik-detail'
 import { DossierDetail } from '@/components/dossier/dossier-detail'
+import { DossierEintragDetail } from '@/components/dossier-eintrag/dossier-eintrag-detail'
 import { EreignisDetail } from '@/components/ereignis/ereignis-detail'
 import { KapitelDetail } from '@/components/kapitel/kapitel-detail'
 import { SiteShell } from '@/components/layout/site-shell'
@@ -259,6 +260,14 @@ export default async function Page({ params }: PageProps<'/[[...slug]]'>) {
 				<SiteShell>
 					<main>
 						<DossierDetail dossier={resolved.document} locale={locale} />
+					</main>
+				</SiteShell>
+			)
+		case 'dossierEintrag':
+			return (
+				<SiteShell>
+					<main>
+						<DossierEintragDetail eintrag={resolved.document} locale={locale} />
 					</main>
 				</SiteShell>
 			)
