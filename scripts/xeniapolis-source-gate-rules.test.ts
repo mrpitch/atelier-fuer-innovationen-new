@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
 	findSourceFinding,
 	isNavigationLine,
+	liveCompanion,
 	normalizeText,
 	pageCoverage,
 	rowsToCompare,
@@ -206,6 +207,20 @@ describe('sourceFileProblems', () => {
 		).toEqual(['dir/stray.mdx: source file has no mapping row'])
 	})
 
+	it('accepts a .live.txt companion next to a named source file', () => {
+		const rows = [sourceRow('/a.html', 'dir/a.mdx')]
+		expect(
+			sourceFileProblems({ rows }, () => true, new Set(['dir/a.mdx', 'dir/a.live.txt'])),
+		).toEqual([])
+	})
+
+	it('reports a .live.txt companion whose source file no row names', () => {
+		const rows = [sourceRow('/a.html', 'dir/a.mdx')]
+		expect(
+			sourceFileProblems({ rows }, () => true, new Set(['dir/a.mdx', 'dir/b.live.txt'])),
+		).toEqual(['dir/b.live.txt: source file has no mapping row'])
+	})
+
 	it('accepts several rows that share one source file', () => {
 		const rows = [sourceRow('/a.html', 'dir/a.mdx'), sourceRow('/b.html', 'dir/a.mdx')]
 		expect(
@@ -222,5 +237,15 @@ describe('rowsWithoutNote', () => {
 			{ source: '/e.html', status: 'deferred', sourceFile: 'x.mdx', note: '' },
 		] as const
 		expect(rowsWithoutNote({ rows: rows as never }).map((row) => row.source)).toEqual(['/c.html'])
+	})
+})
+
+describe('liveCompanion', () => {
+	it('names the .live.txt file beside an .mdx source file', () => {
+		expect(liveCompanion('docs/x/kontexte/index.mdx')).toBe('docs/x/kontexte/index.live.txt')
+	})
+
+	it('has no companion for a file that is not .mdx', () => {
+		expect(liveCompanion('docs/x/a.live.txt')).toBeNull()
 	})
 })
