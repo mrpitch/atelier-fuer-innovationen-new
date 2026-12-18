@@ -364,8 +364,8 @@ function decideContent(
 			return {
 				status: 'migrated',
 				target: { kind: 'zentrum', id: 'stadt/zentrum' },
-				note: 'Zentrum. Trägt auch den Steckbrief-Text des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument) — nicht übernommen, da `zentrumFrontmatterSchema` kein Steckbrief-Feld hat.',
-				unclear: ZENTRUM_STECKBRIEF_UNCLEAR,
+				note: 'Zentrum. Quelle der Steckbrief-Felder des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).',
+				unclear: STECKBRIEF_UNCLEAR,
 			}
 		}
 		if (n <= 8) {
@@ -521,9 +521,7 @@ function decideContent(
 }
 
 const STECKBRIEF_UNCLEAR =
-	'Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern.'
-const ZENTRUM_STECKBRIEF_UNCLEAR =
-	'Anders als bei den 8 Vierteln ist dieser Teil der Datei (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument fürs Zentrum) nicht übernommen: der Zentrum-Inhaltstyp hat kein Steckbrief-Feld dafür. Bleibt offen für ein Content-Modell-Follow-up, siehe xeniapolis-written-pages.md ("Not carried over").'
+	'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.'
 const DOSSIER_UNCLEAR =
 	'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.'
 
