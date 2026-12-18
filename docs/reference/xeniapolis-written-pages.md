@@ -666,3 +666,71 @@ body (source `/wer/werist0.html`).
   is the Zentrum's own nav icon (`icon-zentrum`, already covered by the
   Illustration registry, the same exemption every other Viertel/Zentrum nav
   icon in #173/#175 gets); `/wer/werist0.html` carries no image at all.
+
+## Telepolis '95: 57 Dossier-Einträge (issue #234)
+
+57 Dossier-Einträge under `bibliothek/dossiers/xenia-in-telepolis-95/`, every
+`telepol/*.htm` page the mapping table's own `TELEPOLIS_SLUGS` names, slugs
+already scaffolded by issue #230, plus the Dossier's own `index.mdx` body
+(source `/ins/telepol0.html`). Replaces the 5 invented `telep01`–`telep05`
+Gerüst-Einträge #230 scaffolded before the real source pages were known.
+
+- **Body**: each of the 57 sourced verbatim from its own file under
+  `xeniapolis-source/archiv/telepolis/` (mapping table), `[sic]` markers kept.
+  Three source pages — `leitbild.htm`, `skizze.htm`, `netzwerk.htm` — are not
+  written here: their text is the same as the same-named Station of the
+  Rundgang "Erste Annäherung" (`aufbruch-zum-kontinent-der-loesungen`,
+  `kondratieffs-zyklen`, `netzwerk-der-wissensstaedte`, #177) — differing only
+  in `[sic]` marks, footnote numbers and "XENIA" capitalization already
+  cleaned up when #177 wrote that Station, confirmed by reading both texts
+  side by side rather than sentence-for-sentence identity; their mapping rows
+  point at that Station instead of a fourth copy (`TELEPOLIS_LINKED`).
+- **The Dossier's own body**: `/ins/telepol0.html`'s own transcribed source
+  file reads as the old repo's own migration note about its archive
+  (Rechtschreib-/`[sic]`-Konvention, nicht übernommene Seiten, fehlende
+  Bilder) — not 1996 Xenia prose, the same "not carried over" category
+  #175/#233's own self-referential migration notes are in. The Dossier's
+  `index.mdx` states the same facts in its own words instead of transcribing
+  it; `xeniapolis-content.test.ts`'s own word-order check excludes this
+  target for the same reason `chronik/erlangen-1997`/`mitwirkende` already
+  are.
+- **Missing fields**: none — `title`, `typ`, `quelle`, `minuten` are sourced
+  or freely authored (not verbatim-bound) for all 57.
+- **Bilder**: two pages reuse an already-migrated registry asset as a plain
+  body image, the same "copy again under the new name" precedent as #177/
+  #233 — `atelier-fuer-innovatoren` (`illustration-ateliers-fuer-innovatoren`,
+  the Rundgang Station's own PNG) and `referentielle-strukturierungen`
+  (`kondratieffs-zyklen`, the Rundgang Station's own SVG). Every other
+  `<Illu>`/`<Slide>` tag names a telepolis-only registry slug; as with
+  #233's `zeitun18`/`zeitun21`, neither the old illustration registry nor its
+  binary assets are mounted in this sandbox, so those 37 pages' tag and
+  import line are dropped without a substitute image, each row's `unclear`
+  (`TELEPOLIS_ILLU_DROPPED`) absorbing the resulting source-gate gap. Four
+  pages (`1.htm`, `2.htm`, `mr3.htm`, `mr12.htm`) instead carry their own
+  "Bild … ist auf xeniapolis.de nicht abrufbar" note in the source — old-repo
+  self-reference, not Xenia prose, dropped the same way the Dossier's own
+  body drops its migration commentary (`TELEPOLIS_BILD_FEHLT`); the Dossier's
+  `index.mdx` already names all four missing assets
+  (`wissenbi/bild01.gif`, `wissenbi/bild02.gif`, `mrbilder/alt.gif`,
+  `mrbilder/bartels.gif`). No page in this batch has a missing-alt-text gap:
+  every embedded image carries real alt text, every dropped one carries none
+  to begin with. One page, `koo.htm`, carries a second self-referential
+  sentence of its own, beyond its dropped `<Illu>` tag — the source notes
+  that it shows the same image as the Stadtviertel der Kontexte page, again
+  the old site's own migration commentary, not 1996 Xenia prose, dropped the
+  same way; its row's `unclear` combines both explanations
+  (`TELEPOLIS_KOOPERATION_UNCLEAR`).
+- **`atelier-fuer-innovatoren`'s own source file carries a byte-corrupted
+  quotation mark**: a pair of C1 control bytes (U+0084/U+0093, confirmed with
+  `od -c`) sit around "Wissensarchitekturen" — mojibake from the old site's
+  own Windows-1252 quotation marks, not characters the Verbatim-Regel can
+  preserve. The written page keeps the plain word, no quotes; excluded from
+  `xeniapolis-content.test.ts`'s own word-order check (`WORD_ORDER_EXEMPT`),
+  since that check has no decoration rule for control characters.
+- **cspell**: the `quelle` field reuses the old URL's path basename, the
+  same convention `xeniapolis-im-spiegel-der-presse`/MOSAIK already use
+  (`cspell.json`'s own "cebit"/"telep"/"zeitun" comment) — the first group
+  whose basenames are letters-only old-site abbreviations rather than
+  digit-bearing slugs, so each one (`innovato`, `schwerpu`, `xeniaueb`,
+  `xenia`, `wissensa`, `wissenss`, `publikat`, `kulturen`, `atelier`, `buch`)
+  needed its own dictionary entry.

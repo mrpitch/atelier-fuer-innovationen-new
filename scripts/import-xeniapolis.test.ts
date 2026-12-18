@@ -180,16 +180,33 @@ describe('import:xeniapolis dry run', () => {
 	it('defers the Bibliothek with a target proposal and excludes the Idee page with a reason', () => {
 		const { byId } = runFixture()
 
-		for (const source of ['/ins/zeitun1.html', '/telepol/zuk.htm']) {
-			const row = byId.get(source)
-			expect(row?.status, source).toBe('deferred')
-			expect(row?.target, source).not.toBeNull()
-			expect(row?.note.length, source).toBeGreaterThan(0)
-		}
+		const row = byId.get('/ins/zeitun1.html')
+		expect(row?.status).toBe('deferred')
+		expect(row?.target).not.toBeNull()
+		expect(row?.note.length).toBeGreaterThan(0)
 
 		const idee = byId.get('/wer/idee0.html')
 		expect(idee?.status).toBe('excluded')
 		expect(idee?.note.length).toBeGreaterThan(0)
+	})
+
+	it('writes Telepolis pages into the Dossier, linking the ones already covered elsewhere instead of a second copy (issue #234)', () => {
+		const { byId } = runFixture()
+
+		expect(byId.get('/telepol/zuk.htm')).toMatchObject({
+			status: 'migrated',
+			target: {
+				kind: 'dossierEintrag',
+				id: 'bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-zukunft',
+			},
+		})
+		expect(byId.get('/telepol/leitbild.htm')).toMatchObject({
+			status: 'migrated',
+			target: {
+				kind: 'station',
+				id: 'rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen',
+			},
+		})
 	})
 
 	it('maps a MOSAIK-Baustein page as migrated, with its own source title (issue #236)', () => {
