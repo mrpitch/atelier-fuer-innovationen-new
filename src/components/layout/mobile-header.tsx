@@ -20,7 +20,7 @@ interface MobileHeaderProps extends React.ComponentProps<'header'> {
 	wege?: React.ReactNode
 }
 
-// Xenia / Site / Header (Mobile) (Figma 36622:8752): a 64px navbar with the
+// Xenia / Site / Header (Mobile) (Figma 36622:8752): an 80px navbar with the
 // Wortmarke, the Werkzeugleiste (issue #163) and a menu button; the open
 // panel (36622:10621) drops down under it with the header Menu, the current
 // area marked as on desktop. Takes the current path from the router and
@@ -71,7 +71,7 @@ function MobileHeader({
 			className={cn('relative bg-background', className)}
 			{...props}
 		>
-			<div className="flex h-16 items-center justify-between gap-4 px-6">
+			<div className="flex h-20 items-center justify-between gap-4 px-6">
 				{wortmarke}
 				<div className="flex items-center gap-2">
 					<Werkzeugleiste repositoryUrl={repositoryUrl} />
