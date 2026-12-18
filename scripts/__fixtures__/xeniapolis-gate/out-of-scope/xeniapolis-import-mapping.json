@@ -4,7 +4,7 @@
 		{
 			"source": "/pot/msk01.html",
 			"status": "deferred",
-			"sourceFile": "docs/xeniapolis/potenziale/msk01.mdx",
+			"sourceFile": null,
 			"target": { "kind": "mosaikBaustein", "id": "bibliothek/mosaik-bausteine/beispiel" },
 			"viertel": null,
 			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/beispiel.",

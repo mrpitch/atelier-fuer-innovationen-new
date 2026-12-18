@@ -6,8 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 import { afterEach, describe, expect, it } from 'vitest'
 
-// The source-text gate as a black box (issue #229, epic #228): an old-repo
-// checkout, the approved mapping table and the finished content tree go in,
+// The source-text gate as a black box (issue #229, epic #228): a source root, the approved mapping table and the finished content tree go in,
 // a sentence-coverage report comes out. Carried by the same script and exit
 // code as the completion gate (xeniapolis-gate.test.ts) — this file only
 // covers the source-text gate's own behaviour.
@@ -27,7 +26,7 @@ afterEach(() => {
 	for (const dir of tmpFiles.splice(0)) fs.rmSync(dir, { recursive: true, force: true })
 })
 
-function runGate(scenario: string, oldRepoDir?: string) {
+function runGate(scenario: string, oldRepoDir: string) {
 	const reportFile = freshFile('report.md')
 	const sourceReportFile = freshFile('source-report.md')
 	const args = [
@@ -35,8 +34,8 @@ function runGate(scenario: string, oldRepoDir?: string) {
 		path.join(fixtures, scenario, 'content'),
 		path.join(fixtures, scenario, 'xeniapolis-import-mapping.json'),
 		reportFile,
-		...(oldRepoDir === undefined ? [] : [oldRepoDir]),
-		...(oldRepoDir === undefined ? [] : [sourceReportFile]),
+		oldRepoDir,
+		sourceReportFile,
 	]
 	const result = spawnSync('node', args, { encoding: 'utf8' })
 	return {
@@ -48,12 +47,30 @@ function runGate(scenario: string, oldRepoDir?: string) {
 }
 
 describe('xeniapolis:check source-text gate', () => {
-	it('skips the source-text gate and stays green when no old-repo path is given', () => {
-		const { result, sourceReport } = runGate('hit')
+	it('fails when a row’s sourceFile is missing from the source root', () => {
+		const { result, sourceReport } = runGate('hit', path.join(fixtures, 'hit'))
 
-		expect(result.status, result.stderr).toBe(0)
-		expect(result.stdout).toContain('skipping the source-text gate')
-		expect(sourceReport).toBeNull()
+		expect(result.status).toBe(1)
+		expect(result.stderr).toContain(
+			'/q/hit.html: source file docs/xeniapolis/beispiel.mdx is missing',
+		)
+		expect(sourceReport).not.toBeNull()
+	})
+
+	it('fails when a file in the source folder has no mapping row', () => {
+		const { result } = runGate('stray', path.join(fixtures, 'stray/old-repo'))
+
+		expect(result.status).toBe(1)
+		expect(result.stderr).toContain(
+			'docs/reference/xeniapolis-source/verwaist.mdx: source file has no mapping row',
+		)
+	})
+
+	it('fails when a row without a sourceFile has no note', () => {
+		const { result } = runGate('no-note', path.join(fixtures, 'no-note'))
+
+		expect(result.status).toBe(1)
+		expect(result.stderr).toContain('/q/chrome.html: no sourceFile and no note')
 	})
 
 	it('lists a missing sentence as a Treffer when the row carries no unclear note', () => {

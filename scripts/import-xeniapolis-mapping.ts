@@ -224,6 +224,14 @@ function decide(
 	sourceFile: string | null,
 	state: State,
 ): Decision {
+	// The one shared "under construction" page has no content of its own (#241).
+	if (source === '/baustelle.html') {
+		return {
+			status: 'excluded',
+			target: null,
+			note: 'Geteilte Under-construction-Seite, kein Inhalt.',
+		}
+	}
 	const kept = inventoryStatus(record)
 	if (kept !== undefined) {
 		return { status: kept, target: null, note: record.notes === '—' ? '' : record.notes }
