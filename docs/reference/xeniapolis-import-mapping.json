@@ -1,10 +1,10 @@
 {
 	"summary": {
 		"chrome": 35,
-		"deferred": 113,
+		"deferred": 81,
 		"excluded": 3,
 		"http-error": 32,
-		"migrated": 160
+		"migrated": 192
 	},
 	"rows": [
 		{
@@ -408,134 +408,134 @@
 		},
 		{
 			"source": "/ins/aufstz0.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/praesentationen.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/praesentationen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/praesentationen. Präsentationen: Veröffentlichungsübersicht als Dossier „Präsentationen“.",
+			"note": "Präsentationen: Veröffentlichungsübersicht als Dossier „Präsentationen“.",
 			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
 		},
 		{
 			"source": "/ins/aufstz01.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/01-staedte-erleben-und-wissen-gewinnen.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/staedte-erleben-und-wissen-gewinnen"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/staedte-erleben-und-wissen-gewinnen. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz02.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/02-impressionen-zum-leitbild.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/impressionen-zum-leitbild-staedte-des-wissens-als-staetten-der-begegnung"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/impressionen-zum-leitbild-staedte-des-wissens-als-staetten-der-begegnung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz03.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/03-ueber-datenautobahnen-spricht-man-nicht.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/ueber-datenautobahnen-spricht-man-nicht-man-benutzt-sie"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/ueber-datenautobahnen-spricht-man-nicht-man-benutzt-sie. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz04.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/04-wandel-der-innovationskultur.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/wandel-der-innovationskultur-mit-der-stadt-des-wissens-als-staette-der-begegnung"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/wandel-der-innovationskultur-mit-der-stadt-des-wissens-als-staette-der-begegnung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz05.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/05-staedte-des-wissens-metropolen-der-informationsgesellschaft.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/staedte-des-wissens-metropolen-der-informationsgesellschaft"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/staedte-des-wissens-metropolen-der-informationsgesellschaft. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz06.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/06-zukunft-und-kulturelles-gedaechtnis.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/zukunft-und-kulturelles-gedaechtnis-staedte-des-wissens-als-staetten-der-begegnung"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/zukunft-und-kulturelles-gedaechtnis-staedte-des-wissens-als-staetten-der-begegnung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz08.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/08-der-grosse-basar.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/der-grosse-basar"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/der-grosse-basar. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz09.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/09-die-stadt-des-wissens-als-staette-der-begegnung.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-stadt-des-wissens-als-staette-der-begegnung"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-stadt-des-wissens-als-staette-der-begegnung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz10.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/10-die-wiederbelebung-der-polis-mit-den-staedten-des-wissens.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-wiederbelebung-der-polis-mit-den-staedten-des-wissens-als-staetten-der-begegnung"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-wiederbelebung-der-polis-mit-den-staedten-des-wissens-als-staetten-der-begegnung. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz11.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/11-die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
@@ -552,26 +552,26 @@
 		},
 		{
 			"source": "/ins/aufstz13.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/13-technologiemanagement-in-der-informationsindustrie.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/technologiemanagement-in-der-informationsindustrie"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/technologiemanagement-in-der-informationsindustrie. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
 			"source": "/ins/aufstz14.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/aufsaetze/14-wieviel-umweltschutz-braucht-die-wirtschaft.mdx",
 			"target": {
 				"kind": "aufsatz",
 				"id": "bibliothek/aufsaetze/wieviel-umweltschutz-braucht-die-wirtschaft"
 			},
 			"viertel": "stadt/inszenierung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/wieviel-umweltschutz-braucht-die-wirtschaft. Präsentationen: Veröffentlichung als Aufsatz.",
+			"note": "Präsentationen: Veröffentlichung als Aufsatz.",
 			"unclear": null
 		},
 		{
@@ -2325,231 +2325,231 @@
 		},
 		{
 			"source": "/pot/inh0.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/register.mdx",
 			"target": {
 				"kind": "seite",
 				"id": "bibliothek/mosaik-register"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: seite bibliothek/mosaik-register. MOSAIK-Inhaltsverzeichnis als Seite im Bibliothek-Bereich.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Inhaltsverzeichnis als Seite im Bibliothek-Bereich.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/lit0.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/literatur.mdx",
 			"target": {
 				"kind": "seite",
 				"id": "bibliothek/mosaik-literatur"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: seite bibliothek/mosaik-literatur. MOSAIK-Literaturverzeichnis als Seite im Bibliothek-Bereich.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Literaturverzeichnis als Seite im Bibliothek-Bereich.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk01.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-01.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/innovationsmanagement"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/innovationsmanagement. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk02.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-02.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
-				"id": "bibliothek/mosaik-bausteine/kondratieffs-zyklen"
+				"id": "bibliothek/mosaik-bausteine/kondratieff-zyklen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/kondratieffs-zyklen. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk03.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-03.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/technologien"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/technologien. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk04.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-04.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/methodik"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/methodik. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk05.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-05.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/lebensqualitaet"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/lebensqualitaet. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk06.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-06.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/urbanitaet"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/urbanitaet. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk07.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-07.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/wagnis-ideen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/wagnis-ideen. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk08.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-08.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/gesellschaft"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/gesellschaft. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk09.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-09.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/polis"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/polis. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk10.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-10.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/lernen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/lernen. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk11.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-11.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/gruppe"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/gruppe. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk12.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-12.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/leitbild"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/leitbild. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk13.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-13.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/ateliers-fuer-innovatoren"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/ateliers-fuer-innovatoren. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk14.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-14.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/fokus-und-kontext"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/fokus-und-kontext. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk15.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-15.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/satori"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/satori. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk16.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-16.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/wissensstadt"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/wissensstadt. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/msk17.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/potenziale/mosaik/msk-17.mdx",
 			"target": {
 				"kind": "mosaikBaustein",
 				"id": "bibliothek/mosaik-bausteine/erfinderunternehmer"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: mosaikBaustein bibliothek/mosaik-bausteine/erfinderunternehmer. MOSAIK-Baustein.",
-			"unclear": "Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig."
+			"note": "MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.",
+			"unclear": null
 		},
 		{
 			"source": "/pot/potstart.html",
