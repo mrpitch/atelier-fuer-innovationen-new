@@ -82,10 +82,14 @@ function proseLines(body: string): string[] {
 // shouldn't: an image (no text of its own), a link (keep its text, drop the
 // target), a JSX/HTML tag (`<Illu slug="…">`, `<ViertelTeaser id="…">`), and
 // emphasis/code markers. What's left is the sentence a reader actually reads.
+// A link's own text may itself hold a bracketed `[sic]` (issue #236, the
+// Mosaik-Register's own internal links) — the link pattern allows one level
+// of nested `[…]` inside the label so that still counts as the link's text,
+// not a second, unterminated link.
 function stripMarkdown(text: string): string {
 	return text
 		.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+		.replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
 		.replace(/<[^>]+>/g, '')
 		.replace(/[*_`]+/g, '')
 }

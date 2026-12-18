@@ -83,6 +83,14 @@ const KURZUEBERBLICK_STATION_SLUGS: Record<string, string> = {
 	'/ann/kurzueb5.html': 'netzwerk-der-wissensstaedte',
 }
 
+// The one Mosaik-Baustein whose pre-existing scaffold folder (predating #170,
+// xeniapolis-gate-rules.ts) isn't named after its own source title's slug
+// ("Kondratieff's Zyklen" → "kondratieffs-zyklen"): kept the existing folder,
+// the same reasoning as KURZUEBERBLICK_STATION_SLUGS above.
+const MOSAIK_BAUSTEIN_SLUGS: Record<string, string> = {
+	'/pot/msk02.html': 'kondratieff-zyklen',
+}
+
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
 
 function slugify(text: string): string {
@@ -481,35 +489,31 @@ function decideContent(
 		}
 	}
 
-	// MOSAIK: no step of #170 covers it, so it waits with a proposal.
+	// MOSAIK (issue #236): the 17 Bausteine and their Register/Literatur Seiten
+	// get their real text now.
 	if (/^\/pot\/msk\d+\.html$/.test(source)) {
 		const title =
 			(sourceFile === null ? undefined : context.sourceTitle(sourceFile)) ??
 			afterColon(record.title)
-		const slug = slugs.claim('bibliothek', slugify(title))
+		const slug = slugs.claim('bibliothek', MOSAIK_BAUSTEIN_SLUGS[source] ?? slugify(title))
 		return {
-			...deferred('mosaikBaustein', `${MOSAIK_DIR}/${slug}`, 'MOSAIK-Baustein.'),
-			unclear: MOSAIK_UNCLEAR,
+			status: 'migrated',
+			target: { kind: 'mosaikBaustein', id: `${MOSAIK_DIR}/${slug}` },
+			note: 'MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.',
 		}
 	}
 	if (source === '/pot/inh0.html') {
 		return {
-			...deferred(
-				'seite',
-				'bibliothek/mosaik-register',
-				'MOSAIK-Inhaltsverzeichnis als Seite im Bibliothek-Bereich.',
-			),
-			unclear: MOSAIK_UNCLEAR,
+			status: 'migrated',
+			target: { kind: 'seite', id: 'bibliothek/mosaik-register' },
+			note: 'MOSAIK-Inhaltsverzeichnis als Seite im Bibliothek-Bereich.',
 		}
 	}
 	if (source === '/pot/lit0.html') {
 		return {
-			...deferred(
-				'seite',
-				'bibliothek/mosaik-literatur',
-				'MOSAIK-Literaturverzeichnis als Seite im Bibliothek-Bereich.',
-			),
-			unclear: MOSAIK_UNCLEAR,
+			status: 'migrated',
+			target: { kind: 'seite', id: 'bibliothek/mosaik-literatur' },
+			note: 'MOSAIK-Literaturverzeichnis als Seite im Bibliothek-Bereich.',
 		}
 	}
 
@@ -522,8 +526,6 @@ const ZENTRUM_STECKBRIEF_UNCLEAR =
 	'Anders als bei den 8 Vierteln ist dieser Teil der Datei (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument fürs Zentrum) nicht übernommen: der Zentrum-Inhaltstyp hat kein Steckbrief-Feld dafür. Bleibt offen für ein Content-Modell-Follow-up, siehe xeniapolis-written-pages.md ("Not carried over").'
 const DOSSIER_UNCLEAR =
 	'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.'
-const MOSAIK_UNCLEAR =
-	'Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig.'
 
 function deferred(kind: ContentKind, id: string, note: string): Decision {
 	return {

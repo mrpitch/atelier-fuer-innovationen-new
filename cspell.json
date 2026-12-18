@@ -883,6 +883,49 @@
 		"wüßten",
 		"zuentwickeln",
 		"zukunftsrelevanter",
-		"zuläßt"
+		"zuläßt",
+		// The 17 MOSAIK-Bausteine and their Register/Literatur Seiten (issue #236,
+		// verbatim from the old repo, PRODUCT.md): "Platzhaltersymbol" is the old
+		// repo's own real word for its `baustell.gif` icon, not a scaffolded
+		// Platzhalter value (xeniapolis-gate-rules.ts's own heuristic flags the
+		// three Bausteine that happen to contain it anyway, see
+		// xeniapolis-written-pages.md). The Register's own lowercase entry labels
+		// ("eine welt:", "geschichte:", "im zentrum:", "literatur:", "mosaik:",
+		// "pläne:", "umgebung:", "zeitungen:") are a deliberate 1996 styling
+		// choice, kept verbatim, distinct from the capitalized dictionary word.
+		// The Literaturverzeichnis's own author names and foreign-language title
+		// words ("Iniative" is the old repo's own unflagged typo for
+		// "Initiative", same reasoning as the #176/#178 comments above).
+		"Platzhaltersymbol",
+		"welt",
+		"geschichte",
+		"zentrum",
+		"literatur",
+		"mosaik",
+		"pläne",
+		"umgebung",
+		"zeitungen",
+		"Bolz",
+		"Calvino",
+		"Chardin",
+		"ders",
+		"Donella",
+		"Guide",
+		"Iniative",
+		"Italo",
+		"Jorgen",
+		"Kelp",
+		"Meadows",
+		"Memotik",
+		"Phillip",
+		"Porter",
+		"Randers",
+		"Rucker",
+		"Teilhard",
+		"Tholen",
+		"Vercelloni",
+		"Vergilio",
+		"Witte",
+		"Zamp"
 	]
 }
