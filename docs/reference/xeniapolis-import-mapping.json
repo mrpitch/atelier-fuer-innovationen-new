@@ -1,10 +1,10 @@
 {
 	"summary": {
 		"chrome": 35,
-		"deferred": 81,
+		"deferred": 20,
 		"excluded": 3,
 		"http-error": 32,
-		"migrated": 192
+		"migrated": 253
 	},
 	"rows": [
 		{
@@ -849,15 +849,15 @@
 		},
 		{
 			"source": "/ins/telepol0.html",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/index.mdx",
 			"target": {
 				"kind": "dossier",
 				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Übersichtstext als Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelldatei ist die eigene Migrationsübersicht des alten Repos über sein Archiv (Rechtschreib- und [sic]-Konvention, nicht übernommene Seiten, fehlende Bilder) — keine XENIA-Prosa von 1996. Das Dossier beschreibt dieselben Fakten in eigenen Worten, nicht wortgetreu übernommen."
 		},
 		{
 			"source": "/ins/web0.html",
@@ -2583,147 +2583,147 @@
 		},
 		{
 			"source": "/telepol/1.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/01-nachbildungen-von-gestalten.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/nachbildungen-von-gestalten"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht)."
 		},
 		{
 			"source": "/telepol/10.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/10-abstrakte-gestaltgebung.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/abstrakte-gestaltgebung"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/11.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/11-abstrakte-vernetzung.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/abstrakte-vernetzung"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/12.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/12-abstrakte-ensembles.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/abstrakte-ensembles"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/2.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/02-flaechenhafte-darstellungen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/flaechenhafte-darstellungen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht)."
 		},
 		{
 			"source": "/telepol/3.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/03-referentielle-strukturierungen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/referentielle-strukturierungen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/4.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/04-behaelterartige-anordnungsformen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/behaelterartige-anordnungsformen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/5.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/05-aussenarchitektur.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/aussenarchitektur"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/6.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/06-bauliche-ensembles.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/bauliche-ensembles"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/7.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/07-strassen-und-plaetze.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/strassen-und-plaetze"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/8.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/08-landschaften-und-parkanlagen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/landschaften-und-parkanlagen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/9.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/09-kontextfirmament.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/kontextfirmament"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/Stadtv/annb.htm",
@@ -2781,27 +2781,27 @@
 		},
 		{
 			"source": "/telepol/ann.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/annaeherung.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-annaeherung"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/atelier.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/atelier-fuer-innovatoren.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/atelier-fuer-innovatoren"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/atelier.html",
@@ -2814,51 +2814,51 @@
 		},
 		{
 			"source": "/telepol/buch.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/gaestebuch.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/gaestebuch"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/fue.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/fuehrung.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-fuehrung"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/history.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/projekthistorie.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/projekthistorie"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/innovato.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/index.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/netzwerk-fuer-innovatoren"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/innovato.html",
@@ -2871,51 +2871,51 @@
 		},
 		{
 			"source": "/telepol/ins.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/inszenierung.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-inszenierung"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/kon.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/kontext.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-kontext"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/koo.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/kooperation.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-kooperation"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst. Die Quelle vermerkt zudem, dass sie an dieser Stelle dasselbe Bild zeigt wie die Seite zum Stadtviertel der Kontexte — ebenfalls ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht in den Textkörper übernommen."
 		},
 		{
 			"source": "/telepol/kulturen.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/kulturen-des-wissens.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/kulturen-des-wissens"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/kulturen.html",
@@ -2928,15 +2928,15 @@
 		},
 		{
 			"source": "/telepol/leitbild.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/leitbild.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "station",
+				"id": "rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“, verlinkt statt doppelt übernommen.",
+			"unclear": "Der Quelltext trägt eigene [sic]-Marken, Fußnotenziffern und Großschreibung „XENIA“, die die bereits migrierte Station des Rundgangs nicht wiederholt (#177); kein zweiter Textkörper."
 		},
 		{
 			"source": "/telepol/leitbild.html",
@@ -2949,195 +2949,195 @@
 		},
 		{
 			"source": "/telepol/messe.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/01-platz-der-zukunft.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/platz-der-zukunft"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr10.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/10-braess.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/braess"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr11.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/11-hiltrud-schroeder.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/hiltrud-schroeder"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr12.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/12-eckhart-bartels.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/eckhart-bartels"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht)."
 		},
 		{
 			"source": "/telepol/mr13.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/13-junge-besucher.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/junge-besucher"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr14.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/14-engelbert-und-volkmann.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/engelbert-und-volkmann"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr15.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/15-messeigel.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/messeigel"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr2.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/02-besucher-chancen-2000.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/besucher-chancen-2000"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr3.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/03-franz-alt.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/franz-alt"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht)."
 		},
 		{
 			"source": "/telepol/mr4.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/04-rita-suessmuth.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/rita-suessmuth"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr5.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/05-ruettgers.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/ruettgers"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr6.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/06-willy-leonhard.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/willy-leonhard"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr7.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/07-mediencafe-halle-15.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/mediencafe-halle-15"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr8.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/08-chinesische-wissenschaftsdelegation.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/chinesische-wissenschaftsdelegation"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/mr9.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/messerueckblick/09-ensemble-der-medien.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/ensemble-der-medien"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/netzwerk.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-der-staedte-des-wissens.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "station",
+				"id": "rundgaenge/erste-annaeherung/netzwerk-der-wissensstaedte"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“, verlinkt statt doppelt übernommen.",
+			"unclear": "Der Quelltext trägt eigene [sic]-Marken, Fußnotenziffern und Großschreibung „XENIA“, die die bereits migrierte Station des Rundgangs nicht wiederholt (#177); kein zweiter Textkörper."
 		},
 		{
 			"source": "/telepol/netzwerk.html",
@@ -3150,27 +3150,27 @@
 		},
 		{
 			"source": "/telepol/partner.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/kooperationspartner.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/kooperationspartner"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/publikat.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/netzwerk-fuer-innovatoren/publikationen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/publikationen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/publikationen.htm",
@@ -3183,135 +3183,135 @@
 		},
 		{
 			"source": "/telepol/res.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/ressourcen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-ressourcen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/schwer1.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/01-xenia-wissensstadt.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/xenia-wissensstadt"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/schwer2.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/02-netzwerk-der-innovatoren.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/netzwerk-der-innovatoren"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/schwer3.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/03-staedte-des-wissens.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/staedte-des-wissens"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/schwer4.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/04-wiederbelebung-der-polis.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/wiederbelebung-der-polis"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/schwer5.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/05-gestaltungsfelder.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/gestaltungsfelder"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/schwer6.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/06-leitvorhaben-und-projekte.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/leitvorhaben-und-projekte"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/schwer7.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/07-ressourcen-der-zukunftsgestaltung.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/ressourcen-der-zukunftsgestaltung"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/schwer8.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/08-unternehmerische-herausforderungen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/unternehmerische-herausforderungen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/schwer9.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/09-arbeiten-im-atelier.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/arbeiten-im-atelier"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": null
 		},
 		{
 			"source": "/telepol/schwerpu.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/themenschwerpunkte/index.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/themenschwerpunkte"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/schwerpu.html",
@@ -3324,27 +3324,27 @@
 		},
 		{
 			"source": "/telepol/skizze.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/programmatische-skizzierung.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "station",
+				"id": "rundgaenge/erste-annaeherung/kondratieffs-zyklen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“, verlinkt statt doppelt übernommen.",
+			"unclear": "Der Quelltext trägt eigene [sic]-Marken, Fußnotenziffern und Großschreibung „XENIA“, die die bereits migrierte Station des Rundgangs nicht wiederholt (#177); kein zweiter Textkörper."
 		},
 		{
 			"source": "/telepol/wer.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/wertschoepfung.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-wertschoepfung"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/wissens.htm",
@@ -3357,15 +3357,15 @@
 		},
 		{
 			"source": "/telepol/wissensa.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensarchitekturen/index.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/wissensarchitekturen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/wissensa.html",
@@ -3378,15 +3378,15 @@
 		},
 		{
 			"source": "/telepol/wissenss.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/wissensstadt-am-wege-zur-informationsgesellschaft.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/wissensstadt-am-wege-zur-informationsgesellschaft"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/wissenss.html",
@@ -3408,15 +3408,15 @@
 		},
 		{
 			"source": "/telepol/xenia.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/willkommen.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/willkommen"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/xeniaiueb.htm",
@@ -3429,15 +3429,15 @@
 		},
 		{
 			"source": "/telepol/xeniaueb.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/uebersicht.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/uebersicht"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/xeniaueb.html",
@@ -3450,27 +3450,27 @@
 		},
 		{
 			"source": "/telepol/zen.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/zentrum.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-zentrum"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/telepol/zuk.htm",
-			"status": "deferred",
+			"status": "migrated",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/telepolis/stadtviertel/zukunft.mdx",
 			"target": {
-				"kind": "dossier",
-				"id": "bibliothek/dossiers/xenia-in-telepolis-95"
+				"kind": "dossierEintrag",
+				"id": "bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-zukunft"
 			},
 			"viertel": null,
-			"note": "Zielvorschlag: dossier bibliothek/dossiers/xenia-in-telepolis-95. Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
-			"unclear": "Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden."
+			"note": "Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.",
+			"unclear": "Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst."
 		},
 		{
 			"source": "/wer/arbeit0.html",

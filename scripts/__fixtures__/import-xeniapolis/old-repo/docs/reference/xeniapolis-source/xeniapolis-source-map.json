@@ -320,6 +320,16 @@
 		"notes": "—"
 	},
 	{
+		"url": "https://xeniapolis.de/telepol/leitbild.htm",
+		"httpStatus": 200,
+		"title": "Xenia: die Wiederbelebung der Polis",
+		"targetPath": "",
+		"assets": [],
+		"underConstruction": false,
+		"disposition": "migrated",
+		"notes": "—"
+	},
+	{
 		"url": "https://xeniapolis.de/pot/msk01.html",
 		"httpStatus": 200,
 		"title": "MOSAIK: Innovationsmanagement",
