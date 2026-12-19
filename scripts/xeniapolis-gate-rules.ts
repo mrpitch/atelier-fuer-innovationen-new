@@ -187,19 +187,14 @@ export function findPageFindings(
 	return hasFinding ? findings : undefined
 }
 
-// A `migrated` row whose target page still holds Platzhalter prose (issue
-// #239) — the epic's own "jede Quellseite hat eine Zielseite mit
-// vollständigem Text" closing bar, mechanical: a target `findPageFindings`
-// marked placeholder in its `body`. Narrowed to `body` on purpose, not every
-// placeholderField or placeholderAltText: a frontmatter field a mapped
-// source never covered in the first place (a Viertel's own
-// `steckbrief.imStadtzentrum`, issue #173) or an alt text the source never
-// carried either (`stadt/kontexte`'s own `eine-welt-fuer-morgen.gif`, issue
-// #175 — "the one Alt-Text-Lücke this issue's report criterion expects",
-// xeniapolis-written-pages.md) is a pre-existing, documented gap from
-// outside epic #228 that no amount of migrating more body text can close
-// without inventing content the source never had — "Text wortgetreu"
-// forbids exactly that. Not a page this epic left unfinished.
+// A `migrated` row whose target page still holds Platzhalter (issue #239) —
+// the epic's own "jede Quellseite hat eine Zielseite mit vollständigem Text"
+// closing bar, mechanical: a target `findPageFindings` marked with any
+// Platzhalter, in its `body`, in a frontmatter field (a Viertel's
+// `steckbrief.imStadtzentrum`) or in an image's alt text. A field or alt text
+// the source never carried is no exception: the page drops it (an optional
+// field) or takes its alt text from the page's own wording, instead of
+// keeping a Platzhalter the gate would have to look past.
 export function migratedPlaceholderFindings(
 	table: MappingTable,
 	findings: readonly PageFindings[],
@@ -210,6 +205,8 @@ export function migratedPlaceholderFindings(
 			.map((row) => row.target?.id),
 	)
 	return findings.filter(
-		(finding) => migratedTargetIds.has(finding.id) && finding.placeholderFields.includes('body'),
+		(finding) =>
+			migratedTargetIds.has(finding.id) &&
+			(finding.placeholderFields.length > 0 || finding.placeholderAltTexts.length > 0),
 	)
 }

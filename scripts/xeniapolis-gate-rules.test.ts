@@ -128,7 +128,7 @@ describe('migratedPlaceholderFindings', () => {
 		expect(migratedPlaceholderFindings(table, findings)).toEqual(findings)
 	})
 
-	it('leaves out a frontmatter-only placeholder field a mapped source never covered (e.g. imStadtzentrum)', () => {
+	it('names a migrated row whose target holds a Platzhalter frontmatter field (issue #239)', () => {
 		const table = { rows: [row({ status: 'migrated', target: { kind: 'viertel', id: 'x' } })] }
 		const findings = [
 			{
@@ -138,6 +138,38 @@ describe('migratedPlaceholderFindings', () => {
 				missingFields: [],
 				placeholderFields: ['steckbrief.imStadtzentrum'],
 				missingAltTexts: [],
+				placeholderAltTexts: [],
+			},
+		]
+		expect(migratedPlaceholderFindings(table, findings)).toEqual(findings)
+	})
+
+	it('names a migrated row whose target holds a Platzhalter alt text (issue #239)', () => {
+		const table = { rows: [row({ status: 'migrated', target: { kind: 'viertel', id: 'x' } })] }
+		const findings = [
+			{
+				id: 'x',
+				kind: 'viertel' as const,
+				draft: false,
+				missingFields: [],
+				placeholderFields: [],
+				missingAltTexts: [],
+				placeholderAltTexts: ['./bild.gif'],
+			},
+		]
+		expect(migratedPlaceholderFindings(table, findings)).toEqual(findings)
+	})
+
+	it('leaves out a migrated target whose only finding is a missing field or alt text', () => {
+		const table = { rows: [row({ status: 'migrated', target: { kind: 'seite', id: 'x' } })] }
+		const findings = [
+			{
+				id: 'x',
+				kind: 'seite' as const,
+				draft: false,
+				missingFields: ['title'],
+				placeholderFields: [],
+				missingAltTexts: ['./bild.gif'],
 				placeholderAltTexts: [],
 			},
 		]
