@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { mappingRow } from './__fixtures__/mapping-row'
 import {
 	deferredOrExcludedWritten,
 	deferredRows,
@@ -10,17 +11,7 @@ import {
 	unmappedRows,
 } from './xeniapolis-gate-rules'
 
-const row = (overrides: Partial<Parameters<typeof unmappedRows>[0]['rows'][number]> = {}) =>
-	({
-		source: '/q/beispiel.html',
-		status: 'migrated' as const,
-		sourceFile: null,
-		target: null,
-		viertel: null,
-		note: 'Seite.',
-		unclear: null,
-		...overrides,
-	}) as const
+const row = mappingRow
 
 describe('unmappedRows', () => {
 	it('names a row the importer never found a rule for', () => {

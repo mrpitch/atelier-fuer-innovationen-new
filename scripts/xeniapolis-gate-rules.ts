@@ -5,37 +5,19 @@
 
 import type { BodyImage, ContentKind } from '../src/lib/content/index'
 import { extractBodyImages, FRONTMATTER_SCHEMAS } from '../src/lib/content/index'
-import type { Row as MappingRow } from './import-xeniapolis-mapping'
+import type { MappingTable, Row as MappingRow, Status } from './import-xeniapolis-mapping'
 
-export type { MappingRow }
+export type { MappingRow, MappingTable }
 
-export interface MappingTable {
-	readonly rows: readonly MappingRow[]
+// The rows of one or more statuses.
+function rowsWithStatus(table: MappingTable, ...statuses: Status[]): readonly MappingRow[] {
+	return table.rows.filter((row) => statuses.includes(row.status))
 }
 
 // A row the importer never found a rule for (#172) — the approved table must
 // carry none.
 export function unmappedRows(table: MappingTable): readonly MappingRow[] {
-	return table.rows.filter((row) => row.status === 'unmapped')
-}
-
-// A `deferred` or `excluded` row whose target page exists where #170's own
-// sub-issues could have written it — `writtenIds` is every document ID the
-// gate script's own fs walk found in the content tree. Dossier and Mosaik
-// targets used to sit out of this gate's scope (a separate content-model
-// epic, #190 and its own siblings, predating #170) but issue #239 brings
-// them in: epic #228's own sub-issues have since migrated every Dossier and
-// Mosaik-Baustein, so nothing is left to exempt.
-export function deferredOrExcludedWritten(
-	table: MappingTable,
-	writtenIds: ReadonlySet<string>,
-): readonly MappingRow[] {
-	return table.rows.filter(
-		(row) =>
-			(row.status === 'deferred' || row.status === 'excluded') &&
-			row.target !== null &&
-			writtenIds.has(row.target.id),
-	)
+	return rowsWithStatus(table, 'unmapped')
 }
 
 // Any row still `deferred` (issue #239) — epic #228's own closing gate: once
@@ -43,7 +25,29 @@ export function deferredOrExcludedWritten(
 // deferred, written or not. unmappedRows above catches the same shape of
 // row for `unmapped`; this is its `deferred` counterpart.
 export function deferredRows(table: MappingTable): readonly MappingRow[] {
-	return table.rows.filter((row) => row.status === 'deferred')
+	return rowsWithStatus(table, 'deferred')
+}
+
+// The rows whose target page `writtenIds` — every document ID the gate
+// script's own fs walk found in the content tree — already holds.
+export function rowsWithWrittenTarget(
+	rows: readonly MappingRow[],
+	writtenIds: ReadonlySet<string>,
+): readonly MappingRow[] {
+	return rows.filter((row) => row.target !== null && writtenIds.has(row.target.id))
+}
+
+// A `deferred` or `excluded` row whose target page exists where #170's own
+// sub-issues could have written it. Dossier and Mosaik targets used to sit
+// out of this gate's scope (a separate content-model epic, #190 and its own
+// siblings, predating #170) but issue #239 brings them in: epic #228's own
+// sub-issues have since migrated every Dossier and Mosaik-Baustein, so
+// nothing is left to exempt.
+export function deferredOrExcludedWritten(
+	table: MappingTable,
+	writtenIds: ReadonlySet<string>,
+): readonly MappingRow[] {
+	return rowsWithWrittenTarget(rowsWithStatus(table, 'deferred', 'excluded'), writtenIds)
 }
 
 // The scaffolded Platzhalter marker, as a whole word: a hyphenated

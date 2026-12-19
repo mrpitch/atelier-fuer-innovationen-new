@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
+import { mappingRow } from './__fixtures__/mapping-row'
+import type { Row } from './import-xeniapolis-mapping'
 import {
 	findSourceFinding,
 	isNavigationLine,
@@ -128,16 +130,13 @@ describe('pageCoverage', () => {
 })
 
 describe('rowsToCompare', () => {
-	const row = (overrides: Partial<Parameters<typeof findSourceFinding>[0]> = {}) => ({
-		source: '/q/beispiel.html',
-		status: 'migrated' as const,
-		sourceFile: 'docs/xeniapolis/beispiel.mdx',
-		target: { kind: 'seite' as const, id: 'beispiel' },
-		viertel: null,
-		note: '',
-		unclear: null,
-		...overrides,
-	})
+	const row = (overrides: Partial<Row> = {}) =>
+		mappingRow({
+			sourceFile: 'docs/xeniapolis/beispiel.mdx',
+			target: { kind: 'seite', id: 'beispiel' },
+			note: '',
+			...overrides,
+		})
 
 	it('keeps a row whose target is written and which carries a source file', () => {
 		const table = { rows: [row()] }
@@ -161,15 +160,11 @@ describe('rowsToCompare', () => {
 })
 
 describe('findSourceFinding', () => {
-	const row = {
-		source: '/q/beispiel.html',
-		status: 'migrated' as const,
+	const row = mappingRow({
 		sourceFile: 'docs/xeniapolis/beispiel.mdx',
-		target: { kind: 'seite' as const, id: 'beispiel' },
-		viertel: null,
+		target: { kind: 'seite', id: 'beispiel' },
 		note: '',
-		unclear: null,
-	}
+	})
 
 	it('returns undefined once the target carries every source sentence (full coverage)', () => {
 		expect(findSourceFinding(row, 'Satz eins.', 'Satz eins.')).toBeUndefined()
@@ -197,15 +192,7 @@ describe('findSourceFinding', () => {
 
 describe('sourceFileProblems', () => {
 	const sourceRow = (source: string, sourceFile: string | null) =>
-		({
-			source,
-			status: 'deferred',
-			sourceFile,
-			target: null,
-			viertel: null,
-			note: 'x',
-			unclear: null,
-		}) as const
+		mappingRow({ source, status: 'deferred', sourceFile, note: 'x' })
 
 	it('reports nothing when every sourceFile exists and every file has a row', () => {
 		const rows = [sourceRow('/a.html', 'dir/a.mdx'), sourceRow('/n.html', null)]

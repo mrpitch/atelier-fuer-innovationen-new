@@ -469,6 +469,20 @@ describe('buildContentGraph', () => {
 			expect(graph.zentrum).not.toHaveProperty('number')
 		})
 
+		it("carries the Zentrum's own Steckbrief, without a Viertel's imStadtzentrum (issue #237)", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'zentrum-steckbrief'))
+
+			expect(graph.zentrum?.steckbrief).toEqual({
+				prozessansatz: 'Testansatz.',
+				bauform: 'Testbauform.',
+				prozessdokument: 'Testdokument.',
+			})
+			// The plain fixture's Zentrum sets none; the field stays optional.
+			expect(
+				buildContentGraph(path.join(fixturesDir, 'stadt-valid')).zentrum?.steckbrief,
+			).toBeUndefined()
+		})
+
 		it('still loads the Stadt landing Seite itself as a plain Seite', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
 
