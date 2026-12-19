@@ -198,7 +198,7 @@ export const de = {
 	'rundgangLeiste.beenden': 'Rundgang beenden',
 	'rundgangLeiste.position': 'Station {number} von {total} · {title}',
 	'rundgangLeiste.restzeit': 'noch ca. {n} Min.',
-	'station.stadtfuehrerTagline': 'Station {number} von {total} · aus dem Stadtführer',
+	'stationDetail.tagline': 'Station {number} von {total} · aus dem Stadtführer',
 	'stationsnavigation.label': 'Stationsnavigation',
 	'stationsnavigation.previousPosition': 'Station {number}',
 	'stationsnavigation.nextPosition': 'Weiter zu Station {number}',
