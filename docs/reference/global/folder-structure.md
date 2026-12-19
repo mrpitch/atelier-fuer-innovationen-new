@@ -45,7 +45,7 @@ src/
 | `utils/`            | Client providers and wrappers                                                                                                           | the project                                                                      |
 | `<feature>/`        | Project components, named after the glossary term they show                                                                             | the project                                                                      |
 
-Feature folders use the domain language of [the glossary](../glossary.md): `viertel/`, `rundgang/`, `thema/`, `layout/` for header, footer and Menus.
+Feature folders use the domain language of [the glossary](../glossary.md): `viertel/`, `rundgang/`, `thema/`, `layout/` for header, footer and Menus, plus the page-level layout components (`PageSection`, `SectionTitle`) every other feature composes its own sections from — not `ui/`, since `SectionTitle` builds on a Pro Block (`Tagline`), and `ui-layer-imports` keeps a shadcn primitive from depending on one.
 
 ## src/lib: type-based or domain-based
 

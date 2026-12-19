@@ -1,14 +1,14 @@
 import Link from 'next/link'
 import type * as React from 'react'
 
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import { Illustration } from '@/components/ui/illustration'
 import { ItemMedia, NachbarItem } from '@/components/ui/item'
 import type { NavigationLink, Viertel, Zentrum } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
 import { MiniStadtplan } from './mini-stadtplan'
-import { PageSection } from './page-section'
-import { SectionTitle } from './section-title'
 
 interface WeiterImStadtplanProps {
 	viertel: readonly Viertel[]
@@ -58,11 +58,11 @@ function WeiterImStadtplan({
 		<PageSection data-slot="weiter-im-stadtplan-section">
 			<div className="mb-10 flex flex-wrap items-center gap-6">
 				<MiniStadtplan viertel={viertel} zentrum={zentrum} aktuellId={aktuellId} />
-				<SectionTitle tagline={t('viertel.weiterTagline')} title={title} />
+				<SectionTitle tagline={t('weiterImStadtplan.tagline')} title={title} />
 			</div>
 			<div className="flex flex-col gap-3 sm:flex-row">
-				{previous && weiterItem(previous, t('viertel.weiterVorheriges'))}
-				{next && weiterItem(next, t('viertel.weiterNaechstes'))}
+				{previous && weiterItem(previous, t('weiterImStadtplan.vorheriges'))}
+				{next && weiterItem(next, t('weiterImStadtplan.naechstes'))}
 			</div>
 		</PageSection>
 	)

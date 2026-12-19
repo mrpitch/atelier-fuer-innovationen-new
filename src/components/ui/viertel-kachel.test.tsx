@@ -8,7 +8,12 @@ import { buildContentGraph } from '@/lib/content'
 
 import { ViertelKachel } from './viertel-kachel'
 
-const fixturesDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__')
+const fixturesDir = path.join(
+	path.dirname(fileURLToPath(import.meta.url)),
+	'..',
+	'stadt',
+	'__fixtures__',
+)
 
 function graph() {
 	return buildContentGraph(path.join(fixturesDir, 'stadtplan-valid'))

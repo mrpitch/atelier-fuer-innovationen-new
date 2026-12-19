@@ -1,12 +1,11 @@
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import { WegLeiste } from '@/components/navigation/weg-leiste'
 import { GangartKarteLesenStatus } from '@/components/reading-state/gangart-karte-lesen-status'
 import { GangartKarteSchauenStatus } from '@/components/reading-state/gangart-karte-schauen-status'
-import { GangartKarte, type GangartKarteProps } from '@/components/viertel/gangart-karte'
+import { GangartKarte, type GangartKarteProps } from '@/components/ui/gangart-karte'
 import type { Kapitel, Station, Viertel, Zentrum } from '@/lib/content'
 import { t } from '@/lib/dictionary'
-
-import { PageSection } from './page-section'
-import { SectionTitle } from './section-title'
 
 interface WegeSectionProps {
 	// The section's own `id`, the Bild-Hero's "Wege … ↓" action scrolls to —
@@ -46,8 +45,8 @@ function WegeSection({
 		<PageSection id={anchor} data-slot="wege-section">
 			<SectionTitle
 				tagline={tagline}
-				title={t('viertel.wege.title')}
-				description={t('viertel.wege.description')}
+				title={t('wege.title')}
+				description={t('wege.description')}
 				className="mb-10"
 			/>
 			<WegLeiste viertel={viertel} zentrum={zentrum} aktuellId={aktuellId} className="mb-6" />
