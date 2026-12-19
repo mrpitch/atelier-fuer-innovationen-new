@@ -1,0 +1,14 @@
+{
+	"summary": { "deferred": 1 },
+	"rows": [
+		{
+			"source": "/ins/aufstz99.html",
+			"status": "deferred",
+			"sourceFile": null,
+			"target": null,
+			"viertel": null,
+			"note": "Künstlich auf deferred gesetzt (Test für #239).",
+			"unclear": null
+		}
+	]
+}
