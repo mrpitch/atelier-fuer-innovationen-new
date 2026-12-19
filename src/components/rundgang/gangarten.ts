@@ -4,22 +4,20 @@ import type { ContentGraph, Ort, Viertel } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 
-// Whether `ort` is a Viertel, narrowing its type structurally: only a
-// Viertel carries a `number` (the Zentrum, issue #116's own `Zentrum` type,
-// has none). An id comparison against `graph.zentrum?.id` reads just as
-// well (viertel/gangarten.ts's own `ortLabel`) but can't narrow `ort`'s type
-// this way — Zentrum's shape is a subset of Viertel's, so TypeScript can't
-// tell the two apart from a value comparison alone.
+// Whether `ort` is a Viertel, narrowing on its own `kind` discriminant
+// (issue #140) — Zentrum's shape is otherwise a structural subset of
+// Viertel's, so TypeScript can't tell the two apart from a value comparison
+// alone.
 function ortIsViertel(ort: Ort): ort is Viertel {
-	return 'number' in ort
+	return ort.kind === 'viertel'
 }
 
 // A Station's own Ort (Viertel or Zentrum), resolved from its optional
-// `ortId` — undefined for a Station with none, same as the reference itself.
+// `ortId` through graph.getOrt (issue #140) — undefined for a Station with
+// none, same as the reference itself.
 function resolveOrt(graph: ContentGraph, ortId: string | undefined): Ort | undefined {
 	if (ortId === undefined) return undefined
-	if (ortId === graph.zentrum?.id) return graph.zentrum
-	return graph.getViertel(ortId)
+	return graph.getOrt(ortId)
 }
 
 // The Gangart switch on a Station page at an Ort (Figma T06, issue #121):
