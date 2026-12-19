@@ -9,6 +9,7 @@ import { StationenListeStatus } from '@/components/reading-state/stationen-liste
 import { WegLeisteStatus } from '@/components/reading-state/weg-leiste-status'
 import { PageSection } from '@/components/stadt/page-section'
 import { BildHero } from '@/components/ui/bild-hero'
+import { bildHeroIllustrationSize } from '@/components/ui/bild-hero-illustration-size'
 import { Illustration } from '@/components/ui/illustration'
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import type { Rundgang } from '@/lib/content'
@@ -68,9 +69,7 @@ async function RundgangDetail({ rundgang, locale, ...props }: RundgangDetailProp
 					<Illustration
 						id={rundgang.id}
 						label={rundgang.title}
-						// 420px: the Bild-Hero illustration size (Figma Bild-Hero 36584:15357).
-						// eslint-disable-next-line restrictions/arbitrary-size-classes
-						className="size-[420px]"
+						className={bildHeroIllustrationSize}
 					/>
 				}
 				fortschritt={<RundgangFortschrittHinweisStatus total={total} stationen={stationen} />}

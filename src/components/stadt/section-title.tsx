@@ -36,6 +36,19 @@ interface SectionTitleProps
 	// for an in-page section heading below that page's own h1.
 	titleAs?: 'h1' | 'h2'
 	description?: React.ReactNode
+	// This section's own accessible heading when it has no visible `title`
+	// (issue #247): an sr-only `<TitleTag>` repeating it — several sections
+	// across the Stadt pages wrote that `<h2 className="sr-only">` by hand
+	// instead. Ignored once `title` is set, which is already a real heading.
+	// Usually the same string as `tagline` (the tagline then doubles as the
+	// heading, Figma's "Show Heading: false"), but the Stadtplan-Hub's own
+	// heading reads differently from its tagline. Renders right after the
+	// Tagline, inside this component's own wrapper — a caller that renders
+	// other content (e.g. a CTA link) beside this component, where the hand
+	// written `<h2>` used to sit *after* that content, keeps its own
+	// standalone `<h2>` instead (start-hub.tsx, start-bibliothek.tsx): this
+	// prop would move the heading earlier in reading order.
+	srOnlyTitle?: React.ReactNode
 }
 
 // No "Section Title" item exists in the @shadcndesign registry to install
@@ -50,6 +63,7 @@ function SectionTitle({
 	title,
 	titleAs: TitleTag = 'h2',
 	description,
+	srOnlyTitle,
 	size = 'sm',
 	className,
 	...props
@@ -61,7 +75,11 @@ function SectionTitle({
 			{...props}
 		>
 			<Tagline>{tagline}</Tagline>
-			{title && <TitleTag className={cn(sectionTitleHeadingVariants({ size }))}>{title}</TitleTag>}
+			{title ? (
+				<TitleTag className={cn(sectionTitleHeadingVariants({ size }))}>{title}</TitleTag>
+			) : (
+				srOnlyTitle !== undefined && <TitleTag className="sr-only">{srOnlyTitle}</TitleTag>
+			)}
 			{description && <p className="text-base text-muted-foreground">{description}</p>}
 		</div>
 	)

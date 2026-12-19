@@ -4,6 +4,7 @@ import type * as React from 'react'
 import type { Viertel, Zentrum } from '@/lib/content'
 
 import { PlanFeld } from './plan-feld'
+import { ortIsViertel, stadtplanOrdnung } from './stadtplan-ordnung'
 import { ViertelFeld } from './viertel-feld'
 
 interface MiniStadtplanProps extends React.ComponentProps<'div'> {
@@ -33,33 +34,20 @@ function zentrumFeld(zentrum: Zentrum, aktuellId: string) {
 // this grid that needs the browser's stored visits, so that's the one piece
 // marked 'use client' (./viertel-feld.tsx), not this whole tree.
 function MiniStadtplan({ viertel, zentrum, aktuellId, className, ...props }: MiniStadtplanProps) {
-	const [v1, v2, v3, v4, v5, v6, v7, v8] = viertel
+	const felder = stadtplanOrdnung(viertel, zentrum).map(
+		(ort) =>
+			ort &&
+			(ortIsViertel(ort) ? (
+				<ViertelFeld key={ort.id} viertel={ort} aktuellId={aktuellId} />
+			) : (
+				zentrumFeld(ort, aktuellId)
+			)),
+	)
 
 	const reihen = [
-		{
-			key: 'oben',
-			felder: [
-				v1 && <ViertelFeld key={v1.id} viertel={v1} aktuellId={aktuellId} />,
-				v2 && <ViertelFeld key={v2.id} viertel={v2} aktuellId={aktuellId} />,
-				v3 && <ViertelFeld key={v3.id} viertel={v3} aktuellId={aktuellId} />,
-			],
-		},
-		{
-			key: 'mitte',
-			felder: [
-				v8 && <ViertelFeld key={v8.id} viertel={v8} aktuellId={aktuellId} />,
-				zentrum && zentrumFeld(zentrum, aktuellId),
-				v4 && <ViertelFeld key={v4.id} viertel={v4} aktuellId={aktuellId} />,
-			],
-		},
-		{
-			key: 'unten',
-			felder: [
-				v7 && <ViertelFeld key={v7.id} viertel={v7} aktuellId={aktuellId} />,
-				v6 && <ViertelFeld key={v6.id} viertel={v6} aktuellId={aktuellId} />,
-				v5 && <ViertelFeld key={v5.id} viertel={v5} aktuellId={aktuellId} />,
-			],
-		},
+		{ key: 'oben', felder: felder.slice(0, 3) },
+		{ key: 'mitte', felder: felder.slice(3, 6) },
+		{ key: 'unten', felder: felder.slice(6, 9) },
 	]
 
 	return (
