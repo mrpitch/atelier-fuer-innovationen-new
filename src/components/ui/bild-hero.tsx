@@ -4,6 +4,7 @@ import type * as React from 'react'
 
 import { fullBleedBackground } from '@/components/ui/full-bleed'
 import { MonoLabel } from '@/components/ui/mono-label'
+import { pageTitleHeadingClass } from '@/components/ui/page-title-heading'
 
 const zitatVariants = cva('text-[28px] text-foreground', {
 	variants: {
@@ -80,9 +81,7 @@ function BildHero({
 					<MonoLabel tone={eyebrowTone}>{eyebrow}</MonoLabel>
 					{badge}
 				</div>
-				<h1 className="font-heading text-[48px] leading-none tracking-[-0.02em] hyphens-auto text-foreground xl:text-[88px]">
-					{title}
-				</h1>
+				<h1 className={cn(pageTitleHeadingClass, 'hyphens-auto xl:text-[88px]')}>{title}</h1>
 				{zitat && <p className={zitatVariants({ style: zitatStyle })}>{zitat}</p>}
 				{children && <div className="text-lg text-muted-foreground">{children}</div>}
 				{fortschritt}

@@ -14,6 +14,7 @@ import {
 	ItemDescription,
 	ItemMedia,
 	ItemTitle,
+	NachbarItem,
 } from '@/components/ui/item'
 import { MonoLabel } from '@/components/ui/mono-label'
 import type { Kapitel } from '@/lib/content'
@@ -120,29 +121,28 @@ async function KapitelDetail({ kapitel, locale, ...props }: KapitelDetailProps) 
 				)}
 
 				{nextKapitel && nextViertel && (
-					<Item render={<Link href={nextKapitel.url} />} variant="outline" className="mt-10">
-						{/* The next Kapitel's Viertel at 48px (Figma 36588:18332, issue #109). */}
-						<ItemMedia className="size-12">
-							<Illustration id={nextViertel.id} label={nextViertel.title} />
-						</ItemMedia>
-						<ItemContent>
-							<ItemTitle>
-								{t('kapitel.naechstesKapitel', {
-									number: nextKapitel.number,
-									title: shortTitleOrTitle(nextKapitel),
-								})}
-							</ItemTitle>
-							{lastAbschnitt && (
-								<ItemDescription>
-									{t('kapitel.naechstesKapitelBeschreibung', {
-										number: lastAbschnitt.number,
-										title: nextViertel.title,
-									})}
-								</ItemDescription>
-							)}
-						</ItemContent>
-						{decorativeCta('outline', t('kapitel.naechstesKapitelWeiter'))}
-					</Item>
+					<NachbarItem
+						render={<Link href={nextKapitel.url} />}
+						className="mt-10"
+						// The next Kapitel's Viertel at 48px (Figma 36588:18332, issue #109).
+						media={
+							<ItemMedia className="size-12">
+								<Illustration id={nextViertel.id} label={nextViertel.title} />
+							</ItemMedia>
+						}
+						title={t('kapitel.naechstesKapitel', {
+							number: nextKapitel.number,
+							title: shortTitleOrTitle(nextKapitel),
+						})}
+						description={
+							lastAbschnitt &&
+							t('kapitel.naechstesKapitelBeschreibung', {
+								number: lastAbschnitt.number,
+								title: nextViertel.title,
+							})
+						}
+						cta={decorativeCta('outline', t('kapitel.naechstesKapitelWeiter'))}
+					/>
 				)}
 			</ReadingLayout>
 		</div>

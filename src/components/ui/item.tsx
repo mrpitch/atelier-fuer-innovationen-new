@@ -156,4 +156,57 @@ function decorativeCta(
 	)
 }
 
-export { decorativeCta, Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle }
+interface NachbarItemProps extends VariantProps<typeof itemVariants> {
+	// Always a <Link>, e.g. `render={<Link href={nachbar.url} />}` — the
+	// whole Item is its one destination, the same `render` prop Item itself
+	// takes.
+	render: React.ReactElement
+	// The Illustration beside the title (an `ItemMedia`), unset on the
+	// Abschnitt page's own previous/next Item (Figma draws no Media there).
+	media?: React.ReactNode
+	title: React.ReactNode
+	description?: React.ReactNode
+	// A trailing `decorativeCta(...)`, unset everywhere but the Kapitel
+	// page's "Weiter" link to its next Kapitel.
+	cta?: React.ReactNode
+	className?: string
+}
+
+// A previous/next neighbour Item (issue #247): the one shape behind the
+// Viertel and Zentrum pages' "Weiter im Stadtplan" Items, the Abschnitt
+// page's previous/next Abschnitt Items (no Media) and the Kapitel page's
+// link to its next Kapitel (a trailing `cta`) — the three differ only in
+// `media`, `size`, `className` and `cta`, not in shape, so one component
+// takes them as props instead of three near-identical Items per page.
+function NachbarItem({
+	render,
+	media,
+	title,
+	description,
+	cta,
+	variant = 'outline',
+	size = 'default',
+	className,
+}: NachbarItemProps) {
+	return (
+		<Item render={render} variant={variant} size={size} className={className}>
+			{media}
+			<ItemContent>
+				<ItemTitle>{title}</ItemTitle>
+				{description && <ItemDescription>{description}</ItemDescription>}
+			</ItemContent>
+			{cta}
+		</Item>
+	)
+}
+
+export {
+	decorativeCta,
+	Item,
+	ItemActions,
+	ItemContent,
+	ItemDescription,
+	ItemMedia,
+	ItemTitle,
+	NachbarItem,
+}
