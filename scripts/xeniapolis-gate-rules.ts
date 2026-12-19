@@ -19,22 +19,13 @@ export function unmappedRows(table: MappingTable): readonly MappingRow[] {
 	return table.rows.filter((row) => row.status === 'unmapped')
 }
 
-// Dossier and Mosaik targets belong to a separate content-model epic (issue
-// #190 and its own siblings) with their own pre-existing placeholder
-// scaffolding, predating #170 and never written by any of its sub-issues
-// (import-xeniapolis-mapping.ts's own MOSAIK_UNCLEAR note: "Kein Schritt von
-// #170 deckt MOSAIK ab", the same reasoning covers Dossier) — so their
-// presence in the content tree is out of this gate's scope: it only watches
-// what #170's own sub-issues actually write. Mosaik covers its Bausteine by
-// kind and its two Seiten, `bibliothek/mosaik-register` and
-// `bibliothek/mosaik-literatur`, by ID: both are `seite` rows, so the kind
-// alone can't tell them from a Seite #170 does write.
-const OUT_OF_SCOPE_KINDS = new Set<ContentKind>(['dossier', 'mosaikBaustein'])
-const OUT_OF_SCOPE_ID_PREFIX = 'bibliothek/mosaik-'
-
 // A `deferred` or `excluded` row whose target page exists where #170's own
 // sub-issues could have written it — `writtenIds` is every document ID the
-// gate script's own fs walk found in the content tree.
+// gate script's own fs walk found in the content tree. Dossier and Mosaik
+// targets used to sit out of this gate's scope (a separate content-model
+// epic, #190 and its own siblings, predating #170) but issue #239 brings
+// them in: epic #228's own sub-issues have since migrated every Dossier and
+// Mosaik-Baustein, so nothing is left to exempt.
 export function deferredOrExcludedWritten(
 	table: MappingTable,
 	writtenIds: ReadonlySet<string>,
@@ -43,13 +34,26 @@ export function deferredOrExcludedWritten(
 		(row) =>
 			(row.status === 'deferred' || row.status === 'excluded') &&
 			row.target !== null &&
-			!OUT_OF_SCOPE_KINDS.has(row.target.kind) &&
-			!row.target.id.startsWith(OUT_OF_SCOPE_ID_PREFIX) &&
 			writtenIds.has(row.target.id),
 	)
 }
 
-const PLACEHOLDER = 'Platzhalter'
+// Any row still `deferred` (issue #239) — epic #228's own closing gate: once
+// every blocking sub-issue has migrated its group, no row may be left
+// deferred, written or not. unmappedRows above catches the same shape of
+// row for `unmapped`; this is its `deferred` counterpart.
+export function deferredRows(table: MappingTable): readonly MappingRow[] {
+	return table.rows.filter((row) => row.status === 'deferred')
+}
+
+// The scaffolded Platzhalter marker, as a whole word: a hyphenated
+// compound (`Platzhalter-Angabe`) or the bare noun (`ist ein Platzhalter.`)
+// both match, but written prose that happens to use "Platzhalter" as a
+// glued prefix (`Baustellen-Platzhaltersymbol`, MOSAIK's own description of
+// the original site's under-construction icon, issue #236) does not — that
+// text is finished, not scaffolding left behind.
+const PLACEHOLDER_PATTERN = /\bPlatzhalter\b/
+const containsPlaceholder = (text: string) => PLACEHOLDER_PATTERN.test(text)
 
 // An image with no alt text at all. The epic leaves a missing alt text
 // empty rather than scaffolding one, so an empty alt is its own finding,
@@ -61,7 +65,7 @@ export function missingAltTexts(images: readonly BodyImage[]): readonly string[]
 // An image whose alt text is still the scaffolded Platzhalter value
 // (`stadt/kontexte/index.mdx`'s own `Platzhalter-Alt-Text für…` convention).
 export function placeholderAltTexts(images: readonly BodyImage[]): readonly string[] {
-	return images.filter((image) => image.alt.includes(PLACEHOLDER)).map((image) => image.src)
+	return images.filter((image) => containsPlaceholder(image.alt)).map((image) => image.src)
 }
 
 function valueAt(data: unknown, keys: readonly PropertyKey[]): unknown {
@@ -111,7 +115,7 @@ export function emptyRequiredFields(kind: ContentKind, frontmatter: unknown): re
 // "Missing fields" convention (xeniapolis-written-pages.md), made mechanical.
 export function placeholderFields(frontmatter: unknown, prefix = ''): readonly string[] {
 	if (typeof frontmatter === 'string') {
-		return frontmatter.includes(PLACEHOLDER) ? [prefix] : []
+		return containsPlaceholder(frontmatter) ? [prefix] : []
 	}
 	if (Array.isArray(frontmatter)) {
 		return frontmatter.flatMap((item, index) => placeholderFields(item, `${prefix}[${index}]`))
@@ -162,7 +166,7 @@ export function findPageFindings(
 	const draft = data.draft === true
 
 	const images = extractBodyImages(body)
-	const bodyIsPlaceholder = proseWithoutAltText(body, images).includes(PLACEHOLDER)
+	const bodyIsPlaceholder = containsPlaceholder(proseWithoutAltText(body, images))
 	const findings: PageFindings = {
 		id,
 		kind,
@@ -181,4 +185,31 @@ export function findPageFindings(
 		findings.missingAltTexts.length > 0 ||
 		findings.placeholderAltTexts.length > 0
 	return hasFinding ? findings : undefined
+}
+
+// A `migrated` row whose target page still holds Platzhalter prose (issue
+// #239) — the epic's own "jede Quellseite hat eine Zielseite mit
+// vollständigem Text" closing bar, mechanical: a target `findPageFindings`
+// marked placeholder in its `body`. Narrowed to `body` on purpose, not every
+// placeholderField or placeholderAltText: a frontmatter field a mapped
+// source never covered in the first place (a Viertel's own
+// `steckbrief.imStadtzentrum`, issue #173) or an alt text the source never
+// carried either (`stadt/kontexte`'s own `eine-welt-fuer-morgen.gif`, issue
+// #175 — "the one Alt-Text-Lücke this issue's report criterion expects",
+// xeniapolis-written-pages.md) is a pre-existing, documented gap from
+// outside epic #228 that no amount of migrating more body text can close
+// without inventing content the source never had — "Text wortgetreu"
+// forbids exactly that. Not a page this epic left unfinished.
+export function migratedPlaceholderFindings(
+	table: MappingTable,
+	findings: readonly PageFindings[],
+): readonly PageFindings[] {
+	const migratedTargetIds = new Set(
+		table.rows
+			.filter((row) => row.status === 'migrated' && row.target !== null)
+			.map((row) => row.target?.id),
+	)
+	return findings.filter(
+		(finding) => migratedTargetIds.has(finding.id) && finding.placeholderFields.includes('body'),
+	)
 }

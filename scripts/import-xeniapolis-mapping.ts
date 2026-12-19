@@ -11,8 +11,11 @@
 import type { ContentKind } from '../src/lib/content/index'
 import { kindOfPath } from '../src/lib/content/index'
 
-export type Status =
-	'migrated' | 'deferred' | 'excluded' | 'chrome' | 'http-error' | 'under-construction' | 'unmapped'
+// `under-construction` is no longer a valid status (issue #239, issue #241's
+// own `/baustelle.html` special case in `decide` below already turns the
+// site's one shared under-construction page into `excluded` before this type
+// is ever consulted).
+export type Status = 'migrated' | 'deferred' | 'excluded' | 'chrome' | 'http-error' | 'unmapped'
 
 export interface InventoryRecord {
 	url: string
@@ -213,7 +216,6 @@ function inventoryStatus(record: InventoryRecord): Status | undefined {
 	switch (record.disposition) {
 		case 'chrome':
 		case 'http-error':
-		case 'under-construction':
 			return record.disposition
 		default:
 			return undefined
@@ -301,6 +303,10 @@ function decideContent(
 				target: { kind: 'kapitel', id: kapitel },
 				viertel: viertelId(index),
 				note: `Kapitel ${index + 1} des Leitthemas, gesetzt im Viertel ${VIERTEL[index].slug}.`,
+				// Kapitel 2 (index 1) shares one source file across all nine of
+				// its own targets; flagSharedFiles below gives that case its own,
+				// more specific unclear note, so it is left out here.
+				...(index === 1 ? {} : { unclear: KAPITEL_TOC_UNCLEAR }),
 			}
 		}
 		const slug = slugs.claim(kapitel, slugify(record.title.replace(/^\d+\.\d+:\s*/, '')))
@@ -344,6 +350,16 @@ function decideContent(
 				id: `${rundgang}/${slugs.claim(rundgang, KURZUEBERBLICK_STATION_SLUGS[source] ?? baseName(sourceFile))}`,
 			},
 			note: 'Station des Rundgangs Erste Annäherung.',
+			// kurzueb5's own source, alone among the five, closes on "Zurück zu
+			// den [Stadtrundgängen](…)" — a back-link sentence, page chrome like
+			// the other Stationen's own nav lists, superseded by the real
+			// Rundgang/Station navigation, not carried into the body.
+			...(source === '/ann/kurzueb5.html'
+				? {
+						unclear:
+							'Die Quelle schließt mit dem Rücklink-Satz "Zurück zu den Stadtrundgängen" — Seitenchrome, ersetzt durch die echte Rundgang-Navigation, nicht in den Textkörper übernommen.',
+					}
+				: {}),
 		}
 	}
 
@@ -433,6 +449,8 @@ function decideContent(
 			status: 'migrated',
 			target: { kind: 'ereignis', id: 'chronik/erlangen-1997' },
 			note: 'Xenia-Partner im Netzwerk für Innovatoren: Ereignis Erlangen 1997 der Chronik.',
+			unclear:
+				'Die Quelle nennt Zeitraum, Ort und Anlass der Veranstaltung ("11.-30. Juni 1997 Heinrich-Lades-Halle Erlangen. Eine Veranstaltung der Siemens AG zur 150-Jahrfeier.") in einem Satz; im Ziel stehen dieselben Angaben strukturiert in den Frontmatter-Feldern zeitraum/ort/veranstalter/anlass, nicht im Textkörper.',
 		}
 	}
 
@@ -603,6 +621,17 @@ function decideContent(
 
 const STECKBRIEF_UNCLEAR =
 	'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.'
+
+// Every Leitthema-Kapitel's own ewelt<n>.html (issue #239, gate strict since):
+// a numbered link list to its eigenen Abschnitte (redundant with the target's
+// own `abschnittIds` reference, not a second copy of their titles) plus one
+// introductory quote that the target carries in its `untertitel` frontmatter
+// field, not its body — the source-text gate only reads body, so neither half
+// can ever show up there as a match. Kapitel 2 shares one source file across
+// all nine of its own targets instead (its own, auto-generated unclear note);
+// every other Kapitel gets this one.
+const KAPITEL_TOC_UNCLEAR =
+	'Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden.'
 
 // Wertschöpfung's own Steckbrief-Absatz (#238): "Transfergeschäft" and the
 // following "Marktarenen:" trägt im Quelltext kein Satzzeichen und

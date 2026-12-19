@@ -73,10 +73,11 @@ describe('xeniapolis:check source-text gate', () => {
 		expect(result.stderr).toContain('/q/chrome.html: no sourceFile and no note')
 	})
 
-	it('lists a missing sentence as a Treffer when the row carries no unclear note', () => {
+	it('lists a missing sentence as a Treffer and fails the run when the row carries no unclear note (issue #239)', () => {
 		const { result, sourceReport } = runGate('hit', path.join(fixtures, 'hit/old-repo'))
 
-		expect(result.status, result.stderr).toBe(0)
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('/q/hit.html → beispiel-hit: source-text gate reports a gap')
 		expect(sourceReport).not.toBeNull()
 		expect(sourceReport).toMatch(/## Treffer\n\n- `\/q\/hit.html`/)
 		expect(sourceReport).toContain('Zweiter Satz fehlt im Ziel.')
