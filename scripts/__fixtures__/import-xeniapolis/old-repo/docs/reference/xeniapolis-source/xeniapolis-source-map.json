@@ -300,10 +300,10 @@
 		"notes": "—"
 	},
 	{
-		"url": "https://xeniapolis.de/ins/zeitun1.html",
+		"url": "https://xeniapolis.de/ins/aufstz99.html",
 		"httpStatus": 200,
 		"title": "Tempo",
-		"targetPath": "src/content/docs/xeniapolis/archiv/zeitungen/zeitung-01.mdx",
+		"targetPath": "",
 		"assets": [],
 		"underConstruction": false,
 		"disposition": "migrated",

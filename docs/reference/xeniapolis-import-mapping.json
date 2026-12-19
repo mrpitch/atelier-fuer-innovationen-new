@@ -1,9 +1,9 @@
 {
 	"summary": {
 		"chrome": 35,
-		"excluded": 3,
+		"excluded": 4,
 		"http-error": 32,
-		"migrated": 273
+		"migrated": 272
 	},
 	"rows": [
 		{
@@ -25,7 +25,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung trägt darüber hinaus denselben \"Was ist Xenia\"/\"Was bietet Xenia\"-Textblock wie /zen/zenstart.html (dort bereits migriert, #237); eine zweite Kopie auf dieser Seite würde den Inhalt nur duplizieren, darum nicht erneut übernommen."
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung trägt darüber hinaus denselben \"Was ist Xenia\"/\"Was bietet Xenia\"-Textblock wie /zen/zenstart.html (dort bereits migriert, #237); eine zweite Kopie auf dieser Seite würde den Inhalt nur duplizieren, darum nicht erneut übernommen."
 		},
 		{
 			"source": "/ann/besuch1.html",
@@ -364,7 +364,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer."
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann."
 		},
 		{
 			"source": "/fue/netzw0.html",
@@ -779,15 +779,12 @@
 		},
 		{
 			"source": "/ins/cebit4.html",
-			"status": "migrated",
+			"status": "excluded",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/04-das-goldene-buch.mdx",
-			"target": {
-				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit4"
-			},
+			"target": null,
 			"viertel": null,
-			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
-			"unclear": "Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos. Die Quelle besteht ausschließlich aus sieben Bildern ohne eigenen Text; nach deren Entfernung bleibt kein Textkörper."
+			"note": "Die Quelle besteht ausschließlich aus sieben `<Illu>`-Bildern ohne eigenen Text; die Bilder-Richtlinie lässt sie entfallen, eine Seite ohne Inhalt wird nicht angelegt.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/cebit5.html",
@@ -820,7 +817,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung listet zusätzlich Medienspiegel- und Präsentations-Rubriken (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, Xenia in der Beschreibung, CeBIT, Telepolis) als Linkliste – ebenfalls reine Navigation, nicht in den Textkörper übernommen."
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich Medienspiegel- und Präsentations-Rubriken (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, Xenia in der Beschreibung, CeBIT, Telepolis) als Linkliste – ebenfalls reine Navigation, nicht in den Textkörper übernommen."
 		},
 		{
 			"source": "/ins/meilen0.html",
@@ -2218,7 +2215,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung listet zusätzlich eine Gliederung der Themenschwerpunkte als Linkliste zu den Leitthema-Kapiteln – ebenfalls reine Navigation, nicht in den Textkörper übernommen."
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich eine Gliederung der Themenschwerpunkte als Linkliste zu den Leitthema-Kapiteln – ebenfalls reine Navigation, nicht in den Textkörper übernommen."
 		},
 		{
 			"source": "/kon/mar/marstart.html",
@@ -2560,7 +2557,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung listet zusätzlich die MOSAIK-Bausteine als Linkliste und ein Inhaltsverzeichnis der Webseite – ebenfalls reine Navigation, nicht in den Textkörper übernommen."
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich die MOSAIK-Bausteine als Linkliste und ein Inhaltsverzeichnis der Webseite – ebenfalls reine Navigation, nicht in den Textkörper übernommen."
 		},
 		{
 			"source": "/pot_frame.html",
@@ -3706,7 +3703,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung listet zusätzlich Projektfragen (\"Wie entstand Xenia?\", \"Was ist bisher geschehen?\", \"Was wird gemacht?\", \"Wie geht es weiter?\", \"Wer ist Xenia?\") als Linkliste zu anderen Seiten – ebenfalls reine Navigation, nicht in den Textkörper übernommen."
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich Projektfragen (\"Wie entstand Xenia?\", \"Was ist bisher geschehen?\", \"Was wird gemacht?\", \"Wie geht es weiter?\", \"Wer ist Xenia?\") als Linkliste zu anderen Seiten – ebenfalls reine Navigation, nicht in den Textkörper übernommen."
 		},
 		{
 			"source": "/wer/wflo.html",
@@ -3865,7 +3862,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung verweist außerdem auf \"Das XENIA-System\" und \"Der Arbeitsprozeß\" – laut Kopie nie mit eigenem Inhalt gefüllte Baustelle-Seiten (vgl. deren \"Nicht migrierte Unterseiten\"), darum nicht übernommen."
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung verweist außerdem auf \"Das XENIA-System\" und \"Der Arbeitsprozeß\" – laut Kopie nie mit eigenem Inhalt gefüllte Baustelle-Seiten (vgl. deren \"Nicht migrierte Unterseiten\"), darum nicht übernommen."
 		},
 		{
 			"source": "/zuk_frame.html",
