@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { DossierEintragDetail } from '@/components/dossier-eintrag/dossier-eintrag-detail'
-import { SiteShell } from '@/components/layout/site-shell'
 import { contentGraph, findDocument, urlSegments } from '@/lib/content'
 import { documentMetadata } from '@/lib/utils/document-metadata'
 
@@ -34,11 +33,9 @@ export default async function DossierEintragPage({
 	const { slug, position } = await params
 
 	return (
-		<SiteShell>
-			<main>
-				<DossierEintragDetail eintrag={eintragOf(slug, position)} />
-			</main>
-		</SiteShell>
+		<main>
+			<DossierEintragDetail eintrag={eintragOf(slug, position)} />
+		</main>
 	)
 }
 

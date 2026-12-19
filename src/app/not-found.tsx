@@ -8,7 +8,9 @@ import { t } from '@/lib/dictionary'
 
 // The 404 page. RootLayout renders neither Header nor Footer (a Station page
 // has its own Rundgang-Leiste instead, issue #120), so the 404 wraps itself
-// in SiteShell like every other non-Station route.
+// in SiteShell directly: it sits outside the (site) route group (issue #139)
+// so it keeps catching a notFound() thrown from a route outside that group
+// too, such as the Station route or the catch-all route.
 export default function NotFound() {
 	return (
 		<SiteShell>
