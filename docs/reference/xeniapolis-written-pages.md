@@ -36,6 +36,18 @@ Verbatim-Regel still binds every one of these images the same way it binds
 any other body image — they're just a different document kind from the
 four the Illustration registry covers.
 
+**Identical images stay duplicated (decision on #211).** Four groups of
+byte-identical files sit in different documents' folders: the three
+`kondratieff*.svg` (Dossier `referentielle-strukturierungen`, Leitthema
+`kondratieff-zyklen-analyse-und-projektion`, Rundgang `kondratieffs-zyklen`),
+`besuch-in-der-umgebung.png` and `netzwerk-der-wissensstaedte.png`, the
+`aufbruch-zum-kontinent-der-loesungen.png` pair plus `zeitun11.png`, and
+`ateliers-fuer-innovatoren.png`, `atelier-fuer-innovatoren.png` and
+`zeitun15.png`. They are not merged: each document keeps its own copy beside
+its MDX, so a page stands alone and mirrors its source (the same rule as
+above). The cost is seven redundant files, about 560 KB. A body never
+references another document's folder, and no shared image folder exists.
+
 ## stadt/zentrum (issue #173)
 
 - **Body**: sourced from `src/content/docs/xeniapolis/index.mdx` (source
