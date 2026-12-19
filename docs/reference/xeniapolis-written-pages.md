@@ -928,3 +928,12 @@ und-projektion.svg`, the two `aufbruch-zum-kontinent-der-loesungen.png`
   (including #233's/#234's) resolve to one file without either doubling the
   binary or coupling two content folders.
 - **Verify**: `pnpm check && pnpm build && pnpm links:check` all green.
+
+## Platzhalter-Bodies aus bereits migrierten Quellen (Nacharbeit zu #170)
+
+Vier Seiten behielten ihren Platzhalter-Body, obwohl die Quelle schon im Repo liegt: das Mapping führt je Quelle nur ein Ziel. Die Texte stehen jetzt zusätzlich hier, wörtlich und mit der Rechtschreibung der Vorlage. Die Mapping-Zeilen bleiben unverändert.
+
+- **`chronik/cebit-95`**: die drei Absätze aus `archiv/cebit-95.mdx` (`/ins/cebit0.html`), ohne die beiden Linklisten, `[sic]` wie in der Quelle. Derselbe Text steht im Dossier-Eintrag `cebit0`. `originalUrl` ergänzt.
+- **`chronik/telepolis-95`**: der erste Satz aus `archiv/telepolis/index.mdx` (`/ins/telepol0.html`). Der Rest der Quelldatei ist die Migrationsnotiz des alten Repos und bleibt draußen (siehe Dossier #234). `originalUrl` ergänzt.
+- **`rundgaenge`**: die drei Einleitungsabsätze des Abschnitts „Stadtrundgänge durch Xenia" aus `annaeherung/index.live.txt` (`/ann/annstart.html`), `[sic]` bei „Stadtvietel" und „Wissenstätten" (wie bei `stadt/zentrum`, #237). Die vier Teaser darunter sind Navigation und entfallen, die Seite listet die Rundgänge selbst.
+- **`rundgaenge/erste-annaeherung`**: der Teaser-Satz derselben Seite zu `/ann/kurzueb1.html`. Die Quelle kennt für diesen Rundgang keine eigene Übersichtsseite.
