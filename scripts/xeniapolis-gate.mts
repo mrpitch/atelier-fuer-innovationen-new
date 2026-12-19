@@ -60,17 +60,6 @@ const {
 	sourceText,
 } = await import('./xeniapolis-source-gate-rules')
 
-// Reads each page's own raw frontmatter and body with splitDocument, the
-// same way docs-check.mts reads docs/*.md, rather than buildContentGraph's
-// resolved documents: a resolved Viertel's own `hinweis`, a resolved
-// Aufsatz's `toc`, and other derived relations embed a second document's
-// fields inside the first, which would make placeholderFields' generic scan
-// (xeniapolis-gate-rules.ts) misattribute one page's Platzhalter text to
-// every other page that resolves to it. buildContentGraph also doesn't
-// expose one flat list of every document of every kind - Abschnitte and
-// Stationen only come back per parent (getAbschnitteByKapitel,
-// getStationenByRundgang) - while this gate wants every page, parent or
-// not, from one walk.
 // Every file under `dir` whose name passes `keep`, as `dir`-relative paths with
 // forward slashes, sorted. An absent `dir` holds none.
 function walkFiles(dir: string, keep: (name: string) => boolean = () => true): string[] {
@@ -83,6 +72,17 @@ function walkFiles(dir: string, keep: (name: string) => boolean = () => true): s
 		.sort()
 }
 
+// Reads each page's own raw frontmatter and body with splitDocument, the
+// same way docs-check.mts reads docs/*.md, rather than buildContentGraph's
+// resolved documents: a resolved Viertel's own `hinweis`, a resolved
+// Aufsatz's `toc`, and other derived relations embed a second document's
+// fields inside the first, which would make placeholderFields' generic scan
+// (xeniapolis-gate-rules.ts) misattribute one page's Platzhalter text to
+// every other page that resolves to it. buildContentGraph also doesn't
+// expose one flat list of every document of every kind - Abschnitte and
+// Stationen only come back per parent (getAbschnitteByKapitel,
+// getStationenByRundgang) - while this gate wants every page, parent or
+// not, from one walk.
 const documentFiles = walkFiles(contentDir, (name) => name === 'index.mdx')
 const writtenIds = new Set(documentFiles.map(deriveId))
 

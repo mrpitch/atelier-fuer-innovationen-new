@@ -627,12 +627,12 @@ const STARTSEITE_UNCLEAR: Record<string, string> = {
 	// Zieltext, nur der Satztrenner findet die Grenze nicht wieder.
 	mar: 'Die ergänzte Perspektive-Zeile ("Netzwerk kooperierender Einheiten einer sich entfaltenden Informationsindustrie") trägt im Quelltext kein Satzzeichen und verschmilzt mit der folgenden Linkliste "Kontakte und Begegnung" zu einem Lauftext-Satz, den der naive Satztrenner nicht wortgleich wiederfindet; die Wörter selbst stehen unverändert im Zieltext.',
 }
-// aufstz24 (issue #232) links to aufstz15's own, already-claimed target
-// instead of claiming a second one — the same fixed-target idiom
-// TELEPOLIS_LINKED below uses.
 // The Aufsätze whose source file is written (see the branch in decideContent).
 const AUFSATZ_WRITTEN = /^\/ins\/aufstz(0[1-6]|0[89]|1[0-5]|1[7-9]|2[01]|23|2[56]|b[12]|e5)\.html$/
 
+// aufstz24 (issue #232) links to aufstz15's own, already-claimed target
+// instead of claiming a second one — the same fixed-target idiom
+// TELEPOLIS_LINKED above uses.
 const AUFSTZ24_LINKED = `${AUFSATZ_DIR}/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs`
 const AUFSTZ24_UNCLEAR =
 	'aufstz24 und aufstz15 sind textlich wortgleich (gleiche Satzzahl, byte-gleicher Textkörper bis auf Titel/Beschreibung): die veröffentlichte Fassung und ihr unveröffentlichtes Manuskript. Kein zweiter Textkörper.'
