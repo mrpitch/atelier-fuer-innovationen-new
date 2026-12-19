@@ -1,9 +1,9 @@
 {
 	"summary": {
 		"chrome": 35,
-		"excluded": 3,
+		"excluded": 4,
 		"http-error": 32,
-		"migrated": 273
+		"migrated": 272
 	},
 	"rows": [
 		{
@@ -25,7 +25,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung trägt darüber hinaus denselben \"Was ist Xenia\"/\"Was bietet Xenia\"-Textblock wie /zen/zenstart.html (dort bereits migriert, #237); eine zweite Kopie auf dieser Seite würde den Inhalt nur duplizieren, darum nicht erneut übernommen."
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung trägt darüber hinaus denselben \"Was ist Xenia\"/\"Was bietet Xenia\"-Textblock wie /zen/zenstart.html (dort bereits migriert, #237); eine zweite Kopie auf dieser Seite würde den Inhalt nur duplizieren, darum nicht erneut übernommen."
 		},
 		{
 			"source": "/ann/besuch1.html",
@@ -364,7 +364,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer."
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann."
 		},
 		{
 			"source": "/fue/netzw0.html",
@@ -779,15 +779,12 @@
 		},
 		{
 			"source": "/ins/cebit4.html",
-			"status": "migrated",
+			"status": "excluded",
 			"sourceFile": "docs/reference/xeniapolis-source/archiv/cebit/04-das-goldene-buch.mdx",
-			"target": {
-				"kind": "dossierEintrag",
-				"id": "bibliothek/dossiers/xenia-auf-der-cebit-95/cebit4"
-			},
+			"target": null,
 			"viertel": null,
-			"note": "Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.",
-			"unclear": "Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos. Die Quelle besteht ausschließlich aus sieben Bildern ohne eigenen Text; nach deren Entfernung bleibt kein Textkörper."
+			"note": "Die Quelle besteht ausschließlich aus sieben `<Illu>`-Bildern ohne eigenen Text; die Bilder-Richtlinie lässt sie entfallen, eine Seite ohne Inhalt wird nicht angelegt.",
+			"unclear": null
 		},
 		{
 			"source": "/ins/cebit5.html",
@@ -820,7 +817,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung listet zusätzlich Medienspiegel- und Präsentations-Rubriken (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, Xenia in der Beschreibung, CeBIT, Telepolis) als Linkliste – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Der Hinweis der Quellkopie auf die ins Archiv migrierten Präsentationen ist ein Vermerk der Migration, keine XENIA-Prosa von 1996; die Rubrikenliste mit ihren Teasern ist Navigation. Beides steht nicht im Textkörper, einzeln: »Die Präsentationen von Xenia (u.« »html verwies, sind als datiertes Quellmaterial (rund um den öffentlichen Durchbruch 1995/96, mit Medienspiegel-Belegen von 1991 bis 1997) in xeniapolis/archiv/ migriert, nicht hier im laufenden Stadtviertel.« »Mit Unterstützung der Medien, durch Vorträge, Korrespondenzen und Kontakte hat sich ein Prozeß entfaltet, in dem mehr und mehr Interessenten einbezogen werden: Meilensteine Langsame, aber stetige Schritte zur öffentlichen Präsentation Zeitungsberichte Xenia im Spiegel der Presse.« »Fernsehen und Radio Berichte über Xenia in Fernsehen und Radio Internet Webseiten, die sich auf die Wissenstadt beziehen Xenia in der Beschreibung Veröffentlichungen von Dr.« »Helmut Volkmann zum Themenkreis \"Die Wiederbelebung der Polis mit den Städten des Wissens als Stätten der Begegnung\" Xenia auf der CeBIT'95 Ausstellung zum Thema \"Städte des Wissens als Stätten der Begegnung\" im Rahmen der Ausstellung \"Chancen 2000 - Computer, Kommunikation und Umwelt\" in Halle 15 auf der CeBIT '95 Xenia in Telepolis Eine erste vernetzte Repäsentation [sic] der Wissensstadt im Rahmen von \"Telepolis - Ausstellung und Symposium über die interaktive und vernetzte Stadt\" in Luxemburg.«"
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich Medienspiegel- und Präsentations-Rubriken (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, Xenia in der Beschreibung, CeBIT, Telepolis) als Linkliste – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Der Hinweis der Quellkopie auf die ins Archiv migrierten Präsentationen ist ein Vermerk der Migration, keine XENIA-Prosa von 1996; die Rubrikenliste mit ihren Teasern ist Navigation. Beides steht nicht im Textkörper, einzeln: »Die Präsentationen von Xenia (u.« »html verwies, sind als datiertes Quellmaterial (rund um den öffentlichen Durchbruch 1995/96, mit Medienspiegel-Belegen von 1991 bis 1997) in xeniapolis/archiv/ migriert, nicht hier im laufenden Stadtviertel.« »Mit Unterstützung der Medien, durch Vorträge, Korrespondenzen und Kontakte hat sich ein Prozeß entfaltet, in dem mehr und mehr Interessenten einbezogen werden: Meilensteine Langsame, aber stetige Schritte zur öffentlichen Präsentation Zeitungsberichte Xenia im Spiegel der Presse.« »Fernsehen und Radio Berichte über Xenia in Fernsehen und Radio Internet Webseiten, die sich auf die Wissenstadt beziehen Xenia in der Beschreibung Veröffentlichungen von Dr.« »Helmut Volkmann zum Themenkreis \"Die Wiederbelebung der Polis mit den Städten des Wissens als Stätten der Begegnung\" Xenia auf der CeBIT'95 Ausstellung zum Thema \"Städte des Wissens als Stätten der Begegnung\" im Rahmen der Ausstellung \"Chancen 2000 - Computer, Kommunikation und Umwelt\" in Halle 15 auf der CeBIT '95 Xenia in Telepolis Eine erste vernetzte Repäsentation [sic] der Wissensstadt im Rahmen von \"Telepolis - Ausstellung und Symposium über die interaktive und vernetzte Stadt\" in Luxemburg.«"
 		},
 		{
 			"source": "/ins/meilen0.html",
@@ -2218,7 +2215,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung listet zusätzlich eine Gliederung der Themenschwerpunkte als Linkliste zu den Leitthema-Kapiteln – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Die Gliederung der Themenschwerpunkte ist eine reine Linkliste auf die Kapitel des Leitthemas und steht nicht im Textkörper: »- Einstimmung zur Zukunftsgestaltung - Konstellationen beim Übergang zur Informationsgesellschaft - \"Eine Welt\" im Wandel - Die Wiederbelebung der Polis - Wandel: Chaos und Chance - XENIA-Konzept und Atelier für Innovatoren - Xenia, selbst eine fundamentale Innovation - Perspektiven für ein Netzwerk Nichts bewirkt mehr als menschliche Begegnung!«"
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich eine Gliederung der Themenschwerpunkte als Linkliste zu den Leitthema-Kapiteln – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Die Gliederung der Themenschwerpunkte ist eine reine Linkliste auf die Kapitel des Leitthemas und steht nicht im Textkörper: »- Einstimmung zur Zukunftsgestaltung - Konstellationen beim Übergang zur Informationsgesellschaft - \"Eine Welt\" im Wandel - Die Wiederbelebung der Polis - Wandel: Chaos und Chance - XENIA-Konzept und Atelier für Innovatoren - Xenia, selbst eine fundamentale Innovation - Perspektiven für ein Netzwerk Nichts bewirkt mehr als menschliche Begegnung!«"
 		},
 		{
 			"source": "/kon/mar/marstart.html",
@@ -2560,7 +2557,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung listet zusätzlich die MOSAIK-Bausteine als Linkliste und ein Inhaltsverzeichnis der Webseite – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Das Inhaltsverzeichnis der Webseite samt Vorspann ist reine Navigation und steht nicht im Textkörper: »Innovationsmanagement Methodik Wagnis-Ideen Lernen Ateliers für Innovatoren Kondrantieff's [sic] Zyklen Lebensqualität Gesellschaft Gruppe Fokus und Kontext Technologien Urbanität Polis Leitbild SATORI Wissensstadt Erfinderunternehmer Bausteine einer Idee Xenia, die Wissensstadt am Wege zur Informationsgesellschaft, repräsentiert mit seinen aufbereiteten Wissensbausteinen zu Themen und Methoden, teilweise klassisch textuell und graphisch, teilweise in urbanem Ambiente hergerichtet, ein kollektiv-kulturelles Gedächtnis.« »Eine alphabetisch geordnete Übersicht über diese Webseite.«"
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich die MOSAIK-Bausteine als Linkliste und ein Inhaltsverzeichnis der Webseite – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Das Inhaltsverzeichnis der Webseite samt Vorspann ist reine Navigation und steht nicht im Textkörper: »Innovationsmanagement Methodik Wagnis-Ideen Lernen Ateliers für Innovatoren Kondrantieff's [sic] Zyklen Lebensqualität Gesellschaft Gruppe Fokus und Kontext Technologien Urbanität Polis Leitbild SATORI Wissensstadt Erfinderunternehmer Bausteine einer Idee Xenia, die Wissensstadt am Wege zur Informationsgesellschaft, repräsentiert mit seinen aufbereiteten Wissensbausteinen zu Themen und Methoden, teilweise klassisch textuell und graphisch, teilweise in urbanem Ambiente hergerichtet, ein kollektiv-kulturelles Gedächtnis.« »Eine alphabetisch geordnete Übersicht über diese Webseite.«"
 		},
 		{
 			"source": "/pot_frame.html",
@@ -3706,7 +3703,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung listet zusätzlich Projektfragen (\"Wie entstand Xenia?\", \"Was ist bisher geschehen?\", \"Was wird gemacht?\", \"Wie geht es weiter?\", \"Wer ist Xenia?\") als Linkliste zu anderen Seiten – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Die Projektfragen und ihre Teaser sind eine Linkliste zu anderen Seiten und stehen nicht im Textkörper, einzeln: »Zur Enstehung [sic] der Idee von der Wissensstadt Was ist bisher geschehen?« »Eine kleine Projektgeschichte zur Idee und Arbeit an Xenia Was wird gemacht?« »Aktuelle Arbeiten zur Wissenstadt in der Zentralabteilung Forschung und Entwicklung der Siemens AG Wie geht es weiter?« »Ziele, Pläne und Vorhaben für die Wissensstadt Wer ist Xenia?« »Mitwirkende und Partner«"
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung listet zusätzlich Projektfragen (\"Wie entstand Xenia?\", \"Was ist bisher geschehen?\", \"Was wird gemacht?\", \"Wie geht es weiter?\", \"Wer ist Xenia?\") als Linkliste zu anderen Seiten – ebenfalls reine Navigation, nicht in den Textkörper übernommen. Die Projektfragen und ihre Teaser sind eine Linkliste zu anderen Seiten und stehen nicht im Textkörper, einzeln: »Zur Enstehung [sic] der Idee von der Wissensstadt Was ist bisher geschehen?« »Eine kleine Projektgeschichte zur Idee und Arbeit an Xenia Was wird gemacht?« »Aktuelle Arbeiten zur Wissenstadt in der Zentralabteilung Forschung und Entwicklung der Siemens AG Wie geht es weiter?« »Ziele, Pläne und Vorhaben für die Wissensstadt Wer ist Xenia?« »Mitwirkende und Partner«"
 		},
 		{
 			"source": "/wer/wflo.html",
@@ -3865,7 +3862,7 @@
 			},
 			"viertel": null,
 			"note": "Startseite des Viertels.",
-			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" zählt als reiner Navigations-Treffer. Die Live-Fassung verweist außerdem auf \"Das XENIA-System\" und \"Der Arbeitsprozeß\" – laut Kopie nie mit eigenem Inhalt gefüllte Baustelle-Seiten (vgl. deren \"Nicht migrierte Unterseiten\"), darum nicht übernommen. Der Vermerk der Quellkopie zu den nicht migrierten Seiten ist ein Hinweis der Migration, die Teaser der beiden Links sind Navigation; beides steht nicht im Textkörper, einzeln: »html verwies auf zwei vertiefende Seiten, \"Das XENIA-System\" und \"Der Arbeitsprozeß\".« »html hinterlegt — die geteilte \"Baustelle\"-Platzhalterseite ohne eigenen Inhalt — und sind daher nicht migriert.« »Einführung zur Anwendung und Nutzung der XENIA-Systematik für vernetztes Arbeiten von Großgruppen zu einer Thematik in einem Atelier für Innovatoren Eine Skizzierung der XENIA-Prozeß-Dynamik und des Arbeitsablaufs nach dem SATORI-Prinzip innerhalb des XENIA-Systems«"
+			"unclear": "Der Navigationsblock \"Weitere Stadtviertel\" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz \"Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:\" ist ein Satz, den die Quellprüfung nicht von Fließtext unterscheiden kann. Die Live-Fassung verweist außerdem auf \"Das XENIA-System\" und \"Der Arbeitsprozeß\" – laut Kopie nie mit eigenem Inhalt gefüllte Baustelle-Seiten (vgl. deren \"Nicht migrierte Unterseiten\"), darum nicht übernommen. Der Vermerk der Quellkopie zu den nicht migrierten Seiten ist ein Hinweis der Migration, die Teaser der beiden Links sind Navigation; beides steht nicht im Textkörper, einzeln: »html verwies auf zwei vertiefende Seiten, \"Das XENIA-System\" und \"Der Arbeitsprozeß\".« »html hinterlegt — die geteilte \"Baustelle\"-Platzhalterseite ohne eigenen Inhalt — und sind daher nicht migriert.« »Einführung zur Anwendung und Nutzung der XENIA-Systematik für vernetztes Arbeiten von Großgruppen zu einer Thematik in einem Atelier für Innovatoren Eine Skizzierung der XENIA-Prozeß-Dynamik und des Arbeitsablaufs nach dem SATORI-Prinzip innerhalb des XENIA-Systems«"
 		},
 		{
 			"source": "/zuk_frame.html",

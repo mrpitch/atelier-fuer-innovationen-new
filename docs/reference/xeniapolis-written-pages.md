@@ -481,7 +481,7 @@ the Person type afterwards.
 
 Die Dateien unter `xeniapolis-source/` wurden am 2026-12-18 byte-identisch aus dem alten Repo kopiert. Stichprobe gegen die Live-Seiten auf xeniapolis.de, je drei Seiten je Gruppe, Wörter der Live-Seite ohne Treffer im Quelltext:
 
-- Aufsätze (`aufstz05`, `aufstz21`, `aufstze5`), Medienspiegel (`meilen0`, `radio0`, `zeitun0`), CeBIT (`cebit1`, `cebit4`, `cebit5`), MOSAIK (`msk02`, `msk14`, `inh0`): keine Abweichung im Text. Es fehlen nur Seitenrahmen (Navigation, Rubrik-Kopf) und die als einzelne Buchstaben gesetzten Initialen.
+- Aufsätze (`aufstz05`, `aufstz21`, `aufstze5`), Medienspiegel (`meilen0`, `radio0`, `zeitun0`), CeBIT (`cebit1`, `cebit5`), MOSAIK (`msk02`, `msk14`, `inh0`): keine Abweichung im Text. Es fehlen nur Seitenrahmen (Navigation, Rubrik-Kopf) und die als einzelne Buchstaben gesetzten Initialen.
 - Telepolis (`mr2`, `mr13`, `schwer6`) und Zentrum (`zenstart`): keine Abweichung im Text; es fehlt nur die Navigationsleiste.
 - Themenstartseiten (`annstart`, `konstart`, `werstart`): **Abweichung.** Die Live-Seiten tragen deutlich mehr Fließtext als `annaeherung/index.mdx`, `kontexte/index.mdx` und `wertschoepfung/index.mdx`. Die alten Startseiten sind gekürzte oder neu geschriebene Übersichten, keine Abschrift. Die vollständigen Texte klärt #238.
 - Abgleich der Themenstartseiten und Viertel-Steckbriefe mit den Live-Seiten (#243), am 2026-12-18 Wort für Wort gegen xeniapolis.de:
@@ -505,10 +505,10 @@ Schließt die von #241/#243 offen gelassenen Lücken der 8 Viertel-Startseiten (
 - **`stadt/potenziale`**: neuer Abschnitt "## Quellen und Literaturverzeichnis" mit dem Live-Absatz über die MOSAIK-Literatursammlung.
 - **`stadt/inszenierung`**, **`stadt/fuehrung`**: bereits vollständig (Ansatz/Gestaltungsschwerpunkt deckten die Kopie schon ab) — kein Body-Änderung.
 - **`steckbrief.imStadtzentrum`** ist auf allen 8 Vierteln entfernt (Schema: optional; #239): keine Quelle nennt es (keine Mapping-Zeile, auch nicht #173/#175 oder diese Ticket-Gruppe), und der scharfe Gate lässt kein Platzhalter-Feld in einem migrierten Ziel zu.
-- **Nicht übernommen (reine Navigation, nicht in den Textkörper, Mapping-Zeilen tragen das als `unclear`)**: der "Weitere Stadtviertel"-Baustein (alle 7 betroffenen Kopien außer `mar`) mit seinem Einleitungssatz; `kon/konstart`s Live-"Gliederung" (Linkliste zu den 8 Leitthema-Kapiteln); `ins/insstart`s Live-Rubriken Medienspiegel/Präsentationen (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, CeBIT, Telepolis); `wer/werstart`s Live-Projektfragen ("Wie entstand Xenia?" u. a.); `pot/potstart`s Live-MOSAIK-Modulliste und "Inhaltverzeichnis"; `zuk/zukstart`s Live-Verweis auf "Das XENIA-System"/"Der Arbeitsprozeß" (laut der Kopie selbst nie gefüllte Baustelle-Seiten). Jede dieser Zeilen trägt jetzt eine eigene `unclear`-Begründung (`STARTSEITE_UNCLEAR` in `scripts/import-xeniapolis-mapping.ts`), damit der Quelltext-Abgleich sie unter "Ausnahmen" statt "Treffer" führt.
+- **Nicht übernommen (Navigation und Verweise auf nie gefüllte Baustelle-Seiten, nicht in den Textkörper, Mapping-Zeilen tragen das als `unclear`)**: der "Weitere Stadtviertel"-Baustein (alle 7 betroffenen Kopien außer `mar`) mit seinem Einleitungssatz; `kon/konstart`s Live-"Gliederung" (Linkliste zu den 8 Leitthema-Kapiteln); `ins/insstart`s Live-Rubriken Medienspiegel/Präsentationen (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, CeBIT, Telepolis); `wer/werstart`s Live-Projektfragen ("Wie entstand Xenia?" u. a.); `pot/potstart`s Live-MOSAIK-Modulliste und "Inhaltverzeichnis"; `zuk/zukstart`s Live-Verweis auf "Das XENIA-System"/"Der Arbeitsprozeß" (laut der Kopie selbst nie gefüllte Baustelle-Seiten). Jede dieser Zeilen trägt jetzt eine eigene `unclear`-Begründung (`STARTSEITE_UNCLEAR` in `scripts/import-xeniapolis-mapping.ts`), damit der Quelltext-Abgleich sie unter "Ausnahmen" statt "Treffer" führt.
 - **`ann/annstart`'s Spec-Konflikt**: die Live-Fassung trägt denselben großen "Was ist Xenia"/"Was bietet Xenia"-Textblock wie `/zen/zenstart.html` (dort bereits migriert, #237) nahezu wortgleich. Eine zweite Kopie auf `stadt/annaeherung` würde den Inhalt nur duplizieren; nicht übernommen, in der Mapping-Zeile als `unclear` benannt. Nur der eine, auf dieser Seite einmalige Eröffnungssatz wurde übernommen (oben).
 - **`mar/marstart`'s Satztrenner-Artefakt**: die ergänzte Perspektive-Zeile trägt im Quelltext kein eigenes Satzzeichen und verschmilzt mit der folgenden Linkliste "Kontakte und Begegnung" zu einem Lauftext-Satz, den der naive Satztrenner nicht wortgleich wiederfindet — als `unclear` benannt, die Wörter selbst stehen unverändert im Zieltext.
-- **`stadt/wertschoepfung`'s Satztrenner-Artefakt** (dieselbe Quelle wie die Steckbrief-Zeile `/ann/viertel6.html`): "Transfergeschäft" und das folgende "Marktarenen:" tragen im Quelltext kein Satzzeichen dazwischen und verschmelzen im naiven Satztrenner zu einem Lauftext-Satz, den der Quelltext so nicht noch einmal bildet — wie bei `mar/marstart` als `unclear` benannt (`STECKBRIEF_MERGE_UNCLEAR` in `scripts/import-xeniapolis-mapping.ts`), die Wörter selbst stehen unverändert im Zieltext.
+- **`stadt/wertschoepfung`'s Satztrenner-Artefakt** (dieselbe Quelle wie die Steckbrief-Zeile `/ann/viertel6.html`): "Transfergeschäft" und das folgende "Marktarenen:" tragen im Quelltext kein Satzzeichen dazwischen und verschmelzen im naiven Satztrenner zu einem Lauftext-Satz, den der Quelltext so nicht noch einmal bildet — wie bei `mar/marstart` als `unclear` benannt (`WER_STECKBRIEF_MERGE_UNCLEAR` in `scripts/import-xeniapolis-mapping.ts`), die Wörter selbst stehen unverändert im Zieltext.
 - **Verify**: `pnpm check && pnpm build && pnpm links:check`; `pnpm xeniapolis:check` meldet für die ganze Gruppe 0 Treffer (nur noch Ausnahmen).
 
 ## Aufsätze A (issue #231)
@@ -814,16 +814,16 @@ Gerüst-Einträge #230 scaffolded before the real source pages were known.
   `xenia`, `wissensa`, `wissenss`, `publikat`, `kulturen`, `atelier`, `buch`)
   needed its own dictionary entry.
 
-## CeBIT '95: 6 Dossier-Einträge (issue #235)
+## CeBIT '95: 5 Dossier-Einträge (issue #235)
 
-6 Dossier-Einträge under `bibliothek/dossiers/xenia-auf-der-cebit-95/`, one
-per `/ins/cebit0.html`–`/ins/cebit5.html`: `cebit0` (Überblick), `cebit1`
+5 Dossier-Einträge under `bibliothek/dossiers/xenia-auf-der-cebit-95/`, one
+per `/ins/cebit0.html`–`/ins/cebit5.html` except `cebit4` (excluded, see below): `cebit0` (Überblick), `cebit1`
 (Die Ausstellung), `cebit2` (Impressionen von der Messe), `cebit3` (Stimmen
-zu Xenia), `cebit4` (Das Goldene Buch der Stadt Xenia), `cebit5` (Rückblick
+zu Xenia), `cebit5` (Rückblick
 auf die Ausstellung). Replaces the 5 invented `cebitN` Gerüst-Einträge #230
 scaffolded (`cebit0`, `cebit1`, `cebit2`, `cebit4`, `cebit5`); `cebit3` never
 had one, so this is the first row to name it. `CEBIT_SLUGS` in
-`import-xeniapolis-mapping.ts` names all six target slugs.
+`import-xeniapolis-mapping.ts` names the five source pages.
 
 - **Body**: each sourced verbatim from its own file under
   `xeniapolis-source/archiv/cebit/` (`cebit0` from `cebit-95.mdx` itself),
@@ -839,17 +839,14 @@ had one, so this is the first row to name it. `CEBIT_SLUGS` in
   an old-repo migration note about its own archive, not 1996 Xenia prose,
   the same category as Telepolis's own `TELEPOLIS_BILD_FEHLT` notes (#234),
   dropped the same way.
-- **`cebit4` has an empty body**: `/ins/cebit4.html` ("Das Goldene Buch der
-  Stadt Xenia") is, in the source, nothing but seven `<Illu>` images with no
-  text of its own at all — after dropping the images (Bilder-Richtlinie
-  above), no body text remains. The same "an empty body is a valid outcome
-  when the source has none" precedent already shipped elsewhere in this
-  content tree (`leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft`,
-  issue #176's Kapitel 2), not specific to this page.
+- **`cebit4` is excluded** (issue #246): `/ins/cebit4.html` ("Das Goldene
+  Buch der Stadt Xenia") is, in the source, nothing but seven `<Illu>` images
+  with no text of its own. The Bilder-Richtlinie drops them, so the Eintrag
+  showed an empty page; its folder is removed and the mapping row is
+  `excluded` with that reason. Write it again once the images are migrated.
 - **Missing fields**: none — `title`, `typ`, `quelle` are sourced or freely
-  authored (not verbatim-bound) for all six; `minuten` is set for five, left
-  unset only on `cebit4` (no text to time).
-- **Bilder**: every one of the six pages binds its own Inhaltsbild(er) via
+  authored (not verbatim-bound) for all five; `minuten` is set for each.
+- **Bilder**: every one of the six source pages binds its own Inhaltsbild(er) via
   `<Illu>`; none of their `cebit95-*` registry slugs is migrated anywhere
   else in this repo, and (the same sandbox limitation as Telepolis's
   `TELEPOLIS_ILLU_DROPPED` and Medienspiegel's `ZEITUNGEN_ILLU_DROPPED`,

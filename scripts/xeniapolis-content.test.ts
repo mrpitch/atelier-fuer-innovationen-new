@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest'
 
 import { buildContentGraph, deriveId, splitDocument } from '@/lib/content'
 
+import { stripImagesAndLinks } from './xeniapolis-source-gate-rules'
+
 // The Xeniapolis import's written content, read the way the site reads it
 // (epic #170): through the content layer's own loader, with its validation,
 // not through the gate's own file walk.
@@ -56,17 +58,10 @@ const sourceRoot = repoRoot
 
 // A page's prose as an ordered list of words, with what the import takes out
 // or rewrites left out: images, link targets, `[sic]` marks, Markdown
-// punctuation. A link's own text may itself hold a bracketed `[sic]` (issue
-// #236, the Mosaik-Register's own internal links), so the link pattern below
-// allows one level of nested `[…]` inside the label.
+// punctuation.
 function words(markdown: string): string[] {
 	return (
-		markdown
-			.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-			// Link text may itself carry one nested `[sic]` (e.g. the medienspiegel
-			// Zeitungen list, issue #233): a bare `[^\]]*` capture would stop at
-			// that inner `]` and miss the outer one.
-			.replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
+		stripImagesAndLinks(markdown)
 			.replaceAll('[sic]', '')
 			.match(/[^\s*_#>|\\-]+/g) ?? []
 	)

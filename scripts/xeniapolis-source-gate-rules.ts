@@ -3,13 +3,10 @@
 // target go in, a per-page sentence coverage comes out. No file system
 // access — xeniapolis-gate.mts reads the source folder and the content tree and
 // feeds this module their body text.
-import type { Row as MappingRow, Target } from './import-xeniapolis-mapping'
+import type { MappingTable, Row as MappingRow, Target } from './import-xeniapolis-mapping'
+import { rowsWithWrittenTarget } from './xeniapolis-gate-rules'
 
-export type { MappingRow, Target }
-
-export interface MappingTable {
-	readonly rows: readonly MappingRow[]
-}
+export type { MappingRow, MappingTable, Target }
 
 // A markdown link, `[text](url)`, the transcribed old repo's own shape for
 // every `<a>` the source HTML carried — both a nav/menu link and an inline
@@ -109,6 +106,14 @@ function proseLines(body: string, keepHeadings = false): string[] {
 		.map((line) => line.replace(BLOCKQUOTE_PATTERN, '').replace(HEADING_MARKER, ''))
 }
 
+// An image dropped, a link reduced to its text. A link's own text may hold one
+// level of nested `[…]` (a `[sic]`), which the link pattern allows.
+export function stripImagesAndLinks(text: string): string {
+	return text
+		.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+		.replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
+}
+
 // Markdown decoration a sentence carries that its plain-text reading
 // shouldn't: an image (no text of its own), a link (keep its text, drop the
 // target), a JSX/HTML tag (`<Illu slug="…">`, `<ViertelTeaser id="…">`), a
@@ -119,9 +124,7 @@ function proseLines(body: string, keepHeadings = false): string[] {
 // of nested `[…]` inside the label so that still counts as the link's text,
 // not a second, unterminated link.
 function stripMarkdown(text: string): string {
-	return text
-		.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-		.replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
+	return stripImagesAndLinks(text)
 		.replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
 		.replace(/<[^>]+>/g, '')
 		.replace(/[*_`]+/g, '')
@@ -301,14 +304,15 @@ export function pageCoverage(sourceBody: string, targetBody: string): PageCovera
 // deferredOrExcludedWritten check uses, so a Dossier or Mosaik-Baustein row
 // is compared exactly when its own pre-existing scaffolding already exists
 // — the issue's own "Dossier und MOSAIK werden einbezogen", unlike the
-// completion gate's OUT_OF_SCOPE_KINDS. A row whose target isn't written yet
+// completion gate, which no longer exempts any kind (#239). A row whose target isn't written yet
 // has nothing to compare against and is left out, not reported as missing.
 export function rowsToCompare(
 	table: MappingTable,
 	writtenIds: ReadonlySet<string>,
 ): readonly MappingRow[] {
-	return table.rows.filter(
-		(row) => row.target !== null && row.sourceFile !== null && writtenIds.has(row.target.id),
+	return rowsWithWrittenTarget(
+		table.rows.filter((row) => row.sourceFile !== null),
+		writtenIds,
 	)
 }
 
@@ -401,6 +405,12 @@ export function findSourceFinding(
 // gate reads both together. A file that is not `.mdx` has no companion.
 export function liveCompanion(sourceFile: string): string | null {
 	return sourceFile.endsWith('.mdx') ? sourceFile.replace(/\.mdx$/, '.live.txt') : null
+}
+
+// A source page's text for the comparison: its copy, plus the verbatim live
+// text beside it when there is one (issue #243).
+export function sourceText(copyBody: string, liveBody: string): string {
+	return liveBody === '' ? copyBody : `${copyBody}\n\n${liveBody}`
 }
 
 // The two directions of the source folder's integrity (issue #241): every
