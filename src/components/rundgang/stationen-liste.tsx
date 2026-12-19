@@ -71,19 +71,19 @@ function StationenListe({ rundgang, stationen, status }: StationenListeProps) {
 							</ItemContent>
 							{decorativeCta(
 								weiter ? 'default' : 'outline',
-								t(weiter ? 'station.hierWeiter' : 'station.hierEinsteigen'),
+								t(weiter ? 'stationenListe.hierWeiter' : 'stationenListe.hierEinsteigen'),
 								<>
 									{/* Figma's own Item drops the "ca." StationDetail's heading already
-									    carries ("station.readingTime"); reused as-is here for one phrasing
-									    sitewide rather than a second, Figma-only reading-time key. */}
+									    carries ("stationenListe.readingTime"); reused as-is here for one
+									    phrasing sitewide rather than a second, Figma-only reading-time key. */}
 									<span className="text-sm text-muted-foreground">
-										{t('station.readingTime', { n: station.readingTimeMinutes })}
+										{t('stationenListe.readingTime', { n: station.readingTimeMinutes })}
 									</span>
 									{rowStatus === 'besucht' && (
-										<Badge variant="secondary">{t('station.besucht')}</Badge>
+										<Badge variant="secondary">{t('stationenListe.besucht')}</Badge>
 									)}
 									{rowStatus === 'zuletzt' && (
-										<Badge variant="secondary">{t('station.zuletztHier')}</Badge>
+										<Badge variant="secondary">{t('stationenListe.zuletztHier')}</Badge>
 									)}
 								</>,
 							)}
