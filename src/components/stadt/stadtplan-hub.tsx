@@ -2,7 +2,10 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import { BildHero } from '@/components/ui/bild-hero'
+import { bildHeroIllustrationSize } from '@/components/ui/bild-hero-illustration-size'
 import { buttonVariants } from '@/components/ui/button'
 import { fullBleedBackground } from '@/components/ui/full-bleed'
 import { Icon } from '@/components/ui/icons'
@@ -12,8 +15,6 @@ import { contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { bodyImageComponents } from '@/mdx-components'
 
-import { PageSection } from './page-section'
-import { SectionTitle } from './section-title'
 import { StadtTabelle } from './stadt-tabelle'
 import { buildStadtTabelle } from './stadt-tabelle-rows'
 import { Stadtplan } from './stadtplan'
@@ -50,9 +51,7 @@ async function StadtplanHub({ seite, locale, className, ...props }: StadtplanHub
 						<Illustration
 							id={zentrum.id}
 							label={zentrum.title}
-							// 420px: the Bild-Hero illustration size (Figma Bild-Hero 36584:15357).
-							// eslint-disable-next-line restrictions/arbitrary-size-classes
-							className="size-[420px]"
+							className={bildHeroIllustrationSize}
 						/>
 					)
 				}
@@ -77,8 +76,11 @@ async function StadtplanHub({ seite, locale, className, ...props }: StadtplanHub
 			</BildHero>
 
 			<PageSection data-slot="stadtplan-section">
-				<SectionTitle tagline={t('stadt.hub.stadtplanTagline')} className="mb-10" />
-				<h2 className="sr-only">{t('stadt.hub.stadtplanHeading')}</h2>
+				<SectionTitle
+					tagline={t('stadt.hub.stadtplanTagline')}
+					srOnlyTitle={t('stadt.hub.stadtplanHeading')}
+					className="mb-10"
+				/>
 				<nav aria-label={t('stadt.navigation')}>
 					<Stadtplan viertel={viertel} zentrum={zentrum} />
 				</nav>

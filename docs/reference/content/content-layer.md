@@ -18,7 +18,7 @@ tags:
     seo,
   ]
 status: stable
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-19
 authoritative: true
 ---
 
@@ -32,7 +32,7 @@ The rules of the content layer and why they hold. For the API, read the code: `s
 - **Validate everything, then cut down.** Building loads and validates every document of every type, Drafts and translations included (frontmatter, references, order files, bodies), and only then leaves out what isn't visible and assigns numbers. A Draft is still a real file, so it must be valid.
 - **One failure shape.** Every content problem throws `ContentValidationError` with `file` (path under the content directory), `field` (frontmatter key, dotted path, or a `meta.json`/Menu ID) and `reason`, because those three are what a fix needs. An authoring agent fixes its own mistake from the message alone.
 - **Pure except the loader.** `loader.ts` does the only file system reads; every other module in `src/lib/content/` is pure, so it can be tested without a disk.
-- **Derived, never written.** Numbers, URLs, counts, reading times, Rundgang durations and related lists (a Viertel's Aufsätze, Kapitel and Stationen; a Kapitel's Themen-Ort) are computed from content. No frontmatter field, Menu label or component restates them.
+- **Derived, never written.** Numbers, URLs, `kind`, counts, reading times, Rundgang durations and related lists (a Viertel's Aufsätze, Kapitel and Stationen; a Kapitel's Themen-Ort) are computed from content. No frontmatter field, Menu label or component restates them.
 
 ## Content types
 
@@ -59,7 +59,7 @@ A document's type is decided by where its file sits under `src/content`, not by 
 - A Kapitel belongs to the Leitthema, not to the Viertel it is set in, so its files sit under `leitthema/`.
 - A Thema without `kapitelId` is the Leitthema; with one it is a Themen-Ort branching off that Kapitel.
 - The Steckbrief is a nested object: `prozessansatz`, `bauform`, `prozessdokument`, and, on a Viertel only, an optional `imStadtzentrum` (the Xeniapolis source never states it, so a migrated Viertel omits it and the Steckbrief shows three Fakten; issue #239) — the Zentrum has no place within the Stadtzentrum to name, since it is the Stadtzentrum (issue #237). It is optional on the Zentrum, unlike on a Viertel, since the schema can't tell the one real Zentrum document from the many fixture Zentrum documents other components' tests load; it is not rendered on `/stadt/zentrum` either way (`kartei-design-system.md`'s own "without Steckbrief" decision, epic #92).
-- `Ort` (glossary) is the TypeScript alias for `Viertel | Zentrum`, the one place that union is named — `ortId` and every other spot the code needs either type write `Ort` instead of writing the union out again.
+- `Ort` (glossary) is the TypeScript alias for `Viertel | Zentrum`, the one place that union is named — `ortId` and every other spot the code needs either type write `Ort` instead of writing the union out again. Its `kind` field (`'viertel'` or `'zentrum'`, issue #140) is the discriminant that narrows it, set alongside `url` wherever a Viertel or the Zentrum is built (`viertel.ts`'s `orderViertel`/`resolveZentrum`) — a Zentrum's shape is otherwise a structural subset of a Viertel's, so a value comparison like an id check can't narrow it. `graph.getOrt(id)` resolves a Station's `ortId` or any other Ort reference to the Viertel or Zentrum it names, instead of a call site comparing the id against `zentrum?.id` by hand.
 - A Rundgang's `themaId` (issue #116) names the Thema it tells, checked against the actual Thema like any other reference; a published Rundgang naming a missing or Draft Thema fails. `leitsatz` and `kennzeichen` are its own free-standing fields, not references. A Station's `lage` is the same: a free-standing field, passed through unchanged.
 - A Thema's `leitsatz` (issue #124) is the same kind of free-standing field. Its `zitat` (Leitthema's own) holds a quote in the shared Zitat shape `{ text, quelle, zusatz? }` — `zusatz` is the speaker's role or the quote's origin — which the Startseite reuses (epic #128), so the shape lives in `schemas.ts` once instead of twice. `weiterfuehrendIds` (a Themen-Ort's own) is a list of references to Aufsätze, each checked the same way a single reference field is; a missing or Draft target fails the build the same way. Its resolution (`thema.ts`) takes the target Aufsatz's label and description, the URL from the graph — never restated in frontmatter. A Themen-Ort's Viertel and branch Kapitel (its number included) are never stored either: `graph.getKapitel(kapitelId)`, then `graph.getViertel` from that Kapitel's own `viertelId`, already derive both. `themaFrontmatterSchema`'s own `superRefine` holds each field to its role: a Themen-Ort setting `zitat`, or the Leitthema setting `weiterfuehrendIds`, fails the same way a wrong-shaped Menu does (`menuSchema`'s own `superRefine`, below). A Thema's `teaser` (issue #149) is an optional, translatable one-line lead, shown on its Thema-Kachel (Themen-Hub) and Thema-Karte (Startseite, Leitthema page); a Thema without one simply omits it wherever it would show.
 - An Aufsatz's `autor`, `jahr` and `originalUrl` (issue #190, ADR-0005) are its own optional, free-standing fields — the original text's author, year and source link. `englischeFassungId` optionally names this Aufsatz's English version, another Aufsatz, checked against the actual Aufsatz the same way `viertelId` is (`aufsatz.ts`).
@@ -117,7 +117,7 @@ Order lives in one place per folder: a `meta.json` that is a bare JSON array of 
 Numbers are positions, never frontmatter:
 
 - **Viertel:** its 1-based position in `stadt/meta.json`.
-- **Rundgang:** its 1-based position in `rundgaenge/meta.json` (issue #116); its previous/next neighbours and the Schauen Gangart (an Ort's first Rundgang with a Station there, graph.ts's `getSchauenRundgang`) follow the same order.
+- **Rundgang:** its 1-based position in `rundgaenge/meta.json` (issue #116); its previous/next neighbours and the Schauen Gangart (an Ort's first Rundgang with a Station there, graph.ts's `getSchauenRundgang`) follow the same order. `getSchauenGangart(ortId)` bundles that Station with its Rundgang, and `getLesenGangart(viertelId)` bundles a Viertel's Kapitel with the Leitthema (issue #248); both are `undefined` when the Ort has none.
 - **Bibliothek-Liste row:** its 1-based position across `graph.bibliothekEintraege`, the Aufsätze, Dossiers and Mosaik-Bausteine together in `bibliothek/meta.json` order (or the natural-order fallback above) — never a per-type number.
 - **Kapitel:** its Viertel's number, so "Kapitel n = Viertel n" holds by construction. A second Kapitel set in the same Viertel fails.
 - **Abschnitt:** `{kapitel}.{position}`, e.g. "4.3".
@@ -160,8 +160,9 @@ German is the default locale: no file suffix, no URL prefix ([ADR-0001](../../ad
 ## Bodies
 
 - **Components, not imports.** Content MDX can't `import` or `export` (lint, below); it uses only the component set registered in `src/mdx-components.tsx`. This keeps content portable and lets the graph check every component's ID props like frontmatter references.
+- **`<Lead>` marks the lead paragraph.** It is an MDX component, not a markdown convention, and the first block of a body (Figma T06). RichText renders it upright at 24px; see the Lead role in the [Kartei design system](../design/kartei-design-system.md).
 - **Components that point to content read the graph themselves** (`ViertelTeaser`): a route can't know in advance which IDs a body references, so it can't hand them in.
-- **Images sit next to their MDX file** and are referenced relatively with `![alt](path)`, because content can't know its page URL (a Kapitel's URL isn't its folder). A missing image fails, naming the file and path.
+- **Images sit next to their MDX file** and are referenced relatively with `![alt](path)`, because content can't know its page URL (a Kapitel's URL isn't its folder). A missing image fails, naming the file and path. The same image used by two documents is copied into each folder, never referenced across folders: a document stays self-contained, and the few duplicate bytes are accepted (Xeniapolis import: [written pages](../xeniapolis-written-pages.md), "Bilder-Richtlinie").
 - **Images are copied, not served from `src`.** A static export has no server, so `pnpm content:images` (first step of `pnpm build`) copies published bodies' images to `public/content/`, which is generated and gitignored. A Draft's images are checked but not copied.
 - **Every route renders a body as `<Body components={bodyImageComponents(id)} />`**, which points relative `img` paths at their copied location. A body rendered without it has broken images. Images are plain `<img>`: their dimensions are unknown and the export is unoptimized anyway ([Static export](../react/static-export.md)).
 - **Bodies are compiled modules.** `graph.getBody(id, locale)` imports the MDX through the `@/content` alias, the one place that import is allowed. Because it is bundler-resolved, fixture-based graph tests don't cover it; the static build does.

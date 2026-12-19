@@ -52,12 +52,12 @@ function GangartKarteSchauenStatus({ stationen }: GangartKarteSchauenStatusProps
 			<Fortschritt total={lesezeichen.total} current={lesezeichen.gelesen} />
 			<p className="text-xs text-muted-foreground">
 				{lesezeichen.gelesen > 0
-					? t('viertel.wege.schauenLesezeichen', {
+					? t('wege.schauenLesezeichen', {
 							von: lesezeichen.von,
 							bis,
 							number: lesezeichen.stationNumber,
 						})
-					: t('viertel.wege.schauenLesezeichenOhneGesehen', { number: lesezeichen.stationNumber })}
+					: t('wege.schauenLesezeichenOhneGesehen', { number: lesezeichen.stationNumber })}
 			</p>
 		</div>
 	)

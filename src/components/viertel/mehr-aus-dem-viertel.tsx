@@ -2,8 +2,8 @@ import type * as React from 'react'
 
 import { badgeFor, metaFor } from '@/components/bibliothek/bibliothek-eintrag-props'
 import { BibliothekEintrag } from '@/components/bibliothek/eintrag'
-import { PageSection } from '@/components/stadt/page-section'
-import { SectionTitle } from '@/components/stadt/section-title'
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import type {
 	Aufsatz,
 	BibliothekEintrag as BibliothekEintragModel,
@@ -72,8 +72,11 @@ function MehrAusDemViertel({
 			className={className}
 			{...props}
 		>
-			<SectionTitle tagline={t('viertel.mehrAusDemViertelHeading')} className="mb-10" />
-			<h2 className="sr-only">{t('viertel.mehrAusDemViertelHeading')}</h2>
+			<SectionTitle
+				tagline={t('viertel.mehrAusDemViertelHeading')}
+				srOnlyTitle={t('viertel.mehrAusDemViertelHeading')}
+				className="mb-10"
+			/>
 			<ul className="flex flex-col gap-3">
 				{eintraege.map((entry) => (
 					<li key={entry.document.id}>

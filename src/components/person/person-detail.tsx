@@ -20,7 +20,7 @@ function toNavigationLink(person: Person): NavigationLink {
 // A Person's own page (`/mitwirkende/<slug>`): Seitenkopf with the task as
 // its lead, the biography as body, and the Ortsleiste walking the credits
 // page's own order (sortPersonen) — shared between its dedicated German
-// route (src/app/mitwirkende/[slug]/page.tsx) and the catch-all route's
+// route (src/app/(site)/mitwirkende/[slug]/page.tsx) and the catch-all route's
 // prefixed, localized rendering (issue #36).
 async function PersonDetail({ person, locale, ...props }: PersonDetailProps) {
 	const graph = contentGraph()

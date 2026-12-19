@@ -1,3 +1,4 @@
+import { numberedLabel } from '@/components/viertel/gangarten'
 import type { ContentGraph, Rundgang, Viertel, Zentrum } from '@/lib/content'
 import { shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
@@ -34,9 +35,9 @@ const LEER: StadtTabelleCell = { label: t('stadt.hub.tabelleLeer') }
 // the Rundgang's title when the table spans several Rundgänge, so a cell
 // still says which one its Station belongs to.
 function stationCell(graph: ContentGraph, ortId: string, mitRundgang: boolean): StadtTabelleCell {
-	const station = graph.getSchauenStation(ortId)
-	const rundgang = graph.getSchauenRundgang(ortId)
-	if (!station || !rundgang) return LEER
+	const gangart = graph.getSchauenGangart(ortId)
+	if (!gangart) return LEER
+	const { station, rundgang } = gangart
 
 	const label = mitRundgang
 		? t('stadt.hub.tabelleStationRundgang', {
@@ -44,10 +45,7 @@ function stationCell(graph: ContentGraph, ortId: string, mitRundgang: boolean): 
 				title: shortTitleOrTitle(station),
 				rundgang: shortTitleOrTitle(rundgang),
 			})
-		: t('stadt.hub.tabelleStation', {
-				number: station.number,
-				title: shortTitleOrTitle(station),
-			})
+		: numberedLabel('ort.station', station.number, shortTitleOrTitle(station))
 
 	return { label, href: station.url }
 }
@@ -62,7 +60,7 @@ function zentrumRow(graph: ContentGraph, zentrum: Zentrum, mitRundgang: boolean)
 		key: zentrum.id,
 		ort: { label: shortTitleOrTitle(zentrum), href: zentrum.url },
 		station: stationCell(graph, zentrum.id, mitRundgang),
-		kapitel: leitthema ? { label: t('stadt.hub.tabelleEinfuehrung'), href: leitthema.url } : LEER,
+		kapitel: leitthema ? { label: t('ort.einfuehrung'), href: leitthema.url } : LEER,
 		themenOrt: LEER,
 	}
 }
@@ -70,7 +68,7 @@ function zentrumRow(graph: ContentGraph, zentrum: Zentrum, mitRundgang: boolean)
 // A Viertel row: its Kapitel in the Leitthema (ADR-0003, "Kapitel n =
 // Viertel n") and that Kapitel's own Themen-Ort, if one branches off it.
 function viertelRow(graph: ContentGraph, viertel: Viertel, mitRundgang: boolean): StadtTabelleRow {
-	const kapitel = graph.getKapitelByViertel(viertel.id)
+	const kapitel = graph.getLesenGangart(viertel.id)?.kapitel
 	const themenOrt = kapitel && graph.getThemenByKapitel(kapitel.id)[0]
 
 	return {
@@ -85,10 +83,7 @@ function viertelRow(graph: ContentGraph, viertel: Viertel, mitRundgang: boolean)
 		station: stationCell(graph, viertel.id, mitRundgang),
 		kapitel: kapitel
 			? {
-					label: t('stadt.hub.tabelleKapitel', {
-						number: kapitel.number,
-						title: shortTitleOrTitle(kapitel),
-					}),
+					label: numberedLabel('ort.kapitel', kapitel.number, shortTitleOrTitle(kapitel)),
 					href: kapitel.url,
 				}
 			: LEER,

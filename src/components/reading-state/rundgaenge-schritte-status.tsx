@@ -39,14 +39,14 @@ function RundgaengeSchritteStatus({ rundgaenge, ...props }: RundgaengeSchritteSt
 	)
 
 	const steps = [
-		{ title: t('rundgaenge.hub.schritt1Titel'), description: t('rundgaenge.hub.schritt1Text') },
-		{ title: t('rundgaenge.hub.schritt2Titel'), description: t('rundgaenge.hub.schritt2Text') },
-		{ title: t('rundgaenge.hub.schritt3Titel'), description: t('rundgaenge.hub.schritt3Text') },
+		{ title: t('rundgaengeHub.schritt1Titel'), description: t('rundgaengeHub.schritt1Text') },
+		{ title: t('rundgaengeHub.schritt2Titel'), description: t('rundgaengeHub.schritt2Text') },
+		{ title: t('rundgaengeHub.schritt3Titel'), description: t('rundgaengeHub.schritt3Text') },
 		...(begonnen
 			? [
 					{
-						title: t('rundgaenge.hub.schritt4Titel'),
-						description: t('rundgaenge.hub.schritt4Text'),
+						title: t('rundgaengeHub.schritt4Titel'),
+						description: t('rundgaengeHub.schritt4Text'),
 					},
 				]
 			: []),
@@ -56,9 +56,9 @@ function RundgaengeSchritteStatus({ rundgaenge, ...props }: RundgaengeSchritteSt
 		<FeatureSection9
 			{...props}
 			tagline={t(
-				begonnen ? 'rundgaenge.hub.featureTaglineBegonnen' : 'rundgaenge.hub.featureTagline',
+				begonnen ? 'rundgaengeHub.featureTaglineBegonnen' : 'rundgaengeHub.featureTagline',
 			)}
-			heading={t('rundgaenge.hub.featureHeading')}
+			heading={t('rundgaengeHub.featureHeading')}
 			steps={steps}
 		/>
 	)

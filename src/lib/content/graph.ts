@@ -73,6 +73,7 @@ import type {
 	MosaikBaustein,
 	NavigationLink,
 	NavigationNode,
+	Ort,
 	Person,
 	ResolvedDocument,
 	Rundgang,
@@ -102,6 +103,20 @@ async function importBody(id: string, locale?: string) {
 	return id === ''
 		? (await import(`@/content/index.${extension}`)).default
 		: (await import(`@/content/${id}/index.${extension}`)).default
+}
+
+// An Ort's Station and the Rundgang it stands on, together (issue #248):
+// getSchauenGangart's result.
+export interface SchauenGangart {
+	readonly station: Station
+	readonly rundgang: Rundgang
+}
+
+// A Viertel's Kapitel and the Leitthema, together (issue #248):
+// getLesenGangart's result.
+export interface LesenGangart {
+	readonly kapitel: Kapitel
+	readonly leitthema: Thema
 }
 
 export interface ContentGraph {
@@ -178,6 +193,11 @@ export interface ContentGraph {
 	// The Zentrum (glossary): its own type, exactly one per site — undefined
 	// only in a production graph while it is a Draft.
 	readonly zentrum: Zentrum | undefined
+	// An Ort (glossary) by id, Viertel or Zentrum — the one lookup a Station's
+	// `ortId` or any other Ort reference resolves through, instead of a call
+	// site comparing the id against `zentrum?.id` by hand (issue #140).
+	// Undefined for an id naming neither.
+	getOrt(id: string): Ort | undefined
 	// Every Aufsatz (glossary), each resolved to its Viertel (issue #29).
 	readonly aufsaetze: readonly Aufsatz[]
 	getAufsatz(id: string, locale?: string): Aufsatz | undefined
@@ -249,9 +269,20 @@ export interface ContentGraph {
 	// The Ort's own Station on its Schauen Rundgang (issue #97) — undefined
 	// alongside getSchauenRundgang whenever no Rundgang visits it. Shares
 	// getSchauenRundgang's lookup; the Viertel page and the Stadtplan-Hub
-	// use it. stadt-tabelle-rows.ts derives its own, as it deliberately uses
-	// the Zentrum's Rundgang for every row.
+	// use it.
 	getSchauenStation(ortId: string): Station | undefined
+	// getSchauenStation and getSchauenRundgang for the same Ort, together,
+	// each undefined under the same condition as the other (issue #248): the
+	// Schauen Gangart-Karte (viertel/gangarten.ts) and the Stadtplan
+	// Übersicht table (stadt-tabelle-rows.ts) each called the pair and
+	// checked both before this method existed.
+	getSchauenGangart(ortId: string): SchauenGangart | undefined
+	// A Viertel's Kapitel (getKapitelByViertel) and `leitthema`, together
+	// (issue #248): undefined when the Viertel has no Kapitel, or the graph
+	// has no Leitthema — the Lesen Gangart-Karte (viertel/gangarten.ts) and
+	// the Stadtplan Übersicht table (stadt-tabelle-rows.ts) each checked both
+	// before this method existed.
+	getLesenGangart(viertelId: string): LesenGangart | undefined
 	// The three Themen (issue #31, ADR-0003): the Leitthema and each
 	// Themen-Ort, both documents at src/content/themen/<slug>/. The Leitthema
 	// has no kapitelId and lists every Kapitel on its own landing page; a
@@ -361,6 +392,10 @@ export function buildContentGraph(
 
 	const kapitel = resolveKapitel(loaded.kapitel, loaded.viertel, viertel, isVisible)
 	const kapitelById = new Map(kapitel.map((item) => [item.id, item]))
+	// Shared by getKapitelByViertel and getLesenGangart below.
+	function kapitelByViertelFor(viertelId: string) {
+		return kapitel.find((item) => item.viertelId === viertelId)
+	}
 	const abschnittDocuments = groupByParent(loaded.abschnitt)
 	// Every Kapitel document gets its Abschnitt order validated, a Draft one
 	// included; only a published Kapitel exposes its Abschnitte.
@@ -512,6 +547,14 @@ export function buildContentGraph(
 			(stationenByRundgang.get(rundgang.id) ?? []).some((station) => station.ortId === ortId),
 		)
 	}
+	// Shared by getSchauenStation and getSchauenGangart below, so both agree
+	// on the same Station for a given Rundgang.
+	function schauenStationFor(ortId: string, rundgang: ReturnType<typeof schauenRundgangFor>) {
+		return (
+			rundgang &&
+			stationen.find((station) => station.ortId === ortId && station.rundgangId === rundgang.id)
+		)
+	}
 
 	// The published documents of every type, Viertel not yet enriched with
 	// their Hinweis: what resolveHinweise below resolves against, since a
@@ -553,6 +596,11 @@ export function buildContentGraph(
 	}
 	const entries = flattenSet(set)
 	const lookup = lookupSet(set)
+	// Every Ort (Viertel or Zentrum) by id, for graph.getOrt — built once from
+	// the exposed set.viertel/zentrum above instead of each caller comparing
+	// an id against `zentrum?.id` by hand (issue #140).
+	const orteById = new Map<string, Ort>(set.viertel.map((item): [string, Ort] => [item.id, item]))
+	if (zentrum) orteById.set(zentrum.id, zentrum)
 
 	// Translations (issue #36): loaded for every document, Draft included, so
 	// a translation file is validated whether or not its document is exposed.
@@ -659,6 +707,7 @@ export function buildContentGraph(
 		viertel: set.viertel,
 		getViertel: (id, locale) => find('viertel', id, locale),
 		zentrum,
+		getOrt: (id) => orteById.get(id),
 		aufsaetze,
 		getAufsatz: (id, locale) => find('aufsatz', id, locale),
 		getAufsaetzeByViertel: (viertelId) =>
@@ -678,7 +727,7 @@ export function buildContentGraph(
 		bibliothekEintraege,
 		kapitel,
 		getKapitel: (id, locale) => find('kapitel', id, locale),
-		getKapitelByViertel: (viertelId) => kapitel.find((item) => item.viertelId === viertelId),
+		getKapitelByViertel: kapitelByViertelFor,
 		getViertelOfKapitel: (item) => {
 			const viertelOfKapitel = find('viertel', item.viertelId)
 			if (!viertelOfKapitel) {
@@ -694,12 +743,15 @@ export function buildContentGraph(
 		getStation: (id, locale) => find('station', id, locale),
 		getStationenByOrt: (ortId) => stationen.filter((station) => station.ortId === ortId),
 		getSchauenRundgang: schauenRundgangFor,
-		getSchauenStation: (ortId) => {
+		getSchauenStation: (ortId) => schauenStationFor(ortId, schauenRundgangFor(ortId)),
+		getSchauenGangart: (ortId) => {
 			const rundgang = schauenRundgangFor(ortId)
-			return (
-				rundgang &&
-				stationen.find((station) => station.ortId === ortId && station.rundgangId === rundgang.id)
-			)
+			const station = schauenStationFor(ortId, rundgang)
+			return station && rundgang && { station, rundgang }
+		},
+		getLesenGangart: (viertelId) => {
+			const item = kapitelByViertelFor(viertelId)
+			return item && leitthema && { kapitel: item, leitthema }
 		},
 		themen,
 		getThema: (id, locale) => find('thema', id, locale),

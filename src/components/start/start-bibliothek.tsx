@@ -2,8 +2,8 @@ import Link from 'next/link'
 import type * as React from 'react'
 
 import { BibliothekEintrag as BibliothekEintragItem } from '@/components/bibliothek/eintrag'
-import { PageSection } from '@/components/stadt/page-section'
-import { SectionTitle } from '@/components/stadt/section-title'
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import { buttonVariants } from '@/components/ui/button'
 import type { BibliothekEintrag, Viertel } from '@/lib/content'
 import { shortTitleOrTitle } from '@/lib/content'
@@ -102,6 +102,10 @@ function StartBibliothek({
 					</Link>
 				)}
 			</div>
+			{/* The same tagline doubles as the section's own accessible heading.
+			    Not folded into SectionTitle's own srOnlyTitle (issue #247): that
+			    would nest this heading before the CTA link above instead of
+			    after it, reordering it for assistive tech. */}
 			<h2 className="sr-only">{tagline}</h2>
 			<ul className="flex flex-col gap-3">
 				{entries.map((entry) => (

@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import type * as React from 'react'
 
+import { SectionTitle } from '@/components/layout/section-title'
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { RailCard } from '@/components/navigation/rail-card'
-import { SectionTitle } from '@/components/stadt/section-title'
 import { Item, ItemTitle } from '@/components/ui/item'
 import { Lead } from '@/components/ui/lead'
 import { RichText } from '@/components/ui/rich-text'
@@ -66,7 +66,7 @@ function LeftRail({ siblings, aktuellId }: { siblings: readonly Ereignis[]; aktu
 // Seitenkopf, "Auf einen Blick" (its set Steckbrief-Fakten), "Zum Thema" (its
 // Themen-Ort, when it has one), a left rail of every Ereignis of its own
 // `typ` and a right "Zur Ausstellung" rail — shared between its dedicated
-// German route (src/app/chronik/[slug]/page.tsx) and the catch-all route's
+// German route (src/app/(site)/chronik/[slug]/page.tsx) and the catch-all route's
 // prefixed, localized rendering (issue #36), the same split the Aufsatz page
 // makes.
 async function EreignisDetail({ ereignis, locale, ...props }: EreignisDetailProps) {

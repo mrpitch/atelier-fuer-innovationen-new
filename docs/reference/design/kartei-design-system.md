@@ -91,7 +91,8 @@ Sizes per screen are in Figma; the roles decide which face a text gets.
 
 - **Display, Headline, Heading, Title** (Instrument Serif 400): page titles, the statement heading of a Startseite section, section headings on inner pages, and the names on tiles, cards and list entries. The Stadtplatz and the subtitle under a page title are Italic.
 - **Numerals** (Instrument Serif 400): sequence numbers and years shown large: Rundgang cards, Bibliothek lists, Chronik years, station lists, Dossier pages.
-- **Quotes and lead** (Literata, Italic for the lead paragraph): pull quotes, station and Rundgang quotes, the lead of a reading page.
+- **Quotes** (Literata, Italic): pull quotes, station and Rundgang quotes.
+- **Lead** (Literata 400, 24px, line height 1.4, upright; Figma T06 `Typography / Lead`): the first paragraph of a reading page's body (`<Lead>` as a direct child of RichText; the style hooks on `*:data-[slot=lead]`, so a nested Lead keeps the 20px subtitle style). Outside the body, the subtitle under a page title stays Italic at 20px.
 - **Text** (Literata 400): the original Xenia texts, and teasers, which may go down to 17px.
 - **Body** (Schibsted Grotesk 400): introductions and interface prose.
 - **UI** (Schibsted Grotesk 500): nav items, buttons, section labels and list item titles; meta lines in 400. The Themen-Weg sidebar lists chapters in SemiBold.

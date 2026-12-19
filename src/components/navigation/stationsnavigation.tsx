@@ -53,7 +53,7 @@ function previousItem(rundgang: Rundgang, station: Station) {
 			</ItemMedia>
 			<ItemContent>
 				<ItemDescription>
-					{t('station.previousPosition', { number: station.number })}
+					{t('stationsnavigation.previousPosition', { number: station.number })}
 				</ItemDescription>
 				<ItemTitle>
 					<Icon iconName="arrowLeft" className="size-3.5 shrink-0" />
@@ -78,7 +78,7 @@ function nextItem(rundgang: Rundgang, station: Station) {
 			</ItemMedia>
 			<ItemContent>
 				<ItemDescription className="text-primary-foreground/80">
-					{t('station.nextPosition', { number: station.number })}
+					{t('stationsnavigation.nextPosition', { number: station.number })}
 				</ItemDescription>
 				<ItemTitle>
 					{shortTitleOrTitle(station)}
@@ -113,7 +113,7 @@ function Stationsnavigation({
 	return (
 		<nav
 			data-slot="stationsnavigation"
-			aria-label={t('station.navigationLabel')}
+			aria-label={t('stationsnavigation.label')}
 			className={cn(
 				'flex items-stretch gap-4 border-t border-border px-5 py-4 lg:items-center lg:px-24',
 				className,

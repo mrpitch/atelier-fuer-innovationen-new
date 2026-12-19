@@ -2,6 +2,7 @@ import { cn } from 'cn'
 import type * as React from 'react'
 
 import { bibliothekTypHref } from '@/components/bibliothek/bibliothek-typ'
+import { PageSection } from '@/components/layout/page-section'
 import { Banner3 } from '@/components/pro-blocks/landing-page/banners/banner-3'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
 import { RundgaengeLesezeichenStatus } from '@/components/reading-state/rundgaenge-lesezeichen-status'
@@ -11,7 +12,6 @@ import {
 } from '@/components/reading-state/rundgaenge-mit-stationen'
 import { RundgaengeSchritteStatus } from '@/components/reading-state/rundgaenge-schritte-status'
 import { RundgangEintragStatus } from '@/components/reading-state/rundgang-eintrag-status'
-import { PageSection } from '@/components/stadt/page-section'
 import { BildHero } from '@/components/ui/bild-hero'
 import { fullBleedBackground } from '@/components/ui/full-bleed'
 import { Illustration } from '@/components/ui/illustration'
@@ -51,7 +51,7 @@ async function RundgaengeHub({ seite, locale, className, ...props }: RundgaengeH
 	return (
 		<div data-slot="rundgaenge-hub" className={cn(className)} {...props}>
 			<BildHero
-				eyebrow={t('rundgaenge.hub.eyebrow', { n: rundgaenge.length })}
+				eyebrow={t('rundgaengeHub.eyebrow', { n: rundgaenge.length })}
 				title={seite.title}
 				illustration={
 					// `[&>svg]:h-auto [&>svg]:max-w-full`: the same rule BildHero's own
@@ -94,10 +94,10 @@ async function RundgaengeHub({ seite, locale, className, ...props }: RundgaengeH
 				    second, plain string rather than folded into SectionTitle's own
 				    (unused here) description slot. */}
 				<div className="mb-10 flex flex-wrap items-center justify-between gap-3">
-					<Tagline>{t('rundgaenge.hub.heading')}</Tagline>
-					<p className="text-sm text-muted-foreground">{t('rundgaenge.hub.herkunft')}</p>
+					<Tagline>{t('rundgaengeHub.heading')}</Tagline>
+					<p className="text-sm text-muted-foreground">{t('rundgaengeHub.herkunft')}</p>
 				</div>
-				<h2 className="sr-only">{t('rundgaenge.hub.heading')}</h2>
+				<h2 className="sr-only">{t('rundgaengeHub.heading')}</h2>
 				<div className="flex flex-col divide-y divide-border">
 					{rundgaengeMitStationen.map(({ rundgang, stationen }) => (
 						<RundgangEintragStatus
@@ -112,9 +112,9 @@ async function RundgaengeHub({ seite, locale, className, ...props }: RundgaengeH
 
 			<Banner3
 				className={fullBleedBackground}
-				description={t('rundgaenge.hub.dossiersBannerText')}
+				description={t('rundgaengeHub.dossiersBannerText')}
 				action={{
-					label: t('rundgaenge.hub.dossiersBannerCta'),
+					label: t('rundgaengeHub.dossiersBannerCta'),
 					href: bibliothekTypHref(bibliothek.url, 'dossier'),
 				}}
 			/>

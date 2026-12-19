@@ -1,9 +1,9 @@
 import { cn } from 'cn'
 import type * as React from 'react'
 
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
-import { PageSection } from '@/components/stadt/page-section'
-import { SectionTitle } from '@/components/stadt/section-title'
 import { MonoLabel } from '@/components/ui/mono-label'
 import { RichText } from '@/components/ui/rich-text'
 import type { ChronikTimelineAction, ChronikTimelineItem, Seite } from '@/lib/content'

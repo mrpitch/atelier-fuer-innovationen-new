@@ -2,6 +2,8 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import { HeroSection7 } from '@/components/pro-blocks/landing-page/hero-sections/hero-section-7'
 import { TestimonialsSection1 } from '@/components/pro-blocks/landing-page/testimonials-sections/testimonials-section-1'
 import {
@@ -10,8 +12,6 @@ import {
 } from '@/components/reading-state/rundgaenge-mit-stationen'
 import { StartHeroFortsetzenStatus } from '@/components/reading-state/start-hero-fortsetzen-status'
 import { RundgangKarte } from '@/components/rundgang/rundgang-karte'
-import { PageSection } from '@/components/stadt/page-section'
-import { SectionTitle } from '@/components/stadt/section-title'
 import { Stadtplan } from '@/components/stadt/stadtplan'
 import { StartBibliothek } from '@/components/start/start-bibliothek'
 import { ThemaKarte } from '@/components/thema/thema-karte'
@@ -148,9 +148,6 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 				data-slot="start-rundgaenge-section"
 				className={cn(fullBleedBackground, 'bg-secondary')}
 			>
-				{/* The same tagline doubles as the section's own accessible heading
-				    (Figma shows no visible one, "Show Heading: false" — the
-				    Rundgänge-Hub's own Tagline does the same, rundgaenge-hub.tsx). */}
 				<div className="mb-10 flex flex-wrap items-end justify-between gap-4">
 					<SectionTitle tagline={rundgaengeTagline} />
 					{rundgaenge && (
@@ -159,6 +156,12 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 						</Link>
 					)}
 				</div>
+				{/* The same tagline doubles as the section's own accessible heading
+				    (Figma shows no visible one, "Show Heading: false" — the
+				    Rundgänge-Hub's own Tagline does the same, rundgaenge-hub.tsx).
+				    Not folded into SectionTitle's own srOnlyTitle (issue #247): that
+				    would nest this heading before the CTA link above instead of
+				    after it, reordering it for assistive tech. */}
 				<h2 className="sr-only">{rundgaengeTagline}</h2>
 				<div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
 					{graph.rundgaenge.map((rundgang) => (

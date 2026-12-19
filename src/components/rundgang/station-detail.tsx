@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import type * as React from 'react'
 
 import { SiteFooter } from '@/components/layout/site-footer'
@@ -6,17 +5,6 @@ import { RundgangLeiste } from '@/components/navigation/rundgang-leiste'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
 import { StationsnavigationStatus } from '@/components/reading-state/stationsnavigation-status'
 import { VisitRecorder } from '@/components/reading-state/visit-recorder'
-import { buttonVariants } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icons'
-import { Illustration } from '@/components/ui/illustration'
-import {
-	Item,
-	ItemActions,
-	ItemContent,
-	ItemDescription,
-	ItemMedia,
-	ItemTitle,
-} from '@/components/ui/item'
 import { RichText } from '@/components/ui/rich-text'
 import type { Station } from '@/lib/content'
 import { contentGraph } from '@/lib/content'
@@ -24,6 +12,7 @@ import { t } from '@/lib/dictionary'
 import { bodyImageComponents } from '@/mdx-components'
 
 import { buildStationGangart, resolveOrt } from './gangarten'
+import { StationGangartSwitch } from './station-gangart-switch'
 import { StationsBuehne } from './stations-buehne'
 
 interface StationDetailProps extends React.ComponentProps<'div'> {
@@ -72,7 +61,7 @@ async function StationDetail({ station, locale, ...props }: StationDetailProps) 
 					/>
 					<div className="flex flex-1 flex-col gap-5 px-5 py-12 xl:overflow-y-auto xl:px-16 xl:py-20">
 						<Tagline>
-							{t('station.stadtfuehrerTagline', {
+							{t('stationDetail.tagline', {
 								number: station.number,
 								total: station.lastNumber,
 							})}
@@ -85,40 +74,7 @@ async function StationDetail({ station, locale, ...props }: StationDetailProps) 
 						<RichText>
 							<Body components={bodyImageComponents(station.id)} />
 						</RichText>
-						{gangart && (
-							<div className="flex flex-col items-start gap-4">
-								{gangart.aktion && (
-									<Item variant="outline">
-										<ItemMedia>
-											<Illustration
-												id={gangart.aktion.illustrationId}
-												label={gangart.aktion.illustrationLabel}
-											/>
-										</ItemMedia>
-										<ItemContent>
-											<ItemTitle>{gangart.aktion.title}</ItemTitle>
-											<ItemDescription>{t('station.gangartWechseln')}</ItemDescription>
-										</ItemContent>
-										<ItemActions>
-											<Link
-												href={gangart.aktion.aktionHref}
-												className={buttonVariants({ variant: 'secondary', size: 'sm' })}
-											>
-												{gangart.aktion.aktionLabel}
-												<Icon iconName="arrowRight" data-icon="inline-end" />
-											</Link>
-										</ItemActions>
-									</Item>
-								)}
-								<Link
-									href={gangart.erkundenHref}
-									className={buttonVariants({ variant: 'link', size: 'sm' })}
-								>
-									{gangart.erkundenLabel}
-									<Icon iconName="arrowRight" data-icon="inline-end" />
-								</Link>
-							</div>
-						)}
+						{gangart && <StationGangartSwitch gangart={gangart} />}
 					</div>
 				</div>
 				<StationsnavigationStatus rundgang={rundgang} stationen={stationen} current={station} />
