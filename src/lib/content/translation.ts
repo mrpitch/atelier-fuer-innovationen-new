@@ -35,48 +35,68 @@ function localizeBase<T extends BaseDocument>(
 	}
 }
 
+// A document's own extra translatable fields beyond localizeBase's,
+// `undefined` falling back to the German document's value the same way
+// (issue #248): the single implementation localizeViertel, localizeKapitel,
+// localizeThema and localizeAbschnitt each called their own copy of before.
+function localize<T extends BaseDocument, Extra extends object>(
+	document: T,
+	translation: Translation | undefined,
+	url: string,
+	extraFields: (frontmatter: Translation['frontmatter'] | undefined, document: T) => Extra,
+): T & Extra {
+	return {
+		...localizeBase(document, translation, url),
+		...extraFields(translation?.frontmatter, document),
+	}
+}
+
 // A Viertel additionally translates its own Leitsatz, Steckbrief and
 // Untertitel (content-layer.md). Its number, `hinweisId` and resolved
 // `hinweis` always stay the German document's (issue #93): a reference is
 // never translatable, and `hinweis` is derived from it, before translation
 // ever runs (graph.ts).
-function localizeViertel(viertel: Viertel, translation: Translation | undefined, url: string) {
-	return {
-		...localizeBase(viertel, translation, url),
-		leitsatz: translation?.frontmatter.leitsatz ?? viertel.leitsatz,
-		steckbrief: translation?.frontmatter.steckbrief ?? viertel.steckbrief,
-		untertitel: translation?.frontmatter.untertitel ?? viertel.untertitel,
-	}
+export function localizeViertel(
+	viertel: Viertel,
+	translation: Translation | undefined,
+	url: string,
+) {
+	return localize(viertel, translation, url, (frontmatter, document) => ({
+		leitsatz: frontmatter?.leitsatz ?? document.leitsatz,
+		steckbrief: frontmatter?.steckbrief ?? document.steckbrief,
+		untertitel: frontmatter?.untertitel ?? document.untertitel,
+	}))
 }
 
 // A Kapitel additionally translates its own Untertitel (issue #93).
-function localizeKapitel(kapitel: Kapitel, translation: Translation | undefined, url: string) {
-	return {
-		...localizeBase(kapitel, translation, url),
-		untertitel: translation?.frontmatter.untertitel ?? kapitel.untertitel,
-	}
+export function localizeKapitel(
+	kapitel: Kapitel,
+	translation: Translation | undefined,
+	url: string,
+) {
+	return localize(kapitel, translation, url, (frontmatter, document) => ({
+		untertitel: frontmatter?.untertitel ?? document.untertitel,
+	}))
 }
 
 // A Thema additionally translates its own Teaser (issue #149).
-function localizeThema(thema: Thema, translation: Translation | undefined, url: string) {
-	return {
-		...localizeBase(thema, translation, url),
-		teaser: translation?.frontmatter.teaser ?? thema.teaser,
-	}
+export function localizeThema(thema: Thema, translation: Translation | undefined, url: string) {
+	return localize(thema, translation, url, (frontmatter, document) => ({
+		teaser: frontmatter?.teaser ?? document.teaser,
+	}))
 }
 
 // An Abschnitt additionally translates its own Leitsatz and Jahr (issue
 // #93).
-function localizeAbschnitt(
+export function localizeAbschnitt(
 	abschnitt: Abschnitt,
 	translation: Translation | undefined,
 	url: string,
 ) {
-	return {
-		...localizeBase(abschnitt, translation, url),
-		leitsatz: translation?.frontmatter.leitsatz ?? abschnitt.leitsatz,
-		jahr: translation?.frontmatter.jahr ?? abschnitt.jahr,
-	}
+	return localize(abschnitt, translation, url, (frontmatter, document) => ({
+		leitsatz: frontmatter?.leitsatz ?? document.leitsatz,
+		jahr: frontmatter?.jahr ?? document.jahr,
+	}))
 }
 
 // Every published document of `set` translated into `locale` (issue #36,

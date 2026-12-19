@@ -118,7 +118,7 @@ wissensstadt.mdx`'s own "Das Zentrum der Wissenstadt" section (source
   is an Inhaltsbild to copy: this project already renders one `Annaeherung`
   illustration (`src/components/ui/illustration.tsx`, looked up by this
   page's own ID) at both sizes — small on `ViertelKachel`
-  (`src/components/stadt/viertel-kachel.tsx:72`) and large on this Viertel's
+  (`src/components/ui/viertel-kachel.tsx:72`) and large on this Viertel's
   own hero (`src/components/viertel/viertel-detail.tsx:75`) — so both GIFs'
   roles are already covered via the registry, per the issue's own
   "Illustrationen laufen weiter über den Registry-Weg" rule. No image was

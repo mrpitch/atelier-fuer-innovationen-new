@@ -55,7 +55,7 @@ async function ZentrumDetail({ zentrum, locale, ...props }: ZentrumDetailProps) 
 				next={graph.getNext(zentrum.id)}
 			/>
 			<BildHero
-				eyebrow={t('stadt.hub.zentrumNummer')}
+				eyebrow={t('zentrum.kachelNummer')}
 				title={zentrum.title}
 				illustration={
 					<Illustration

@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import type * as React from 'react'
 
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { VisitRecorder } from '@/components/reading-state/visit-recorder'
-import { PageSection } from '@/components/stadt/page-section'
-import { SectionTitle } from '@/components/stadt/section-title'
 import { WegeSection } from '@/components/stadt/wege-section'
 import { WeiterImStadtplan } from '@/components/stadt/weiter-im-stadtplan'
 import { Badge } from '@/components/ui/badge'
@@ -59,7 +59,7 @@ async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) 
 			<VisitRecorder pageId={viertel.id} />
 			<Ortsleiste breadcrumbs={graph.getBreadcrumbs(viertel.id)} previous={previous} next={next} />
 			<BildHero
-				eyebrow={t('stadt.hub.kachelNummer', { number: formatTwoDigits(viertel.number) })}
+				eyebrow={t('viertel.kachelNummer', { number: formatTwoDigits(viertel.number) })}
 				badge={
 					kapitel &&
 					leitthema && (
@@ -113,7 +113,7 @@ async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) 
 			{hasWege && (
 				<WegeSection
 					anchor={WEGE_ANCHOR}
-					tagline={t('viertel.wege.tagline')}
+					tagline={t('viertel.wegeTagline')}
 					viertel={graph.viertel}
 					zentrum={graph.zentrum}
 					aktuellId={viertel.id}

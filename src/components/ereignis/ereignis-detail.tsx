@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import type * as React from 'react'
 
+import { SectionTitle } from '@/components/layout/section-title'
 import { InhaltsseiteLayout } from '@/components/navigation/inhaltsseite-layout'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { RailCard } from '@/components/navigation/rail-card'
-import { SectionTitle } from '@/components/stadt/section-title'
 import { Item, ItemTitle } from '@/components/ui/item'
 import { Lead } from '@/components/ui/lead'
 import { RichText } from '@/components/ui/rich-text'

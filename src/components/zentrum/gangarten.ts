@@ -1,4 +1,4 @@
-import type { GangartKarteProps } from '@/components/viertel/gangart-karte'
+import type { GangartKarteProps } from '@/components/ui/gangart-karte'
 import type { ContentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 
@@ -11,11 +11,11 @@ function buildZentrumLesenGangart(graph: ContentGraph): GangartKarteProps | unde
 	if (!leitthema) return undefined
 
 	return {
-		badge: t('viertel.wege.lesenBadge', { title: leitthema.title }),
-		title: t('stadt.hub.tabelleEinfuehrung'),
+		badge: t('wege.lesenBadge', { title: leitthema.title }),
+		title: t('ort.einfuehrung'),
 		primary: { label: t('zentrum.wege.lesenEinfuehrung'), href: leitthema.url },
 		secondary: {
-			label: t('viertel.wege.lesenAlle', { count: graph.kapitel.length }),
+			label: t('wege.lesenAlle', { count: graph.kapitel.length }),
 			href: leitthema.url,
 		},
 	}
