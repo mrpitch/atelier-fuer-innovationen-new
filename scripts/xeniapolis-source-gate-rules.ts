@@ -71,11 +71,6 @@ export function isNavigationLine(line: string): boolean {
 
 const HEADING_PATTERN = /^#{1,6}\s/
 
-// An MDX import declaration (`import { Tour } from '@/components/tour'`):
-// code the transcribed source carries so its own `<Tour>`/`<Illu>` tags
-// render, never prose a reader sees. Left in, it glues onto the next real
-// line (neither ends in `.!?`) and the combined run-on never matches the
-// migrated target, which drops the component import along with the tag.
 // A markdown blockquote marker (`> `): a pull quote the target sets apart is
 // still the same sentence as the source's plain line.
 const BLOCKQUOTE_PATTERN = /^(?:>\s*)+/
@@ -86,6 +81,11 @@ const INCLUDE_PATTERN = /^<include>.*<\/include>$/
 
 const HEADING_MARKER = /^#{1,6}\s+/
 
+// An MDX import declaration (`import { Tour } from '@/components/tour'`):
+// code the transcribed source carries so its own `<Tour>`/`<Illu>` tags
+// render, never prose a reader sees. Left in, it glues onto the next real
+// line (neither ends in `.!?`) and the combined run-on never matches the
+// migrated target, which drops the component import along with the tag.
 const IMPORT_PATTERN = /^import\s.+from\s+['"][^'"]+['"];?$/
 
 // A body's own prose, one line per paragraph break, navigation lines,
