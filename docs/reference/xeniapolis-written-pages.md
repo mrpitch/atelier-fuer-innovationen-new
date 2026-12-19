@@ -860,3 +860,59 @@ had one, so this is the first row to name it. `CEBIT_SLUGS` in
   corrected, added to `cspell.json`'s dictionary instead, the same
   "preserve, don't invent `[sic]`, add to the dictionary instead" choice
   Telepolis's `authorisierte`/`Guangzhon` already made (#234).
+
+## Gestrichene Abschnitte und doppelte Bilder geprüft (issue #211)
+
+Follow-up from the #170 epic review (PR #208), filed against `stadt/inszenierung`,
+`stadt/zukunft` (#173/#175) and the duplicate `kondratieffs-zyklen.svg`/
+`aufbruch-zum-kontinent-der-loesungen.png`/`netzwerk-der-wissensstaedte.png`
+images #176/#177 already carried at that point. No body text or image changed
+on this branch; this section records the confirmation.
+
+- **Gestrichene Abschnitte gegen die Quelle geprüft**: both sections #175
+  dropped as old-repo migration notes — `stadt/inszenierung`'s second
+  "Präsentationen und Medienspiegel" paragraph (the `ins/insstart.html`-named
+  note about content "in `xeniapolis/archiv/` migriert") and `stadt/zukunft`'s
+  former "Nicht migrierte Unterseiten" heading (the `zuk/zukstart.html`-named
+  note about two `baustelle.html` links) — are confirmed against
+  `xeniapolis-source/{inszenierung,zukunft}/index.live.txt` (#241/#243, not
+  yet captured when #175 made that call): neither dropped sentence appears in
+  the live text at all, and the live text's own extra rubrics (Medienspiegel/
+  Präsentationen teasers; the "Das XENIA-System"/"Der Arbeitsprozeß" teasers)
+  are themselves navigation, not body prose (#238's own "Nicht übernommen"
+  list). Both pages' `/ins/insstart.html`/`/zuk/zukstart.html` mapping rows
+  now name every excluded sentence verbatim (`NOT_CARRIED` in
+  `import-xeniapolis-mapping.ts`, issue #245), and `pnpm xeniapolis:check`'s
+  source-text gate reports both as `Ausnahme`, not `Treffer` — 0 Treffer
+  overall.
+- **Doppelte Bilder bleiben je Dokument eine eigene Kopie**: at the time of
+  #211, three images were each a byte-identical duplicate under two
+  filenames — the old site's own asset reused across an unrelated Leitthema
+  Abschnitt (#176) and Rundgang Station (#177), or across two Rundgang
+  documents (#177): `kondratieffs-zyklen.svg`/`kondratieff-zyklen-analyse-
+und-projektion.svg`, the two `aufbruch-zum-kontinent-der-loesungen.png`
+  (Rundgang and Leitthema Abschnitt), and `besuch-in-der-umgebung.png`/
+  `netzwerk-der-wissensstaedte.png`. A literal merge (one physical file, the
+  other document's `![alt](…)` reaching across into its folder) was tried and
+  reverted: it contradicts the "same image, two documents" convention this
+  import had already settled three times by the time #211 was reviewed —
+  copy the image again under the new document's own name rather than
+  cross-reference another document's folder, explicitly to avoid one
+  document's content breaking another's image (`xeniapolis-written-pages.md`,
+  #177 above: "same precedent as the double copy…"; #233/#234 repeat it).
+  That precedent is also what `content-layer.md`'s "Bodies" rule states as
+  the general case ("Images sit next to their MDX file… because content
+  can't know its page URL"). These three pairs are the same situation
+  #177/#233/#234 already decided, just not yet carrying their own explanatory
+  note at the Rundgang-Station end; both documents in each pair keep their
+  own physical copy, unchanged, consistent with that precedent. **Spec
+  conflict**: #211's own text says to merge ("Zusammenführen") the duplicate;
+  built here as "confirmed intentional, keep both copies" instead, since the
+  codebase's own repeated precedent for this exact situation argues against
+  introducing the one cross-folder-reference case the rest of the import
+  doesn't have — confirm whether a future issue should instead extend the
+  Illustration registry (`src/components/ui/illustration.tsx`) to cover
+  reused Inhaltsbilder generally, which would let every one of these pairs
+  (including #233's/#234's) resolve to one file without either doubling the
+  binary or coupling two content folders.
+- **Verify**: `pnpm check && pnpm build && pnpm links:check` all green.
