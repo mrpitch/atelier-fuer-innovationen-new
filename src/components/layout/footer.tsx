@@ -49,8 +49,8 @@ function FooterLink({
 // footer Menu's groups as labelled columns and footer-legal as the bottom
 // row. Pro Blocks Footer / 4, Kartei-adapted — flex columns instead of the
 // block's fixed-count grid, so a group the footer Menu gains later doesn't
-// need a layout change. Below 1024px (the mobile header's own breakpoint,
-// #84) everything stacks and centres.
+// need a layout change. Below 640px everything stacks left-aligned, the groups in
+// three columns under the Wortmarke; from 640px the Wortmarke sits beside the groups in a row.
 function Footer({
 	wortmarke,
 	copyright,
@@ -68,27 +68,24 @@ function Footer({
 			className={cn('section-padding-y bg-background text-sm', className)}
 			{...props}
 		>
-			<Container className="flex flex-col gap-12 lg:gap-16">
-				<div className="flex flex-col items-center gap-12 text-center lg:flex-row lg:items-start lg:justify-between lg:text-left">
+			<Container className="flex flex-col gap-12 sm:gap-16">
+				<div className="flex flex-col items-start gap-12 sm:flex-row sm:justify-between">
 					{wortmarke}
 					<nav
 						data-slot="footer-menu"
 						aria-label={t('layout.footerMenu')}
-						className="flex flex-col items-center gap-12 text-center lg:flex-1 lg:flex-row lg:items-start lg:justify-between lg:gap-6 lg:text-left"
+						className="grid grid-cols-3 gap-x-6 sm:flex sm:flex-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
 					>
 						{groups.map((group, index) => (
 							<div
 								data-slot="footer-menu-group"
 								key={group.label}
-								className="flex flex-col items-center gap-4 lg:items-start"
+								className="flex flex-col items-start gap-4"
 							>
 								<p id={`${id}-${index}`} className="text-base font-medium text-foreground">
 									{group.label}
 								</p>
-								<ul
-									aria-labelledby={`${id}-${index}`}
-									className="flex flex-col items-center gap-4 lg:items-start"
-								>
+								<ul aria-labelledby={`${id}-${index}`} className="flex flex-col items-start gap-4">
 									{group.links.map((item) => (
 										<li key={item.url}>
 											<FooterLink url={item.url} label={item.label} />
@@ -103,17 +100,17 @@ function Footer({
 					role="presentation"
 					className="relative left-1/2 -translate-x-1/2 bg-secondary data-horizontal:h-1 data-horizontal:w-screen"
 				/>
-				<div className="flex flex-col-reverse items-center gap-12 text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
-					<div className="flex flex-col items-center gap-4 lg:flex-row lg:gap-8">
+				<div className="flex flex-col-reverse items-start gap-12 sm:flex-row sm:items-center sm:justify-between">
+					<div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-8">
 						<p className="text-muted-foreground">{copyright}</p>
 						<FooterLink url={repositoryUrl} label={t('layout.github.label')} external />
 					</div>
 					<nav
 						data-slot="footer-legal-menu"
 						aria-label={t('layout.footerLegalMenu')}
-						className="flex flex-col items-center gap-4 text-center lg:flex-row lg:items-start lg:gap-8 lg:text-left"
+						className="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:gap-8"
 					>
-						<ul className="flex flex-col items-center gap-4 lg:flex-row lg:gap-8">
+						<ul className="flex flex-row flex-wrap gap-x-6 gap-y-2 sm:gap-8">
 							{legalMenu.map((item) => (
 								<li key={item.url}>
 									<FooterLink url={item.url} label={item.label} />
