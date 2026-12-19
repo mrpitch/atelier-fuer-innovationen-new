@@ -59,14 +59,14 @@ function buildRundgangEintrag(
 		illustrationId: rundgang.id,
 		illustrationLabel: rundgang.title,
 		titel: ort
-			? t('rundgaenge.hub.lesezeichenStationMitOrt', { number: station.number, total, ort })
-			: t('rundgaenge.hub.lesezeichenStationOhneOrt', { number: station.number, total }),
-		beschreibung: t('rundgaenge.hub.lesezeichenBeschreibung', {
+			? t('rundgaengeHub.lesezeichenStationMitOrt', { number: station.number, total, ort })
+			: t('rundgaengeHub.lesezeichenStationOhneOrt', { number: station.number, total }),
+		beschreibung: t('rundgaengeHub.lesezeichenBeschreibung', {
 			title: rundgang.title,
 			zeit: formatRelativeDays(visitedAtMs),
 		}),
 		fortschritt: { aktuell: gelesenStationCount(storage, stationen, station.id), gesamt: total },
-		actionLabel: t('rundgaenge.hub.lesezeichenFortsetzen'),
+		actionLabel: t('rundgaengeHub.lesezeichenFortsetzen'),
 		actionHref: (rundgangFortsetzenStation(storage, stationen) ?? station).url,
 	}
 }

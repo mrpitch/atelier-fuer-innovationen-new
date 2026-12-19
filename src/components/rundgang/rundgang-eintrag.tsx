@@ -90,12 +90,12 @@ function RundgangEintrag({
 					{aktion ??
 						(firstStation && (
 							<Link href={firstStation.url} className={buttonVariants({ variant: 'default' })}>
-								{t('rundgang.eintrag.starten')}
+								{t('rundgangEintrag.starten')}
 								<Icon iconName="arrowRight" data-icon="inline-end" />
 							</Link>
 						))}
 					<Link href={rundgang.url} className={buttonVariants({ variant: 'ghost' })}>
-						{t('rundgang.eintrag.routeAnsehen')}
+						{t('rundgangEintrag.routeAnsehen')}
 					</Link>
 				</div>
 			</div>
@@ -119,7 +119,7 @@ function RundgangEintrag({
 				<div className="flex flex-wrap gap-2">
 					{stationen.map((station) => (
 						<Badge key={station.id} variant="outline">
-							{t('rundgang.eintrag.stationBadge', {
+							{t('rundgangEintrag.stationBadge', {
 								number: station.number,
 								name: shortTitleOrTitle(station),
 							})}

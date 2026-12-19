@@ -45,8 +45,8 @@ function StationsBuehne({
 		ort === undefined
 			? undefined
 			: ortIsViertel(ort)
-				? t('station.buehneViertel', { number: formatTwoDigits(ort.number) })
-				: t('station.buehneZentrum')
+				? t('stationsBuehne.viertel', { number: formatTwoDigits(ort.number) })
+				: t('stationsBuehne.zentrum')
 	const hasLageBlock = ort !== undefined || station.lage !== undefined
 
 	return (
@@ -58,7 +58,7 @@ function StationsBuehne({
 			<div className="flex items-center justify-between font-mono text-xs text-muted-foreground uppercase">
 				{ortLabel && <span>{ortLabel}</span>}
 				<span className={cn(ortLabel === undefined && 'ml-auto')}>
-					{t('station.buehneLabel', { number: formatTwoDigits(station.number) })}
+					{t('stationsBuehne.label', { number: formatTwoDigits(station.number) })}
 				</span>
 			</div>
 			<div className="flex flex-1 items-center justify-center">

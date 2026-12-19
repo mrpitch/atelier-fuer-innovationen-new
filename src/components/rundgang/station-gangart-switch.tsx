@@ -48,7 +48,7 @@ function StationGangartSwitch({ gangart, className, ...props }: StationGangartSw
 					</ItemMedia>
 					<ItemContent>
 						<ItemTitle>{gangart.aktion.title}</ItemTitle>
-						<ItemDescription>{t('station.gangartWechseln')}</ItemDescription>
+						<ItemDescription>{t('stationGangartSwitch.wechseln')}</ItemDescription>
 					</ItemContent>
 					<ItemActions>
 						<Link
