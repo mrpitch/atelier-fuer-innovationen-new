@@ -60,6 +60,17 @@ describe('splitSentences', () => {
 	it('returns an empty list for a body that is only navigation chrome', () => {
 		expect(splitSentences('Zurück / Nächste')).toEqual([])
 	})
+
+	it('drops an MDX import declaration, code rather than prose', () => {
+		const body = [
+			"import { Tour } from '@/components/tour'",
+			'',
+			"import { Illu } from '@/components/illus'",
+			'',
+			'Dies ist der erste Satz.',
+		].join('\n')
+		expect(splitSentences(body)).toEqual(['Dies ist der erste Satz.'])
+	})
 })
 
 describe('normalizeText', () => {
@@ -71,6 +82,10 @@ describe('normalizeText', () => {
 		expect(normalizeText('[eine welt: Atelier uznd [sic] Innovatoren](/alt/pfad)')).toBe(
 			'eine welt: Atelier uznd [sic] Innovatoren',
 		)
+	})
+
+	it('strips a JSX/MDX comment, invisible once rendered', () => {
+		expect(normalizeText('{/* editorial */} Satz.')).toBe('Satz.')
 	})
 })
 

@@ -1,5 +1,5 @@
 {
-	"summary": { "excluded": 1, "deferred": 1, "migrated": 1 },
+	"summary": { "excluded": 1, "migrated": 1 },
 	"rows": [
 		{
 			"source": "/zen/zenstart.html",
@@ -17,15 +17,6 @@
 			"target": null,
 			"viertel": null,
 			"note": "Außerhalb von #170.",
-			"unclear": null
-		},
-		{
-			"source": "/ins/aufstz01.html",
-			"status": "deferred",
-			"sourceFile": null,
-			"target": { "kind": "aufsatz", "id": "bibliothek/aufsaetze/nicht-geschrieben" },
-			"viertel": "stadt/wertschoepfung",
-			"note": "Zielvorschlag: aufsatz bibliothek/aufsaetze/nicht-geschrieben.",
 			"unclear": null
 		}
 	]
