@@ -193,7 +193,7 @@
 			},
 			"viertel": null,
 			"note": "Station des Rundgangs Erste Annäherung.",
-			"unclear": null
+			"unclear": "Die Quelle schließt mit dem Rücklink-Satz \"Zurück zu den Stadtrundgängen\" — Seitenchrome, ersetzt durch die echte Rundgang-Navigation, nicht in den Textkörper übernommen."
 		},
 		{
 			"source": "/ann/umgeb1.html",
@@ -376,7 +376,7 @@
 			},
 			"viertel": null,
 			"note": "Xenia-Partner im Netzwerk für Innovatoren: Ereignis Erlangen 1997 der Chronik.",
-			"unclear": null
+			"unclear": "Die Quelle nennt Zeitraum, Ort und Anlass der Veranstaltung (\"11.-30. Juni 1997 Heinrich-Lades-Halle Erlangen. Eine Veranstaltung der Siemens AG zur 150-Jahrfeier.\") in einem Satz; im Ziel stehen dieselben Angaben strukturiert in den Frontmatter-Feldern zeitraum/ort/veranstalter/anlass, nicht im Textkörper."
 		},
 		{
 			"source": "/fue_frame.html",
@@ -1183,7 +1183,7 @@
 			},
 			"viertel": "stadt/annaeherung",
 			"note": "Kapitel 1 des Leitthemas, gesetzt im Viertel annaeherung.",
-			"unclear": null
+			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
 		{
 			"source": "/kon/ewelt1a.html",
@@ -1399,7 +1399,7 @@
 			},
 			"viertel": "stadt/kontexte",
 			"note": "Kapitel 3 des Leitthemas, gesetzt im Viertel kontexte.",
-			"unclear": null
+			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
 		{
 			"source": "/kon/ewelt3a.html",
@@ -1507,7 +1507,7 @@
 			},
 			"viertel": "stadt/inszenierung",
 			"note": "Kapitel 4 des Leitthemas, gesetzt im Viertel inszenierung.",
-			"unclear": null
+			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
 		{
 			"source": "/kon/ewelt4a.html",
@@ -1615,7 +1615,7 @@
 			},
 			"viertel": "stadt/zukunft",
 			"note": "Kapitel 5 des Leitthemas, gesetzt im Viertel zukunft.",
-			"unclear": null
+			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
 		{
 			"source": "/kon/ewelt5a.html",
@@ -1723,7 +1723,7 @@
 			},
 			"viertel": "stadt/wertschoepfung",
 			"note": "Kapitel 6 des Leitthemas, gesetzt im Viertel wertschoepfung.",
-			"unclear": null
+			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
 		{
 			"source": "/kon/ewelt6a.html",
@@ -1831,7 +1831,7 @@
 			},
 			"viertel": "stadt/potenziale",
 			"note": "Kapitel 7 des Leitthemas, gesetzt im Viertel potenziale.",
-			"unclear": null
+			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
 		{
 			"source": "/kon/ewelt7a.html",
@@ -1939,7 +1939,7 @@
 			},
 			"viertel": "stadt/fuehrung",
 			"note": "Kapitel 8 des Leitthemas, gesetzt im Viertel fuehrung.",
-			"unclear": null
+			"unclear": "Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden."
 		},
 		{
 			"source": "/kon/ewelt8a.html",

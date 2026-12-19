@@ -66,21 +66,36 @@ export function isNavigationLine(line: string): boolean {
 
 const HEADING_PATTERN = /^#{1,6}\s/
 
-// A body's own prose, one line per paragraph break, navigation lines and
-// headings left out — a heading is a title, not a sentence the reader reads
-// as prose, and joining its text into the next line would merge two
-// unrelated sentences into one. The only shape splitSentences needs, since a
-// sentence never spans either kind of excluded line.
+// An MDX import declaration (`import { Tour } from '@/components/tour'`):
+// code the transcribed source carries so its own `<Tour>`/`<Illu>` tags
+// render, never prose a reader sees. Left in, it glues onto the next real
+// line (neither ends in `.!?`) and the combined run-on never matches the
+// migrated target, which drops the component import along with the tag.
+const IMPORT_PATTERN = /^import\s.+from\s+['"][^'"]+['"];?$/
+
+// A body's own prose, one line per paragraph break, navigation lines,
+// headings and import declarations left out — a heading is a title, not a
+// sentence the reader reads as prose, and joining its text into the next
+// line would merge two unrelated sentences into one. The only shape
+// splitSentences needs, since a sentence never spans any of the three
+// excluded kinds of line.
 function proseLines(body: string): string[] {
 	return body
 		.split('\n')
 		.map((line) => line.trim())
-		.filter((line) => line !== '' && !isNavigationLine(line) && !HEADING_PATTERN.test(line))
+		.filter(
+			(line) =>
+				line !== '' &&
+				!isNavigationLine(line) &&
+				!HEADING_PATTERN.test(line) &&
+				!IMPORT_PATTERN.test(line),
+		)
 }
 
 // Markdown decoration a sentence carries that its plain-text reading
 // shouldn't: an image (no text of its own), a link (keep its text, drop the
-// target), a JSX/HTML tag (`<Illu slug="…">`, `<ViertelTeaser id="…">`), and
+// target), a JSX/HTML tag (`<Illu slug="…">`, `<ViertelTeaser id="…">`), a
+// JSX/MDX comment (`{/* editorial */}`, invisible once rendered), and
 // emphasis/code markers. What's left is the sentence a reader actually reads.
 // A link's own text may itself hold a bracketed `[sic]` (issue #236, the
 // Mosaik-Register's own internal links) — the link pattern allows one level
@@ -90,6 +105,7 @@ function stripMarkdown(text: string): string {
 	return text
 		.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
 		.replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
+		.replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
 		.replace(/<[^>]+>/g, '')
 		.replace(/[*_`]+/g, '')
 }
