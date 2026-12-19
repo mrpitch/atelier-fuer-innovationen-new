@@ -28,7 +28,7 @@ export const de = {
 
 This is the dictionary every later UI string goes into — a new piece of UI copy gets a new key here, named after the UI area it belongs to (`navigation.*`), not written inline in the component that shows it.
 
-Rundgang UI areas each get their own flat namespace: `rundgangLeiste`, `stationsBuehne`, `stationsnavigation`, `stationenListe`, `stationGangartSwitch`, `rundgangEintrag`, `rundgaengeHub`, `stationDetail`.
+Rundgang UI areas each get their own flat namespace: `rundgangLeiste`, `stationsBuehne`, `stationsnavigation`, `stationenListe`, `stationGangartSwitch`, `rundgangEintrag`, `rundgaengeHub`, `stationDetail`. The flat `rundgang.*` namespace is the Rundgang detail page plus the summary keys (`summary`, `stationenCount`, `duration`) that Karte and Eintrag share.
 
 Separators and the glue between values are copy too: `'Kapitel {n}: {title}'`, `'{stationen} · {duration}'`. A component never joins two strings with a literal colon or `·` in its JSX; the key holds the whole phrase and `t` fills the placeholders.
 
