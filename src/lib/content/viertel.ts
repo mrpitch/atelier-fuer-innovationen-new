@@ -26,6 +26,7 @@ export function orderViertel(
 		.filter(isVisible)
 		.map(({ file: _file, ...document }, index) => ({
 			...document,
+			kind: 'viertel' as const,
 			url: pathUrl(document.id),
 			number: index + 1,
 		}))
@@ -77,7 +78,9 @@ export function resolveZentrum(
 		const file = path.join(STADT_DIR, 'zentrum', 'index.mdx')
 		throw new ContentValidationError(file, ZENTRUM_FIELD, 'file not found')
 	}
-	return documents
-		.filter(isVisible)
-		.map(({ file: _file, ...document }) => ({ ...document, url: pathUrl(document.id) }))[0]
+	return documents.filter(isVisible).map(({ file: _file, ...document }) => ({
+		...document,
+		kind: 'zentrum' as const,
+		url: pathUrl(document.id),
+	}))[0]
 }

@@ -469,6 +469,21 @@ describe('buildContentGraph', () => {
 			expect(graph.zentrum).not.toHaveProperty('number')
 		})
 
+		it('tags every Viertel and the Zentrum with their own kind discriminant (issue #140)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
+
+			expect(graph.getViertel('stadt/erste-viertel')?.kind).toBe('viertel')
+			expect(graph.zentrum?.kind).toBe('zentrum')
+		})
+
+		it('getOrt resolves a Viertel or the Zentrum by id, undefined for anything else (issue #140)', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'stadt-valid'))
+
+			expect(graph.getOrt('stadt/erste-viertel')).toBe(graph.getViertel('stadt/erste-viertel'))
+			expect(graph.getOrt(graph.zentrum?.id ?? '')).toBe(graph.zentrum)
+			expect(graph.getOrt('unbekannt')).toBeUndefined()
+		})
+
 		it("carries the Zentrum's own Steckbrief, without a Viertel's imStadtzentrum (issue #237)", () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'zentrum-steckbrief'))
 
