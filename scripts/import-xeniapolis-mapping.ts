@@ -11,8 +11,11 @@
 import type { ContentKind } from '../src/lib/content/index'
 import { kindOfPath } from '../src/lib/content/index'
 
-export type Status =
-	'migrated' | 'deferred' | 'excluded' | 'chrome' | 'http-error' | 'under-construction' | 'unmapped'
+// `under-construction` is no longer a valid status (issue #239, issue #241's
+// own `/baustelle.html` special case in `decide` below already turns the
+// site's one shared under-construction page into `excluded` before this type
+// is ever consulted).
+export type Status = 'migrated' | 'deferred' | 'excluded' | 'chrome' | 'http-error' | 'unmapped'
 
 export interface InventoryRecord {
 	url: string
@@ -81,6 +84,14 @@ const BESUCH_STATION_SLUGS = [
 // its source file (xeniapolis-written-pages.md: the existing slug was kept).
 const KURZUEBERBLICK_STATION_SLUGS: Record<string, string> = {
 	'/ann/kurzueb5.html': 'netzwerk-der-wissensstaedte',
+}
+
+// The one Mosaik-Baustein whose pre-existing scaffold folder (predating #170,
+// xeniapolis-gate-rules.ts) isn't named after its own source title's slug
+// ("Kondratieff's Zyklen" → "kondratieffs-zyklen"): kept the existing folder,
+// the same reasoning as KURZUEBERBLICK_STATION_SLUGS above.
+const MOSAIK_BAUSTEIN_SLUGS: Record<string, string> = {
+	'/pot/msk02.html': 'kondratieff-zyklen',
 }
 
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
@@ -205,7 +216,6 @@ function inventoryStatus(record: InventoryRecord): Status | undefined {
 	switch (record.disposition) {
 		case 'chrome':
 		case 'http-error':
-		case 'under-construction':
 			return record.disposition
 		default:
 			return undefined
@@ -224,6 +234,14 @@ function decide(
 	sourceFile: string | null,
 	state: State,
 ): Decision {
+	// The one shared "under construction" page has no content of its own (#241).
+	if (source === '/baustelle.html') {
+		return {
+			status: 'excluded',
+			target: null,
+			note: 'Geteilte Under-construction-Seite, kein Inhalt.',
+		}
+	}
 	const kept = inventoryStatus(record)
 	if (kept !== undefined) {
 		return { status: kept, target: null, note: record.notes === '—' ? '' : record.notes }
@@ -269,6 +287,7 @@ function decideContent(
 				status: 'migrated',
 				target: { kind: 'viertel', id: viertelId(index) },
 				note: 'Startseite des Viertels.',
+				unclear: STARTSEITE_UNCLEAR[match[1]],
 			}
 		}
 	}
@@ -284,6 +303,10 @@ function decideContent(
 				target: { kind: 'kapitel', id: kapitel },
 				viertel: viertelId(index),
 				note: `Kapitel ${index + 1} des Leitthemas, gesetzt im Viertel ${VIERTEL[index].slug}.`,
+				// Kapitel 2 (index 1) shares one source file across all nine of
+				// its own targets; flagSharedFiles below gives that case its own,
+				// more specific unclear note, so it is left out here.
+				...(index === 1 ? {} : { unclear: KAPITEL_TOC_UNCLEAR }),
 			}
 		}
 		const slug = slugs.claim(kapitel, slugify(record.title.replace(/^\d+\.\d+:\s*/, '')))
@@ -327,6 +350,16 @@ function decideContent(
 				id: `${rundgang}/${slugs.claim(rundgang, KURZUEBERBLICK_STATION_SLUGS[source] ?? baseName(sourceFile))}`,
 			},
 			note: 'Station des Rundgangs Erste Annäherung.',
+			// kurzueb5's own source, alone among the five, closes on "Zurück zu
+			// den [Stadtrundgängen](…)" — a back-link sentence, page chrome like
+			// the other Stationen's own nav lists, superseded by the real
+			// Rundgang/Station navigation, not carried into the body.
+			...(source === '/ann/kurzueb5.html'
+				? {
+						unclear:
+							'Die Quelle schließt mit dem Rücklink-Satz "Zurück zu den Stadtrundgängen" — Seitenchrome, ersetzt durch die echte Rundgang-Navigation, nicht in den Textkörper übernommen.',
+					}
+				: {}),
 		}
 	}
 
@@ -348,16 +381,19 @@ function decideContent(
 			return {
 				status: 'migrated',
 				target: { kind: 'zentrum', id: 'stadt/zentrum' },
-				note: 'Zentrum. Trägt auch den Steckbrief-Text des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument) — nicht übernommen, da `zentrumFrontmatterSchema` kein Steckbrief-Feld hat.',
-				unclear: ZENTRUM_STECKBRIEF_UNCLEAR,
+				note: 'Zentrum. Quelle der Steckbrief-Felder des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).',
+				unclear: STECKBRIEF_UNCLEAR,
 			}
 		}
 		if (n <= 8) {
+			const isWertschoepfung = VIERTEL[n - 1].code === 'wer'
 			return {
 				status: 'migrated',
 				target: { kind: 'viertel', id: viertelId(n - 1) },
 				note: 'Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).',
-				unclear: STECKBRIEF_UNCLEAR,
+				unclear: isWertschoepfung
+					? `${STECKBRIEF_UNCLEAR} ${WER_STECKBRIEF_MERGE_UNCLEAR}`
+					: STECKBRIEF_UNCLEAR,
 			}
 		}
 		return {
@@ -413,25 +449,81 @@ function decideContent(
 			status: 'migrated',
 			target: { kind: 'ereignis', id: 'chronik/erlangen-1997' },
 			note: 'Xenia-Partner im Netzwerk für Innovatoren: Ereignis Erlangen 1997 der Chronik.',
+			unclear:
+				'Die Quelle nennt Zeitraum, Ort und Anlass der Veranstaltung ("11.-30. Juni 1997 Heinrich-Lades-Halle Erlangen. Eine Veranstaltung der Siemens AG zur 150-Jahrfeier.") in einem Satz; im Ziel stehen dieselben Angaben strukturiert in den Frontmatter-Feldern zeitraum/ort/veranstalter/anlass, nicht im Textkörper.',
 		}
 	}
 
-	// Bibliothek: deferred, with the target it would get.
-	if (/^\/ins\/(meilen0|radio0|web0|zeitun[a-z0-9]+)\.html$/.test(source)) {
+	// Medienspiegel (issue #233): meilen0, zeitun0 and radio0/web0 are the
+	// Medienspiegel's own overview sections (medienspiegel.mdx), zeitun01-25
+	// each a dedicated Zeitungsartikel; every one of them is now a written
+	// Dossier-Eintrag of its own, named after its old URL's own basename. Only
+	// this exact, closed set (every page the source inventory actually has):
+	// a future Medienspiegel page the inventory doesn't list yet still falls
+	// through to the generic `deferred` rule below.
+	match = /^\/ins\/(meilen0|radio0|web0|zeitun[a-z0-9]+)\.html$/.exec(source)
+	if (match) {
+		if (MEDIENSPIEGEL_WRITTEN.has(match[1])) {
+			return {
+				status: 'migrated',
+				target: { kind: 'dossierEintrag', id: `${DOSSIER_PRESSE}/${match[1]}` },
+				note: 'Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.',
+				...(ZEITUNGEN_ILLU_DROPPED.has(match[1]) ? { unclear: ZEITUNGEN_ILLU_UNCLEAR } : {}),
+			}
+		}
 		return deferred(
 			'dossier',
 			DOSSIER_PRESSE,
 			'Medienspiegel: Eintrag im Dossier „Xenia im Spiegel der Presse“.',
 		)
 	}
-	if (/^\/ins\/cebit\d\.html$/.test(source)) {
-		return deferred(
-			'dossier',
-			DOSSIER_CEBIT,
-			'Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.',
-		)
+	// CeBIT '95 (issue #235): every /ins/cebit*.html page becomes its own
+	// written Dossier-Eintrag, slugs already scaffolded by issue #230
+	// (cebit0, cebit1, cebit2, cebit4, cebit5) plus cebit3, which #230 never
+	// scaffolded. Replaces those 5 invented Gerüst-Einträge entirely.
+	if (source in CEBIT_SLUGS) {
+		return {
+			status: 'migrated',
+			target: { kind: 'dossierEintrag', id: `${DOSSIER_CEBIT}/${CEBIT_SLUGS[source]}` },
+			note: 'Präsentation CeBIT ’95: Eintrag im Dossier „Xenia auf der CeBIT ’95“.',
+			unclear: cebitUnclear(source),
+		}
 	}
-	if (source === '/ins/telepol0.html' || source.startsWith('/telepol/')) {
+	// Telepolis '95 (issue #234): the exhibition's own text, now written in
+	// full. /ins/telepol0.html is the Dossier's own body; three /telepol/*
+	// pages (leitbild, skizze, netzwerk) repeat text already migrated
+	// verbatim as a Station of the Rundgang "Erste Annäherung" (#177) and link
+	// to that target instead of a second copy; every other /telepol/*.htm page
+	// becomes its own written Dossier-Eintrag, named after the slug its
+	// pre-existing scaffold (#230) already uses.
+	if (source === '/ins/telepol0.html') {
+		return {
+			status: 'migrated',
+			target: { kind: 'dossier', id: DOSSIER_TELEPOLIS },
+			note: 'Telepolis: Übersichtstext als Dossier „Xenia in Telepolis ’95“.',
+			unclear:
+				'Die Quelldatei ist die eigene Migrationsübersicht des alten Repos über sein Archiv (Rechtschreib- und [sic]-Konvention, nicht übernommene Seiten, fehlende Bilder) — keine XENIA-Prosa von 1996. Das Dossier beschreibt dieselben Fakten in eigenen Worten, nicht wortgetreu übernommen.',
+		}
+	}
+	if (source in TELEPOLIS_LINKED) {
+		return {
+			status: 'migrated',
+			target: { kind: 'station', id: TELEPOLIS_LINKED[source] },
+			note: 'Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“, verlinkt statt doppelt übernommen.',
+			unclear: TELEPOLIS_LINKED_UNCLEAR,
+		}
+	}
+	if (source in TELEPOLIS_SLUGS) {
+		return {
+			status: 'migrated',
+			target: { kind: 'dossierEintrag', id: `${DOSSIER_TELEPOLIS}/${TELEPOLIS_SLUGS[source]}` },
+			note: 'Telepolis: Eintrag im Dossier „Xenia in Telepolis ’95“.',
+			...(TELEPOLIS_ILLU_DROPPED.has(source) ? { unclear: TELEPOLIS_ILLU_UNCLEAR } : {}),
+			...(TELEPOLIS_BILD_FEHLT.has(source) ? { unclear: TELEPOLIS_BILD_UNCLEAR } : {}),
+			...(source === '/telepol/koo.htm' ? { unclear: TELEPOLIS_KOOPERATION_UNCLEAR } : {}),
+		}
+	}
+	if (source.startsWith('/telepol/')) {
 		return deferred(
 			'dossier',
 			DOSSIER_TELEPOLIS,
@@ -439,11 +531,47 @@ function decideContent(
 		)
 	}
 	if (source === '/ins/aufstz0.html') {
-		return deferred(
-			'dossier',
-			DOSSIER_PRAESENTATIONEN,
-			'Präsentationen: Veröffentlichungsübersicht als Dossier „Präsentationen“.',
-		)
+		return {
+			status: 'migrated',
+			target: { kind: 'dossier', id: DOSSIER_PRAESENTATIONEN },
+			note: 'Präsentationen: Veröffentlichungsübersicht als Dossier „Präsentationen“.',
+			unclear:
+				'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.',
+		}
+	}
+	// aufstz24 (issue #232) repeats aufstz15's own body verbatim: the published
+	// anthology version (Leitschuh-Fecht/Burmeister 1994) and its own
+	// unpublished manuscript — the Dossier „Präsentationen“ already lists both
+	// as separate works (Nr. 10/26, the same duplicate „(Volkmann 1994 e)“
+	// citation code its own Anm. documents), but one word-for-word identical
+	// body is one Aufsatz, not two; linked to aufstz15's own target instead of a
+	// second copy, the same TELEPOLIS_LINKED judgement call below
+	// (xeniapolis-written-pages.md).
+	if (source === '/ins/aufstz24.html' && sourceFile !== null) {
+		return {
+			status: 'migrated',
+			target: { kind: 'aufsatz', id: AUFSTZ24_LINKED },
+			viertel: viertelId(3),
+			note: 'Präsentationen: Veröffentlichung als Aufsatz, wortgleich mit aufstz15.',
+			unclear: AUFSTZ24_UNCLEAR,
+		}
+	}
+	// Aufsätze A (issue #231): ins/aufstz01-11, aufstz13, aufstz14. Aufsätze B
+	// (issue #232): aufstz12, 15, 17-21, 23, 25, 26, b1, b2, e5 (16, 22 and 07
+	// are gaps in the old site's own numbering, not migration gaps; aufstz24
+	// is handled above, aufstz0 further above as the Dossier itself).
+	if (
+		/^\/ins\/aufstz(0[1-6]|0[89]|1[0-5]|1[7-9]|2[01]|23|2[56]|b[12]|e5)\.html$/.test(source) &&
+		sourceFile !== null
+	) {
+		const title = context.sourceTitle(sourceFile) ?? record.title
+		const slug = slugs.claim('bibliothek', slugify(title.replace(/^Aufsätze:\s*/, '')))
+		return {
+			status: 'migrated',
+			target: { kind: 'aufsatz', id: `${AUFSATZ_DIR}/${slug}` },
+			viertel: viertelId(3),
+			note: 'Präsentationen: Veröffentlichung als Aufsatz.',
+		}
 	}
 	if (/^\/ins\/aufstz[a-z0-9]+\.html$/.test(source)) {
 		// The inventory title of some pages was copied from a neighbour; the source file's own wins.
@@ -460,35 +588,31 @@ function decideContent(
 		}
 	}
 
-	// MOSAIK: no step of #170 covers it, so it waits with a proposal.
+	// MOSAIK (issue #236): the 17 Bausteine and their Register/Literatur Seiten
+	// get their real text now.
 	if (/^\/pot\/msk\d+\.html$/.test(source)) {
 		const title =
 			(sourceFile === null ? undefined : context.sourceTitle(sourceFile)) ??
 			afterColon(record.title)
-		const slug = slugs.claim('bibliothek', slugify(title))
+		const slug = slugs.claim('bibliothek', MOSAIK_BAUSTEIN_SLUGS[source] ?? slugify(title))
 		return {
-			...deferred('mosaikBaustein', `${MOSAIK_DIR}/${slug}`, 'MOSAIK-Baustein.'),
-			unclear: MOSAIK_UNCLEAR,
+			status: 'migrated',
+			target: { kind: 'mosaikBaustein', id: `${MOSAIK_DIR}/${slug}` },
+			note: 'MOSAIK-Baustein: Text aus XENARIO 64/96 übernommen.',
 		}
 	}
 	if (source === '/pot/inh0.html') {
 		return {
-			...deferred(
-				'seite',
-				'bibliothek/mosaik-register',
-				'MOSAIK-Inhaltsverzeichnis als Seite im Bibliothek-Bereich.',
-			),
-			unclear: MOSAIK_UNCLEAR,
+			status: 'migrated',
+			target: { kind: 'seite', id: 'bibliothek/mosaik-register' },
+			note: 'MOSAIK-Inhaltsverzeichnis als Seite im Bibliothek-Bereich.',
 		}
 	}
 	if (source === '/pot/lit0.html') {
 		return {
-			...deferred(
-				'seite',
-				'bibliothek/mosaik-literatur',
-				'MOSAIK-Literaturverzeichnis als Seite im Bibliothek-Bereich.',
-			),
-			unclear: MOSAIK_UNCLEAR,
+			status: 'migrated',
+			target: { kind: 'seite', id: 'bibliothek/mosaik-literatur' },
+			note: 'MOSAIK-Literaturverzeichnis als Seite im Bibliothek-Bereich.',
 		}
 	}
 
@@ -496,13 +620,309 @@ function decideContent(
 }
 
 const STECKBRIEF_UNCLEAR =
-	'Eine MDX-Datei trägt die Steckbriefe aller Viertel; ihre Aufteilung auf die Viertel darf den Text nicht verändern.'
-const ZENTRUM_STECKBRIEF_UNCLEAR =
-	'Anders als bei den 8 Vierteln ist dieser Teil der Datei (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument fürs Zentrum) nicht übernommen: der Zentrum-Inhaltstyp hat kein Steckbrief-Feld dafür. Bleibt offen für ein Content-Modell-Follow-up, siehe xeniapolis-written-pages.md ("Not carried over").'
+	'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.'
+
+// Every Leitthema-Kapitel's own ewelt<n>.html (issue #239, gate strict since):
+// a numbered link list to its eigenen Abschnitte (redundant with the target's
+// own `abschnittIds` reference, not a second copy of their titles) plus one
+// introductory quote that the target carries in its `untertitel` frontmatter
+// field, not its body — the source-text gate only reads body, so neither half
+// can ever show up there as a match. Kapitel 2 shares one source file across
+// all nine of its own targets instead (its own, auto-generated unclear note);
+// every other Kapitel gets this one.
+const KAPITEL_TOC_UNCLEAR =
+	'Die Quelle ist eine nummerierte Linkliste zu den eigenen Abschnitten (redundant mit abschnittIds) plus ein Einleitungszitat, das im Ziel als Frontmatter-Feld untertitel steht, nicht im Textkörper; ein reiner Body-Abgleich kann weder die Linkliste (Navigation) noch das Zitat (Frontmatter) wiederfinden.'
+
+// Wertschöpfung's own Steckbrief-Absatz (#238): "Transfergeschäft" and the
+// following "Marktarenen:" trägt im Quelltext kein Satzzeichen und
+// verschmilzt im naiven Satztrenner zu einem Lauftext-Satz, den der
+// Quelltext so nicht noch einmal bildet; die Wörter selbst stehen
+// unverändert im Zieltext (vgl. mar/marstart.html, #238).
+const WER_STECKBRIEF_MERGE_UNCLEAR =
+	'Die Zeile "Geschäfte: Content-Business, Equipmentgeschäft, Systemgeschäft, Transfergeschäft Marktarenen: …" trägt im Quelltext zwischen "Transfergeschäft" und "Marktarenen:" kein Satzzeichen und verschmilzt im naiven Satztrenner zu einem Lauftext-Satz, den der Quelltext so nicht noch einmal bildet; die Wörter selbst stehen unverändert im Zieltext.'
+
+// Every Viertel-Startseite's own copy ends on the same "Weitere Stadtviertel"
+// nav block (#173/#175): a link-only bullet list (already excluded by the
+// source gate's own `isNavigationLine`) introduced by one prose sentence the
+// gate can't tell from real content on its own. Dropped as page chrome,
+// superseded by the real Stadtplan/Ortsleiste navigation (#238).
+const WEITERE_STADTVIERTEL_UNCLEAR =
+	'Der Navigationsblock "Weitere Stadtviertel" (Linkliste zu den übrigen Vierteln) ist Seitenchrome, ersetzt durch Stadtplan und Ortsleiste (#173/#175); dessen Einleitungssatz "Von hier aus erreichen Sie die übrigen Stadtviertel der Wissensstadt:" zählt als reiner Navigations-Treffer.'
+
+// The six Themenstartseiten whose live.txt companion (#243) carries more
+// Fließtext than the old repo's own copy (#241): the extra prose is written
+// into the target body (#238); what's left over per page is each one's own
+// navigation-only residue, named here so the source gate buckets it under
+// Ausnahmen instead of Treffer.
+const STARTSEITE_UNCLEAR: Record<string, string> = {
+	ann: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung trägt darüber hinaus denselben "Was ist Xenia"/"Was bietet Xenia"-Textblock wie /zen/zenstart.html (dort bereits migriert, #237); eine zweite Kopie auf dieser Seite würde den Inhalt nur duplizieren, darum nicht erneut übernommen.`,
+	kon: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung listet zusätzlich eine Gliederung der Themenschwerpunkte als Linkliste zu den Leitthema-Kapiteln – ebenfalls reine Navigation, nicht in den Textkörper übernommen.`,
+	ins: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung listet zusätzlich Medienspiegel- und Präsentations-Rubriken (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, Xenia in der Beschreibung, CeBIT, Telepolis) als Linkliste – ebenfalls reine Navigation, nicht in den Textkörper übernommen.`,
+	zuk: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung verweist außerdem auf "Das XENIA-System" und "Der Arbeitsprozeß" – laut Kopie nie mit eigenem Inhalt gefüllte Baustelle-Seiten (vgl. deren "Nicht migrierte Unterseiten"), darum nicht übernommen.`,
+	wer: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung listet zusätzlich Projektfragen ("Wie entstand Xenia?", "Was ist bisher geschehen?", "Was wird gemacht?", "Wie geht es weiter?", "Wer ist Xenia?") als Linkliste zu anderen Seiten – ebenfalls reine Navigation, nicht in den Textkörper übernommen.`,
+	pot: `${WEITERE_STADTVIERTEL_UNCLEAR} Die Live-Fassung listet zusätzlich die MOSAIK-Bausteine als Linkliste und ein Inhaltsverzeichnis der Webseite – ebenfalls reine Navigation, nicht in den Textkörper übernommen.`,
+	fue: WEITERE_STADTVIERTEL_UNCLEAR,
+	// mar/marstart.html's own copy has no "Weitere Stadtviertel" block and no
+	// live.txt companion, but its Perspektive-Satz (#238, ergänzt aus
+	// die-stadtviertel-der-wissensstadt.mdx) trägt kein eigenes Satzzeichen
+	// und verschmilzt im naiven Satztrenner mit der folgenden Linkliste
+	// "Kontakte und Begegnung" zu einem Lauftext-Satz, den der Quelltext so
+	// nicht noch einmal bildet — die Wörter selbst stehen unverändert im
+	// Zieltext, nur der Satztrenner findet die Grenze nicht wieder.
+	mar: 'Die ergänzte Perspektive-Zeile ("Netzwerk kooperierender Einheiten einer sich entfaltenden Informationsindustrie") trägt im Quelltext kein Satzzeichen und verschmilzt mit der folgenden Linkliste "Kontakte und Begegnung" zu einem Lauftext-Satz, den der naive Satztrenner nicht wortgleich wiederfindet; die Wörter selbst stehen unverändert im Zieltext.',
+}
 const DOSSIER_UNCLEAR =
 	'Ein Dossier listet Einträge ohne eigenen Textkörper; die Volltexte der Quellseiten dürfen weder zusammengeführt noch gekürzt werden.'
-const MOSAIK_UNCLEAR =
-	'Kein Schritt von #170 deckt MOSAIK ab; Zielvorschlag Mosaik-Baustein bzw. Seite, Freigabe nötig.'
+
+// aufstz24 (issue #232) links to aufstz15's own, already-claimed target
+// instead of claiming a second one — the same fixed-target idiom
+// TELEPOLIS_LINKED below uses.
+const AUFSTZ24_LINKED = `${AUFSATZ_DIR}/die-wiederbelebung-der-polis-unternehmen-buerger-und-kommunen-im-gemeinsamen-diskurs`
+const AUFSTZ24_UNCLEAR =
+	'aufstz24 und aufstz15 sind textlich wortgleich (gleiche Satzzahl, byte-gleicher Textkörper bis auf Titel/Beschreibung): die veröffentlichte Fassung und ihr unveröffentlichtes Manuskript. Kein zweiter Textkörper.'
+
+// Telepolis '95 (issue #234): three /telepol/* pages repeat text already
+// migrated verbatim as a Station of the Rundgang "Erste Annäherung" (#177) —
+// the exhibition's own leitbild/skizze/netzwerk pages, not a fourth copy.
+const TELEPOLIS_LINKED: Record<string, string> = {
+	'/telepol/leitbild.htm': `${RUNDGAENGE_DIR}/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen`,
+	'/telepol/skizze.htm': `${RUNDGAENGE_DIR}/erste-annaeherung/kondratieffs-zyklen`,
+	'/telepol/netzwerk.htm': `${RUNDGAENGE_DIR}/erste-annaeherung/netzwerk-der-wissensstaedte`,
+}
+const TELEPOLIS_LINKED_UNCLEAR =
+	'Der Quelltext trägt eigene [sic]-Marken, Fußnotenziffern und Großschreibung „XENIA“, die die bereits migrierte Station des Rundgangs nicht wiederholt (#177); kein zweiter Textkörper.'
+// The real, written Dossier-Eintrag pages (issue #234): every other
+// /telepol/*.htm page, named after the slug its pre-existing scaffold (#230)
+// already uses — fixed by the content tree, not derived from the source's
+// own file or title.
+const TELEPOLIS_SLUGS: Record<string, string> = {
+	'/telepol/1.htm': 'nachbildungen-von-gestalten',
+	'/telepol/2.htm': 'flaechenhafte-darstellungen',
+	'/telepol/3.htm': 'referentielle-strukturierungen',
+	'/telepol/4.htm': 'behaelterartige-anordnungsformen',
+	'/telepol/5.htm': 'aussenarchitektur',
+	'/telepol/6.htm': 'bauliche-ensembles',
+	'/telepol/7.htm': 'strassen-und-plaetze',
+	'/telepol/8.htm': 'landschaften-und-parkanlagen',
+	'/telepol/9.htm': 'kontextfirmament',
+	'/telepol/10.htm': 'abstrakte-gestaltgebung',
+	'/telepol/11.htm': 'abstrakte-vernetzung',
+	'/telepol/12.htm': 'abstrakte-ensembles',
+	'/telepol/wissensa.htm': 'wissensarchitekturen',
+	'/telepol/schwer1.htm': 'xenia-wissensstadt',
+	'/telepol/schwer2.htm': 'netzwerk-der-innovatoren',
+	'/telepol/schwer3.htm': 'staedte-des-wissens',
+	'/telepol/schwer4.htm': 'wiederbelebung-der-polis',
+	'/telepol/schwer5.htm': 'gestaltungsfelder',
+	'/telepol/schwer6.htm': 'leitvorhaben-und-projekte',
+	'/telepol/schwer7.htm': 'ressourcen-der-zukunftsgestaltung',
+	'/telepol/schwer8.htm': 'unternehmerische-herausforderungen',
+	'/telepol/schwer9.htm': 'arbeiten-im-atelier',
+	'/telepol/schwerpu.htm': 'themenschwerpunkte',
+	'/telepol/innovato.htm': 'netzwerk-fuer-innovatoren',
+	'/telepol/buch.htm': 'gaestebuch',
+	'/telepol/history.htm': 'projekthistorie',
+	'/telepol/partner.htm': 'kooperationspartner',
+	'/telepol/publikat.htm': 'publikationen',
+	'/telepol/messe.htm': 'platz-der-zukunft',
+	'/telepol/mr2.htm': 'besucher-chancen-2000',
+	'/telepol/mr3.htm': 'franz-alt',
+	'/telepol/mr4.htm': 'rita-suessmuth',
+	'/telepol/mr5.htm': 'ruettgers',
+	'/telepol/mr6.htm': 'willy-leonhard',
+	'/telepol/mr7.htm': 'mediencafe-halle-15',
+	'/telepol/mr8.htm': 'chinesische-wissenschaftsdelegation',
+	'/telepol/mr9.htm': 'ensemble-der-medien',
+	'/telepol/mr10.htm': 'braess',
+	'/telepol/mr11.htm': 'hiltrud-schroeder',
+	'/telepol/mr12.htm': 'eckhart-bartels',
+	'/telepol/mr13.htm': 'junge-besucher',
+	'/telepol/mr14.htm': 'engelbert-und-volkmann',
+	'/telepol/mr15.htm': 'messeigel',
+	'/telepol/ann.htm': 'stadtviertel-annaeherung',
+	'/telepol/fue.htm': 'stadtviertel-fuehrung',
+	'/telepol/ins.htm': 'stadtviertel-inszenierung',
+	'/telepol/kon.htm': 'stadtviertel-kontext',
+	'/telepol/koo.htm': 'stadtviertel-kooperation',
+	'/telepol/res.htm': 'stadtviertel-ressourcen',
+	'/telepol/wer.htm': 'stadtviertel-wertschoepfung',
+	'/telepol/zen.htm': 'stadtviertel-zentrum',
+	'/telepol/zuk.htm': 'stadtviertel-zukunft',
+	'/telepol/atelier.htm': 'atelier-fuer-innovatoren',
+	'/telepol/kulturen.htm': 'kulturen-des-wissens',
+	'/telepol/xeniaueb.htm': 'uebersicht',
+	'/telepol/xenia.htm': 'willkommen',
+	'/telepol/wissenss.htm': 'wissensstadt-am-wege-zur-informationsgesellschaft',
+}
+// Every /telepol/*.htm page whose source file carries its own `<Illu>`/
+// `<Slide>` Inhaltsbild: a Dossier-Eintrag embeds an existing image as a
+// plain markdown image, never the `<Illu>`/`<Slide>` component, so the
+// import line is always dropped — `atelier.htm` and `3.htm` reuse an already
+// migrated registry asset (`illustration-ateliers-fuer-innovatoren`,
+// `kondratieffs-zyklen`) as that plain image; every other page's slug is
+// telepolis-only, and (as with `ZEITUNGEN_ILLU_DROPPED` below) neither the
+// old illustration registry nor its binary assets are mounted in this
+// sandbox, so the tag itself is dropped too, rather than guessed at.
+const TELEPOLIS_ILLU_DROPPED = new Set([
+	'/telepol/atelier.htm',
+	'/telepol/3.htm',
+	'/telepol/4.htm',
+	'/telepol/5.htm',
+	'/telepol/6.htm',
+	'/telepol/7.htm',
+	'/telepol/8.htm',
+	'/telepol/9.htm',
+	'/telepol/10.htm',
+	'/telepol/11.htm',
+	'/telepol/12.htm',
+	'/telepol/wissensa.htm',
+	'/telepol/messe.htm',
+	'/telepol/mr2.htm',
+	'/telepol/mr4.htm',
+	'/telepol/mr5.htm',
+	'/telepol/mr6.htm',
+	'/telepol/mr7.htm',
+	'/telepol/mr8.htm',
+	'/telepol/mr9.htm',
+	'/telepol/mr10.htm',
+	'/telepol/mr11.htm',
+	'/telepol/mr13.htm',
+	'/telepol/mr14.htm',
+	'/telepol/mr15.htm',
+	'/telepol/ann.htm',
+	'/telepol/fue.htm',
+	'/telepol/ins.htm',
+	'/telepol/kon.htm',
+	'/telepol/koo.htm',
+	'/telepol/res.htm',
+	'/telepol/wer.htm',
+	'/telepol/zen.htm',
+	'/telepol/zuk.htm',
+	'/telepol/kulturen.htm',
+	'/telepol/schwerpu.htm',
+	'/telepol/xeniaueb.htm',
+	'/telepol/xenia.htm',
+	'/telepol/wissenss.htm',
+])
+const TELEPOLIS_ILLU_UNCLEAR =
+	'Die Quelle bindet ihr Inhaltsbild über `<Illu>`/`<Slide>` ein; ein Dossier-Eintrag bettet ein vorhandenes Bild stattdessen als einfaches Markdown-Bild ein, Import-Zeile und Tag entfallen ersatzlos. Zwei Seiten (`atelier.htm`, `3.htm`) behalten so ihr Bild unter neuem Namen; für die übrigen liegt der nur für Telepolis vergebene Registry-Slug weder in der alten Illustrations-Registry noch als Bilddatei in dieser Sandbox vor, darum entfällt dort auch das Bild selbst.'
+// `/telepol/1.htm`, `2.htm`, `mr3.htm` (Franz Alt) und `mr12.htm` (Eckhart
+// Bartels) tragen in der Quelle selbst den Hinweis, dass ihr Bild
+// (`wissenbi/bild01.gif`, `wissenbi/bild02.gif`, `mrbilder/alt.gif`,
+// `mrbilder/bartels.gif`) auf xeniapolis.de nicht abrufbar ist — eine
+// Migrationsnotiz über die alte Quelle selbst, keine XENIA-Prosa von 1996,
+// darum nicht in den Textkörper übernommen (Dossier-`index.mdx` nennt alle
+// vier Bilder bereits).
+const TELEPOLIS_BILD_FEHLT = new Set([
+	'/telepol/1.htm',
+	'/telepol/2.htm',
+	'/telepol/mr3.htm',
+	'/telepol/mr12.htm',
+])
+const TELEPOLIS_BILD_UNCLEAR =
+	'Die Quelle vermerkt selbst, dass ihr Bild auf xeniapolis.de nicht abrufbar ist; dieser Hinweis auf die alte Quelle selbst ist keine XENIA-Prosa von 1996 und wird nicht in den Textkörper übernommen (das Dossier nennt das fehlende Bild bereits in seiner eigenen Übersicht).'
+// `/telepol/koo.htm` trägt neben dem generischen Illu-Lücke-Hinweis eine
+// zweite, eigene Migrationsnotiz: Die Quelle vermerkt, dass sie an dieser
+// Stelle dasselbe Bild zeigt wie die Seite zum Stadtviertel der Kontexte —
+// wieder ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von
+// 1996, darum ebenfalls nicht in den Textkörper übernommen.
+const TELEPOLIS_KOOPERATION_UNCLEAR = `${TELEPOLIS_ILLU_UNCLEAR} Die Quelle vermerkt zudem, dass sie an dieser Stelle dasselbe Bild zeigt wie die Seite zum Stadtviertel der Kontexte — ebenfalls ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht in den Textkörper übernommen.`
+
+// CeBIT '95 (issue #235): the six /ins/cebit*.html pages' own target slugs.
+// cebit0, cebit1, cebit2, cebit4 and cebit5 are the folders issue #230
+// already scaffolded (Gerüst-Einträge, now replaced); cebit3 ("Stimmen zu
+// Xenia") never got one, so this is the first row that names it.
+const CEBIT_SLUGS: Record<string, string> = {
+	'/ins/cebit0.html': 'cebit0',
+	'/ins/cebit1.html': 'cebit1',
+	'/ins/cebit2.html': 'cebit2',
+	'/ins/cebit3.html': 'cebit3',
+	'/ins/cebit4.html': 'cebit4',
+	'/ins/cebit5.html': 'cebit5',
+}
+// Every one of the six pages binds its own Inhaltsbild(er) via `<Illu>`; none
+// of their `cebit95-*` registry slugs is migrated anywhere else in this
+// repo, and (as with TELEPOLIS_ILLU_DROPPED/ZEITUNGEN_ILLU_DROPPED above)
+// neither the old illustration registry nor its binary assets are mounted in
+// this sandbox — import line and every tag are dropped rather than guessed
+// at.
+const CEBIT_ILLU_UNCLEAR =
+	'Die Quelle bindet ihr(e) Inhaltsbild(er) über `<Illu>` ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor, darum entfallen Import-Zeile und Tag(s) ersatzlos.'
+// `/ins/cebit0.html` closes with two Linklisten zu den übrigen fünf Seiten
+// dieser Gruppe (Überschrift + Markdown-Link + Kurzbeschreibung je Zeile) —
+// reine Navigation zu Geschwister-Seiten, keine eigene Prosa, darum nicht in
+// den Textkörper übernommen (derselbe "Weitere Stadtviertel"-Verzicht wie bei
+// den Viertel-Startseiten, #173/#175).
+const CEBIT_UEBERBLICK_UNCLEAR = `${CEBIT_ILLU_UNCLEAR} Die Quelle listet zudem zwei Linklisten zu den übrigen fünf Seiten dieser Gruppe — reine Navigation, keine eigene Prosa, darum ebenfalls nicht übernommen.`
+// `/ins/cebit2.html` vermerkt an zwei Stellen selbst, dass das jeweilige Bild
+// in der Quelle nicht mehr abrufbar ist — ein Hinweis auf die alte Quelle
+// selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht übernommen (the
+// same TELEPOLIS_BILD_UNCLEAR judgement above, for this group's own page).
+const CEBIT_BILD_FEHLT_UNCLEAR = `${CEBIT_ILLU_UNCLEAR} Die Quelle vermerkt an zwei Stellen zudem selbst, dass das jeweilige Bild in der Quelle nicht mehr abrufbar ist — ein Hinweis auf die alte Quelle selbst, keine XENIA-Prosa von 1996, darum ebenfalls nicht übernommen.`
+// `/ins/cebit4.html` ("Das Goldene Buch der Stadt Xenia") besteht in der
+// Quelle ausschließlich aus sieben `<Illu>`-Bildern ohne eigenen Text; nach
+// deren Entfernung bleibt kein Textkörper.
+const CEBIT_GOLDENES_BUCH_UNCLEAR = `${CEBIT_ILLU_UNCLEAR} Die Quelle besteht ausschließlich aus sieben Bildern ohne eigenen Text; nach deren Entfernung bleibt kein Textkörper.`
+
+function cebitUnclear(source: string): string {
+	switch (source) {
+		case '/ins/cebit0.html':
+			return CEBIT_UEBERBLICK_UNCLEAR
+		case '/ins/cebit2.html':
+			return CEBIT_BILD_FEHLT_UNCLEAR
+		case '/ins/cebit4.html':
+			return CEBIT_GOLDENES_BUCH_UNCLEAR
+		default:
+			return CEBIT_ILLU_UNCLEAR
+	}
+}
+
+// Two of the four Zeitungsartikel (issue #233) whose source file carries a
+// real, unique `<Illu slug="…">` Inhaltsbild of its own (not a Viertel/
+// Zentrum/Rundgang nav icon) reuse a registry slug already migrated for a
+// Rundgang-Station — `illustration-aufbruch-zum-kontinent-der-loesungen`
+// and `illustration-ateliers-fuer-innovatoren`, both copied again here under
+// each new document's own name, same precedent as the double copy of
+// `illustration-xenia-im-netzwerk-der-wissensstaedte` in #177. `zeitun18`'s
+// two images and `zeitun21`'s one use their own registry slugs that aren't
+// migrated anywhere else in this repo; neither the old illustration registry
+// nor its binary assets are mounted in this sandbox for those, so their tag
+// and import line are dropped rather than guessed at.
+const ZEITUNGEN_ILLU_DROPPED = new Set(['zeitun18', 'zeitun21'])
+// The 26 Medienspiegel pages issue #233 actually wrote, named after their old
+// URL's own basename: meilen0, zeitun0 (the Medienspiegel's own overview
+// sections), zeitun01-25 (zeitun07a instead of zeitun07, zeitun14/16/17 never
+// existed as their own pages), radio0, web0.
+const MEDIENSPIEGEL_WRITTEN = new Set([
+	'meilen0',
+	'zeitun0',
+	'zeitun01',
+	'zeitun02',
+	'zeitun03',
+	'zeitun04',
+	'zeitun05',
+	'zeitun06',
+	'zeitun07a',
+	'zeitun08',
+	'zeitun09',
+	'zeitun10',
+	'zeitun11',
+	'zeitun12',
+	'zeitun13',
+	'zeitun15',
+	'zeitun18',
+	'zeitun19',
+	'zeitun20',
+	'zeitun21',
+	'zeitun22',
+	'zeitun23',
+	'zeitun24',
+	'zeitun25',
+	'radio0',
+	'web0',
+])
+const ZEITUNGEN_ILLU_UNCLEAR =
+	'Die Quelle bindet ein eigenes `<Illu>`-Inhaltsbild ein; weder die alte Illustrations-Registry noch ihre Bilddateien liegen in dieser Sandbox vor (anders als der Text, #241), darum nicht übernommen.'
 
 function deferred(kind: ContentKind, id: string, note: string): Decision {
 	return {

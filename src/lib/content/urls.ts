@@ -50,6 +50,12 @@ export function stationUrl(rundgangUrl: string, number: number, slug?: string): 
 	return childUrl(rundgangUrl, slug ?? String(number))
 }
 
+// Dossier-Eintrag (issue #230): its Dossier's URL plus its number, the same
+// shape as Station's own.
+export function dossierEintragUrl(dossierUrl: string, number: number, slug?: string): string {
+	return childUrl(dossierUrl, slug ?? String(number))
+}
+
 // A document's own folder slug: the last segment of its ID, regardless of
 // which subfolder its location rule puts it in (locations.ts).
 function ownSlug(id: string): string {

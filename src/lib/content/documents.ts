@@ -13,6 +13,7 @@ export const CONTENT_KINDS = [
 	'rundgang',
 	'station',
 	'dossier',
+	'dossierEintrag',
 	'mosaikBaustein',
 	'ereignis',
 	'person',

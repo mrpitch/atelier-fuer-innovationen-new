@@ -142,7 +142,10 @@ export const viertelSteckbriefSchema = z.object({
 	prozessansatz: z.string().min(1),
 	bauform: z.string().min(1),
 	prozessdokument: z.string().min(1),
-	imStadtzentrum: z.string().min(1),
+	// Optional: the Xeniapolis source never states a Viertel's place in the
+	// Stadtzentrum, so a migrated Viertel omits the field instead of holding a
+	// Platzhalter (issue #239 gate); the Steckbrief then shows three Fakten.
+	imStadtzentrum: z.string().min(1).optional(),
 })
 
 export type ViertelSteckbrief = z.infer<typeof viertelSteckbriefSchema>
@@ -166,9 +169,23 @@ export const viertelFrontmatterSchema = z.object({
 
 export type ViertelFrontmatter = z.infer<typeof viertelFrontmatterSchema>
 
-// The Zentrum isn't a Viertel (glossary) and has no Leitsatz, Steckbrief or
-// number — its frontmatter is the same shape as a Seite's.
-export const zentrumFrontmatterSchema = z.object(baseShape)
+// The Zentrum's own Steckbrief (issue #237): the same shape as a Viertel's,
+// minus `imStadtzentrum` — the Zentrum is the Stadtzentrum, so it has no
+// place within it to name.
+export const zentrumSteckbriefSchema = viertelSteckbriefSchema.omit({ imStadtzentrum: true })
+
+export type ZentrumSteckbrief = z.infer<typeof zentrumSteckbriefSchema>
+
+// The Zentrum isn't a Viertel (glossary) and has no Leitsatz or number — its
+// frontmatter is the Seite's shared shape plus its own Steckbrief. Optional
+// (issue #237): the schema can't tell the one real Zentrum document from the
+// many fixture Zentrum documents other components' tests load alongside
+// their own content, the same reasoning `seiteFrontmatterSchema`'s own
+// Start-only fields use above.
+export const zentrumFrontmatterSchema = z.object({
+	...baseShape,
+	steckbrief: zentrumSteckbriefSchema.optional(),
+})
 
 export type ZentrumFrontmatter = z.infer<typeof zentrumFrontmatterSchema>
 
@@ -195,37 +212,22 @@ export const aufsatzFrontmatterSchema = z.object({
 
 export type AufsatzFrontmatter = z.infer<typeof aufsatzFrontmatterSchema>
 
-// One item of a Dossier's own `inhalt` (issue #190, the epic's
-// Implementation Decisions): a numbered original-source entry with no page
-// and no URL of its own — `titel`, `typ` (e.g. "Originalseite",
-// "Presseartikel") and the optional `quelle` and `minuten` are plain,
-// free-standing fields, never references.
-export const dossierInhaltEintragSchema = z.object({
-	nummer: z.number().int(),
-	titel: z.string().min(1),
-	typ: z.string().min(1),
-	quelle: z.string().min(1).optional(),
-	minuten: z.number().int().positive().optional(),
-})
-
-export type DossierInhaltEintrag = z.infer<typeof dossierInhaltEintragSchema>
-
 // A Dossier (glossary, issue #190) is a curated collection of original-source
 // entries gathered under one theme. `typ` is its own open Badge label
 // (Ausstellung, Leitbild, Presse, Präsentation, …); `zeitraum` is display
-// text, not a computed range. `inhalt` is the non-empty typed list above —
-// its entries carry no reference, so its Umfang line and Dauer are computed
-// from them, never written here (dossier.ts). `zitate` are plain strings
-// (the epic: "Figma shows no source"), unlike the shared `zitatSchema`
-// above. `ereignisId` and `viertelId` are its own optional references,
-// checked against the actual Ereignis and Viertel by `references.ts`, the
-// same way `viertelId` is for every other type; `originalUrl` is a
-// free-standing field, the same shape as an Aufsatz's own.
+// text, not a computed range. Its entries (glossary: Dossier-Eintrag, issue
+// #230) sit in this Dossier's own folder, each its own document — no longer
+// an inline `inhalt` list here, so its Umfang line and Dauer are computed
+// from them, never written in this frontmatter (dossier.ts). `zitate` are
+// plain strings (the epic: "Figma shows no source"), unlike the shared
+// `zitatSchema` above. `ereignisId` and `viertelId` are its own optional
+// references, checked against the actual Ereignis and Viertel by
+// `references.ts`, the same way `viertelId` is for every other type;
+// `originalUrl` is a free-standing field, the same shape as an Aufsatz's own.
 export const dossierFrontmatterSchema = z.object({
 	...baseShape,
 	typ: z.string().min(1),
 	zeitraum: z.string().min(1),
-	inhalt: z.array(dossierInhaltEintragSchema).min(1, 'Dossier has no inhalt'),
 	zitate: z.array(z.string().min(1)).optional(),
 	ereignisId: z.string().min(1).optional(),
 	viertelId: z.string().min(1).optional(),
@@ -233,6 +235,23 @@ export const dossierFrontmatterSchema = z.object({
 })
 
 export type DossierFrontmatter = z.infer<typeof dossierFrontmatterSchema>
+
+// A Dossier-Eintrag (glossary, issue #230) belongs to its Dossier by folder
+// location, replacing the old inline, page-less `inhalt` item above now that
+// an entry needs its own body: `typ` is its own open Badge label, the same
+// role the inline item's `typ` played; `quelle` and `minuten` are its own
+// optional, free-standing fields, carried over unchanged. Its position and
+// number come from its Dossier's own meta.json order when editors set one,
+// or the loader's own read order otherwise — the same optional-order split
+// the Dossier itself already makes (dossier-eintrag.ts), never frontmatter.
+export const dossierEintragFrontmatterSchema = z.object({
+	...baseShape,
+	typ: z.string().min(1),
+	quelle: z.string().min(1).optional(),
+	minuten: z.number().int().positive().optional(),
+})
+
+export type DossierEintragFrontmatter = z.infer<typeof dossierEintragFrontmatterSchema>
 
 // A Mosaik-Baustein (glossary, issue #190) is built from one or more
 // Abschnitte, by reference: `abschnittIds` is the non-empty list of Abschnitt

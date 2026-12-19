@@ -56,6 +56,14 @@ describe('DossierDetail', () => {
 		expect(html).not.toContain('Quelle: undefined')
 	})
 
+	it('links each Inhalt entry to its own Dossier-Eintrag page (issue #230)', async () => {
+		const html = await render('bibliothek/dossiers/vollstaendig')
+
+		const ersterEintrag = graph.getDossierEintrag('bibliothek/dossiers/vollstaendig/erster-eintrag')
+		expect(ersterEintrag).toBeDefined()
+		expect(html).toContain(`href="${ersterEintrag!.url}"`)
+	})
+
 	it("lists every Dossier in the left rail, labelled with the total count and each sibling's Short title", async () => {
 		const html = await render('bibliothek/dossiers/vollstaendig')
 

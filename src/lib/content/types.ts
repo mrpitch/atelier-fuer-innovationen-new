@@ -1,7 +1,7 @@
-import type { ViertelSteckbrief, Zitat } from './schemas'
+import type { ViertelSteckbrief, ZentrumSteckbrief, Zitat } from './schemas'
 import type { TocEintrag } from './toc'
 
-export type { Site, ViertelSteckbrief, Zitat } from './schemas'
+export type { Site, ViertelSteckbrief, ZentrumSteckbrief, Zitat } from './schemas'
 export type { TocEintrag } from './toc'
 
 // Every content type (glossary), named as the discriminant `kind` carries it
@@ -17,6 +17,7 @@ export type ContentKind =
 	| 'rundgang'
 	| 'station'
 	| 'dossier'
+	| 'dossierEintrag'
 	| 'mosaikBaustein'
 	| 'ereignis'
 	| 'person'
@@ -92,8 +93,12 @@ export interface Viertel extends BaseDocument {
 	readonly number: number
 }
 
-// The Zentrum: its own type, not a Viertel, with no number.
-export type Zentrum = BaseDocument
+// The Zentrum: its own type, not a Viertel, with no number. `steckbrief`
+// (issue #237) is optional for the same reason `zentrumFrontmatterSchema`
+// leaves it optional — only the one real Zentrum document sets it.
+export interface Zentrum extends BaseDocument {
+	readonly steckbrief?: ZentrumSteckbrief
+}
 
 // Wherever a Station can stand (glossary: Ort): a Viertel or the Zentrum.
 // Named once here instead of writing out the union at every call site.
@@ -116,27 +121,32 @@ export interface Aufsatz extends BaseDocument {
 	readonly toc: readonly TocEintrag[]
 }
 
-// One item of a Dossier's own `inhalt` (issue #190): a numbered
-// original-source entry with no page and no URL of its own.
-export interface DossierInhaltEintrag {
-	readonly nummer: number
-	readonly titel: string
+// A Dossier-Eintrag (glossary, issue #230) belongs to its Dossier by folder
+// location, with its own page, body, position and number derived from the
+// Dossier's own order (dossier-eintrag.ts) — replacing the old inline,
+// page-less `DossierInhaltEintrag` item. `quelle` and `minuten` are its own
+// optional, free-standing fields, carried over unchanged.
+export interface DossierEintrag extends BaseDocument {
 	readonly typ: string
 	readonly quelle?: string
 	readonly minuten?: number
+	readonly dossierId: string
+	readonly number: number
 }
 
 // A Dossier (glossary, issue #190) with its optional Ereignis and Viertel
-// references checked and its Umfang line computed from `inhalt`
-// (dossier.ts): `umfang` is a display string ("6 Originalseiten · 2
-// Presseartikel · ca. 20 Min."), never written in frontmatter. `number` is
-// its 1-based position in bibliothek/dossiers/meta.json when editors set
-// one, or the loader's own read order otherwise (dossier.ts, issue #184) —
-// never written in frontmatter either, the same rule as a Viertel's number.
+// references checked and its Umfang line computed from its own, resolved
+// Dossier-Einträge (dossier.ts, issue #230): `inhalt` is their published
+// list, never frontmatter; `umfang` is a display string ("6 Originalseiten ·
+// 2 Presseartikel · ca. 20 Min."), also never written in frontmatter.
+// `number` is its 1-based position in bibliothek/dossiers/meta.json when
+// editors set one, or the loader's own read order otherwise (dossier.ts,
+// issue #184) — never written in frontmatter either, the same rule as a
+// Viertel's number.
 export interface Dossier extends BaseDocument {
 	readonly typ: string
 	readonly zeitraum: string
-	readonly inhalt: readonly DossierInhaltEintrag[]
+	readonly inhalt: readonly DossierEintrag[]
 	readonly zitate?: readonly string[]
 	readonly ereignisId?: string
 	readonly viertelId?: string
@@ -328,6 +338,7 @@ export interface KindMap {
 	readonly rundgang: Rundgang
 	readonly station: Station
 	readonly dossier: Dossier
+	readonly dossierEintrag: DossierEintrag
 	readonly mosaikBaustein: MosaikBaustein
 	readonly ereignis: Ereignis
 	readonly person: Person

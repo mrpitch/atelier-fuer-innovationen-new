@@ -75,7 +75,10 @@ describe('import:xeniapolis dry run', () => {
 	it('gives every inventory page exactly one row and leaves none unmapped', () => {
 		const { rows } = runFixture()
 		const inventory = JSON.parse(
-			fs.readFileSync(path.join(oldRepo, 'docs/reference/xeniapolis-source-map.json'), 'utf8'),
+			fs.readFileSync(
+				path.join(oldRepo, 'docs/reference/xeniapolis-source/xeniapolis-source-map.json'),
+				'utf8',
+			),
 		) as { url: string }[]
 		const inventoryPaths = inventory.map((record) => new URL(record.url).pathname).sort()
 
@@ -83,12 +86,15 @@ describe('import:xeniapolis dry run', () => {
 		expect(rows.filter((row) => row.status === 'unmapped')).toEqual([])
 	})
 
-	it('keeps the inventory status for chrome, errors and the Baustelle page', () => {
+	it('keeps the inventory status for chrome and errors, and excludes the Baustelle page', () => {
 		const { byId } = runFixture()
 
 		expect(byId.get('/index.html')?.status).toBe('chrome')
 		expect(byId.get('/kon/ann/annstart.html')?.status).toBe('http-error')
-		expect(byId.get('/baustelle.html')?.status).toBe('under-construction')
+		expect(byId.get('/baustelle.html')?.status).toBe('excluded')
+		expect(byId.get('/baustelle.html')?.note).toBe(
+			'Geteilte Under-construction-Seite, kein Inhalt.',
+		)
 	})
 
 	it('maps Zentrum and the Viertel start pages, including the Märkte page with its old file name', () => {
@@ -174,33 +180,62 @@ describe('import:xeniapolis dry run', () => {
 	it('defers the Bibliothek with a target proposal and excludes the Idee page with a reason', () => {
 		const { byId } = runFixture()
 
-		for (const source of ['/ins/zeitun1.html', '/telepol/zuk.htm', '/pot/msk01.html']) {
-			const row = byId.get(source)
-			expect(row?.status, source).toBe('deferred')
-			expect(row?.target, source).not.toBeNull()
-			expect(row?.note.length, source).toBeGreaterThan(0)
-		}
+		const row = byId.get('/ins/zeitun1.html')
+		expect(row?.status).toBe('deferred')
+		expect(row?.target).not.toBeNull()
+		expect(row?.note.length).toBeGreaterThan(0)
 
 		const idee = byId.get('/wer/idee0.html')
 		expect(idee?.status).toBe('excluded')
 		expect(idee?.note.length).toBeGreaterThan(0)
 	})
 
-	it('names the Zentrum Steckbrief gap instead of letting the row read as fully carried over, while keeping it migrated since stadt/zentrum is written', () => {
+	it('writes Telepolis pages into the Dossier, linking the ones already covered elsewhere instead of a second copy (issue #234)', () => {
+		const { byId } = runFixture()
+
+		expect(byId.get('/telepol/zuk.htm')).toMatchObject({
+			status: 'migrated',
+			target: {
+				kind: 'dossierEintrag',
+				id: 'bibliothek/dossiers/xenia-in-telepolis-95/stadtviertel-zukunft',
+			},
+		})
+		expect(byId.get('/telepol/leitbild.htm')).toMatchObject({
+			status: 'migrated',
+			target: {
+				kind: 'station',
+				id: 'rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen',
+			},
+		})
+	})
+
+	it('maps a MOSAIK-Baustein page as migrated, with its own source title (issue #236)', () => {
+		const { byId } = runFixture()
+
+		expect(byId.get('/pot/msk01.html')).toMatchObject({
+			status: 'migrated',
+			target: { kind: 'mosaikBaustein', id: 'bibliothek/mosaik-bausteine/platzhalter' },
+		})
+	})
+
+	it('names the Zentrum Steckbrief source the same way it names a Viertel Steckbrief source, now that zentrumFrontmatterSchema carries one (issue #237)', () => {
 		const { byId, outDir } = runFixture()
 
 		const row = byId.get('/ann/viertel0.html')
 		expect(row).toMatchObject({
 			status: 'migrated',
 			target: { kind: 'zentrum', id: 'stadt/zentrum' },
+			note: 'Zentrum. Quelle der Steckbrief-Felder des Zentrums (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).',
+			unclear:
+				'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.',
 		})
-		// The row's own text must say this content was NOT carried over, not just
-		// name it as a source (issue #209: the old note read as if it had been).
-		expect(row?.note).toContain('nicht übernommen')
-		expect(row?.unclear).toContain('nicht übernommen')
+		// The note no longer says this content was left out (issue #209's fix,
+		// superseded once #237 gave the Zentrum its own Steckbrief field).
+		expect(row?.note).not.toContain('nicht übernommen')
+		expect(row?.unclear).not.toContain('nicht übernommen')
 
 		expect(readReport(outDir)).toContain(
-			'/ann/viertel0.html` → `zentrum stadt/zentrum`: Anders als bei den 8 Vierteln',
+			'/ann/viertel0.html` → `zentrum stadt/zentrum`: Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums',
 		)
 	})
 
@@ -261,13 +296,11 @@ describe('import:xeniapolis dry run', () => {
 		expect(after).toEqual(before)
 	})
 
-	// The real old repo is a separate checkout: set XENIAPOLIS_OLD_REPO to its path.
-	it.skipIf(process.env.XENIAPOLIS_OLD_REPO === undefined)(
-		'regenerates the committed mapping table and report from the real old repo byte for byte',
-		() => {
+	it('regenerates the committed mapping table and report from the in-repo source folder byte for byte', () => {
+		{
 			const outDir = freshOutDir()
 
-			const result = runImporter(process.env.XENIAPOLIS_OLD_REPO ?? '', outDir)
+			const result = runImporter(repoRoot, outDir)
 
 			expect(result.status, result.stderr).toBe(0)
 			for (const name of ['xeniapolis-import-mapping.json', 'xeniapolis-import-report.md']) {
@@ -275,8 +308,8 @@ describe('import:xeniapolis dry run', () => {
 					fs.readFileSync(path.join(repoRoot, 'docs/reference', name), 'utf8'),
 				)
 			}
-		},
-	)
+		}
+	})
 
 	it('exits non-zero, still writes the table and names the page when a page stays unmapped', () => {
 		const outDir = freshOutDir()
