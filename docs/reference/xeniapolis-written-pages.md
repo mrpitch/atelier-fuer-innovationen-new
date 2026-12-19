@@ -928,3 +928,33 @@ und-projektion.svg`, the two `aufbruch-zum-kontinent-der-loesungen.png`
   (including #233's/#234's) resolve to one file without either doubling the
   binary or coupling two content folders.
 - **Verify**: `pnpm check && pnpm build && pnpm links:check` all green.
+
+## Platzhalter-Bodies aus bereits migrierten Quellen (Nacharbeit zu #170)
+
+Vier Seiten behielten ihren Platzhalter-Body, obwohl die Quelle schon im Repo liegt: das Mapping führt je Quelle nur ein Ziel. Die Texte stehen jetzt zusätzlich hier, wörtlich und mit der Rechtschreibung der Vorlage. Die Mapping-Zeilen bleiben unverändert.
+
+- **`chronik/cebit-95`**: die drei Absätze aus `archiv/cebit-95.mdx` (`/ins/cebit0.html`), ohne die beiden Linklisten, `[sic]` wie in der Quelle. Derselbe Text steht im Dossier-Eintrag `cebit0`. `originalUrl` ergänzt.
+- **`chronik/telepolis-95`**: der erste Satz aus `archiv/telepolis/index.mdx` (`/ins/telepol0.html`). Der Rest der Quelldatei ist die Migrationsnotiz des alten Repos und bleibt draußen (siehe Dossier #234). `originalUrl` ergänzt.
+- **`rundgaenge`**: die drei Einleitungsabsätze des Abschnitts „Stadtrundgänge durch Xenia" aus `annaeherung/index.live.txt` (`/ann/annstart.html`), `[sic]` bei „Stadtvietel" und „Wissenstätten" (wie bei `stadt/zentrum`, #237). Die vier Teaser darunter sind Navigation und entfallen, die Seite listet die Rundgänge selbst.
+- **`rundgaenge/erste-annaeherung`**: der Teaser-Satz derselben Seite zu `/ann/kurzueb1.html`. Die Quelle kennt für diesen Rundgang keine eigene Übersichtsseite.
+- **`themen/eine-welt-fuer-morgen`**: Body, `leitsatz` und `zitat` aus `/kon/konstart.html` (`kontexte/index.live.txt`, Abschnitt „XENIA-Thema: Eine Welt für morgen"; derselbe Text steht auf `stadt/kontexte`). `leitsatz` ist die erste Zeile des Abschnitts. `zitat.text` ist das Motto „Nichts bewirkt mehr als menschliche Begegnung!" der Kontexte-Startseite. Die Quelle nennt keinen Urheber, `zitat.quelle` benennt darum die Seite. Maintainer-Entscheidung.
+- **`themen/netzwerk-der-innovatoren`**: Body die fünf Absätze des Abschnitts „Netzwerk der Innovatoren" aus `/fue/fuestart.html` (ohne den Verweissatz „Mehr dazu …"), `leitsatz` die Unterzeile der Seite. Derselbe Text steht auf `stadt/fuehrung`. Dass die Unterzeile der Leitsatz des Themas ist, ist eine Lesart (Maintainer-Entscheidung).
+- **`themen/futursysteme`**: `leitsatz` ist der Satz, den die Quelle selbst „Leitgedanke" nennt. Body: die zwei Absätze ab „Zukunftsaufgaben …" und der Abschnitt „Das Futursystem Xenia" aus `/zuk/zukstart.html` (ohne den Satz zum XENIA-System). Derselbe Text steht auf `stadt/zukunft`.
+- **`rundgaenge/besuch-im-zentrum/am-zentrum`**: `<Lead>` ist der erste Absatz des Stadtführer-Textes „Ein Besuch im Zentrum der Wissensstadt" (`/ann/besuch9.html`), das Zitat der Schluss „Wir beenden unseren kleinen Rundgang …". Der volle Text steht weiterhin im Rundgang.
+- **`/` (Startseite)**: Platzhalter-Satz entfernt, Body bleibt leer. Die alte Seite hat keinen Startseiten-Text (Mapping: `chrome`). Das Startbild `startbild.svg` ist ein graues Rechteck und trägt weiter einen Platzhalter-Alt-Text, bis ein echtes Bild vorliegt.
+
+## Scaffold-Seiten ohne Quelle entfernt (Nacharbeit zu #170)
+
+Vier Seiten stammen aus dem Gerüst vor dem Import, hatten keine Mapping-Zeile und keine Entsprechung auf xeniapolis.de (geprüft gegen die Frame-Seiten, `/ins/aufstz0.html`, `/pot/inh0.html` und die Wayback-CDX-Liste). Sie sind entfernt, ihre Verweise ebenso (Maintainer-Entscheidung). Die älteren Abschnitte oben nennen sie noch als damaligen Stand.
+
+- `bibliothek/aufsaetze/raeume-und-bedeutung` und `bibliothek/aufsaetze/wege-durch-die-stadt`: kein alter Aufsatz trägt diesen Titel. Verweise aus `bibliothekIds` der Startseite, `bibliothek/meta.json` und `weiterfuehrendIds` von `themen/futursysteme` entfernt.
+- `bibliothek/mosaik-bausteine/sammlung-baustein`: das Original hat 17 Mosaik-Bausteine (`/pot/msk01.html` bis `msk17.html`), `msk18.html` liefert 404. Aus beiden `meta.json` entfernt.
+- `chronik/gruendung-der-wissensstadt`: keine Quelle, `jahr: 1920` ohne Beleg.
+
+**Erledigt (Maintainer-Entscheidung).** Die letzten drei Platzhalter sind entschieden und kein offener Punkt mehr:
+
+- `bibliothek`: der Platzhalter-Body bleibt. Die Übersicht hat keine Entsprechung auf der alten Seite, und ein leerer Body bricht den Build (`Invalid reference` beim Prerender von `/bibliothek`).
+- `rundgaenge/besuch-in-der-umgebung/die-umgebung-der-wissensstadt`: bleibt `draft` ohne Body. Die alte Seite kennt nur die Überblicksseite `/ann/umgeb1.html`, die im Rundgang steht, und ein Rundgang braucht mindestens eine Station (`station-order`).
+- `/` (Startseite): Alt-Text von `startbild.svg` ist „Xeniapolis - Städte des Wissens als Stätten der Begegnung".
+
+`pnpm xeniapolis:check` listet `bibliothek` und die Station weiter unter „Pages with missing content", der Bericht ist nur informativ.
