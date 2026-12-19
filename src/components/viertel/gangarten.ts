@@ -14,9 +14,8 @@ import type { GangartKarteLink, GangartKarteProps } from './gangart-karte'
 // is never such a Station in the placeholder content.
 function ortLabel(graph: ContentGraph, station: Station): string {
 	if (station.ortId === undefined) return shortTitleOrTitle(station)
-	if (station.ortId === graph.zentrum?.id) return shortTitleOrTitle(graph.zentrum)
-	const viertel = graph.getViertel(station.ortId)
-	return viertel ? shortTitleOrTitle(viertel) : station.ortId
+	const ort = graph.getOrt(station.ortId)
+	return ort ? shortTitleOrTitle(ort) : station.ortId
 }
 
 function stationLink(
