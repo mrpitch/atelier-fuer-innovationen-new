@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 
 import { AufsatzDetail } from '@/components/aufsatz/aufsatz-detail'
 import { DossierDetail } from '@/components/dossier/dossier-detail'
-import { SiteShell } from '@/components/layout/site-shell'
 import { MosaikBausteinDetail } from '@/components/mosaik-baustein/mosaik-baustein-detail'
 import { contentGraph, urlFromSegments, urlSegments } from '@/lib/content'
 import { documentMetadata } from '@/lib/utils/document-metadata'
@@ -42,17 +41,15 @@ export default async function BibliothekSlugPage({ params }: PageProps<'/bibliot
 	const resolved = resolveBibliothekSlug(slug) ?? notFound()
 
 	return (
-		<SiteShell>
-			<main>
-				{resolved.kind === 'aufsatz' ? (
-					<AufsatzDetail aufsatz={resolved.document} />
-				) : resolved.kind === 'dossier' ? (
-					<DossierDetail dossier={resolved.document} />
-				) : (
-					<MosaikBausteinDetail mosaikBaustein={resolved.document} />
-				)}
-			</main>
-		</SiteShell>
+		<main>
+			{resolved.kind === 'aufsatz' ? (
+				<AufsatzDetail aufsatz={resolved.document} />
+			) : resolved.kind === 'dossier' ? (
+				<DossierDetail dossier={resolved.document} />
+			) : (
+				<MosaikBausteinDetail mosaikBaustein={resolved.document} />
+			)}
+		</main>
 	)
 }
 

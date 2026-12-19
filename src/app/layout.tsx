@@ -21,8 +21,8 @@ export function generateMetadata(): Metadata {
 
 // The site Header and Footer are not here: a Station page (issue #120) has
 // its own Rundgang-Leiste instead, and a single root layout wraps every
-// route, so neither can live here unconditionally. Every other route wraps
-// its own content with SiteShell (site-shell.tsx).
+// route, so neither can live here unconditionally. The (site) route group's
+// layout.tsx wraps every other route with SiteShell instead (issue #139).
 export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html
