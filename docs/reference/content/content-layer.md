@@ -32,7 +32,7 @@ The rules of the content layer and why they hold. For the API, read the code: `s
 - **Validate everything, then cut down.** Building loads and validates every document of every type, Drafts and translations included (frontmatter, references, order files, bodies), and only then leaves out what isn't visible and assigns numbers. A Draft is still a real file, so it must be valid.
 - **One failure shape.** Every content problem throws `ContentValidationError` with `file` (path under the content directory), `field` (frontmatter key, dotted path, or a `meta.json`/Menu ID) and `reason`, because those three are what a fix needs. An authoring agent fixes its own mistake from the message alone.
 - **Pure except the loader.** `loader.ts` does the only file system reads; every other module in `src/lib/content/` is pure, so it can be tested without a disk.
-- **Derived, never written.** Numbers, URLs, counts, reading times, Rundgang durations and related lists (a Viertel's Aufsätze, Kapitel and Stationen; a Kapitel's Themen-Ort) are computed from content. No frontmatter field, Menu label or component restates them.
+- **Derived, never written.** Numbers, URLs, `kind`, counts, reading times, Rundgang durations and related lists (a Viertel's Aufsätze, Kapitel and Stationen; a Kapitel's Themen-Ort) are computed from content. No frontmatter field, Menu label or component restates them.
 
 ## Content types
 
@@ -117,7 +117,7 @@ Order lives in one place per folder: a `meta.json` that is a bare JSON array of 
 Numbers are positions, never frontmatter:
 
 - **Viertel:** its 1-based position in `stadt/meta.json`.
-- **Rundgang:** its 1-based position in `rundgaenge/meta.json` (issue #116); its previous/next neighbours and the Schauen Gangart (an Ort's first Rundgang with a Station there, graph.ts's `getSchauenRundgang`) follow the same order.
+- **Rundgang:** its 1-based position in `rundgaenge/meta.json` (issue #116); its previous/next neighbours and the Schauen Gangart (an Ort's first Rundgang with a Station there, graph.ts's `getSchauenRundgang`) follow the same order. `getSchauenGangart(ortId)` bundles that Station with its Rundgang, and `getLesenGangart(viertelId)` bundles a Viertel's Kapitel with the Leitthema (issue #248); both are `undefined` when the Ort has none.
 - **Bibliothek-Liste row:** its 1-based position across `graph.bibliothekEintraege`, the Aufsätze, Dossiers and Mosaik-Bausteine together in `bibliothek/meta.json` order (or the natural-order fallback above) — never a per-type number.
 - **Kapitel:** its Viertel's number, so "Kapitel n = Viertel n" holds by construction. A second Kapitel set in the same Viertel fails.
 - **Abschnitt:** `{kapitel}.{position}`, e.g. "4.3".
@@ -160,6 +160,7 @@ German is the default locale: no file suffix, no URL prefix ([ADR-0001](../../ad
 ## Bodies
 
 - **Components, not imports.** Content MDX can't `import` or `export` (lint, below); it uses only the component set registered in `src/mdx-components.tsx`. This keeps content portable and lets the graph check every component's ID props like frontmatter references.
+- **`<Lead>` marks the lead paragraph.** It is an MDX component, not a markdown convention, and the first block of a body (Figma T06). RichText renders it upright at 24px; see the Lead role in the [Kartei design system](../design/kartei-design-system.md).
 - **Components that point to content read the graph themselves** (`ViertelTeaser`): a route can't know in advance which IDs a body references, so it can't hand them in.
 - **Images sit next to their MDX file** and are referenced relatively with `![alt](path)`, because content can't know its page URL (a Kapitel's URL isn't its folder). A missing image fails, naming the file and path.
 - **Images are copied, not served from `src`.** A static export has no server, so `pnpm content:images` (first step of `pnpm build`) copies published bodies' images to `public/content/`, which is generated and gitignored. A Draft's images are checked but not copied.
