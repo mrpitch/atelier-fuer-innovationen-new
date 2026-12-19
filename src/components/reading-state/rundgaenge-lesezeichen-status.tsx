@@ -90,7 +90,7 @@ function RundgaengeLesezeichenStatus({
 	return (
 		<PageSection data-slot="rundgaenge-lesezeichen-section">
 			<div className="flex flex-col gap-7">
-				<p className="text-sm text-muted-foreground">{t('rundgaenge.hub.lesezeichenEyebrow')}</p>
+				<p className="text-sm text-muted-foreground">{t('rundgaengeHub.lesezeichenEyebrow')}</p>
 				<Item variant="outline">
 					<ItemMedia>
 						<Illustration
@@ -102,18 +102,18 @@ function RundgaengeLesezeichenStatus({
 					<ItemContent>
 						<ItemTitle>
 							{ort
-								? t('rundgaenge.hub.lesezeichenStationMitOrt', {
+								? t('rundgaengeHub.lesezeichenStationMitOrt', {
 										number: lesezeichen.station.number,
 										total: lesezeichen.total,
 										ort,
 									})
-								: t('rundgaenge.hub.lesezeichenStationOhneOrt', {
+								: t('rundgaengeHub.lesezeichenStationOhneOrt', {
 										number: lesezeichen.station.number,
 										total: lesezeichen.total,
 									})}
 						</ItemTitle>
 						<ItemDescription>
-							{t('rundgaenge.hub.lesezeichenBeschreibung', {
+							{t('rundgaengeHub.lesezeichenBeschreibung', {
 								title: lesezeichen.rundgang.title,
 								zeit: formatRelativeDays(lesezeichen.visitedAtMs),
 							})}
@@ -129,7 +129,7 @@ function RundgaengeLesezeichenStatus({
 							href={lesezeichen.fortsetzenUrl}
 							className={buttonVariants({ variant: 'default' })}
 						>
-							{t('rundgaenge.hub.lesezeichenFortsetzen')}
+							{t('rundgaengeHub.lesezeichenFortsetzen')}
 						</Link>
 					</ItemActions>
 				</Item>

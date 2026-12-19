@@ -61,7 +61,7 @@ function RundgangLeiste({
 				/>
 				<Separator orientation="vertical" role="presentation" className="h-8" />
 				<div className="flex flex-col gap-0.5">
-					<MonoLabel>{t('rundgang.leisteEyebrow')}</MonoLabel>
+					<MonoLabel>{t('rundgangLeiste.eyebrow')}</MonoLabel>
 					<p className="text-sm font-semibold text-foreground">{shortTitleOrTitle(rundgang)}</p>
 				</div>
 			</div>
@@ -75,14 +75,14 @@ function RundgangLeiste({
 				/>
 				<div className="flex items-center justify-between gap-4 lg:shrink-0">
 					<p className="text-sm font-medium text-foreground">
-						{t('station.leistePosition', {
+						{t('rundgangLeiste.position', {
 							number: station.number,
 							total: station.lastNumber,
 							title: shortTitleOrTitle(station),
 						})}
 					</p>
 					<p className="text-sm text-muted-foreground">
-						{t('station.leisteRestzeit', { n: station.remainingMinutes })}
+						{t('rundgangLeiste.restzeit', { n: station.remainingMinutes })}
 					</p>
 				</div>
 			</div>
@@ -92,10 +92,10 @@ function RundgangLeiste({
 					href={`${rundgang.url}#route`}
 					className={buttonVariants({ variant: 'ghost', size: 'sm' })}
 				>
-					{t('rundgang.leisteRoute')}
+					{t('rundgangLeiste.route')}
 				</Link>
 				<Link href={hub.url} className={buttonVariants({ variant: 'outline', size: 'sm' })}>
-					{t('rundgang.leisteBeenden')}
+					{t('rundgangLeiste.beenden')}
 				</Link>
 			</div>
 		</div>

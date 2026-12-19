@@ -61,7 +61,7 @@ async function StationDetail({ station, locale, ...props }: StationDetailProps) 
 					/>
 					<div className="flex flex-1 flex-col gap-5 px-5 py-12 xl:overflow-y-auto xl:px-16 xl:py-20">
 						<Tagline>
-							{t('station.stadtfuehrerTagline', {
+							{t('stationDetail.tagline', {
 								number: station.number,
 								total: station.lastNumber,
 							})}
