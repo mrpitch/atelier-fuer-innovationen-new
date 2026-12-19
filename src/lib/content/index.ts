@@ -33,7 +33,7 @@ export type {
 	ContentDocument,
 	ContentKind,
 	Dossier,
-	DossierInhaltEintrag,
+	DossierEintrag,
 	Ereignis,
 	Hinweis,
 	Kapitel,
@@ -54,5 +54,6 @@ export type {
 	Viertel,
 	ViertelSteckbrief,
 	Zentrum,
+	ZentrumSteckbrief,
 	Zitat,
 } from './types'

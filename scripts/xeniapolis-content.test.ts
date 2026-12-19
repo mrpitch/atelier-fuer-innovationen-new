@@ -49,24 +49,40 @@ describe('written Xeniapolis content through the content loader', () => {
 	})
 })
 
-// The old repo is a separate checkout: set XENIAPOLIS_OLD_REPO to its path to
-// run the checks that read it. Without it they skip.
-const oldRepo = process.env.XENIAPOLIS_OLD_REPO
+// The transcribed source pages live in this repo, under
+// docs/reference/xeniapolis-source/ (issue #241); a row's `sourceFile` is
+// relative to the repo root.
+const sourceRoot = repoRoot
 
 // A page's prose as an ordered list of words, with what the import takes out
 // or rewrites left out: images, link targets, `[sic]` marks, Markdown
-// punctuation.
+// punctuation. A link's own text may itself hold a bracketed `[sic]` (issue
+// #236, the Mosaik-Register's own internal links), so the link pattern below
+// allows one level of nested `[…]` inside the label.
 function words(markdown: string): string[] {
 	return (
 		markdown
 			.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-			.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+			// Link text may itself carry one nested `[sic]` (e.g. the medienspiegel
+			// Zeitungen list, issue #233): a bare `[^\]]*` capture would stop at
+			// that inner `]` and miss the outer one.
+			.replace(/\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g, '$1')
 			.replaceAll('[sic]', '')
 			.match(/[^\s*_#>|\\-]+/g) ?? []
 	)
 }
 
-describe.skipIf(oldRepo === undefined)('written Xeniapolis bodies against the old repo', () => {
+describe('words', () => {
+	it('keeps a link’s own text when its label holds a nested [sic], dropping only the href', () => {
+		expect(words('[Atelier uznd [sic] Innovatoren](/alt/pfad)')).toEqual([
+			'Atelier',
+			'uznd',
+			'Innovatoren',
+		])
+	})
+})
+
+describe('written Xeniapolis bodies against the source pages', () => {
 	// Written pages that cite one source each; a page fed by several sources
 	// (Viertel, Zentrum) is a composition, not a copy.
 	const targetCounts = new Map<string, number>()
@@ -78,7 +94,27 @@ describe.skipIf(oldRepo === undefined)('written Xeniapolis bodies against the ol
 	// chronik/erlangen-1997 takes its metadata from its mapped source
 	// (fuehrung/netzwerk-der-innovatoren.mdx, the event notice) but its body
 	// from the Führung start page, so its mapped source doesn't hold its words.
-	const BODY_FROM_ANOTHER_SOURCE = new Set(['chronik/erlangen-1997'])
+	// mitwirkende is the credits Seite written in #221: its body is this repo's own
+	// sentence, the list comes from the Aufsätze.
+	// The Telepolis Dossier's own index.mdx (issue #234): its mapped source,
+	// telepolis/index.mdx, is the old repo's own migration note about its
+	// archive (Rechtschreib-/[sic]-Konvention, nicht übernommene Seiten,
+	// fehlende Bilder) — not 1996 Xenia prose, so the Dossier states the same
+	// facts in its own words rather than transcribing it.
+	const BODY_FROM_ANOTHER_SOURCE = new Set([
+		'chronik/erlangen-1997',
+		'mitwirkende',
+		'bibliothek/dossiers/xenia-in-telepolis-95',
+	])
+	// atelier-fuer-innovatoren's own source file (issue #234) carries a pair of
+	// C1 control bytes (U+0084/U+0093, confirmed with `od -c`) around
+	// "Wissensarchitekturen" — mojibake from the old site's own Windows-1252
+	// quotation marks, not valid characters the Verbatim-Regel can preserve.
+	// The written page keeps the plain word; `words()` has no decoration rule
+	// for control characters, so this one word-order check can't see past them.
+	const WORD_ORDER_EXEMPT = new Set([
+		'bibliothek/dossiers/xenia-in-telepolis-95/atelier-fuer-innovatoren',
+	])
 	const singleSource = rows.filter(
 		(row) =>
 			row.status === 'migrated' &&
@@ -86,6 +122,7 @@ describe.skipIf(oldRepo === undefined)('written Xeniapolis bodies against the ol
 			row.target !== null &&
 			targetCounts.get(row.target.id) === 1 &&
 			!BODY_FROM_ANOTHER_SOURCE.has(row.target.id) &&
+			!WORD_ORDER_EXEMPT.has(row.target.id) &&
 			fs.existsSync(path.join(contentDir, row.target.id, 'index.mdx')),
 	)
 
@@ -103,7 +140,7 @@ describe.skipIf(oldRepo === undefined)('written Xeniapolis bodies against the ol
 			if (written.includes('Platzhalter')) continue
 			const source = splitDocument(
 				row.sourceFile ?? '',
-				fs.readFileSync(path.join(oldRepo ?? '', row.sourceFile ?? ''), 'utf8'),
+				fs.readFileSync(path.join(sourceRoot, row.sourceFile ?? ''), 'utf8'),
 			).body
 
 			const sourceWords = words(source)

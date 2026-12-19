@@ -1,0 +1,14 @@
+{
+	"summary": { "migrated": 1 },
+	"rows": [
+		{
+			"source": "/ins/aufstz01.html",
+			"status": "migrated",
+			"sourceFile": null,
+			"target": { "kind": "seite", "id": "beispiel" },
+			"viertel": null,
+			"note": "Seite.",
+			"unclear": null
+		}
+	]
+}

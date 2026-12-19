@@ -169,6 +169,8 @@ const eslintConfig = defineConfig([
 		'out/**',
 		'build/**',
 		'next-env.d.ts',
+		// Source texts copied verbatim from the old repo (issue #241), never edited here.
+		'docs/reference/xeniapolis-source/**',
 	]),
 	{
 		// The files eslint-config-next registers its plugins for.

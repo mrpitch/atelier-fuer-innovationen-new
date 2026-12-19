@@ -1,14 +1,24 @@
 // The Xeniapolis import's completion gate (issue #179, epic #170): checks the
 // approved mapping table and the finished content tree, then writes a report
-// of every page that still holds placeholder content.
+// of every page that still holds placeholder content. The same run also
+// carries the source-text gate (issue #229, epic #228): a sentence-level
+// comparison of each source page against its migrated target. The source
+// pages live in this repo under docs/reference/xeniapolis-source/ (issue
+// #241), so the gate runs without an external path.
 //
-//   pnpm xeniapolis:check [content-dir] [mapping-file] [report-file]
+//   pnpm xeniapolis:check [content-dir] [mapping-file] [report-file] [source-root] [source-report-file]
 //
-// Exits non-zero when a row of the mapping table stays `unmapped`, or a
-// `deferred`/`excluded` row's target was written where #170's own sub-issues
-// could have written it. The report is informational: a page with missing
-// fields, Platzhalter or missing alt texts doesn't fail the run, only the two checks above
-// do.
+// Exits non-zero when a row of the mapping table stays `unmapped` or
+// `deferred`, a `deferred`/`excluded` row's target was written where #170's
+// own sub-issues could have written it, a `migrated` row's target still
+// holds Platzhalter prose in its body, the source-text gate finds a source
+// sentence missing from its target with no standing `unclear` exception, a
+// row's `sourceFile` is missing, a file in the source folder has no row, or
+// a row without a `sourceFile` has no `note` (issue #239: Dossier and Mosaik
+// included, no longer exempt). The completion report stays informational for
+// everything else: a missing frontmatter field or alt text doesn't fail the
+// run. `source-root` is the directory the mapping's `sourceFile` paths are
+// relative to and defaults to the repo root.
 import fs from 'node:fs'
 import { register } from 'node:module'
 import path from 'node:path'
@@ -26,10 +36,23 @@ const mappingFile = path.resolve(
 const reportFile = path.resolve(
 	process.argv[4] ?? path.join(repoRoot, 'docs/reference/xeniapolis-completion-report.md'),
 )
+const sourceRoot = path.resolve(process.argv[5] ?? repoRoot)
+const sourceReportFile = path.resolve(
+	process.argv[6] ?? path.join(repoRoot, 'docs/reference/xeniapolis-source-gate-report.md'),
+)
+
+const INVENTORY_NAME = 'xeniapolis-source-map.json'
 
 const { deriveId, kindOfPath, splitDocument } = await import('../src/lib/content/index')
-const { deferredOrExcludedWritten, findPageFindings, unmappedRows } =
-	await import('./xeniapolis-gate-rules')
+const {
+	deferredOrExcludedWritten,
+	deferredRows,
+	findPageFindings,
+	migratedPlaceholderFindings,
+	unmappedRows,
+} = await import('./xeniapolis-gate-rules')
+const { findSourceFinding, liveCompanion, rowsToCompare, rowsWithoutNote, sourceFileProblems } =
+	await import('./xeniapolis-source-gate-rules')
 
 // Reads each page's own raw frontmatter and body with splitDocument, the
 // same way docs-check.mts reads docs/*.md, rather than buildContentGraph's
@@ -58,13 +81,19 @@ const table = JSON.parse(fs.readFileSync(mappingFile, 'utf8'))
 const unmapped = unmappedRows(table)
 const leaked = deferredOrExcludedWritten(table, writtenIds)
 
-const findings = documentFiles
-	.map((relativePath) => {
-		const id = deriveId(relativePath)
-		const raw = fs.readFileSync(path.join(contentDir, relativePath), 'utf8')
-		const { frontmatter, body } = splitDocument(relativePath, raw)
-		return findPageFindings(id, kindOfPath(relativePath), frontmatter, body)
-	})
+// Read once, shared by the completion gate's own findings below and the
+// source-text gate further down — both want every page's id and body, the
+// completion gate also its frontmatter and kind.
+const pages = documentFiles.map((relativePath) => {
+	const id = deriveId(relativePath)
+	const raw = fs.readFileSync(path.join(contentDir, relativePath), 'utf8')
+	const { frontmatter, body } = splitDocument(relativePath, raw)
+	return { id, kind: kindOfPath(relativePath), frontmatter, body }
+})
+const bodyById = new Map(pages.map((page) => [page.id, page.body]))
+
+const findings = pages
+	.map((page) => findPageFindings(page.id, page.kind, page.frontmatter, page.body))
 	.filter((finding) => finding !== undefined)
 
 // The generated report's own review date: bump it when the generator's text is reviewed, so a rerun stays byte-identical.
@@ -72,16 +101,26 @@ const LAST_REVIEWED = '2026-12-04'
 
 const code = (text: string) => `\`${text}\``
 
-const report = [
+// The frontmatter block every generated Xeniapolis report shares, title and
+// description its own.
+const frontmatter = (title: string, description: string, lastReviewed: string) => [
 	'---',
 	'type: reference',
-	'title: Xeniapolis completion report',
-	'description: Abschluss-Gate of the Xeniapolis import (#179) - every page that leaves a required field empty or absent, still holds its scaffolded Platzhalter value in a field or body, or has an image with no alt text or a Platzhalter alt text.',
+	`title: ${title}`,
+	`description: ${description}`,
 	'tags: [xeniapolis, import, migration, draft]',
 	'status: draft',
-	`last_reviewed: ${LAST_REVIEWED}`,
+	`last_reviewed: ${lastReviewed}`,
 	'---',
 	'',
+]
+
+const report = [
+	...frontmatter(
+		'Xeniapolis completion report',
+		'Abschluss-Gate of the Xeniapolis import (#179) - every page that leaves a required field empty or absent, still holds its scaffolded Platzhalter value in a field or body, or has an image with no alt text or a Platzhalter alt text.',
+		LAST_REVIEWED,
+	),
 	'# Xeniapolis completion report',
 	'',
 	`Generated by ${code('pnpm xeniapolis:check')} from ${code(path.relative(repoRoot, mappingFile))} and every ${code('index.mdx')} under ${code(path.relative(repoRoot, contentDir))}. A page is listed here once it leaves a required frontmatter field empty or absent, still holds its scaffolded ${code('Platzhalter')} value in a frontmatter field or its body, or has an image whose alt text is empty or a ${code('Platzhalter')}. A missing alt text stays empty (epic #170) and is listed apart from a Platzhalter alt text.`,
@@ -103,9 +142,96 @@ const report = [
 fs.mkdirSync(path.dirname(reportFile), { recursive: true })
 fs.writeFileSync(reportFile, report)
 
+// The source-text gate (issue #229, epic #228) compares the transcribed MDX
+// under docs/reference/xeniapolis-source/ with the content tree (issue #241).
+const SOURCE_DIR = 'docs/reference/xeniapolis-source'
+const sourceFolder = path.join(sourceRoot, SOURCE_DIR)
+const sourceFilesOnDisk = new Set(
+	fs.existsSync(sourceFolder)
+		? fs
+				.readdirSync(sourceFolder, { recursive: true, withFileTypes: true })
+				.filter((entry) => entry.isFile() && entry.name !== INVENTORY_NAME)
+				.map((entry) =>
+					path
+						.relative(sourceRoot, path.join(entry.parentPath, entry.name))
+						.split(path.sep)
+						.join('/'),
+				)
+		: [],
+)
+
+const sourceFindings = rowsToCompare(table, writtenIds)
+	.map((row) => {
+		if (row.sourceFile === null || row.target === null) return undefined
+		const sourcePath = path.join(sourceRoot, row.sourceFile)
+		if (!fs.existsSync(sourcePath)) return undefined
+		const { body: copyBody } = splitDocument(row.sourceFile, fs.readFileSync(sourcePath, 'utf8'))
+		// The verbatim live text beside the copy (issue #243) is part of the source.
+		const companion = liveCompanion(row.sourceFile)
+		const livePath = companion === null ? null : path.join(sourceRoot, companion)
+		const liveBody =
+			livePath !== null && fs.existsSync(livePath) ? fs.readFileSync(livePath, 'utf8') : ''
+		const sourceBody = liveBody === '' ? copyBody : `${copyBody}\n\n${liveBody}`
+		return findSourceFinding(row, sourceBody, bodyById.get(row.target.id) ?? '')
+	})
+	.filter((finding) => finding !== undefined)
+
+const sourceExceptions = sourceFindings.filter((finding) => finding.exception !== null)
+const sourceHits = sourceFindings.filter((finding) => finding.exception === null)
+
+{
+	// The generated source report's own review date: bump it when the generator's text is reviewed, so a rerun stays byte-identical.
+	const SOURCE_LAST_REVIEWED = '2026-12-18'
+
+	const findingLines = (finding: (typeof sourceFindings)[number]) => [
+		`- ${code(finding.source)} → ${code(`${finding.target.kind} ${finding.target.id}`)}: ${finding.coveragePercent}% Abdeckung, ${finding.missingSentences.length} von ${finding.totalSentences} Sätzen fehlen${finding.exception === null ? '' : ` — Ausnahme: ${finding.exception}`}`,
+		...finding.missingSentences.map((sentence) => `  - ${code(sentence)}`),
+	]
+
+	const sourceReport = [
+		...frontmatter(
+			'Xeniapolis source-text gate report',
+			'Satzweiser Abgleich jeder Xeniapolis-Quellseite mit ihrem migrierten Ziel (#229) - fehlende Sätze und Abdeckung je Seite, Navigationszeilen ausgenommen.',
+			SOURCE_LAST_REVIEWED,
+		),
+		'# Xeniapolis source-text gate report',
+		'',
+		`Generated by ${code('pnpm xeniapolis:check')} from ${code(path.relative(repoRoot, mappingFile))}, every ${code('index.mdx')} under ${code(path.relative(repoRoot, contentDir))} and the transcribed MDX under ${code(path.relative(repoRoot, sourceFolder))}. Each row with a source file and an already-written target (Dossier and Mosaik-Baustein included) is compared sentence by sentence, normalized text, navigation lines excluded. A row the mapping table already marks ${code('unclear')} is listed under Ausnahmen with that note as its own justification, not under Treffer — the table already explains why a 1:1 match can't hold there. A Treffer fails the run (issue #239); an Ausnahme does not.`,
+		'',
+		'## Treffer',
+		'',
+		...(sourceHits.length === 0 ? ['None.'] : sourceHits.flatMap(findingLines)),
+		'',
+		'## Ausnahmen',
+		'',
+		...(sourceExceptions.length === 0 ? ['None.'] : sourceExceptions.flatMap(findingLines)),
+		'',
+	].join('\n')
+
+	fs.mkdirSync(path.dirname(sourceReportFile), { recursive: true })
+	fs.writeFileSync(sourceReportFile, sourceReport)
+
+	console.log(
+		`xeniapolis:check: source-text gate: ${sourceHits.length} Treffer, ${sourceExceptions.length} Ausnahmen, report written to ${sourceReportFile}`,
+	)
+}
+
 const failures = [
+	...sourceFileProblems(
+		table,
+		(file) => fs.existsSync(path.join(sourceRoot, file)),
+		sourceFilesOnDisk,
+	),
+	...rowsWithoutNote(table).map((row) => `${row.source}: no sourceFile and no note`),
 	...unmapped.map((row) => `${row.source}: unmapped`),
+	...deferredRows(table).map((row) => `${row.source}: deferred`),
 	...leaked.map((row) => `${row.target?.id}: ${row.status} page is written into the content tree`),
+	...migratedPlaceholderFindings(table, findings).map(
+		(finding) => `${finding.id}: migrated target still holds Platzhalter text`,
+	),
+	...sourceHits.map(
+		(finding) => `${finding.source} → ${finding.target.id}: source-text gate reports a gap`,
+	),
 ]
 
 if (failures.length > 0) {

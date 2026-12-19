@@ -1,0 +1,14 @@
+{
+	"summary": { "migrated": 1 },
+	"rows": [
+		{
+			"source": "/q/ausnahme.html",
+			"status": "migrated",
+			"sourceFile": "docs/xeniapolis/beispiel.mdx",
+			"target": { "kind": "seite", "id": "beispiel-ausnahme" },
+			"viertel": null,
+			"note": "Beispielseite für den Ausnahme-Fall.",
+			"unclear": "docs/xeniapolis/beispiel.mdx fasst mehrere Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+		}
+	]
+}

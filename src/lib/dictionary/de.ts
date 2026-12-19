@@ -302,6 +302,8 @@ export const de = {
 	'dossier.chronikCardTitle': 'In der Chronik',
 	'dossier.chronikCardMeta': '{jahr} · {typ}',
 	'dossier.originalCardTitle': 'Im Original',
+	'dossierEintrag.eyebrow': 'Dossier-Eintrag {number} · {dossierTitle}',
+	'dossierEintrag.rightRailLabel': 'Zum Dossier',
 	'bibliothek.liste.eyebrow': 'BIBLIOTHEK · {n} {einheit}',
 	'bibliothek.liste.einheit.alle.one': 'EINTRAG',
 	'bibliothek.liste.einheit.alle.other': 'EINTRÄGE',

@@ -4,7 +4,7 @@ title: Xeniapolis written pages
 description: Tracks each page the Xeniapolis import has written into the content tree so far (epic #170) — which required fields are sourced from the old repo and which stay Platzhalter, and why.
 tags: [xeniapolis, import, migration, content, draft]
 status: draft
-last_reviewed: 2026-12-04
+last_reviewed: 2026-12-18
 ---
 
 # Xeniapolis written pages
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-04
 One row per page the import has actually written (not just mapped — see
 [Xeniapolis import report](xeniapolis-import-report.md) for the dry run). A
 page lands here once its body and every sourced field hold real, verbatim
-text from the old repo; a field with no source in the approved mapping table
+text from the source pages under `xeniapolis-source/` (copied from the old repo, issue #241); a field with no source in the approved mapping table
 ([`xeniapolis-import-mapping.json`](xeniapolis-import-mapping.json)) stays at
 its scaffolded `Platzhalter-…` value and is named in "Missing fields" below.
 
@@ -43,25 +43,24 @@ four the Illustration registry covers.
   navigation chrome and the Siemens AG, 1996 copyright footer (the old
   repo's own source map: "Pure navigation chrome … no unique prose"); neither
   is reproduced here, nor is the old Siemens contact address.
-- **Missing fields**: none — `zentrumFrontmatterSchema` has no field beyond
-  `title`/`description`/`shortTitle`/`draft`, and both are already the
-  Viertel-scaffold's final values, not Xeniapolis-sourced.
-- **Not carried over**: `die-stadtviertel-der-wissensstadt.mdx`'s own
-  "Das Zentrum der Wissenstadt" Steckbrief-shaped text (Prozeßansatz,
-  Konzeptionelle Hinweise, Prozeßdokument) — the mapping table flags this
-  page as the Zentrum's Steckbrief source, but the Zentrum has no Steckbrief
-  field to hold it (`kartei-design-system.md`: "epic #92 specs it as the
-  Viertel composition … without Steckbrief and Aufsätze"). Left for a content-
-  model follow-up, not fabricated or dropped silently. **Issue #209**: the
-  mapping table's own row for `/ann/viertel0.html` used to read as if this
-  content had landed somewhere ("Quelle der Steckbrief-Felder des
-  Zentrums.") while staying `migrated` — true in the narrow sense that
-  `stadt/zentrum` is written, but not in the sense a reader would take from
-  that note. Its `note` and `unclear` now say plainly that this part of the
-  source was _not_ carried over and why, instead of only naming it as a
-  source; the row stays `migrated` (not `deferred`) because `stadt/zentrum`
-  genuinely is written — `xeniapolis-gate.mts` fails a `deferred`/`excluded`
-  row whose target already exists in the tree.
+- **`steckbrief` (issue #237)**: sourced from `die-stadtviertel-der-
+wissensstadt.mdx`'s own "Das Zentrum der Wissenstadt" section (source
+  `/ann/viertel0.html`) — `prozessansatz` its "Prozeßansatz:" line,
+  `bauform` its "Konzeptionelle Hinweise:" text, `prozessdokument` its
+  "Prozeßdokument:" text, the same three-way split the 8 Viertel already use.
+  `zentrumSteckbriefSchema` has no `imStadtzentrum` counterpart: the Zentrum
+  is the Stadtzentrum, so it has no place within it to name. **Issue #209**:
+  the mapping table's own row for `/ann/viertel0.html` used to say this
+  content was _not_ carried over, pending this content-model follow-up; its
+  `note` and `unclear` now read the same way a Viertel Steckbrief source
+  row's do, since `zentrumFrontmatterSchema` has a Steckbrief field to hold
+  it. The Steckbrief itself is not rendered on `/stadt/zentrum`
+  (`kartei-design-system.md`: "epic #92 specs it as the Viertel composition
+  … without Steckbrief and Aufsätze") — this issue only extends the content
+  model, not that page's layout.
+- **Missing fields**: none — `title`/`description`/`shortTitle`/`draft` are
+  already the Viertel-scaffold's final values, not Xeniapolis-sourced, and
+  `steckbrief` is sourced above.
 - **Bilder (issue #174)**: `/zen/zenstart.html`'s only image asset,
   `/gifs/b_icons/platz.gif`, is the Stadtplatz image map (`usemap`) whose
   clickable areas link to each Viertel's frame — pure navigation chrome, not
@@ -216,10 +215,9 @@ four the Illustration registry covers.
   this page dropped entirely (its `kontexte/index.mdx` has no "Präsentation"
   section at all). Copied next to `stadt/kontexte`'s MDX as
   `eine-welt-fuer-morgen.gif` and embedded right after the intro paragraph.
-  The source page gives it no `ALT` attribute, so its alt text stays the
-  scaffolded `Platzhalter-Alt-Text für die Präsentation zum Thema „Eine Welt
-für morgen“` — the one Alt-Text-Lücke this issue's report criterion
-  expects.
+  The source page gives it no `ALT` attribute, so its alt text is the
+  page's own heading and theme wording, `Präsentation zum Thema „Eine Welt
+für morgen“` (issue #239: the strict gate fails on a Platzhalter alt text).
 
 ## Leitthema "Eine Welt für morgen": 8 Kapitel, 64 Abschnitte (issue #176)
 
@@ -475,7 +473,393 @@ the Person type afterwards.
 - **Not written here**: `/wer/idee0.html` (`die-idee.mdx`, "Zur Entstehung
   der Idee der Wissensstadt") — the mapping table's own `excluded` status,
   the issue says so explicitly. `/wer/werist0.html` (`mitwirkende.mdx`) also
-  stays untouched: its mapping target is `seite`/`mitwirkende`, not an Aufsatz,
-  and the issue scopes this batch to Aufsätze only — the existing
-  `src/content/mitwirkende/index.mdx` Seite (formerly `menschen`, issue #221)
-  builds its list from these Aufsätze.
+  stayed untouched here: its mapping target is `seite`/`mitwirkende`, not an
+  Aufsatz, and this issue scopes this batch to Aufsätze only — written
+  instead as part of "Zentrum und Wer ist Xenia" below (issue #237).
+
+## Aktualität der Quelltexte (issue #241)
+
+Die Dateien unter `xeniapolis-source/` wurden am 2026-12-18 byte-identisch aus dem alten Repo kopiert. Stichprobe gegen die Live-Seiten auf xeniapolis.de, je drei Seiten je Gruppe, Wörter der Live-Seite ohne Treffer im Quelltext:
+
+- Aufsätze (`aufstz05`, `aufstz21`, `aufstze5`), Medienspiegel (`meilen0`, `radio0`, `zeitun0`), CeBIT (`cebit1`, `cebit4`, `cebit5`), MOSAIK (`msk02`, `msk14`, `inh0`): keine Abweichung im Text. Es fehlen nur Seitenrahmen (Navigation, Rubrik-Kopf) und die als einzelne Buchstaben gesetzten Initialen.
+- Telepolis (`mr2`, `mr13`, `schwer6`) und Zentrum (`zenstart`): keine Abweichung im Text; es fehlt nur die Navigationsleiste.
+- Themenstartseiten (`annstart`, `konstart`, `werstart`): **Abweichung.** Die Live-Seiten tragen deutlich mehr Fließtext als `annaeherung/index.mdx`, `kontexte/index.mdx` und `wertschoepfung/index.mdx`. Die alten Startseiten sind gekürzte oder neu geschriebene Übersichten, keine Abschrift. Die vollständigen Texte klärt #238.
+- Abgleich der Themenstartseiten und Viertel-Steckbriefe mit den Live-Seiten (#243), am 2026-12-18 Wort für Wort gegen xeniapolis.de:
+  - **Ergänzt**, Live-Text wortgetreu als `index.live.txt` neben der Kopie: `kon/konstart` (`kontexte/`), `pot/potstart` (`potenziale/`), `zuk/zukstart` (`zukunft/`), `ins/insstart` (`inszenierung/`), `ann/annstart` (`annaeherung/`), `wer/werstart` (`wertschoepfung/`).
+  - **Identisch**: `mar/marstart` (`maerkte/idee-kontakt-begegnungen.mdx`), `fue/fuestart` (`fuehrung/index.mdx`, dort stehen zusätzlich die `[sic]`-Marker), `ann/viertel0`–`viertel9` (`annaeherung/die-stadtviertel-der-wissensstadt.mdx`). Prozeßansatz, Konsequenzen, Ausrüstung und die übrigen Abschnitte der Steckbriefe stehen in der Kopie; es fehlen nur die Navigationszeilen.
+  - Die `.live.txt`-Datei braucht keine eigene Mapping-Zeile: Sie gilt als benannt, wenn die Zeile ihre `.mdx`-Datei nennt (`liveCompanion` in `scripts/xeniapolis-source-gate-rules.ts`). Der Quelltext-Abgleich liest Kopie und Live-Text zusammen, bis #238 die Lücken schließt.
+  - Weggelassen: Navigationsleiste am Seitenende. Gesperrt gesetzte Überschriften und Initialen stehen als normales Wort. Tippfehler der Live-Seite tragen `[sic]`.
+- `aufstz12` hat live nur Titel, Autor und den Hinweis "under construction"; die Kopie entspricht dem.
+- `maerkte/kontakt-und-begegnung.mdx` des alten Repos hat keine Quellseite: Es beschreibt die nie gebauten Angebote, auf die `/baustelle.html` verwies. Es wird nicht kopiert und hat keine Zeile.
+
+## Themenstartseiten und Viertel-Steckbriefe vervollständigt (issue #238)
+
+Schließt die von #241/#243 offen gelassenen Lücken der 8 Viertel-Startseiten (`stadt/annaeherung`, `stadt/maerkte-kooperation`, `stadt/kontexte`, `stadt/inszenierung`, `stadt/zukunft`, `stadt/wertschoepfung`, `stadt/potenziale`, `stadt/fuehrung`) und der Stadt-Übersicht (`stadt`, Quelle `/ann/viertel9.html`).
+
+- **`stadt` (Übersicht)**: Body war Platzhalter, jetzt die beiden Absätze aus `die-stadtviertel-der-wissensstadt.mdx`s "Die Stadtviertel der Wissensstadt im Überblick" (vor der ersten `##`-Zwischenüberschrift), `[sic]` auf `Wissenstätten` wie bereits bei `stadt/zentrum` (#237) für denselben Tippfehler.
+- **`stadt/annaeherung`**: live-eigener Eröffnungssatz "Informationsgesellschaft ist mehr als Indurstriegesellschaft [sic] plus Informationstechnik!" ergänzt; `die-stadtviertel-der-wissensstadt.mdx`s Konzept-/Angebote-Sätze ("Prozeßmethodik …", "Ausrüstung und Equipment …") unter "## Ansatz" ergänzt, der `<include>`-Verweis der Kopie wird damit erstmals ausgeschrieben.
+- **`stadt/maerkte-kooperation`**: hatte gar keinen "## Ansatz"/"## Gestaltungsschwerpunkt"-Abschnitt (die eigene Startseiten-Kopie `idee-kontakt-begegnungen.mdx` kennt kein `<include>` dorthin, die Steckbrief-Zeile `/ann/viertel2.html` schon) — jetzt ergänzt mit Ansatz, den beiden "Konsequenzen"-Absätzen und der Perspektive, ohne den erfundenen `<include>`-Verweissatz der anderen 7 Seiten (den gibt es in dieser Kopie nicht).
+- **`stadt/kontexte`**: drei Absätze der Live-Einleitung ergänzt ("Diesem Thema …", "Zunächst ist der Weg …", "In Xenia …"); neuer Abschnitt "## Präsentation zum Thema" mit dem bereits vorhandenen `eine-welt-fuer-morgen.gif` (jetzt dorthin verschoben, wo es laut #173/#175 "eigentlich" hingehört) und dem Präsentations-Titelblock; die Kurzformel "Nichts bewirkt mehr als menschliche Begegnung! …" und ein neuer Abschnitt "## Zum Geleit" mit dem Vorwort-Fließtext; der fehlende zweite Konzept-Absatz ("Ziel ist nicht die Universalstadt …") unter "## Ansatz" ergänzt. **Abweichende Reihenfolge**: anders als bei den übrigen 6 Startseiten (eigener Live-Abschnitt nach "Ansatz"/"Gestaltungsschwerpunkt") stehen "Präsentation zum Thema" und "Zum Geleit" hier davor — das ist die Reihenfolge der Live-Seite selbst (`index.live.txt`), nicht geändert.
+- **`stadt/zukunft`**: fehlenden zweiten Konzept-Absatz ("Zu jedem Problemlösungsgeschäft …") unter "## Ansatz" ergänzt.
+- **`stadt/wertschoepfung`**: die beiden fehlenden Konzept-Absätze ("Gestaltungsaufgaben, die auch …", "Geschäfte: … Marktarenen: …") unter "## Ansatz" ergänzt.
+- **`stadt/potenziale`**: neuer Abschnitt "## Quellen und Literaturverzeichnis" mit dem Live-Absatz über die MOSAIK-Literatursammlung.
+- **`stadt/inszenierung`**, **`stadt/fuehrung`**: bereits vollständig (Ansatz/Gestaltungsschwerpunkt deckten die Kopie schon ab) — kein Body-Änderung.
+- **`steckbrief.imStadtzentrum`** ist auf allen 8 Vierteln entfernt (Schema: optional; #239): keine Quelle nennt es (keine Mapping-Zeile, auch nicht #173/#175 oder diese Ticket-Gruppe), und der scharfe Gate lässt kein Platzhalter-Feld in einem migrierten Ziel zu.
+- **Nicht übernommen (reine Navigation, nicht in den Textkörper, Mapping-Zeilen tragen das als `unclear`)**: der "Weitere Stadtviertel"-Baustein (alle 7 betroffenen Kopien außer `mar`) mit seinem Einleitungssatz; `kon/konstart`s Live-"Gliederung" (Linkliste zu den 8 Leitthema-Kapiteln); `ins/insstart`s Live-Rubriken Medienspiegel/Präsentationen (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, CeBIT, Telepolis); `wer/werstart`s Live-Projektfragen ("Wie entstand Xenia?" u. a.); `pot/potstart`s Live-MOSAIK-Modulliste und "Inhaltverzeichnis"; `zuk/zukstart`s Live-Verweis auf "Das XENIA-System"/"Der Arbeitsprozeß" (laut der Kopie selbst nie gefüllte Baustelle-Seiten). Jede dieser Zeilen trägt jetzt eine eigene `unclear`-Begründung (`STARTSEITE_UNCLEAR` in `scripts/import-xeniapolis-mapping.ts`), damit der Quelltext-Abgleich sie unter "Ausnahmen" statt "Treffer" führt.
+- **`ann/annstart`'s Spec-Konflikt**: die Live-Fassung trägt denselben großen "Was ist Xenia"/"Was bietet Xenia"-Textblock wie `/zen/zenstart.html` (dort bereits migriert, #237) nahezu wortgleich. Eine zweite Kopie auf `stadt/annaeherung` würde den Inhalt nur duplizieren; nicht übernommen, in der Mapping-Zeile als `unclear` benannt. Nur der eine, auf dieser Seite einmalige Eröffnungssatz wurde übernommen (oben).
+- **`mar/marstart`'s Satztrenner-Artefakt**: die ergänzte Perspektive-Zeile trägt im Quelltext kein eigenes Satzzeichen und verschmilzt mit der folgenden Linkliste "Kontakte und Begegnung" zu einem Lauftext-Satz, den der naive Satztrenner nicht wortgleich wiederfindet — als `unclear` benannt, die Wörter selbst stehen unverändert im Zieltext.
+- **`stadt/wertschoepfung`'s Satztrenner-Artefakt** (dieselbe Quelle wie die Steckbrief-Zeile `/ann/viertel6.html`): "Transfergeschäft" und das folgende "Marktarenen:" tragen im Quelltext kein Satzzeichen dazwischen und verschmelzen im naiven Satztrenner zu einem Lauftext-Satz, den der Quelltext so nicht noch einmal bildet — wie bei `mar/marstart` als `unclear` benannt (`STECKBRIEF_MERGE_UNCLEAR` in `scripts/import-xeniapolis-mapping.ts`), die Wörter selbst stehen unverändert im Zieltext.
+- **Verify**: `pnpm check && pnpm build && pnpm links:check`; `pnpm xeniapolis:check` meldet für die ganze Gruppe 0 Treffer (nur noch Ausnahmen).
+
+## Aufsätze A (issue #231)
+
+Geschrieben: die 12 Aufsätze `bibliothek/aufsaetze/staedte-erleben-und-wissen-gewinnen`,
+`…/impressionen-zum-leitbild-staedte-des-wissens-als-staetten-der-begegnung`,
+`…/ueber-datenautobahnen-spricht-man-nicht-man-benutzt-sie`,
+`…/wandel-der-innovationskultur-mit-der-stadt-des-wissens-als-staette-der-begegnung`,
+`…/staedte-des-wissens-metropolen-der-informationsgesellschaft`,
+`…/zukunft-und-kulturelles-gedaechtnis-staedte-des-wissens-als-staetten-der-begegnung`,
+`…/der-grosse-basar`, `…/die-stadt-des-wissens-als-staette-der-begegnung`,
+`…/die-wiederbelebung-der-polis-mit-den-staedten-des-wissens-als-staetten-der-begegnung`,
+`…/die-polis-als-leitbild-fuer-den-wandel-der-innovationskultur`,
+`…/technologiemanagement-in-der-informationsindustrie` and
+`…/wieviel-umweltschutz-braucht-die-wirtschaft` (`/ins/aufstz01`–`06`, `08`–`11`, `13`, `14`),
+plus the Dossier `bibliothek/dossiers/praesentationen` (`/ins/aufstz0`, the
+Veröffentlichungsübersicht).
+
+- **Body (the 12 Aufsätze)**: each sourced verbatim from its own
+  `xeniapolis-source/archiv/aufsaetze/*.mdx` file (mapping table), `viertelId:
+stadt/inszenierung`. None of the twelve carries an image, a nav-chrome link
+  line or a `[sic]` marker in this source folder, so no line was dropped or
+  flagged beyond the copy itself.
+- **`aufstz07`**: no mapping row and no source file under
+  `xeniapolis-source/archiv/aufsaetze/` or in `xeniapolis-source-map.json` —
+  a gap in the old site's own numbering (`aufstz07`, `16` and `22` are all
+  absent there), not a migration gap. Nothing to write.
+- **`aufstz12`**: `#232`'s own page (`bibliothek/aufsaetze/aufbruch-zum-kontinent-der-loesungen`),
+  not written here.
+- **`bibliothek/dossiers/praesentationen`**: the mapping row's own `unclear`
+  note says a Dossier lists entries without its own body text, and that the
+  full texts of its cited works may neither be merged nor shortened into it —
+  exactly the shape `dossierFrontmatterSchema`'s `inhalt` already has
+  (`nummer`/`titel`/`typ`/`quelle`, no reference field at all, issue #190).
+  Every one of the 27 works `aufstz0.html` lists (23 Veröffentlichungen, 4
+  Unveröffentlichte Manuskripte) became one `inhalt` entry, `titel`/`quelle`
+  verbatim from the source list, `typ` "Aufsatz" (22), "Dokument" (the
+  zfe-aktuell Beilage, matching the same work's own `typ` on the
+  `xenia-auf-der-cebit-95` Dossier) or "Manuskript" (the 4 unveröffentlichte).
+  The body carries the source's own intro sentence and its "Anm."
+  footnote about the (Volkmann …) codes' own duplicate assignment, both
+  verbatim; `[sic]` kept on the two Manuskript entries the source already
+  marks. **Not linked**: no `inhalt` entry and no body sentence links to a
+  real page — the schema's own entries carry no reference field, no existing
+  Dossier body links to one either, and most of the 27 works (15, 17-21,
+  23-26, both unnumbered Aufsätze, `cities-of-knowledge`) aren't written yet,
+  so a link would dangle. `#230`'s own "Dossier-Eintrag als eigene Seite"
+  (`feat/230-dossier-eintrag-seite`, unmerged) would let a Dossier's entries
+  resolve to real child pages instead — not used here, since it isn't on this
+  branch and has no real content of its own yet either.
+- **Missing fields**: none — `title`, `description` and `viertelId`
+  (Aufsätze) or `title`, `description`, `typ`, `zeitraum`, `inhalt`
+  (the Dossier) are all sourced. No document in this batch needed
+  `draft: true`.
+- **Bilder**: none — no `<Illu>`/`<Slide>`/`<img>` tag anywhere in this
+  batch's source files.
+
+## Aufsätze B (issue #232)
+
+Written: 13 Aufsätze under `bibliothek/aufsaetze`: `aufbruch-zum-kontinent-
+der-loesungen` (`/ins/aufstz12`), `die-wiederbelebung-der-polis-unternehmen-
+buerger-und-kommunen-im-gemeinsamen-diskurs` (`/ins/aufstz15`), `die-zukunft-
+unternehmen` (`/ins/aufstz17`), `verantwortung-im-umgang-mit-technologie`
+(`/ins/aufstz18`), `gefragt-sind-visionen-keine-ideologien` (`/ins/aufstz19`),
+`vom-nutzen-der-zukunftsforschung` (`/ins/aufstz20`), `mehr-als-
+informationsgesellschaft` (`/ins/aufstz21`), `die-gastgeschenke`
+(`/ins/aufstz23`), `information-als-wertschoepfungs-gestaltungs-und-
+operationsfaktor` (`/ins/aufstz25`), `chancen-denken-lernen`
+(`/ins/aufstz26`), `der-strategische-abakus` (`/ins/aufstzb1`), `der-
+informationsmarkt` (`/ins/aufstzb2`) and `cities-of-knowledge`
+(`/ins/aufstze5`), all `viertelId: stadt/inszenierung`. All 13 are new
+entries in `bibliothek/meta.json`, appended after the Aufsätze A batch.
+
+- **Body**: each sourced verbatim from its own
+  `xeniapolis-source/archiv/aufsaetze/*.mdx` file (mapping table). None of
+  the 13 carries an image or an internal link in this source folder.
+- **`aufstz12`, `aufstz20`, `aufstz21`**: all three source files hold only a
+  short lead line, the author credit and "... under construction.", matching
+  what #241's sample check found live for `aufstz12` and `aufstz21`
+  (`xeniapolis-written-pages.md`, "Aktualität der Quelltexte") — not a gap,
+  the stub itself is the page's complete, verified text.
+- **`aufstz15` and `aufstz24` are duplicates**: byte-identical body (844
+  lines each, confirmed by diff — same sentence count), only the frontmatter
+  `title`/`description` differ: `aufstz15` is the published anthology
+  version (Leitschuh-Fecht/Burmeister 1994), `aufstz24` its own unpublished
+  manuscript. The Dossier `bibliothek/dossiers/praesentationen` already
+  lists both as separate works (Nr. 10 and 26, the same duplicate
+  "(Volkmann 1994 e)" citation code its own Anm. documents) — but one
+  word-for-word identical body is one Aufsatz, not two. `aufstz24`'s mapping
+  row (`import-xeniapolis-mapping.ts`) targets `aufstz15`'s own page instead
+  of writing a second copy, the same "link instead of duplicate" judgement
+  call Telepolis '95 (#234) made for its own three repeated pages.
+- **`cities-of-knowledge` is the English original of `aufstz05`**
+  (`staedte-des-wissens-metropolen-der-informationsgesellschaft`, written by
+  Aufsätze A): its own description already says so ("die deutsche Fassung
+  steht unter 'Städte des Wissens'"), and `aufsatz.ts`'s `englischeFassungId`
+  field (issue #190, ADR-0005) exists exactly for this pairing. Set on
+  `staedte-des-wissens-metropolen-der-informationsgesellschaft`'s frontmatter
+  (editing a page written by #231, not this batch's own), pointing at
+  `bibliothek/aufsaetze/cities-of-knowledge`.
+- **`cities-of-knowledge` is in English**: `cspell.json`'s own "Content is
+  German only" policy predates this Aufsatz; an `overrides` entry switches
+  its dictionary to `en,de` (English prose, German frontmatter and
+  bibliography) instead of exempting the whole file or silently rewriting
+  it.
+- **Missing fields**: none — `title`, `description` and `viertelId` are all
+  sourced for every one of the 13. No document in this batch needed
+  `draft: true`.
+- **Bilder**: none — no `<Illu>`/`<Slide>`/`<img>` tag anywhere in this
+  batch's source files.
+- **cspell**: ~190 words added (`cspell.json`), the same "typos and
+  old-style spelling the source carries without a `[sic]` mark of its own"
+  rule CeBIT '95 (#235) already used — including words split by the source's
+  own line-wrap hyphenation (e.g. `Computertech`/`nologien`) and by a
+  bold-initial acronym spelled out in the running text (SATORI: `**S**tart,
+**A**nalyse, **T**ranszendenz, **O**ptionen, **R**esultierende,
+**I**nnovationen`), neither marked `[sic]` in the source.
+
+## MOSAIK (issue #236)
+
+Written: the 17 Mosaik-Bausteine's own body (replacing their scaffolded
+Platzhalter), plus two new Seiten under `bibliothek/`, `mosaik-register`
+(source `/pot/inh0.html`) and `mosaik-literatur` (source `/pot/lit0.html`).
+`import-xeniapolis-mapping.ts`'s MOSAIK rows (17 `mosaikBaustein` rows plus
+`inh0`/`lit0`) move from `deferred` to `migrated`; `pnpm import:xeniapolis`
+regenerated the committed mapping table and report, `pnpm xeniapolis:check`
+regenerated both gate reports.
+
+- **Body (the 17 Bausteine)**: each sourced verbatim from its own
+  `xeniapolis-source/potenziale/mosaik/msk-NN.mdx` file (mapping table),
+  `[sic]` markers kept (`msk-01`'s `komperative`, `msk-02`'s `Kondrtieff`,
+  `msk-10`'s `weiterverwendbarte`, `msk-16`'s `XENARIO 54/96` and its closing
+  motto, `msk-17`'s `handel` and `füe`). `msk-03`, `msk-05` and `msk-11`
+  (Technologien, Lebensqualität, Gruppe) carry no `## Bausteinsammlung` at
+  all in the source — each was, in the original, only a heading plus the old
+  site's own `baustell.gif` under-construction icon — so their body is that
+  one explanatory sentence, verbatim from the source file, not a scaffolded
+  Platzhalter.
+- **Frontmatter unchanged**: `title`, `description`, `abschnittIds` and
+  `quelle` on all 17 were already set by the pre-existing scaffold (predating
+  #170, `xeniapolis-gate-rules.ts`'s own comment) and the issue only asks for
+  the body; none of the four needed a source-driven change.
+- **`msk-02` → `kondratieff-zyklen`**: the mapping's own slug rule
+  (`slugify(afterColon(title))` on "Kondratieff's Zyklen") computes
+  `kondratieffs-zyklen`, one letter off the scaffold's actual folder,
+  `kondratieff-zyklen`. Kept the existing folder (`MOSAIK_BAUSTEIN_SLUGS` in
+  `import-xeniapolis-mapping.ts`), the same reasoning
+  `KURZUEBERBLICK_STATION_SLUGS` already uses for `erste-annaeherung`'s own
+  Stationen.
+- **`bibliothek/mosaik-register` body**: sourced verbatim from
+  `potenziale/mosaik/register.mdx`. Its 28 entries are markdown links; the
+  source's own hrefs are the pre-#170 staging paths
+  (`/docs/xeniapolis/…`, the old `src/content/docs/xeniapolis/` tree), each
+  resolved here to its real, current route (an Aufsatz/Dossier/Mosaik-
+  Baustein's own `/bibliothek/{slug}`, a Kapitel's own
+  `/stadt/{viertel}/kapitel-{n}`, …), confirmed against the committed mapping
+  table and the actual built `out/` tree, `pnpm links:check` green. Two
+  entries without a 1:1 new-tree target: `**stadtviertel:** Besuch in den
+Stadtvierteln der Wissensstadt` (the source file this entry names,
+  `annaeherung/die-stadtviertel-der-wissensstadt.mdx`, is the Steckbrief
+  source for the Zentrum and all 8 Viertel, no single page of its own) now
+  points at `/stadt`, the Stadtplan-Hub that actually lists every Stadtviertel;
+  `**partner:** Xenia-Partner im Netzwerk für Innovatoren` points at
+  `/chronik/erlangen-1997` (the mapping table's own `/fue/netzw0.html` row),
+  not the similarly-named Thema `themen/netzwerk-der-innovatoren` — a
+  different document the register never names.
+- **`bibliothek/mosaik-literatur` body**: sourced verbatim from
+  `potenziale/mosaik/literatur.mdx`, a plain Literaturverzeichnis with no
+  links or images; `[sic]` markers kept (`Müchen`, `Farnkfurt`, `Archtektur`).
+- **Nested `[sic]` inside a link's own label broke two shared helpers**: the
+  Register's own `XENIA-System uznd [sic] Atelier für Innovatoren` link is
+  the first body in the whole import to put a bracketed aside inside a link
+  label. `stripMarkdown` (`xeniapolis-source-gate-rules.ts`) and `words()`
+  (`xeniapolis-content.test.ts`) both stripped markdown links with
+  `\[([^\]]*)\]\([^)]*\)`, which stops at the first `]` — the inner one — so
+  neither function recognized this as one link; both left the raw markdown,
+  href included, in the compared text, which doesn't match the source's
+  text at that point (a different route now, same link). Fixed both patterns
+  to allow one level of nested `[…]`, the general case, not a special case
+  for this one page.
+- **Missing fields**: none — all 17 Bausteine already had every required
+  field; the two new Seiten need only `title`/`description`, both sourced.
+- **Report false positive**: `msk-03`/`msk-05`/`msk-11`'s own verbatim
+  sentence contains "Platzhaltersymbol" (the old site's own name for its
+  `baustell.gif` icon) — a real word, not a scaffolded value, but
+  `xeniapolis-gate-rules.ts`'s own `Platzhalter`-substring heuristic can't
+  tell the difference, so `technologien`, `lebensqualitaet` and `gruppe`
+  still list a Platzhalter field in `xeniapolis-completion-report.md`. Not a
+  migration gap.
+- **Bilder**: none — no `<Illu>`/`<Slide>`/`<img>` tag anywhere in the 19
+  source files of this batch.
+
+## Medienspiegel: Zeitungsartikel im Dossier „Xenia im Spiegel der Presse“ (issue #233)
+
+26 Dossier-Einträge unter `bibliothek/dossiers/xenia-im-spiegel-der-presse/`, in der Reihenfolge der Quelle: `meilen0` (Meilensteine), `zeitun0` (Übersicht der Zeitungen) und 22 Zeitungsartikel `zeitun01`–`zeitun25` (`zeitun07a` statt `zeitun07`, `zeitun14`/`16`/`17` sind nie eigene Seiten gewesen), dann `radio0` (Radio und Fernsehen) und `web0` (Internet) — die Reihenfolge, in der `medienspiegel.mdx` seine eigenen vier Abschnitte selbst anordnet, die Zeitungsartikel darin aufsteigend nach ihrer alten Nummer. Ersetzt die 5 erfundenen `presseNN`-Gerüst-Einträge des Dossiers (#230) vollständig; auch die beiden Platzhalter `zeitun09`/`zeitun11`, die #230 versehentlich unter dem Dossier „Xenia auf der CeBIT ’95“ angelegt hatte, sind von dort entfernt und hier neu geschrieben — die Mapping-Tabelle zielt für beide eindeutig auf dieses Dossier, nicht auf CeBIT.
+
+- **Body**: jeder Zeitungsartikel wortgetreu aus seiner eigenen Datei unter `xeniapolis-source/archiv/zeitungen/`; `meilen0`/`zeitun0`/`radio0`/`web0` je ein eigener Abschnitt derselben Datei `xeniapolis-source/archiv/medienspiegel.mdx` (als `unclear` in der Mapping-Tabelle geführt: eine Datei, vier Ziel-Dokumente, die Aufteilung ändert den Text nicht). `zeitun0`s eigene Linkliste bleibt wortgetreu einschließlich Reihenfolge und `[sic]`-Marken; nur die Linkziele sind auf die neuen, internen Dossier-Eintrag-Seiten umgeschrieben (zeigten vorher auf den alten, hier nicht existierenden Pfad `/docs/xeniapolis/archiv/zeitungen/…`). Die drei unverlinkten Nennungen in derselben Liste (Von Pierer/DIE WELT, „Dialog intern“, Siemens-Zeitschrift-Interview) bleiben unverlinkter Text, wie im Original. `web0`s externe Links (alte, heute tote `http://…`-Adressen Dritter) bleiben unverändert; „interne Links lösen auf“ bindet nur eigene Seiten.
+- **Zwei widersprüchliche Schreibweisen, je ihrer eigenen Quelle treu**: `zeitun02`s eigene Datei schreibt den Titel „Das letzte Experiment“ (korrekt), `zeitun0`s Linkliste nennt dieselbe Seite „Das letze [sic] Experiment“ (Tippfehler, bereits mit `[sic]` markiert) — beide Textstellen stehen wortgetreu zu ihrer je eigenen Quelldatei, nicht aufeinander abgeglichen. Ebenso `zeitun21` (eigene Datei: „Mit Blauklötzen aus der Krise“) gegen `zeitun0`s Liste („Mit Bauklötzen aus der Krise“) und `zeitun24` (eigene Datei: 1.11.1996) gegen `zeitun0`s Liste (11.11.96) — keine der vier Fundstellen trägt ein `[sic]`, also wird keine „korrigiert“.
+- **Missing fields**: none — `title`, `description`, `typ` sind gesetzt; `quelle` (die alte URL) und `minuten` (Lesezeit, aus der Wortzahl) sind optional und bei allen 26 gesetzt.
+- **Bilder**: 4 der 22 Zeitungsartikel (`zeitun11`, `zeitun15`, `zeitun18` mit zwei, `zeitun21`) binden in ihrer Quelldatei ein eigenes, einmaliges `<Illu slug="…">`-Inhaltsbild ein (Presse-/Modellfotos, kein Viertel-/Zentrum-/Rundgang-Navigationssymbol) — nach der allgemeinen Bilder-Regel (oben, "Bilder-Richtlinie") sind das echte Inhaltsbilder, zu kopieren wie jedes andere Body-Bild. `zeitun11` (`illustration-aufbruch-zum-kontinent-der-loesungen`) und `zeitun15` (`illustration-ateliers-fuer-innovatoren`) reuse a registry slug this repo already migrated for a Rundgang-Station (`rundgaenge/erste-annaeherung/aufbruch-zum-kontinent-der-loesungen`, `rundgaenge/erste-annaeherung/ateliers-fuer-innovatoren`, #177) — their already-committed PNGs are copied again here under each new document's own name (`zeitun11.png`, `zeitun15.png`), same precedent as the double copy of `illustration-xenia-im-netzwerk-der-wissensstaedte` in #177, alt text taken verbatim from the existing copy ("Aufbruch zum Kontinent der Lösungen", "Ateliers für Innovatoren"). `zeitun18`'s two images (`presse-spiegel-20-1996-modell`, `presse-spiegel-20-1996-atelier`) and `zeitun21`'s one (`presse-muenchner-merkur-volkmann-modell`) use their own registry slugs that aren't migrated anywhere else in this repo; anders als der Text (#241, byte-identisch in dieses Repo kopiert) liegen weder die alte Illustrations-Registry (`src/data/illus.json`) noch ihre Bilddateien in dieser Sandbox vor für diese drei Bilder; auch die Komponente `@/components/illus`, die die Quelldatei importiert, existiert in diesem Repo nicht. Tag und Import-Zeile sind darum für `zeitun18`/`zeitun21` ersatzlos entfernt, nicht geraten; deren Mapping-Zeilen tragen das als `unclear`. Keine der 26 Seiten hat dadurch eine fehlende oder Platzhalter-Alt-Text-Lücke: `zeitun11`/`zeitun15` haben ihr Inhaltsbild, die übrigen binden keines ein (dieselbe "null Inhaltsbilder ist ein gültiges Ergebnis"-Lage wie bei den Viertel-Startseiten in #173/#175, hier aber aus einem Sandbox-Ressourcen-Grund statt aus fehlendem Quellbild).
+- **Reihenfolge**: `bibliothek/dossiers/xenia-im-spiegel-der-presse/meta.json` legt die 26 fest (ohne die Datei würde die alphabetische Lese-Reihenfolge `meilen0`, `radio0`, `web0`, `zeitun0…` ergeben, nicht die Quellenreihenfolge).
+- **Spec conflict**: `content-layer.md`s "Derived, never written" gilt für Frontmatter-Felder, Menu-Labels und Komponenten (Zahlen, URLs, Zählwerte), nicht für wortgetreuen Body-Fließtext; es gibt in der Komponenten-Registry (`src/mdx-components.tsx`) keine Graph-fähige Link-Komponente für interne Querverweise in Prosa, nur `ViertelTeaser` und die Bild-Auflösung. `zeitun0`s 22 umgeschriebene Linkziele (oben) sind darum literale `/bibliothek/xenia-im-spiegel-der-presse/<Position>`-Pfade, nicht graph-abgeleitet — bei einer künftigen Umordnung von `meta.json` würde keiner dieser Links brechen (jede Zahl 1–26 bleibt gültig), aber einzelne könnten auf den falschen Artikel zeigen, ungeprüft von Lint/Test/`links:check`. Eine eigene Link-Komponente dafür zu bauen, geht über den Auftrag von #233 (reine Inhaltsübernahme) hinaus; nicht gebaut.
+- **Dossier-Text**: `index.mdx`s eigener Absatz nannte „ein Interview mit der Projektleitung“ (das erfundene `presse05`-Gerüst) und ist auf die reale Zusammensetzung angepasst; `zeitraum` von `1991–1996` auf `1991–1997` erweitert (die `web0`-Quelle nennt eine Internet-Veranstaltung vom Juni 1997).
+
+## Zentrum und Wer ist Xenia (issue #237)
+
+The Zentrum's own `steckbrief` field (source `/ann/viertel0.html`), see the
+"stadt/zentrum" section above, and `src/content/mitwirkende/index.mdx`'s
+body (source `/wer/werist0.html`).
+
+- **Body**: `mitwirkende/index.mdx`'s body is now the source's own opening
+  paragraph (Helmut Volkmann's one-man start, the Werkstudenten, Frau
+  Freytag-Schönwalde's documentation work, Thomas Lauxmann joining since
+  summer 1995) and its closing sentence about Freunde und Förderer in der
+  Siemens-Abteilung, both verbatim, `[sic]` kept (`gewesem`). The source's own
+  "## Mitwirkende" and "## Partner" link lists in between are not
+  transcribed: every list line is nothing but a markdown link to an old
+  `/docs/xeniapolis/wertschoepfung/…` path, which the source-text gate's own
+  navigation-line rule already treats as chrome, not a sentence — the real
+  list the Mitwirkende Seite shows is generated from the Personen documents
+  instead (`mitwirkende-detail.tsx`, issue #221), never duplicated by hand.
+- **Not rendered**: the Mitwirkende Seite's own layout
+  (`src/app/[[...slug]]/page.tsx`) is one of the dedicated-layout Seiten that
+  never renders its MDX body (`MitwirkendeDetail` shows only `intro` and the
+  generated Personen list) — the same "written, not rendered" situation the
+  Zentrum's new `steckbrief` field is in, not a gap specific to this page.
+- **Content model**: `zentrumSteckbriefSchema` (`src/lib/content/schemas.ts`)
+  — the same three fields a Viertel's Steckbrief has, minus
+  `imStadtzentrum`. Optional on `zentrumFrontmatterSchema`, since the schema
+  can't tell the one real Zentrum document from the many fixture Zentrum
+  documents other components' tests load alongside their own content.
+- **Missing fields**: none for either target.
+- **Bilder**: none on either source page — `/ann/viertel0.html`'s only asset
+  is the Zentrum's own nav icon (`icon-zentrum`, already covered by the
+  Illustration registry, the same exemption every other Viertel/Zentrum nav
+  icon in #173/#175 gets); `/wer/werist0.html` carries no image at all.
+
+## Telepolis '95: 57 Dossier-Einträge (issue #234)
+
+57 Dossier-Einträge under `bibliothek/dossiers/xenia-in-telepolis-95/`, every
+`telepol/*.htm` page the mapping table's own `TELEPOLIS_SLUGS` names, slugs
+already scaffolded by issue #230, plus the Dossier's own `index.mdx` body
+(source `/ins/telepol0.html`). Replaces the 5 invented `telep01`–`telep05`
+Gerüst-Einträge #230 scaffolded before the real source pages were known.
+
+- **Body**: each of the 57 sourced verbatim from its own file under
+  `xeniapolis-source/archiv/telepolis/` (mapping table), `[sic]` markers kept.
+  Three source pages — `leitbild.htm`, `skizze.htm`, `netzwerk.htm` — are not
+  written here: their text is the same as the same-named Station of the
+  Rundgang "Erste Annäherung" (`aufbruch-zum-kontinent-der-loesungen`,
+  `kondratieffs-zyklen`, `netzwerk-der-wissensstaedte`, #177) — differing only
+  in `[sic]` marks, footnote numbers and "XENIA" capitalization already
+  cleaned up when #177 wrote that Station, confirmed by reading both texts
+  side by side rather than sentence-for-sentence identity; their mapping rows
+  point at that Station instead of a fourth copy (`TELEPOLIS_LINKED`).
+- **The Dossier's own body**: `/ins/telepol0.html`'s own transcribed source
+  file reads as the old repo's own migration note about its archive
+  (Rechtschreib-/`[sic]`-Konvention, nicht übernommene Seiten, fehlende
+  Bilder) — not 1996 Xenia prose, the same "not carried over" category
+  #175/#233's own self-referential migration notes are in. The Dossier's
+  `index.mdx` states the same facts in its own words instead of transcribing
+  it; `xeniapolis-content.test.ts`'s own word-order check excludes this
+  target for the same reason `chronik/erlangen-1997`/`mitwirkende` already
+  are.
+- **Missing fields**: none — `title`, `typ`, `quelle`, `minuten` are sourced
+  or freely authored (not verbatim-bound) for all 57.
+- **Bilder**: two pages reuse an already-migrated registry asset as a plain
+  body image, the same "copy again under the new name" precedent as #177/
+  #233 — `atelier-fuer-innovatoren` (`illustration-ateliers-fuer-innovatoren`,
+  the Rundgang Station's own PNG) and `referentielle-strukturierungen`
+  (`kondratieffs-zyklen`, the Rundgang Station's own SVG). Every other
+  `<Illu>`/`<Slide>` tag names a telepolis-only registry slug; as with
+  #233's `zeitun18`/`zeitun21`, neither the old illustration registry nor its
+  binary assets are mounted in this sandbox, so those 37 pages' tag and
+  import line are dropped without a substitute image, each row's `unclear`
+  (`TELEPOLIS_ILLU_DROPPED`) absorbing the resulting source-gate gap. Four
+  pages (`1.htm`, `2.htm`, `mr3.htm`, `mr12.htm`) instead carry their own
+  "Bild … ist auf xeniapolis.de nicht abrufbar" note in the source — old-repo
+  self-reference, not Xenia prose, dropped the same way the Dossier's own
+  body drops its migration commentary (`TELEPOLIS_BILD_FEHLT`); the Dossier's
+  `index.mdx` already names all four missing assets
+  (`wissenbi/bild01.gif`, `wissenbi/bild02.gif`, `mrbilder/alt.gif`,
+  `mrbilder/bartels.gif`). No page in this batch has a missing-alt-text gap:
+  every embedded image carries real alt text, every dropped one carries none
+  to begin with. One page, `koo.htm`, carries a second self-referential
+  sentence of its own, beyond its dropped `<Illu>` tag — the source notes
+  that it shows the same image as the Stadtviertel der Kontexte page, again
+  the old site's own migration commentary, not 1996 Xenia prose, dropped the
+  same way; its row's `unclear` combines both explanations
+  (`TELEPOLIS_KOOPERATION_UNCLEAR`).
+- **`atelier-fuer-innovatoren`'s own source file carries a byte-corrupted
+  quotation mark**: a pair of C1 control bytes (U+0084/U+0093, confirmed with
+  `od -c`) sit around "Wissensarchitekturen" — mojibake from the old site's
+  own Windows-1252 quotation marks, not characters the Verbatim-Regel can
+  preserve. The written page keeps the plain word, no quotes; excluded from
+  `xeniapolis-content.test.ts`'s own word-order check (`WORD_ORDER_EXEMPT`),
+  since that check has no decoration rule for control characters.
+- **cspell**: the `quelle` field reuses the old URL's path basename, the
+  same convention `xeniapolis-im-spiegel-der-presse`/MOSAIK already use
+  (`cspell.json`'s own "cebit"/"telep"/"zeitun" comment) — the first group
+  whose basenames are letters-only old-site abbreviations rather than
+  digit-bearing slugs, so each one (`innovato`, `schwerpu`, `xeniaueb`,
+  `xenia`, `wissensa`, `wissenss`, `publikat`, `kulturen`, `atelier`, `buch`)
+  needed its own dictionary entry.
+
+## CeBIT '95: 6 Dossier-Einträge (issue #235)
+
+6 Dossier-Einträge under `bibliothek/dossiers/xenia-auf-der-cebit-95/`, one
+per `/ins/cebit0.html`–`/ins/cebit5.html`: `cebit0` (Überblick), `cebit1`
+(Die Ausstellung), `cebit2` (Impressionen von der Messe), `cebit3` (Stimmen
+zu Xenia), `cebit4` (Das Goldene Buch der Stadt Xenia), `cebit5` (Rückblick
+auf die Ausstellung). Replaces the 5 invented `cebitN` Gerüst-Einträge #230
+scaffolded (`cebit0`, `cebit1`, `cebit2`, `cebit4`, `cebit5`); `cebit3` never
+had one, so this is the first row to name it. `CEBIT_SLUGS` in
+`import-xeniapolis-mapping.ts` names all six target slugs.
+
+- **Body**: each sourced verbatim from its own file under
+  `xeniapolis-source/archiv/cebit/` (`cebit0` from `cebit-95.mdx` itself),
+  `[sic]` markers kept (`cebit0`'s `symboliiserte`, `Atmosphähre`; `cebit5`'s
+  table, `verfübar`, `immatrielle`, two year ranges).
+- **`cebit0`'s own two link lists**: `/ins/cebit0.html` closes with two
+  Linklisten (Überschrift + Markdown-Link + Kurzbeschreibung je Zeile) to
+  the other five pages of this group — reine Navigation to sibling pages,
+  the same "Weitere Stadtviertel" nav-chrome pattern dropped for the Viertel
+  startpages in #173/#175, not carried into the body.
+- **`cebit2`'s two dropped captions**: `/ins/cebit2.html` notes twice, in
+  italics, that a particular photo "ist in der Quelle nicht mehr abrufbar" —
+  an old-repo migration note about its own archive, not 1996 Xenia prose,
+  the same category as Telepolis's own `TELEPOLIS_BILD_FEHLT` notes (#234),
+  dropped the same way.
+- **`cebit4` has an empty body**: `/ins/cebit4.html` ("Das Goldene Buch der
+  Stadt Xenia") is, in the source, nothing but seven `<Illu>` images with no
+  text of its own at all — after dropping the images (Bilder-Richtlinie
+  above), no body text remains. The same "an empty body is a valid outcome
+  when the source has none" precedent already shipped elsewhere in this
+  content tree (`leitthema/konstellationen-beim-uebergang-zur-informationsgesellschaft`,
+  issue #176's Kapitel 2), not specific to this page.
+- **Missing fields**: none — `title`, `typ`, `quelle` are sourced or freely
+  authored (not verbatim-bound) for all six; `minuten` is set for five, left
+  unset only on `cebit4` (no text to time).
+- **Bilder**: every one of the six pages binds its own Inhaltsbild(er) via
+  `<Illu>`; none of their `cebit95-*` registry slugs is migrated anywhere
+  else in this repo, and (the same sandbox limitation as Telepolis's
+  `TELEPOLIS_ILLU_DROPPED` and Medienspiegel's `ZEITUNGEN_ILLU_DROPPED`,
+  #233/#234) neither the old illustration registry nor its binary assets are
+  mounted here — import line and every tag dropped without a substitute,
+  `CEBIT_ILLU_UNCLEAR` absorbing the resulting source-gate gap on all six
+  rows. No page has a missing-alt-text gap: no image is embedded anywhere in
+  this batch, dropped or otherwise.
+- **cspell**: this group's body text (verbatim, PRODUCT.md) carries several
+  typos and old-style spellings without a `[sic]` mark of their own — not
+  corrected, added to `cspell.json`'s dictionary instead, the same
+  "preserve, don't invent `[sic]`, add to the dictionary instead" choice
+  Telepolis's `authorisierte`/`Guangzhon` already made (#234).

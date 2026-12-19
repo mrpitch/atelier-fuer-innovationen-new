@@ -26,10 +26,17 @@ afterEach(() => {
 	for (const dir of tmpFiles.splice(0)) fs.rmSync(dir, { recursive: true, force: true })
 })
 
-function runGate(contentDir: string, mappingFile: string, reportFile: string) {
-	return spawnSync('node', [scriptPath, contentDir, mappingFile, reportFile], {
-		encoding: 'utf8',
-	})
+function runGate(contentDir: string, mappingFile: string, reportFile: string, sourceRoot?: string) {
+	// Unless a source root is given, an empty one and a throwaway source report keep these runs off the repo's own source folder and report.
+	const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'xeniapolis-gate-root-'))
+	tmpFiles.push(scratch)
+	const emptySourceRoot = sourceRoot ?? scratch
+	const sourceReportFile = path.join(scratch, 'source-report.md')
+	return spawnSync(
+		'node',
+		[scriptPath, contentDir, mappingFile, reportFile, emptySourceRoot, sourceReportFile],
+		{ encoding: 'utf8' },
+	)
 }
 
 describe('xeniapolis:check', () => {
@@ -68,21 +75,74 @@ describe('xeniapolis:check', () => {
 		expect(result.stderr).toContain('excluded')
 	})
 
-	it('stays green when a deferred Mosaik Seite (bibliothek/mosaik-register) already exists, out of #170’s own scope', () => {
+	it('exits non-zero for a deferred Mosaik Seite (bibliothek/mosaik-register), no longer out of scope (issue #239)', () => {
 		const result = runGate(
 			path.join(fixtures, 'mosaik-seite/content'),
 			path.join(fixtures, 'mosaik-seite/xeniapolis-import-mapping.json'),
 			freshReportFile(),
 		)
 
-		expect(result.status, result.stderr).toBe(0)
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('/pot/reg0.html: deferred')
+		expect(result.stderr).toContain(
+			'bibliothek/mosaik-register: deferred page is written into the content tree',
+		)
 	})
 
-	it('stays green when a deferred Mosaik-Baustein target already exists, out of #170’s own scope', () => {
+	it('exits non-zero for a deferred Mosaik-Baustein target, no longer out of scope (issue #239)', () => {
 		const result = runGate(
 			path.join(fixtures, 'out-of-scope/content'),
 			path.join(fixtures, 'out-of-scope/xeniapolis-import-mapping.json'),
 			freshReportFile(),
+		)
+
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('/pot/msk01.html: deferred')
+		expect(result.stderr).toContain(
+			'bibliothek/mosaik-bausteine/beispiel: deferred page is written into the content tree',
+		)
+	})
+
+	it('exits non-zero and names the row when one stays deferred (issue #239)', () => {
+		const result = runGate(
+			path.join(fixtures, 'deferred/content'),
+			path.join(fixtures, 'deferred/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+		)
+
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('/ins/aufstz99.html: deferred')
+	})
+
+	it('exits non-zero and names the target when a migrated page still holds Platzhalter text (issue #239)', () => {
+		const result = runGate(
+			path.join(fixtures, 'migrated-placeholder/content'),
+			path.join(fixtures, 'migrated-placeholder/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+		)
+
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('beispiel: migrated target still holds Platzhalter text')
+	})
+
+	it('exits non-zero when the source-text gate reports a gap with no unclear exception (issue #239)', () => {
+		const result = runGate(
+			path.join(fixtures, 'source-gap/content'),
+			path.join(fixtures, 'source-gap/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+			path.join(fixtures, 'source-gap'),
+		)
+
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('source-text gate reports a gap')
+	})
+
+	it('stays green when the source-text gate finds a gap the row already marks unclear', () => {
+		const result = runGate(
+			path.join(fixtures, 'source-gap-exception/content'),
+			path.join(fixtures, 'source-gap-exception/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+			path.join(fixtures, 'source-gap-exception'),
 		)
 
 		expect(result.status, result.stderr).toBe(0)
@@ -143,6 +203,7 @@ describe('xeniapolis:check', () => {
 			path.join(repoRoot, 'src/content'),
 			path.join(repoRoot, 'docs/reference/xeniapolis-import-mapping.json'),
 			freshReportFile(),
+			repoRoot,
 		)
 
 		expect(result.status, result.stderr).toBe(0)

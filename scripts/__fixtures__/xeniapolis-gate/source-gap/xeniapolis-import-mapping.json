@@ -1,0 +1,14 @@
+{
+	"summary": { "migrated": 1 },
+	"rows": [
+		{
+			"source": "/q/beispiel.html",
+			"status": "migrated",
+			"sourceFile": "docs/reference/xeniapolis-source/beispiel.mdx",
+			"target": { "kind": "seite", "id": "beispiel" },
+			"viertel": null,
+			"note": "Seite.",
+			"unclear": null
+		}
+	]
+}

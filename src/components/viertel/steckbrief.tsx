@@ -31,10 +31,12 @@ function Steckbrief({ steckbrief, className, ...props }: SteckbriefProps) {
 				label={t('viertel.steckbrief.prozessdokument')}
 				wert={steckbrief.prozessdokument}
 			/>
-			<SteckbriefFakt
-				label={t('viertel.steckbrief.imStadtzentrum')}
-				wert={steckbrief.imStadtzentrum}
-			/>
+			{steckbrief.imStadtzentrum ? (
+				<SteckbriefFakt
+					label={t('viertel.steckbrief.imStadtzentrum')}
+					wert={steckbrief.imStadtzentrum}
+				/>
+			) : null}
 		</dl>
 	)
 }
