@@ -370,11 +370,14 @@ function decideContent(
 			}
 		}
 		if (n <= 8) {
+			const isWertschoepfung = VIERTEL[n - 1].code === 'wer'
 			return {
 				status: 'migrated',
 				target: { kind: 'viertel', id: viertelId(n - 1) },
 				note: 'Quelle der Steckbrief-Felder des Viertels (Prozeßansatz, Konzeptionelle Hinweise, Prozeßdokument).',
-				unclear: STECKBRIEF_UNCLEAR,
+				unclear: isWertschoepfung
+					? `${STECKBRIEF_UNCLEAR} ${WER_STECKBRIEF_MERGE_UNCLEAR}`
+					: STECKBRIEF_UNCLEAR,
 			}
 		}
 		return {
@@ -600,6 +603,14 @@ function decideContent(
 
 const STECKBRIEF_UNCLEAR =
 	'Eine MDX-Datei trägt die Steckbriefe aller Viertel und des Zentrums; ihre Aufteilung auf die einzelnen Ziele darf den Text nicht verändern.'
+
+// Wertschöpfung's own Steckbrief-Absatz (#238): "Transfergeschäft" and the
+// following "Marktarenen:" trägt im Quelltext kein Satzzeichen und
+// verschmilzt im naiven Satztrenner zu einem Lauftext-Satz, den der
+// Quelltext so nicht noch einmal bildet; die Wörter selbst stehen
+// unverändert im Zieltext (vgl. mar/marstart.html, #238).
+const WER_STECKBRIEF_MERGE_UNCLEAR =
+	'Die Zeile "Geschäfte: Content-Business, Equipmentgeschäft, Systemgeschäft, Transfergeschäft Marktarenen: …" trägt im Quelltext zwischen "Transfergeschäft" und "Marktarenen:" kein Satzzeichen und verschmilzt im naiven Satztrenner zu einem Lauftext-Satz, den der Quelltext so nicht noch einmal bildet; die Wörter selbst stehen unverändert im Zieltext.'
 
 // Every Viertel-Startseite's own copy ends on the same "Weitere Stadtviertel"
 // nav block (#173/#175): a link-only bullet list (already excluded by the
