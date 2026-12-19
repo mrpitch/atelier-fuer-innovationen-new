@@ -67,8 +67,8 @@ function buildStationGangart(graph: ContentGraph, ort: Ort): StationGangart {
 			: undefined
 
 	const erkundenLabel = ortIsViertel(ort)
-		? t('rundgang.gangartViertelErkunden', { number: formatTwoDigits(ort.number) })
-		: t('rundgang.gangartZentrumErkunden')
+		? t('stationGangartSwitch.viertelErkunden', { number: formatTwoDigits(ort.number) })
+		: t('stationGangartSwitch.zentrumErkunden')
 
 	return {
 		aktion,
