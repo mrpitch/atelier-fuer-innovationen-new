@@ -215,10 +215,9 @@ wissensstadt.mdx`'s own "Das Zentrum der Wissenstadt" section (source
   this page dropped entirely (its `kontexte/index.mdx` has no "Präsentation"
   section at all). Copied next to `stadt/kontexte`'s MDX as
   `eine-welt-fuer-morgen.gif` and embedded right after the intro paragraph.
-  The source page gives it no `ALT` attribute, so its alt text stays the
-  scaffolded `Platzhalter-Alt-Text für die Präsentation zum Thema „Eine Welt
-für morgen“` — the one Alt-Text-Lücke this issue's report criterion
-  expects.
+  The source page gives it no `ALT` attribute, so its alt text is the
+  page's own heading and theme wording, `Präsentation zum Thema „Eine Welt
+für morgen“` (issue #239: the strict gate fails on a Platzhalter alt text).
 
 ## Leitthema "Eine Welt für morgen": 8 Kapitel, 64 Abschnitte (issue #176)
 
@@ -505,7 +504,7 @@ Schließt die von #241/#243 offen gelassenen Lücken der 8 Viertel-Startseiten (
 - **`stadt/wertschoepfung`**: die beiden fehlenden Konzept-Absätze ("Gestaltungsaufgaben, die auch …", "Geschäfte: … Marktarenen: …") unter "## Ansatz" ergänzt.
 - **`stadt/potenziale`**: neuer Abschnitt "## Quellen und Literaturverzeichnis" mit dem Live-Absatz über die MOSAIK-Literatursammlung.
 - **`stadt/inszenierung`**, **`stadt/fuehrung`**: bereits vollständig (Ansatz/Gestaltungsschwerpunkt deckten die Kopie schon ab) — kein Body-Änderung.
-- **`steckbrief.imStadtzentrum`** bleibt auf allen 8 Vierteln Platzhalter: unverändert gegenüber #173/#175, dort als bewusst unsourced dokumentiert (keine Mapping-Zeile nennt es als Quelle); diese Ticket-Gruppe nennt es auch nicht.
+- **`steckbrief.imStadtzentrum`** ist auf allen 8 Vierteln entfernt (Schema: optional; #239): keine Quelle nennt es (keine Mapping-Zeile, auch nicht #173/#175 oder diese Ticket-Gruppe), und der scharfe Gate lässt kein Platzhalter-Feld in einem migrierten Ziel zu.
 - **Nicht übernommen (reine Navigation, nicht in den Textkörper, Mapping-Zeilen tragen das als `unclear`)**: der "Weitere Stadtviertel"-Baustein (alle 7 betroffenen Kopien außer `mar`) mit seinem Einleitungssatz; `kon/konstart`s Live-"Gliederung" (Linkliste zu den 8 Leitthema-Kapiteln); `ins/insstart`s Live-Rubriken Medienspiegel/Präsentationen (Meilensteine, Zeitungsberichte, Fernsehen und Radio, Internet, CeBIT, Telepolis); `wer/werstart`s Live-Projektfragen ("Wie entstand Xenia?" u. a.); `pot/potstart`s Live-MOSAIK-Modulliste und "Inhaltverzeichnis"; `zuk/zukstart`s Live-Verweis auf "Das XENIA-System"/"Der Arbeitsprozeß" (laut der Kopie selbst nie gefüllte Baustelle-Seiten). Jede dieser Zeilen trägt jetzt eine eigene `unclear`-Begründung (`STARTSEITE_UNCLEAR` in `scripts/import-xeniapolis-mapping.ts`), damit der Quelltext-Abgleich sie unter "Ausnahmen" statt "Treffer" führt.
 - **`ann/annstart`'s Spec-Konflikt**: die Live-Fassung trägt denselben großen "Was ist Xenia"/"Was bietet Xenia"-Textblock wie `/zen/zenstart.html` (dort bereits migriert, #237) nahezu wortgleich. Eine zweite Kopie auf `stadt/annaeherung` würde den Inhalt nur duplizieren; nicht übernommen, in der Mapping-Zeile als `unclear` benannt. Nur der eine, auf dieser Seite einmalige Eröffnungssatz wurde übernommen (oben).
 - **`mar/marstart`'s Satztrenner-Artefakt**: die ergänzte Perspektive-Zeile trägt im Quelltext kein eigenes Satzzeichen und verschmilzt mit der folgenden Linkliste "Kontakte und Begegnung" zu einem Lauftext-Satz, den der naive Satztrenner nicht wortgleich wiederfindet — als `unclear` benannt, die Wörter selbst stehen unverändert im Zieltext.
