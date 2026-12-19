@@ -51,8 +51,14 @@ const {
 	migratedPlaceholderFindings,
 	unmappedRows,
 } = await import('./xeniapolis-gate-rules')
-const { findSourceFinding, liveCompanion, rowsToCompare, rowsWithoutNote, sourceFileProblems } =
-	await import('./xeniapolis-source-gate-rules')
+const {
+	findSourceFinding,
+	liveCompanion,
+	pageText,
+	rowsToCompare,
+	rowsWithoutNote,
+	sourceFileProblems,
+} = await import('./xeniapolis-source-gate-rules')
 
 // Reads each page's own raw frontmatter and body with splitDocument, the
 // same way docs-check.mts reads docs/*.md, rather than buildContentGraph's
@@ -90,7 +96,8 @@ const pages = documentFiles.map((relativePath) => {
 	const { frontmatter, body } = splitDocument(relativePath, raw)
 	return { id, kind: kindOfPath(relativePath), frontmatter, body }
 })
-const bodyById = new Map(pages.map((page) => [page.id, page.body]))
+// The text each page carries for the source-text gate: body plus the strings of its frontmatter (issue #245).
+const bodyById = new Map(pages.map((page) => [page.id, pageText(page.frontmatter, page.body)]))
 
 const findings = pages
 	.map((page) => findPageFindings(page.id, page.kind, page.frontmatter, page.body))
@@ -160,7 +167,25 @@ const sourceFilesOnDisk = new Set(
 		: [],
 )
 
-const sourceFindings = rowsToCompare(table, writtenIds)
+const comparedRows = rowsToCompare(table, writtenIds)
+
+// A row's siblings: the other rows that split the same source file across
+// their own targets, plus the rows whose source page the row's own note names
+// (issue #245). A sentence a sibling's target carries is not missing, it sits
+// on the sibling's page: the note says where.
+const siblingBodies = (row: (typeof comparedRows)[number]) =>
+	table.rows
+		.filter(
+			(other: (typeof table.rows)[number]) =>
+				other !== row &&
+				other.target !== null &&
+				writtenIds.has(other.target.id) &&
+				((row.sourceFile !== null && other.sourceFile === row.sourceFile) ||
+					(row.unclear?.includes(other.source) ?? false)),
+		)
+		.map((other: (typeof table.rows)[number]) => bodyById.get(other.target?.id ?? '') ?? '')
+
+const sourceFindings = comparedRows
 	.map((row) => {
 		if (row.sourceFile === null || row.target === null) return undefined
 		const sourcePath = path.join(sourceRoot, row.sourceFile)
@@ -172,21 +197,34 @@ const sourceFindings = rowsToCompare(table, writtenIds)
 		const liveBody =
 			livePath !== null && fs.existsSync(livePath) ? fs.readFileSync(livePath, 'utf8') : ''
 		const sourceBody = liveBody === '' ? copyBody : `${copyBody}\n\n${liveBody}`
-		return findSourceFinding(row, sourceBody, bodyById.get(row.target.id) ?? '')
+		return findSourceFinding(row, sourceBody, bodyById.get(row.target.id) ?? '', siblingBodies(row))
 	})
 	.filter((finding) => finding !== undefined)
 
-const sourceExceptions = sourceFindings.filter((finding) => finding.exception !== null)
-const sourceHits = sourceFindings.filter((finding) => finding.exception === null)
+// A finding is a Treffer as soon as one missing sentence has no exception
+// (issue #245); a page whose every missing sentence is excused is an Ausnahme.
+const sourceExceptions = sourceFindings.filter((finding) => finding.unexcusedSentences.length === 0)
+const sourceHits = sourceFindings.filter((finding) => finding.unexcusedSentences.length > 0)
 
 {
 	// The generated source report's own review date: bump it when the generator's text is reviewed, so a rerun stays byte-identical.
-	const SOURCE_LAST_REVIEWED = '2026-12-18'
+	const SOURCE_LAST_REVIEWED = '2026-12-19'
 
-	const findingLines = (finding: (typeof sourceFindings)[number]) => [
-		`- ${code(finding.source)} → ${code(`${finding.target.kind} ${finding.target.id}`)}: ${finding.coveragePercent}% Abdeckung, ${finding.missingSentences.length} von ${finding.totalSentences} Sätzen fehlen${finding.exception === null ? '' : ` — Ausnahme: ${finding.exception}`}`,
-		...finding.missingSentences.map((sentence) => `  - ${code(sentence)}`),
-	]
+	// A Treffer lists the sentences no exception covers. An Ausnahme lists the
+	// sentences its note quotes; the ones a sibling target carries are counted,
+	// not listed (a split source file would repeat its whole text per page).
+	const findingLines = (finding: (typeof sourceFindings)[number]) => {
+		const isHit = finding.unexcusedSentences.length > 0
+		const listed = isHit ? finding.unexcusedSentences : finding.excusedSentences
+		const unlisted = isHit ? 0 : finding.missingSentences.length - listed.length
+		return [
+			`- ${code(finding.source)} → ${code(`${finding.target.kind} ${finding.target.id}`)}: ${finding.coveragePercent}% Abdeckung, ${finding.missingSentences.length} von ${finding.totalSentences} Sätzen fehlen${isHit ? `, ${finding.unexcusedSentences.length} ohne Ausnahme` : ''}${finding.exception === null ? '' : ` — Ausnahme: ${finding.exception}`}`,
+			...listed.map((sentence) => `  - ${code(sentence)}`),
+			...(unlisted > 0
+				? [`  - ${unlisted} weitere Sätze stehen auf Geschwister-Zielen derselben Quelldatei`]
+				: []),
+		]
+	}
 
 	const sourceReport = [
 		...frontmatter(
@@ -196,7 +234,7 @@ const sourceHits = sourceFindings.filter((finding) => finding.exception === null
 		),
 		'# Xeniapolis source-text gate report',
 		'',
-		`Generated by ${code('pnpm xeniapolis:check')} from ${code(path.relative(repoRoot, mappingFile))}, every ${code('index.mdx')} under ${code(path.relative(repoRoot, contentDir))} and the transcribed MDX under ${code(path.relative(repoRoot, sourceFolder))}. Each row with a source file and an already-written target (Dossier and Mosaik-Baustein included) is compared sentence by sentence, normalized text, navigation lines excluded. A row the mapping table already marks ${code('unclear')} is listed under Ausnahmen with that note as its own justification, not under Treffer — the table already explains why a 1:1 match can't hold there. A Treffer fails the run (issue #239); an Ausnahme does not.`,
+		`Generated by ${code('pnpm xeniapolis:check')} from ${code(path.relative(repoRoot, mappingFile))}, every ${code('index.mdx')} under ${code(path.relative(repoRoot, contentDir))} and the transcribed MDX under ${code(path.relative(repoRoot, sourceFolder))}. Each row with a source file and an already-written target (Dossier and Mosaik-Baustein included) is compared sentence by sentence, normalized text, navigation lines excluded. A row's ${code('unclear')} note excuses only the missing sentences it quotes, plus the sentences a sibling target of the same source file carries (issue #245). A page whose every missing sentence is excused is listed under Ausnahmen with its note as justification; any other missing sentence puts the page under Treffer, listed with just those sentences. A Treffer fails the run (issues #239, #245); an Ausnahme does not.`,
 		'',
 		'## Treffer',
 		'',

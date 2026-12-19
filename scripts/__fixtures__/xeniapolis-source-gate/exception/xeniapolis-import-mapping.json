@@ -8,7 +8,7 @@
 			"target": { "kind": "seite", "id": "beispiel-ausnahme" },
 			"viertel": null,
 			"note": "Beispielseite für den Ausnahme-Fall.",
-			"unclear": "docs/xeniapolis/beispiel.mdx fasst mehrere Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern."
+			"unclear": "docs/xeniapolis/beispiel.mdx fasst mehrere Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern. Nicht übernommen: »Zweiter Satz fehlt im Ziel.«"
 		}
 	]
 }
