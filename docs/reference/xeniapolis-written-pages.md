@@ -942,3 +942,13 @@ Vier Seiten behielten ihren Platzhalter-Body, obwohl die Quelle schon im Repo li
 - **`themen/futursysteme`**: `leitsatz` ist der Satz, den die Quelle selbst „Leitgedanke" nennt. Body: die zwei Absätze ab „Zukunftsaufgaben …" und der Abschnitt „Das Futursystem Xenia" aus `/zuk/zukstart.html` (ohne den Satz zum XENIA-System). Derselbe Text steht auf `stadt/zukunft`.
 - **`rundgaenge/besuch-im-zentrum/am-zentrum`**: `<Lead>` ist der erste Absatz des Stadtführer-Textes „Ein Besuch im Zentrum der Wissensstadt" (`/ann/besuch9.html`), das Zitat der Schluss „Wir beenden unseren kleinen Rundgang …". Der volle Text steht weiterhin im Rundgang.
 - **`/` (Startseite)**: Platzhalter-Satz entfernt, Body bleibt leer. Die alte Seite hat keinen Startseiten-Text (Mapping: `chrome`). Das Startbild `startbild.svg` ist ein graues Rechteck und trägt weiter einen Platzhalter-Alt-Text, bis ein echtes Bild vorliegt.
+
+## Scaffold-Seiten ohne Quelle entfernt (Nacharbeit zu #170)
+
+Vier Seiten stammen aus dem Gerüst vor dem Import, hatten keine Mapping-Zeile und keine Entsprechung auf xeniapolis.de (geprüft gegen die Frame-Seiten, `/ins/aufstz0.html`, `/pot/inh0.html` und die Wayback-CDX-Liste). Sie sind entfernt, ihre Verweise ebenso (Maintainer-Entscheidung). Die älteren Abschnitte oben nennen sie noch als damaligen Stand.
+
+- `bibliothek/aufsaetze/raeume-und-bedeutung` und `bibliothek/aufsaetze/wege-durch-die-stadt`: kein alter Aufsatz trägt diesen Titel. Verweise aus `bibliothekIds` der Startseite, `bibliothek/meta.json` und `weiterfuehrendIds` von `themen/futursysteme` entfernt.
+- `bibliothek/mosaik-bausteine/sammlung-baustein`: das Original hat 17 Mosaik-Bausteine (`/pot/msk01.html` bis `msk17.html`), `msk18.html` liefert 404. Aus beiden `meta.json` entfernt.
+- `chronik/gruendung-der-wissensstadt`: keine Quelle, `jahr: 1920` ohne Beleg.
+
+**Bleibt offen.** `rundgaenge/besuch-in-der-umgebung/die-umgebung-der-wissensstadt` hat ebenfalls keine Quelle (die alte Seite kennt nur die Überblicksseite `/ann/umgeb1.html`, die im Rundgang steht). Sie bleibt `draft`, weil ein Rundgang mindestens eine Station braucht (`station-order`). Die Seite zu entfernen setzt voraus, dass der Rundgang ohne Station gültig wird oder entfällt. `bibliothek` behält den Platzhalter-Body: die Übersicht hat keine Entsprechung auf der alten Seite, und ein leerer Body bricht den Build (`Invalid reference` beim Prerender von `/bibliothek`). Das Startbild der Startseite bleibt ein Platzhalter.

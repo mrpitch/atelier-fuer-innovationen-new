@@ -1,6 +1,4 @@
 [
-	"bibliothek/aufsaetze/raeume-und-bedeutung",
-	"bibliothek/aufsaetze/wege-durch-die-stadt",
 	"bibliothek/aufsaetze/forschungsarbeit",
 	"bibliothek/aufsaetze/projektgeschichte",
 	"bibliothek/aufsaetze/staedte-erleben-und-wissen-gewinnen",
@@ -49,6 +47,5 @@
 	"bibliothek/mosaik-bausteine/fokus-und-kontext",
 	"bibliothek/mosaik-bausteine/satori",
 	"bibliothek/mosaik-bausteine/wissensstadt",
-	"bibliothek/mosaik-bausteine/erfinderunternehmer",
-	"bibliothek/mosaik-bausteine/sammlung-baustein"
+	"bibliothek/mosaik-bausteine/erfinderunternehmer"
 ]
