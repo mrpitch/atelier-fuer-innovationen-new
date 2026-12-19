@@ -1,13 +1,13 @@
 import { cn } from 'cn'
 import type * as React from 'react'
 
+import { ViertelKachel } from '@/components/ui/viertel-kachel'
 import type { Viertel, Zentrum } from '@/lib/content'
 import { shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 
 import { ortIsViertel, stadtplanOrdnung } from './stadtplan-ordnung'
-import { ViertelKachel } from './viertel-kachel'
 
 interface StadtplanProps extends React.ComponentProps<'div'> {
 	// The 8 Viertel, in `stadt/meta.json` number order (ADR-0003).
@@ -20,7 +20,7 @@ function zentrumKachel(zentrum: Zentrum) {
 		<ViertelKachel
 			key={zentrum.id}
 			href={zentrum.url}
-			nummer={t('stadt.hub.zentrumNummer')}
+			nummer={t('zentrum.kachelNummer')}
 			pointer={t('stadt.hub.zentrumPointer')}
 			title={shortTitleOrTitle(zentrum)}
 			illustrationId={zentrum.id}
@@ -35,7 +35,7 @@ function viertelKachel(viertel: Viertel) {
 		<ViertelKachel
 			key={viertel.id}
 			href={viertel.url}
-			nummer={t('stadt.hub.kachelNummer', { number: formatTwoDigits(viertel.number) })}
+			nummer={t('viertel.kachelNummer', { number: formatTwoDigits(viertel.number) })}
 			pointer={
 				viertel.hinweis && t('stadt.hub.kachelHinweis', { title: viertel.hinweis.shortTitle })
 			}

@@ -1579,6 +1579,22 @@ describe('buildContentGraph', () => {
 		})
 	})
 
+	describe('Schauen Gangart lookup (issue #248)', () => {
+		it("pairs the Ort's own Station with its Schauen Rundgang", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'schauen-rundgang-valid'))
+
+			const gangart = graph.getSchauenGangart('stadt/mit-erstem')
+			expect(gangart?.station.id).toBe('rundgaenge/rundgang-a/station-erstem')
+			expect(gangart?.rundgang.id).toBe('rundgaenge/rundgang-a')
+		})
+
+		it('is undefined for an Ort no Rundgang visits', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'schauen-rundgang-valid'))
+
+			expect(graph.getSchauenGangart('stadt/ohne')).toBeUndefined()
+		})
+	})
+
 	describe('Start', () => {
 		it('parses tagline, heading, intro and zitat, zitat with its optional zusatz (issue #129)', () => {
 			const graph = buildContentGraph(path.join(fixturesDir, 'start-optional-fields-valid'))
@@ -1909,6 +1925,29 @@ describe('buildContentGraph', () => {
 				'themen/eine-welt-fuer-morgen',
 				'themen/zuletzt-im-weg',
 			])
+		})
+	})
+
+	describe('Lesen Gangart lookup (issue #248)', () => {
+		it("pairs a Viertel's own Kapitel with the Leitthema", () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'thema-valid'))
+
+			const gangart = graph.getLesenGangart('stadt/erste-viertel')
+			expect(gangart?.kapitel.id).toBe('leitthema/erstes-kapitel')
+			expect(gangart?.leitthema.id).toBe('themen/eine-welt-fuer-morgen')
+		})
+
+		it('is undefined for an Ort with no Kapitel of its own', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'thema-valid'))
+
+			expect(graph.getLesenGangart('stadt/zentrum')).toBeUndefined()
+		})
+
+		it('is undefined while the graph has no Leitthema, even with a Kapitel', () => {
+			const graph = buildContentGraph(path.join(fixturesDir, 'leitthema-valid'))
+
+			expect(graph.leitthema).toBeUndefined()
+			expect(graph.getLesenGangart('stadt/erste-viertel')).toBeUndefined()
 		})
 	})
 

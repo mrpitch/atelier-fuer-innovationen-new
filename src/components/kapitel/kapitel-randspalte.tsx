@@ -22,25 +22,28 @@ interface KapitelRandspalteProps extends React.ComponentProps<'div'> {
 // as props, like KapitelThemenWeg, so a fixture graph can exercise both
 // drop-out rules without the real content directory.
 function KapitelRandspalte({ graph, viertel, className, ...props }: KapitelRandspalteProps) {
-	const rundgang = graph.getSchauenRundgang(viertel.id)
-	const station = graph.getSchauenStation(viertel.id)
-	const stationen = rundgang ? graph.getStationenByRundgang(rundgang.id) : undefined
+	const gangart = graph.getSchauenGangart(viertel.id)
+	const stationen = gangart ? graph.getStationenByRundgang(gangart.rundgang.id) : undefined
 	const aufsaetze = graph.getAufsaetzeByViertel(viertel.id)
 
 	return (
 		<div data-slot="kapitel-randspalte" className={className} {...props}>
 			<div className="flex flex-col gap-10">
-				{rundgang && station && stationen && (
+				{gangart && stationen && (
 					<GangartBox
 						label={t('gangart.label')}
 						illustration={
-							<Illustration id={rundgang.id} label={rundgang.title} className="size-12 shrink-0" />
+							<Illustration
+								id={gangart.rundgang.id}
+								label={gangart.rundgang.title}
+								className="size-12 shrink-0"
+							/>
 						}
-						titel={t('gangart.titel', { number: station.number })}
+						titel={t('gangart.titel', { number: gangart.station.number })}
 						text={t('gangart.viertelLine', { title: viertel.title })}
 						action={{
-							label: t('gangart.ansehen', { number: station.number }),
-							href: station.url,
+							label: t('gangart.ansehen', { number: gangart.station.number }),
+							href: gangart.station.url,
 						}}
 						hinweis={<GangartBoxLesezeichenStatus stationen={stationen} />}
 					/>

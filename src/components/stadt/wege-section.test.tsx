@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import type { GangartKarteProps } from '@/components/viertel/gangart-karte'
+import type { GangartKarteProps } from '@/components/ui/gangart-karte'
 import { buildContentGraph } from '@/lib/content'
 
 import { WegeSection } from './wege-section'

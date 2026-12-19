@@ -2,6 +2,7 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
+import { SectionTitle } from '@/components/layout/section-title'
 import {
 	Table,
 	TableBody,
@@ -12,7 +13,6 @@ import {
 } from '@/components/ui/table'
 import { t } from '@/lib/dictionary'
 
-import { SectionTitle } from './section-title'
 import type { StadtTabelleCell, StadtTabelleData } from './stadt-tabelle-rows'
 
 function renderCell(data: StadtTabelleCell) {

@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import type * as React from 'react'
 
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { TestimonialsSection1 } from '@/components/pro-blocks/landing-page/testimonials-sections/testimonials-section-1'
-import { PageSection } from '@/components/stadt/page-section'
-import { SectionTitle } from '@/components/stadt/section-title'
 import { ThemaKarte } from '@/components/thema/thema-karte'
 import { BildHero } from '@/components/ui/bild-hero'
 import { bildHeroIllustrationSizeResponsive } from '@/components/ui/bild-hero-illustration-size'

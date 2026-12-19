@@ -1,8 +1,8 @@
 import { cn } from 'cn'
 import type * as React from 'react'
 
+import { PageSection } from '@/components/layout/page-section'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
-import { PageSection } from '@/components/stadt/page-section'
 import { MonoLabel } from '@/components/ui/mono-label'
 import type { Seite } from '@/lib/content'
 import { contentGraph, RUNDGAENGE_SEITE_ID, shortTitleOrTitle } from '@/lib/content'
