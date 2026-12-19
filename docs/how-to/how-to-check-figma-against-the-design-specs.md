@@ -106,7 +106,7 @@ const vis = (n) => {
 
 6. **Coverage.** Compare the frame names and widths with the routes in `src/app` and the epic's scope, and the Components page with `src/components`. A component for an epic not yet built is not drift; a route without a frame is (record it under Open deviations).
 
-7. **Report and decide.** Post one table on the issue: page, frame/component, node ID, width, spec source, cause, decision. Each row gets a human decision: fix Figma, fix the spec, or record it under Open deviations in the Kartei design system. Save before/after screenshots under `review-evidence/figma/` and link them from the report.
+7. **Report and decide.** Post one table on the issue: page, frame/component, node ID, width, spec source, cause, decision. Each row gets a human decision: fix Figma, fix the spec, or record it under Open deviations in the Kartei design system. Save before/after screenshots under `review-evidence/figma/` (git-ignored, local only) and attach the ones the report needs to the issue by hand.
 
 ## Verify
 
