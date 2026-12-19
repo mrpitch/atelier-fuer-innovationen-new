@@ -951,4 +951,10 @@ Vier Seiten stammen aus dem Gerüst vor dem Import, hatten keine Mapping-Zeile u
 - `bibliothek/mosaik-bausteine/sammlung-baustein`: das Original hat 17 Mosaik-Bausteine (`/pot/msk01.html` bis `msk17.html`), `msk18.html` liefert 404. Aus beiden `meta.json` entfernt.
 - `chronik/gruendung-der-wissensstadt`: keine Quelle, `jahr: 1920` ohne Beleg.
 
-**Bleibt offen.** `rundgaenge/besuch-in-der-umgebung/die-umgebung-der-wissensstadt` hat ebenfalls keine Quelle (die alte Seite kennt nur die Überblicksseite `/ann/umgeb1.html`, die im Rundgang steht). Sie bleibt `draft`, weil ein Rundgang mindestens eine Station braucht (`station-order`). Die Seite zu entfernen setzt voraus, dass der Rundgang ohne Station gültig wird oder entfällt. `bibliothek` behält den Platzhalter-Body: die Übersicht hat keine Entsprechung auf der alten Seite, und ein leerer Body bricht den Build (`Invalid reference` beim Prerender von `/bibliothek`). Das Startbild der Startseite bleibt ein Platzhalter.
+**Erledigt (Maintainer-Entscheidung).** Die letzten drei Platzhalter sind entschieden und kein offener Punkt mehr:
+
+- `bibliothek`: der Platzhalter-Body bleibt. Die Übersicht hat keine Entsprechung auf der alten Seite, und ein leerer Body bricht den Build (`Invalid reference` beim Prerender von `/bibliothek`).
+- `rundgaenge/besuch-in-der-umgebung/die-umgebung-der-wissensstadt`: bleibt `draft` ohne Body. Die alte Seite kennt nur die Überblicksseite `/ann/umgeb1.html`, die im Rundgang steht, und ein Rundgang braucht mindestens eine Station (`station-order`).
+- `/` (Startseite): Alt-Text von `startbild.svg` ist „Xeniapolis - Städte des Wissens als Stätten der Begegnung".
+
+`pnpm xeniapolis:check` listet `bibliothek` und die Station weiter unter „Pages with missing content", der Bericht ist nur informativ.
