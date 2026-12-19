@@ -42,14 +42,15 @@ const themaKachelRowVariants = cva('flex flex-1 flex-col gap-6', {
 	},
 })
 
-// 208/256/288px (Leitthema), 208/200/240px (Themen-Ort): the Thema-Kachel's
+// 208/256/200/240px (Leitthema; 256 only while it runs alone in its row at 768, then
+// the Themen-Ort size so the three tiles match), 208/200/240px (Themen-Ort): the Thema-Kachel's
 // own Illustration sizes at 390/768/1440 — 1024 reuses the 768 value in both
 // (Kartei design system, Breakpoints, "Themen-Triptychon"; issue #149).
 const themaKachelIllustrationVariants = cva('shrink-0', {
 	variants: {
 		typ: {
 			// eslint-disable-next-line restrictions/arbitrary-size-classes
-			leitthema: 'size-[208px] md:size-[256px] xl:size-[288px]',
+			leitthema: 'size-[208px] md:size-[256px] lg:size-[200px] xl:size-[240px]',
 			// eslint-disable-next-line restrictions/arbitrary-size-classes
 			'themen-ort': 'size-[208px] md:size-[200px] xl:size-[240px]',
 		},
