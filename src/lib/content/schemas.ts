@@ -142,7 +142,10 @@ export const viertelSteckbriefSchema = z.object({
 	prozessansatz: z.string().min(1),
 	bauform: z.string().min(1),
 	prozessdokument: z.string().min(1),
-	imStadtzentrum: z.string().min(1),
+	// Optional: the Xeniapolis source never states a Viertel's place in the
+	// Stadtzentrum, so a migrated Viertel omits the field instead of holding a
+	// Platzhalter (issue #239 gate); the Steckbrief then shows three Fakten.
+	imStadtzentrum: z.string().min(1).optional(),
 })
 
 export type ViertelSteckbrief = z.infer<typeof viertelSteckbriefSchema>

@@ -29,6 +29,14 @@ describe('Steckbrief', () => {
 		}
 	})
 
+	it('omits the Im-Stadtzentrum Fakt when the Steckbrief has none', () => {
+		const { imStadtzentrum: _omitted, ...ohne } = steckbrief
+		const html = renderToStaticMarkup(<Steckbrief steckbrief={ohne} />)
+
+		expect(html.match(/data-slot="steckbrief-fakt"/g)).toHaveLength(3)
+		expect(html).not.toContain(t('viertel.steckbrief.imStadtzentrum'))
+	})
+
 	it('sets the values in the display serif, not the body serif', () => {
 		const html = renderToStaticMarkup(<Steckbrief steckbrief={steckbrief} />)
 
