@@ -51,8 +51,26 @@ const {
 	migratedPlaceholderFindings,
 	unmappedRows,
 } = await import('./xeniapolis-gate-rules')
-const { findSourceFinding, liveCompanion, rowsToCompare, rowsWithoutNote, sourceFileProblems } =
-	await import('./xeniapolis-source-gate-rules')
+const {
+	findSourceFinding,
+	liveCompanion,
+	rowsToCompare,
+	rowsWithoutNote,
+	sourceFileProblems,
+	sourceText,
+} = await import('./xeniapolis-source-gate-rules')
+
+// Every file under `dir` whose name passes `keep`, as `dir`-relative paths with
+// forward slashes, sorted. An absent `dir` holds none.
+function walkFiles(dir: string, keep: (name: string) => boolean = () => true): string[] {
+	if (!fs.existsSync(dir)) return []
+	return fs
+		.readdirSync(dir, { recursive: true, withFileTypes: true })
+		.filter((entry) => entry.isFile() && keep(entry.name))
+		.map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)))
+		.map((file) => file.split(path.sep).join('/'))
+		.sort()
+}
 
 // Reads each page's own raw frontmatter and body with splitDocument, the
 // same way docs-check.mts reads docs/*.md, rather than buildContentGraph's
@@ -65,15 +83,7 @@ const { findSourceFinding, liveCompanion, rowsToCompare, rowsWithoutNote, source
 // Stationen only come back per parent (getAbschnitteByKapitel,
 // getStationenByRundgang) - while this gate wants every page, parent or
 // not, from one walk.
-function listDocumentFiles(dir: string): string[] {
-	return fs
-		.readdirSync(dir, { recursive: true, withFileTypes: true })
-		.filter((entry) => entry.isFile() && entry.name === 'index.mdx')
-		.map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)))
-		.sort()
-}
-
-const documentFiles = listDocumentFiles(contentDir)
+const documentFiles = walkFiles(contentDir, (name) => name === 'index.mdx')
 const writtenIds = new Set(documentFiles.map(deriveId))
 
 const table = JSON.parse(fs.readFileSync(mappingFile, 'utf8'))
@@ -96,14 +106,15 @@ const findings = pages
 	.map((page) => findPageFindings(page.id, page.kind, page.frontmatter, page.body))
 	.filter((finding) => finding !== undefined)
 
-// The generated report's own review date: bump it when the generator's text is reviewed, so a rerun stays byte-identical.
+// The generated reports' own review dates: bump one when its generator's text is reviewed, so a rerun stays byte-identical.
 const LAST_REVIEWED = '2026-12-04'
+const SOURCE_LAST_REVIEWED = '2026-12-18'
 
 const code = (text: string) => `\`${text}\``
 
 // The frontmatter block every generated Xeniapolis report shares, title and
 // description its own.
-const frontmatter = (title: string, description: string, lastReviewed: string) => [
+const reportFrontmatter = (title: string, description: string, lastReviewed: string) => [
 	'---',
 	'type: reference',
 	`title: ${title}`,
@@ -116,7 +127,7 @@ const frontmatter = (title: string, description: string, lastReviewed: string) =
 ]
 
 const report = [
-	...frontmatter(
+	...reportFrontmatter(
 		'Xeniapolis completion report',
 		'Abschluss-Gate of the Xeniapolis import (#179) - every page that leaves a required field empty or absent, still holds its scaffolded Platzhalter value in a field or body, or has an image with no alt text or a Platzhalter alt text.',
 		LAST_REVIEWED,
@@ -146,18 +157,12 @@ fs.writeFileSync(reportFile, report)
 // under docs/reference/xeniapolis-source/ with the content tree (issue #241).
 const SOURCE_DIR = 'docs/reference/xeniapolis-source'
 const sourceFolder = path.join(sourceRoot, SOURCE_DIR)
+// `walkFiles` paths are relative to the source folder; the rows' `sourceFile`
+// paths are relative to the source root.
 const sourceFilesOnDisk = new Set(
-	fs.existsSync(sourceFolder)
-		? fs
-				.readdirSync(sourceFolder, { recursive: true, withFileTypes: true })
-				.filter((entry) => entry.isFile() && entry.name !== INVENTORY_NAME)
-				.map((entry) =>
-					path
-						.relative(sourceRoot, path.join(entry.parentPath, entry.name))
-						.split(path.sep)
-						.join('/'),
-				)
-		: [],
+	walkFiles(sourceFolder, (name) => name !== INVENTORY_NAME).map((file) =>
+		path.posix.join(SOURCE_DIR, file),
+	),
 )
 
 const sourceFindings = rowsToCompare(table, writtenIds)
@@ -171,8 +176,7 @@ const sourceFindings = rowsToCompare(table, writtenIds)
 		const livePath = companion === null ? null : path.join(sourceRoot, companion)
 		const liveBody =
 			livePath !== null && fs.existsSync(livePath) ? fs.readFileSync(livePath, 'utf8') : ''
-		const sourceBody = liveBody === '' ? copyBody : `${copyBody}\n\n${liveBody}`
-		return findSourceFinding(row, sourceBody, bodyById.get(row.target.id) ?? '')
+		return findSourceFinding(row, sourceText(copyBody, liveBody), bodyById.get(row.target.id) ?? '')
 	})
 	.filter((finding) => finding !== undefined)
 
@@ -180,16 +184,13 @@ const sourceExceptions = sourceFindings.filter((finding) => finding.exception !=
 const sourceHits = sourceFindings.filter((finding) => finding.exception === null)
 
 {
-	// The generated source report's own review date: bump it when the generator's text is reviewed, so a rerun stays byte-identical.
-	const SOURCE_LAST_REVIEWED = '2026-12-18'
-
 	const findingLines = (finding: (typeof sourceFindings)[number]) => [
 		`- ${code(finding.source)} → ${code(`${finding.target.kind} ${finding.target.id}`)}: ${finding.coveragePercent}% Abdeckung, ${finding.missingSentences.length} von ${finding.totalSentences} Sätzen fehlen${finding.exception === null ? '' : ` — Ausnahme: ${finding.exception}`}`,
 		...finding.missingSentences.map((sentence) => `  - ${code(sentence)}`),
 	]
 
 	const sourceReport = [
-		...frontmatter(
+		...reportFrontmatter(
 			'Xeniapolis source-text gate report',
 			'Satzweiser Abgleich jeder Xeniapolis-Quellseite mit ihrem migrierten Ziel (#229) - fehlende Sätze und Abdeckung je Seite, Navigationszeilen ausgenommen.',
 			SOURCE_LAST_REVIEWED,
