@@ -177,10 +177,10 @@ describe('import:xeniapolis dry run', () => {
 		expect(byId.get('/wer/werist0.html')?.target).toEqual({ kind: 'seite', id: 'mitwirkende' })
 	})
 
-	it('defers the Bibliothek with a target proposal and excludes the Idee page with a reason', () => {
+	it('defers an Aufsatz no rule has written yet with a target proposal and excludes the Idee page with a reason', () => {
 		const { byId } = runFixture()
 
-		const row = byId.get('/ins/zeitun1.html')
+		const row = byId.get('/ins/aufstz99.html')
 		expect(row?.status).toBe('deferred')
 		expect(row?.target).not.toBeNull()
 		expect(row?.note.length).toBeGreaterThan(0)
