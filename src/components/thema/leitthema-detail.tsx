@@ -7,6 +7,7 @@ import { PageSection } from '@/components/stadt/page-section'
 import { SectionTitle } from '@/components/stadt/section-title'
 import { ThemaKarte } from '@/components/thema/thema-karte'
 import { BildHero } from '@/components/ui/bild-hero'
+import { bildHeroIllustrationSizeResponsive } from '@/components/ui/bild-hero-illustration-size'
 import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
@@ -79,9 +80,7 @@ async function LeitthemaDetail({ thema, locale: _locale, ...props }: LeitthemaDe
 					<Illustration
 						id={thema.id}
 						label={thema.title}
-						// 220px below xl, 420px from xl (Figma T09a 36626:28730, 36603:12965).
-						// eslint-disable-next-line restrictions/arbitrary-size-classes
-						className="size-[220px] xl:size-[420px]"
+						className={bildHeroIllustrationSizeResponsive}
 					/>
 				}
 				actions={

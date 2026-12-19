@@ -102,6 +102,10 @@ function StartBibliothek({
 					</Link>
 				)}
 			</div>
+			{/* The same tagline doubles as the section's own accessible heading.
+			    Not folded into SectionTitle's own srOnlyTitle (issue #247): that
+			    would nest this heading before the CTA link above instead of
+			    after it, reordering it for assistive tech. */}
 			<h2 className="sr-only">{tagline}</h2>
 			<ul className="flex flex-col gap-3">
 				{entries.map((entry) => (

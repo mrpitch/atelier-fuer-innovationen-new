@@ -6,6 +6,7 @@ import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { VisitRecorder } from '@/components/reading-state/visit-recorder'
 import { Badge } from '@/components/ui/badge'
 import { BildHero } from '@/components/ui/bild-hero'
+import { bildHeroIllustrationSizeResponsive } from '@/components/ui/bild-hero-illustration-size'
 import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
@@ -62,9 +63,7 @@ async function ThemenOrtDetail({ thema, locale, ...props }: ThemenOrtDetailProps
 					<Illustration
 						id={thema.id}
 						label={thema.title}
-						// 220px below xl, 420px from xl (Figma T09b 36626:29971, 36603:14391).
-						// eslint-disable-next-line restrictions/arbitrary-size-classes
-						className="size-[220px] xl:size-[420px]"
+						className={bildHeroIllustrationSizeResponsive}
 					/>
 				}
 				actions={

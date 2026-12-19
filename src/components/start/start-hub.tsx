@@ -148,9 +148,6 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 				data-slot="start-rundgaenge-section"
 				className={cn(fullBleedBackground, 'bg-secondary')}
 			>
-				{/* The same tagline doubles as the section's own accessible heading
-				    (Figma shows no visible one, "Show Heading: false" — the
-				    Rundgänge-Hub's own Tagline does the same, rundgaenge-hub.tsx). */}
 				<div className="mb-10 flex flex-wrap items-end justify-between gap-4">
 					<SectionTitle tagline={rundgaengeTagline} />
 					{rundgaenge && (
@@ -159,6 +156,12 @@ function StartHub({ seite, className, ...props }: StartHubProps) {
 						</Link>
 					)}
 				</div>
+				{/* The same tagline doubles as the section's own accessible heading
+				    (Figma shows no visible one, "Show Heading: false" — the
+				    Rundgänge-Hub's own Tagline does the same, rundgaenge-hub.tsx).
+				    Not folded into SectionTitle's own srOnlyTitle (issue #247): that
+				    would nest this heading before the CTA link above instead of
+				    after it, reordering it for assistive tech. */}
 				<h2 className="sr-only">{rundgaengeTagline}</h2>
 				<div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
 					{graph.rundgaenge.map((rundgang) => (
