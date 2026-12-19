@@ -31,6 +31,16 @@ describe('useMDXComponents', () => {
 		expect(html).toContain('href="/stadt/annaeherung"')
 	})
 
+	it('is the map a compiled MDX body resolves Lead through (issue #138)', () => {
+		const body = '<Lead>Lead-Text.</Lead>\n\nText.\n'
+
+		const { default: Content } = evaluateSync(body, { Fragment, jsx, jsxs, useMDXComponents })
+		const html = renderToStaticMarkup(<Content />)
+
+		expect(html).toContain('data-slot="lead"')
+		expect(html).toContain('Lead-Text.')
+	})
+
 	it('renders a fixture MDX body with the Viertel teaser resolved from the fixture graph', () => {
 		const graph = buildContentGraph(path.join(fixturesDir, 'body-valid'))
 		const start = graph.getSeite('')

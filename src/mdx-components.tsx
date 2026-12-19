@@ -1,6 +1,7 @@
 import type { MDXComponents } from 'mdx/types'
 import type * as React from 'react'
 
+import { Lead } from '@/components/ui/lead'
 import { ViertelTeaser } from '@/components/viertel/viertel-teaser'
 import { isRelativeImagePath, resolveBodyAssetPath } from '@/lib/content'
 
@@ -9,7 +10,11 @@ import { isRelativeImagePath, resolveBodyAssetPath } from '@/lib/content'
 // override on top of this (bodyImageComponents below) via
 // <Body components={...}>, which MDX merges with and overrides this global
 // set, per document.
-const components: MDXComponents = { ViertelTeaser }
+//
+// `Lead` (issue #138) marks a body's lead paragraph, the Kartei
+// Quotes-and-lead role (ui/lead.tsx); RichText (ui/rich-text.tsx) styles it
+// in context.
+const components: MDXComponents = { Lead, ViertelTeaser }
 
 export function useMDXComponents(): MDXComponents {
 	return components
