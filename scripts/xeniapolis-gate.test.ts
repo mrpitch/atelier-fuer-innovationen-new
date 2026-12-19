@@ -26,12 +26,18 @@ afterEach(() => {
 	for (const dir of tmpFiles.splice(0)) fs.rmSync(dir, { recursive: true, force: true })
 })
 
-function runGate(contentDir: string, mappingFile: string, reportFile: string, sourceRoot?: string) {
+function runGate(
+	contentDir: string,
+	mappingFile: string,
+	reportFile: string,
+	sourceRoot?: string,
+	sourceReportFileOverride?: string,
+) {
 	// Unless a source root is given, an empty one and a throwaway source report keep these runs off the repo's own source folder and report.
 	const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'xeniapolis-gate-root-'))
 	tmpFiles.push(scratch)
 	const emptySourceRoot = sourceRoot ?? scratch
-	const sourceReportFile = path.join(scratch, 'source-report.md')
+	const sourceReportFile = sourceReportFileOverride ?? path.join(scratch, 'source-report.md')
 	return spawnSync(
 		'node',
 		[scriptPath, contentDir, mappingFile, reportFile, emptySourceRoot, sourceReportFile],
@@ -146,6 +152,25 @@ describe('xeniapolis:check', () => {
 		)
 
 		expect(result.status, result.stderr).toBe(0)
+	})
+
+	it('fails when the unclear note names only some of the missing sentences (issue #245)', () => {
+		const sourceReportFile = freshReportFile()
+		const result = runGate(
+			path.join(fixtures, 'source-gap-partial-exception/content'),
+			path.join(fixtures, 'source-gap-partial-exception/xeniapolis-import-mapping.json'),
+			freshReportFile(),
+			path.join(fixtures, 'source-gap-partial-exception'),
+			sourceReportFile,
+		)
+
+		expect(result.status).not.toBe(0)
+		expect(result.stderr).toContain('/q/beispiel.html → beispiel: source-text gate reports a gap')
+		const report = fs.readFileSync(sourceReportFile, 'utf8')
+		// The Treffer lists the sentence no note names, the Ausnahme list stays empty.
+		expect(report).toMatch(/## Treffer\n\n- `\/q\/beispiel.html`[^\n]*1 ohne Ausnahme/)
+		expect(report).toContain('Satz drei fehlt auch.')
+		expect(report).not.toMatch(/## Treffer[\s\S]*- `Satz zwei fehlt im Ziel.`[\s\S]*## Ausnahmen/)
 	})
 
 	it('writes a report naming each page’s missing fields and missing alt texts, leaving a finished page out', () => {

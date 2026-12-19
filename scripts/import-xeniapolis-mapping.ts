@@ -205,7 +205,7 @@ export function mapInventory(records: readonly InventoryRecord[], context: MapCo
 		} satisfies Row
 	})
 
-	return flagSharedFiles(rows)
+	return nameNotCarriedSentences(flagSharedFiles(rows))
 }
 
 function pathOf(record: InventoryRecord): string {
@@ -952,6 +952,154 @@ function flagSharedFiles(rows: Row[]): Row[] {
 			...row,
 			unclear: `${row.sourceFile} fasst ${shared.size} Ziel-Dokumente in einer Datei zusammen; die Aufteilung darf den Text nicht verändern.`,
 		}
+	})
+}
+
+// Source sentences the target leaves out for a reason its row's note gives,
+// named one by one (issue #245): the gate lets a note excuse only the sentences
+// it quotes, never the whole page. Each entry is appended to the row's
+// `unclear` note as `<intro> »<sentence>« …`.
+const NOT_CARRIED: Record<string, { intro: string; sentences: readonly string[] }> = {
+	'/ins/cebit0.html': {
+		intro:
+			'Die beiden Linklisten am Ende tragen je Eintrag einen Teaser; Linkliste und Teaser sind Navigation und stehen nicht im Textkörper. Die Teaser einzeln:',
+		sentences: [
+			'- Die Stadt als Schaufenster — Die komplexer werdende Welt in der vertrauten Struktur der Stadt - Die Zyklen des Kondratieff — An der Schwelle zum Informationszeitalter: Epochale Herausforderungen - neue Lösungen!',
+			'- Ateliers für Innovatoren — Neues Denken in kommunikativen Architekturen - Das Ensemble der Medien — Zukunft gestalten.',
+			'Die Integration der Medien-, Informations- und Kommunikationstechnik nutzen - Kulturen des Wissens — Die Welt der Zukunft in aktuellen und virtuellen Realitäten erleben!',
+			'Eine interaktive Gestaltung des Medieninstituts Berlin.',
+			'- Impressionen von der Messe — Atmosphähre [sic] und Menschen in einer Stätte der Begegnung - Stimmen zu Xenia — Reaktionen der Presse auf die Ausstellung.',
+			'- Das Goldene Buch der Stadt Xenia — Erste Einträge in das Gästebuch der Wissensstadt - Rückblick auf die Ausstellung — Eine Dokumentaion [sic] der Austellung [sic] als Beiblatt zur Informationsschrift "ZFE-aktuell" der Siemens AG',
+		],
+	},
+	'/ins/cebit2.html': {
+		intro: 'Der Hinweis der Quelle auf ihr nicht mehr abrufbares Bild lautet:',
+		sentences: [
+			'Die Abbildung ist in der Quelle nicht mehr abrufbar.',
+			'Die Abbildung ist in der Quelle nicht mehr abrufbar.',
+		],
+	},
+	'/ins/insstart.html': {
+		intro:
+			'Der Hinweis der Quellkopie auf die ins Archiv migrierten Präsentationen ist ein Vermerk der Migration, keine XENIA-Prosa von 1996; die Rubrikenliste mit ihren Teasern ist Navigation. Beides steht nicht im Textkörper, einzeln:',
+		sentences: [
+			'Die Präsentationen von Xenia (u.',
+			'html verwies, sind als datiertes Quellmaterial (rund um den öffentlichen Durchbruch 1995/96, mit Medienspiegel-Belegen von 1991 bis 1997) in xeniapolis/archiv/ migriert, nicht hier im laufenden Stadtviertel.',
+			'Mit Unterstützung der Medien, durch Vorträge, Korrespondenzen und Kontakte hat sich ein Prozeß entfaltet, in dem mehr und mehr Interessenten einbezogen werden: Meilensteine Langsame, aber stetige Schritte zur öffentlichen Präsentation Zeitungsberichte Xenia im Spiegel der Presse.',
+			'Fernsehen und Radio Berichte über Xenia in Fernsehen und Radio Internet Webseiten, die sich auf die Wissenstadt beziehen Xenia in der Beschreibung Veröffentlichungen von Dr.',
+			'Helmut Volkmann zum Themenkreis "Die Wiederbelebung der Polis mit den Städten des Wissens als Stätten der Begegnung" Xenia auf der CeBIT\'95 Ausstellung zum Thema "Städte des Wissens als Stätten der Begegnung" im Rahmen der Ausstellung "Chancen 2000 - Computer, Kommunikation und Umwelt" in Halle 15 auf der CeBIT \'95 Xenia in Telepolis Eine erste vernetzte Repäsentation [sic] der Wissensstadt im Rahmen von "Telepolis - Ausstellung und Symposium über die interaktive und vernetzte Stadt" in Luxemburg.',
+		],
+	},
+	'/ins/telepol0.html': {
+		intro:
+			'Die Quelldatei besteht ganz aus diesen Sätzen, einer Beschreibung der Migration; keiner davon ist XENIA-Prosa von 1996, keiner steht wortgleich im Dossier:',
+		sentences: [
+			'1995 präsentierte sich Xenia in Telepolis - Ausstellung und Symposium über die interaktive und vernetzte Stadt in Luxemburg mit einer ersten vernetzten Repräsentation der Wissensstadt.',
+			'de/telepol/ liegt ein eigener Seitenbaum, dessen Startseite mit dem Satz "...',
+			'zu Gast bei Telepolis" grüßt.',
+			'Er enthält Leitbild, Themenschwerpunkte, Wissensarchitekturen, die neun Stadtviertel, Projekthistorie und Messerückblick.',
+			"Die Projekthistorie reicht bis zur CeBit home '96 im August 1996 und blickt auf die EXPO 2000 voraus.",
+			'Die Seiten sind wörtlich übernommen, mit der Rechtschreibung der Vorlage (etwa "muß").',
+			'Offensichtliche Fehler der Vorlage bleiben stehen und sind mit [sic] markiert.',
+			'- Willkommen bei Xenia: die Startseite mit dem Telepolis-Gruß.',
+			'- Übersicht: das Menü mit den neun Einstiegen.',
+			'- XENIA, Wissensstadt am Wege zur Informationsgesellschaft: Ansatz und Stadtplan der Wissensstadt.',
+			'- Netzwerk für Innovatoren: Projekthistorie, Messerückblick, Publikationen, Kooperationspartner und Gästebuch.',
+			'- Das Netzwerk der Städte des Wissens: Xenia als Lern-, Werk- und Handelsstadt.',
+			'- Das Leitbild: die Wiederbelebung der Polis: der Dialog zur Illustration "Aufbruch zum Kontinent der Lösungen".',
+			'- Themenschwerpunkte: neun Schwerpunkte der Zukunftsgestaltung.',
+			'- Wissensarchitekturen: zwölf Formen, Wissen anschaulich zu gestalten.',
+			'- Kulturen des Wissens: die Computeranimation des MedienInstituts Berlin.',
+			'- Eine programmatische Skizzierung der Informationsgesellschaft: Kondratieffs Zyklen und acht Thesen.',
+			'- Atelier für Innovatoren: die Stätte der Begegnung für Innovatoren.',
+			'- Die neun Stadtviertel: Annäherung, Kooperation, Kontext, Inszenierung, Zukunft, Wertschöpfung, Ressourcen, Führung und Zentrum.',
+			'Von der Quelle fehlen die Seiten unter ~mib/agora/ ("Von der Agora zu Xenia") und die Detailseiten der Stadtviertel unter telepol/Stadtv/.',
+			'de mit 404.',
+			'gif) sind dort ebenfalls nicht mehr abrufbar; die betroffenen Seiten vermerken das.',
+		],
+	},
+	'/kon/ewelt6.html': {
+		intro:
+			'Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet:',
+		sentences: ['Stadtviertel der Wertschöpfung'],
+	},
+	'/kon/ewelt7.html': {
+		intro:
+			'Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet:',
+		sentences: ['Stadtviertel der Potentiale'],
+	},
+	'/kon/ewelt8.html': {
+		intro:
+			'Die Zeile über der Linkliste nennt das Viertel des Kapitels; im Ziel steht es als Frontmatter-Feld viertelId, die Zeile lautet:',
+		sentences: ['Stadtviertel der Führung'],
+	},
+	'/kon/konstart.html': {
+		intro:
+			'Die Gliederung der Themenschwerpunkte ist eine reine Linkliste auf die Kapitel des Leitthemas und steht nicht im Textkörper:',
+		sentences: [
+			'- Einstimmung zur Zukunftsgestaltung - Konstellationen beim Übergang zur Informationsgesellschaft - "Eine Welt" im Wandel - Die Wiederbelebung der Polis - Wandel: Chaos und Chance - XENIA-Konzept und Atelier für Innovatoren - Xenia, selbst eine fundamentale Innovation - Perspektiven für ein Netzwerk Nichts bewirkt mehr als menschliche Begegnung!',
+		],
+	},
+	'/pot/potstart.html': {
+		intro:
+			'Das Inhaltsverzeichnis der Webseite samt Vorspann ist reine Navigation und steht nicht im Textkörper:',
+		sentences: [
+			"Innovationsmanagement Methodik Wagnis-Ideen Lernen Ateliers für Innovatoren Kondrantieff's [sic] Zyklen Lebensqualität Gesellschaft Gruppe Fokus und Kontext Technologien Urbanität Polis Leitbild SATORI Wissensstadt Erfinderunternehmer Bausteine einer Idee Xenia, die Wissensstadt am Wege zur Informationsgesellschaft, repräsentiert mit seinen aufbereiteten Wissensbausteinen zu Themen und Methoden, teilweise klassisch textuell und graphisch, teilweise in urbanem Ambiente hergerichtet, ein kollektiv-kulturelles Gedächtnis.",
+			'Eine alphabetisch geordnete Übersicht über diese Webseite.',
+		],
+	},
+	'/telepol/koo.htm': {
+		intro: 'Der Vermerk der Quelle zum Bild lautet:',
+		sentences: [
+			'Die Quellseite zeigt an dieser Stelle dasselbe Bild wie die Seite zum Stadtviertel der Kontexte.',
+		],
+	},
+	'/telepol/leitbild.htm': {
+		intro:
+			'Die Station korrigiert die Tippfehler und die Zeichensetzung der Quelle; die Sätze mit ihrer Fassung einzeln:',
+		sentences: [
+			'Dort werden sie weitere Rettungshilfen finden: den Aufklärer, den Satelliten zum Empfang weicher Signale , alles Hilfen, um den Kontinent der Lösungen zu entdecken.',
+			'Es kommt ein bichen [sic] auf deren persönliche Veranlagung an."',
+			'"Wie meint Ihr dasß [sic]" fragte der andere.',
+			'Und der erste fuhr fort: "Möglicherweise sind Kinder die ersten G Gründer [sic] der Wissensstädte, weil sie die Erwachsenen, die ihr Wissen anhäufen und in sinnentleerten Zusammenhängen artikulieren , nicht mehr verstehen.',
+		],
+	},
+	'/telepol/skizze.htm': {
+		intro:
+			'Die Station setzt Überschriften und Schreibweise der Quelle anders; die betroffenen Sätze einzeln:',
+		sentences: [
+			'Kondratieff´s Zyklen Die besondere Herausforderung der reichen entwickelten Industriegesellschaften ist, daß die 90er Jahre Wirtschaft und Politik mit einer Zäsur konfrontieren, die sich in der langfristigen industrielien [sic] Entwicklung durch die Kondratieff-Zyklen charakterisieren läßt.',
+			'Programmatische Skizzierung Die entwickelten Industriegesellschaften müssen etwas völlig Neues wagen.',
+		],
+	},
+	'/wer/werstart.html': {
+		intro:
+			'Die Projektfragen und ihre Teaser sind eine Linkliste zu anderen Seiten und stehen nicht im Textkörper, einzeln:',
+		sentences: [
+			'Zur Enstehung [sic] der Idee von der Wissensstadt Was ist bisher geschehen?',
+			'Eine kleine Projektgeschichte zur Idee und Arbeit an Xenia Was wird gemacht?',
+			'Aktuelle Arbeiten zur Wissenstadt in der Zentralabteilung Forschung und Entwicklung der Siemens AG Wie geht es weiter?',
+			'Ziele, Pläne und Vorhaben für die Wissensstadt Wer ist Xenia?',
+			'Mitwirkende und Partner',
+		],
+	},
+	'/zuk/zukstart.html': {
+		intro:
+			'Der Vermerk der Quellkopie zu den nicht migrierten Seiten ist ein Hinweis der Migration, die Teaser der beiden Links sind Navigation; beides steht nicht im Textkörper, einzeln:',
+		sentences: [
+			'html verwies auf zwei vertiefende Seiten, "Das XENIA-System" und "Der Arbeitsprozeß".',
+			'html hinterlegt — die geteilte "Baustelle"-Platzhalterseite ohne eigenen Inhalt — und sind daher nicht migriert.',
+			'Einführung zur Anwendung und Nutzung der XENIA-Systematik für vernetztes Arbeiten von Großgruppen zu einer Thematik in einem Atelier für Innovatoren Eine Skizzierung der XENIA-Prozeß-Dynamik und des Arbeitsablaufs nach dem SATORI-Prinzip innerhalb des XENIA-Systems',
+		],
+	},
+}
+
+function nameNotCarriedSentences(rows: Row[]): Row[] {
+	return rows.map((row) => {
+		const named = NOT_CARRIED[row.source]
+		if (named === undefined) return row
+		const quoted = named.sentences.map((sentence) => `»${sentence}«`).join(' ')
+		return { ...row, unclear: `${row.unclear ?? ''} ${named.intro} ${quoted}`.trim() }
 	})
 }
 

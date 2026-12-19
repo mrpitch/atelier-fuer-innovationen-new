@@ -16,8 +16,8 @@ export interface MappingTable {
 // link inside a real sentence use it, so nav-line detection below tells them
 // apart by what's left on the line once the links are gone, not by the
 // syntax itself.
-const LINK_PATTERN = /\[([^\]]*)\]\([^)]*\)/g
-const HAS_LINK_PATTERN = /\[[^\]]*\]\([^)]*\)/
+const LINK_PATTERN = /\[((?:[^[\]]|\[[^\]]*\])*)\]\([^)]*\)/g
+const HAS_LINK_PATTERN = /\[(?:[^[\]]|\[[^\]]*\])*\]\([^)]*\)/
 
 // Nav/menu chrome words the old repo's own "Zurück"/"Weiter"/"Nächste" link
 // rows spell out as plain text, not markdown links (xeniapolis-written-
@@ -39,6 +39,9 @@ const NAV_WORDS = new Set([
 	'inhalt',
 ])
 
+// `- `, `* ` or a section number like `1.4. ` ahead of a list entry.
+const LIST_PREFIX_PATTERN = /^(?:[-*+]\s+)?(?:\d+(?:\.\d+)*\.\s+)?/
+
 const SEPARATOR_PATTERN = /[\s/·|\-:–—]+/g
 
 // A line that is nothing but navigation chrome once its markdown links (any
@@ -49,7 +52,9 @@ const SEPARATOR_PATTERN = /[\s/·|\-:–—]+/g
 // links or outside the nav-word vocabulary, so it is never mistaken for pure
 // chrome.
 export function isNavigationLine(line: string): boolean {
-	const trimmed = line.trim()
+	// A list marker and a section number ("- 1.4. ") belong to a link list's
+	// own layout, not to the entry's text.
+	const trimmed = line.trim().replace(LIST_PREFIX_PATTERN, '')
 	if (trimmed === '') return false
 
 	if (HAS_LINK_PATTERN.test(trimmed)) {
@@ -71,6 +76,16 @@ const HEADING_PATTERN = /^#{1,6}\s/
 // render, never prose a reader sees. Left in, it glues onto the next real
 // line (neither ends in `.!?`) and the combined run-on never matches the
 // migrated target, which drops the component import along with the tag.
+// A markdown blockquote marker (`> `): a pull quote the target sets apart is
+// still the same sentence as the source's plain line.
+const BLOCKQUOTE_PATTERN = /^(?:>\s*)+/
+
+// A transcription directive (`<include>path#anchor</include>`): the old repo's
+// own splice of another file's section, not text the reader reads.
+const INCLUDE_PATTERN = /^<include>.*<\/include>$/
+
+const HEADING_MARKER = /^#{1,6}\s+/
+
 const IMPORT_PATTERN = /^import\s.+from\s+['"][^'"]+['"];?$/
 
 // A body's own prose, one line per paragraph break, navigation lines,
@@ -79,7 +94,7 @@ const IMPORT_PATTERN = /^import\s.+from\s+['"][^'"]+['"];?$/
 // line would merge two unrelated sentences into one. The only shape
 // splitSentences needs, since a sentence never spans any of the three
 // excluded kinds of line.
-function proseLines(body: string): string[] {
+function proseLines(body: string, keepHeadings = false): string[] {
 	return body
 		.split('\n')
 		.map((line) => line.trim())
@@ -87,9 +102,11 @@ function proseLines(body: string): string[] {
 			(line) =>
 				line !== '' &&
 				!isNavigationLine(line) &&
-				!HEADING_PATTERN.test(line) &&
-				!IMPORT_PATTERN.test(line),
+				(keepHeadings || !HEADING_PATTERN.test(line)) &&
+				!IMPORT_PATTERN.test(line) &&
+				!INCLUDE_PATTERN.test(line),
 		)
+		.map((line) => line.replace(BLOCKQUOTE_PATTERN, '').replace(HEADING_MARKER, ''))
 }
 
 // Markdown decoration a sentence carries that its plain-text reading
@@ -123,17 +140,131 @@ export function normalizeText(text: string): string {
 // als Bericht", issue #229) — a missed abbreviation splits one source
 // sentence into two that both still have to appear in the target, which
 // only makes the check stricter, never silently lenient.
-const SENTENCE_PATTERN = /[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g
+// A closing quote right after the terminal punctuation belongs to the sentence
+// it ends, so a quoted passage doesn't glue its last words onto the next line.
+const SENTENCE_PATTERN = /[^.!?]+[.!?]+["“”»«')]*(?=\s|\u0001|$)|[^.!?]+$/g
+
+// Marks where one source line ended and the next began inside a sentence:
+// a run-on that glues several unpunctuated lines (a Steckbrief's labelled
+// fields) keeps its line joints for the line-wise check in `carries`.
+const LINE_JOINT = '\u0001'
+
+interface SentenceUnit {
+	// The normalized sentence, line joints turned into spaces.
+	readonly text: string
+	// The sentence's own source lines, label and terminal punctuation left on.
+	readonly lines: readonly string[]
+}
+
+function sentenceUnits(body: string): SentenceUnit[] {
+	const prose = normalizeText(proseLines(body).join(LINE_JOINT))
+	if (prose === '') return []
+	return [...(prose.match(SENTENCE_PATTERN) ?? [])]
+		.map((sentence) => sentence.trim())
+		.filter((sentence) => sentence.replaceAll(LINE_JOINT, '') !== '')
+		.map((sentence) => ({
+			text: sentence.replaceAll(LINE_JOINT, ' ').replace(/\s+/g, ' ').trim(),
+			lines: sentence
+				.split(LINE_JOINT)
+				.map((line) => line.trim())
+				.filter((line) => line !== ''),
+		}))
+}
 
 // Every sentence a body's prose carries, normalized and with navigation
 // lines already excluded — the unit both pageCoverage below and the
 // completion report's own missing-alt-text style findings work in.
 export function splitSentences(body: string): string[] {
-	const prose = normalizeText(proseLines(body).join(' '))
-	if (prose === '') return []
-	return [...(prose.match(SENTENCE_PATTERN) ?? [])]
-		.map((sentence) => sentence.trim())
-		.filter((sentence) => sentence !== '')
+	return sentenceUnits(body).map((unit) => unit.text)
+}
+
+// Every string a frontmatter holds, in document order: a Viertel's steckbrief
+// or a page's leitsatz carries source text the body doesn't.
+function frontmatterStrings(value: unknown): string[] {
+	if (typeof value === 'string') return [value]
+	if (Array.isArray(value)) return value.flatMap(frontmatterStrings)
+	if (typeof value === 'object' && value !== null)
+		return Object.values(value).flatMap(frontmatterStrings)
+	return []
+}
+
+// The text a migrated page carries: its body plus the strings of its
+// frontmatter (issue #245) — a source sentence counts as on the page when it
+// sits in a frontmatter field such as `steckbrief` too.
+export function pageText(frontmatter: unknown, body: string): string {
+	return [body, ...frontmatterStrings(frontmatter)].join('\n\n')
+}
+
+// A source line's own label ("Prozeßansatz: …"), which a migrated field keeps
+// as its key and not in its value.
+const LABEL_PATTERN = /^[^.!?:]{3,40}:(?:\s+|$)/
+
+// The Steckbrief's own field labels, which the source sometimes writes without
+// the colon: a label alone on its line carries no text of its own.
+const BARE_LABEL_PATTERN =
+	/^(?:Prozeßansatz|Konzeptionelle Hinweise|Prozeßdokumente?|Prozeßdokumement|Konzept|Perspektive|Ansatz)$/
+
+function withoutLabel(line: string): string {
+	const unlabeled = plain(line)
+		.replace(LIST_PREFIX_PATTERN, '')
+		.replace(TERMINAL_PUNCTUATION, '')
+		.replace(LABEL_PATTERN, '')
+		.trim()
+	return BARE_LABEL_PATTERN.test(unlabeled) ? '' : unlabeled
+}
+
+// What the gate leaves out when it asks whether a page still carries a source
+// line: an editorial `[sic]` mark, a footnote numeral like "(13)" and quotation
+// marks. A page that quotes the same sentence once with and once without them
+// still carries the sentence.
+function plain(text: string): string {
+	return (
+		text
+			.replace(/\s*\[sic\]/g, '')
+			.replace(/\s*\(\d{1,3}\)/g, '')
+			// Quotation marks, including the C1 control characters a mis-decoded
+			// Windows-1252 quote leaves in a source copy ("\x84Wort\x93").
+			.replace(/["„“”»«\u0080-\u009f]/g, '')
+			.replace(/\s+/g, ' ')
+			.trim()
+	)
+}
+
+// The pieces of a sentence the check holds the page to: its source lines, each
+// without its label and split at an em dash, where a list entry ("Titel — in:
+// Quelle") becomes two fields of the migrated entry.
+function unitFragments(unit: SentenceUnit): string[] {
+	return unit.lines
+		.map(withoutLabel)
+		.flatMap((line) => line.split(/(?:^|\s+)—\s+/))
+		.map((fragment) => fragment.trim())
+		.filter((fragment) => fragment !== '')
+}
+
+// Whether a page's text carries a source sentence: as a sentence of its own,
+// or line by line: every source line of the sentence, without its leading
+// label, stands on the page, as running text inside a longer line or field
+// (the Steckbrief fields a Viertel page splits a source run-on into).
+function carries(text: TextIndex, unit: SentenceUnit): boolean {
+	if (text.sentences.has(plain(unit.text))) return true
+	// Nothing but punctuation or an editorial mark ("...", "[sic]"): no text to carry.
+	if (!/[\p{L}\p{N}]/u.test(plain(unit.text))) return true
+	const lines = unit.lines.map(withoutLabel).filter((line) => line !== '')
+	// Case-blind: a field's first letter may be capitalized where the source's line ran on.
+	return lines.every((line) => text.flat.includes(line.toLowerCase()))
+}
+
+interface TextIndex {
+	readonly sentences: ReadonlySet<string>
+	readonly flat: string
+}
+
+function textIndex(text: string): TextIndex {
+	return {
+		sentences: new Set(splitSentences(text).map(plain)),
+		// A heading is a line of the page too: it can carry a source line's label.
+		flat: plain(normalizeText(proseLines(text, true).join(' '))).toLowerCase(),
+	}
 }
 
 export interface PageCoverage {
@@ -147,16 +278,21 @@ export interface PageCoverage {
 	readonly coveragePercent: number
 }
 
-export function pageCoverage(sourceBody: string, targetBody: string): PageCoverage {
-	const sourceSentences = splitSentences(sourceBody)
-	const targetSentences = new Set(splitSentences(targetBody))
-	const missingSentences = sourceSentences.filter((sentence) => !targetSentences.has(sentence))
-	const totalSentences = sourceSentences.length
+function coverageOf(sourceBody: string, targetBody: string) {
+	const sourceUnits = sentenceUnits(sourceBody)
+	const target = textIndex(targetBody)
+	const missing = sourceUnits.filter((unit) => !carries(target, unit))
+	const totalSentences = sourceUnits.length
 	const coveragePercent =
 		totalSentences === 0
 			? 100
-			: Math.round(((totalSentences - missingSentences.length) / totalSentences) * 1000) / 10
-	return { totalSentences, missingSentences, coveragePercent }
+			: Math.round(((totalSentences - missing.length) / totalSentences) * 1000) / 10
+	return { missing, totalSentences, coveragePercent }
+}
+
+export function pageCoverage(sourceBody: string, targetBody: string): PageCoverage {
+	const { missing, totalSentences, coveragePercent } = coverageOf(sourceBody, targetBody)
+	return { totalSentences, missingSentences: missing.map((unit) => unit.text), coveragePercent }
 }
 
 // Every row this gate can compare: one with both a source file (so there is
@@ -190,27 +326,70 @@ export interface SourceFinding {
 	readonly exception: string | null
 	readonly totalSentences: number
 	readonly missingSentences: readonly string[]
+	// Missing sentences the exception covers (issue #245): the row's note
+	// quotes them, or a sibling target of the same source file carries them.
+	readonly excusedSentences: readonly string[]
+	// Missing sentences no exception covers. A finding with any is a Treffer.
+	readonly unexcusedSentences: readonly string[]
 	readonly coveragePercent: number
+}
+
+const TERMINAL_PUNCTUATION = /[.!?]+$/
+
+// Whether the note names this sentence: its normalized text, without the
+// closing punctuation a quote may leave off, appears in the normalized note.
+function noteQuotes(note: string, sentence: string): boolean {
+	const quoted = sentence.replace(TERMINAL_PUNCTUATION, '').trim()
+	return quoted !== '' && normalizeText(note).includes(quoted)
+}
+
+// Whether every source line of a missing sentence is either quoted by the
+// note or on the pages together (the target and its siblings): a sentence that
+// glues a quoted navigation line to a line the page does carry.
+function linesExcused(note: string, together: TextIndex, unit: SentenceUnit): boolean {
+	const noteFlat = plain(normalizeText(note)).toLowerCase()
+	const lines = unitFragments(unit)
+	return lines.every((line) => {
+		const key = line.toLowerCase()
+		return together.flat.includes(key) || noteFlat.includes(key)
+	})
 }
 
 // A row's own finding, or undefined once its target carries every one of
 // the source's sentences (full coverage, nothing to report) — the same
 // "undefined when nothing to say" shape findPageFindings already uses.
+//
+// An `unclear` note excuses only the sentences it names (issue #245), never
+// the whole page: a missing sentence is excused when the note quotes it, or
+// when one of `siblingBodies` (the other targets of the same source file,
+// which the page was split into) carries it. Every other missing sentence
+// stays unexcused and the finding is a Treffer.
 export function findSourceFinding(
 	row: MappingRow,
 	sourceBody: string,
 	targetBody: string,
+	siblingBodies: readonly string[] = [],
 ): SourceFinding | undefined {
 	if (row.target === null || row.sourceFile === null) return undefined
-	const coverage = pageCoverage(sourceBody, targetBody)
-	if (coverage.missingSentences.length === 0) return undefined
+	const coverage = coverageOf(sourceBody, targetBody)
+	if (coverage.missing.length === 0) return undefined
+	const note = row.unclear
+	// The siblings and the target together: a source run-on whose lines the
+	// Steckbrief fields spread over several pages is carried by them as a whole.
+	const together = textIndex([targetBody, ...siblingBodies].join('\n\n'))
+	const isExcused = (unit: SentenceUnit) =>
+		note !== null && (noteQuotes(note, unit.text) || linesExcused(note, together, unit))
 	return {
 		source: row.source,
 		sourceFile: row.sourceFile,
 		target: row.target,
-		exception: row.unclear,
+		exception: note,
 		totalSentences: coverage.totalSentences,
-		missingSentences: coverage.missingSentences,
+		missingSentences: coverage.missing.map((unit) => unit.text),
+		excusedSentences: coverage.missing.filter(isExcused).map((unit) => unit.text),
+		unexcusedSentences: coverage.missing
+			.filter((unit) => !isExcused(unit))
+			.map((unit) => unit.text),
 		coveragePercent: coverage.coveragePercent,
 	}
 }
