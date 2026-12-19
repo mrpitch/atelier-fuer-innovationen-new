@@ -392,6 +392,10 @@ export function buildContentGraph(
 
 	const kapitel = resolveKapitel(loaded.kapitel, loaded.viertel, viertel, isVisible)
 	const kapitelById = new Map(kapitel.map((item) => [item.id, item]))
+	// Shared by getKapitelByViertel and getLesenGangart below.
+	function kapitelByViertelFor(viertelId: string) {
+		return kapitel.find((item) => item.viertelId === viertelId)
+	}
 	const abschnittDocuments = groupByParent(loaded.abschnitt)
 	// Every Kapitel document gets its Abschnitt order validated, a Draft one
 	// included; only a published Kapitel exposes its Abschnitte.
@@ -541,6 +545,14 @@ export function buildContentGraph(
 	function schauenRundgangFor(ortId: string) {
 		return rundgaenge.find((rundgang) =>
 			(stationenByRundgang.get(rundgang.id) ?? []).some((station) => station.ortId === ortId),
+		)
+	}
+	// Shared by getSchauenStation and getSchauenGangart below, so both agree
+	// on the same Station for a given Rundgang.
+	function schauenStationFor(ortId: string, rundgang: ReturnType<typeof schauenRundgangFor>) {
+		return (
+			rundgang &&
+			stationen.find((station) => station.ortId === ortId && station.rundgangId === rundgang.id)
 		)
 	}
 
@@ -715,7 +727,7 @@ export function buildContentGraph(
 		bibliothekEintraege,
 		kapitel,
 		getKapitel: (id, locale) => find('kapitel', id, locale),
-		getKapitelByViertel: (viertelId) => kapitel.find((item) => item.viertelId === viertelId),
+		getKapitelByViertel: kapitelByViertelFor,
 		getViertelOfKapitel: (item) => {
 			const viertelOfKapitel = find('viertel', item.viertelId)
 			if (!viertelOfKapitel) {
@@ -731,22 +743,14 @@ export function buildContentGraph(
 		getStation: (id, locale) => find('station', id, locale),
 		getStationenByOrt: (ortId) => stationen.filter((station) => station.ortId === ortId),
 		getSchauenRundgang: schauenRundgangFor,
-		getSchauenStation: (ortId) => {
-			const rundgang = schauenRundgangFor(ortId)
-			return (
-				rundgang &&
-				stationen.find((station) => station.ortId === ortId && station.rundgangId === rundgang.id)
-			)
-		},
+		getSchauenStation: (ortId) => schauenStationFor(ortId, schauenRundgangFor(ortId)),
 		getSchauenGangart: (ortId) => {
 			const rundgang = schauenRundgangFor(ortId)
-			const station =
-				rundgang &&
-				stationen.find((station) => station.ortId === ortId && station.rundgangId === rundgang.id)
+			const station = schauenStationFor(ortId, rundgang)
 			return station && rundgang && { station, rundgang }
 		},
 		getLesenGangart: (viertelId) => {
-			const item = kapitel.find((item) => item.viertelId === viertelId)
+			const item = kapitelByViertelFor(viertelId)
 			return item && leitthema && { kapitel: item, leitthema }
 		},
 		themen,
