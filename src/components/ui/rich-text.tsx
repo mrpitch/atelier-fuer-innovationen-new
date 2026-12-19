@@ -27,7 +27,7 @@ function RichText({ className, ...props }: React.ComponentProps<'div'>) {
 				'flex flex-col gap-5 font-serif text-lg text-foreground',
 				'[&_a]:text-primary [&_a]:underline',
 				'[&_blockquote]:font-serif [&_blockquote]:text-xl [&_blockquote]:italic',
-				'*:data-[slot=lead]:text-2xl *:data-[slot=lead]:text-foreground *:data-[slot=lead]:not-italic',
+				'*:data-[slot=lead]:text-2xl *:data-[slot=lead]:leading-[1.4] *:data-[slot=lead]:text-foreground *:data-[slot=lead]:not-italic',
 				'[&_h2]:font-heading [&_h2]:text-3xl [&_h2]:text-foreground',
 				'[&_h3]:font-heading [&_h3]:text-2xl [&_h3]:text-foreground',
 				'[&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5',
