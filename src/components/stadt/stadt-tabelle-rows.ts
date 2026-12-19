@@ -1,3 +1,4 @@
+import { numberedLabel } from '@/components/viertel/gangarten'
 import type { ContentGraph, Rundgang, Viertel, Zentrum } from '@/lib/content'
 import { shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
@@ -44,10 +45,7 @@ function stationCell(graph: ContentGraph, ortId: string, mitRundgang: boolean): 
 				title: shortTitleOrTitle(station),
 				rundgang: shortTitleOrTitle(rundgang),
 			})
-		: t('ort.station', {
-				number: station.number,
-				title: shortTitleOrTitle(station),
-			})
+		: numberedLabel('ort.station', station.number, shortTitleOrTitle(station))
 
 	return { label, href: station.url }
 }
@@ -85,10 +83,7 @@ function viertelRow(graph: ContentGraph, viertel: Viertel, mitRundgang: boolean)
 		station: stationCell(graph, viertel.id, mitRundgang),
 		kapitel: kapitel
 			? {
-					label: t('ort.kapitel', {
-						number: kapitel.number,
-						title: shortTitleOrTitle(kapitel),
-					}),
+					label: numberedLabel('ort.kapitel', kapitel.number, shortTitleOrTitle(kapitel)),
 					href: kapitel.url,
 				}
 			: LEER,
