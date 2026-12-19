@@ -5,6 +5,7 @@ import type * as React from 'react'
 import { buttonVariants } from '@/components/ui/button'
 import { Illustration } from '@/components/ui/illustration'
 import { MonoLabel } from '@/components/ui/mono-label'
+import { pageTitleHeadingClass } from '@/components/ui/page-title-heading'
 import type { Abschnitt, Kapitel, Thema, Viertel } from '@/lib/content'
 import { shortTitleOrTitle } from '@/lib/content'
 import { t } from '@/lib/dictionary'
@@ -62,9 +63,7 @@ function KapitelHero({
 									total: viertelCount,
 								})}
 					</MonoLabel>
-					<h1 className="font-heading text-[48px] leading-none tracking-[-0.02em] text-foreground">
-						{kapitel.title}
-					</h1>
+					<h1 className={pageTitleHeadingClass}>{kapitel.title}</h1>
 					{kapitel.untertitel && (
 						<p className="font-serif text-[22px] text-muted-foreground">{kapitel.untertitel}</p>
 					)}

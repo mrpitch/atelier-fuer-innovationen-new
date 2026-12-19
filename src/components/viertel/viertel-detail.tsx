@@ -2,26 +2,23 @@ import Link from 'next/link'
 import type * as React from 'react'
 
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
-import { WegLeiste } from '@/components/navigation/weg-leiste'
-import { GangartKarteLesenStatus } from '@/components/reading-state/gangart-karte-lesen-status'
-import { GangartKarteSchauenStatus } from '@/components/reading-state/gangart-karte-schauen-status'
 import { VisitRecorder } from '@/components/reading-state/visit-recorder'
-import { MiniStadtplan } from '@/components/stadt/mini-stadtplan'
 import { PageSection } from '@/components/stadt/page-section'
 import { SectionTitle } from '@/components/stadt/section-title'
+import { WegeSection } from '@/components/stadt/wege-section'
+import { WeiterImStadtplan } from '@/components/stadt/weiter-im-stadtplan'
 import { Badge } from '@/components/ui/badge'
 import { BildHero } from '@/components/ui/bild-hero'
+import { bildHeroIllustrationSize } from '@/components/ui/bild-hero-illustration-size'
 import { buttonVariants } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icons'
 import { Illustration } from '@/components/ui/illustration'
-import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import type { Viertel } from '@/lib/content'
 import { contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'
 import { formatTwoDigits } from '@/lib/utils/format-two-digits'
 import { bodyImageComponents } from '@/mdx-components'
 
-import { GangartKarte } from './gangart-karte'
 import { buildLesenGangart, buildSchauenGangart } from './gangarten'
 import { MehrAusDemViertel } from './mehr-aus-dem-viertel'
 import { Steckbrief } from './steckbrief'
@@ -75,9 +72,7 @@ async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) 
 					<Illustration
 						id={viertel.id}
 						label={viertel.title}
-						// 420px: the Bild-Hero illustration size (Figma Bild-Hero 36584:15357).
-						// eslint-disable-next-line restrictions/arbitrary-size-classes
-						className="size-[420px]"
+						className={bildHeroIllustrationSize}
 					/>
 				}
 				actions={
@@ -101,8 +96,11 @@ async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) 
 			</BildHero>
 
 			<PageSection data-slot="steckbrief-section">
-				<SectionTitle tagline={t('viertel.steckbriefTagline')} className="mb-10" />
-				<h2 className="sr-only">{t('viertel.steckbriefTagline')}</h2>
+				<SectionTitle
+					tagline={t('viertel.steckbriefTagline')}
+					srOnlyTitle={t('viertel.steckbriefTagline')}
+					className="mb-10"
+				/>
 				<Steckbrief steckbrief={viertel.steckbrief} />
 			</PageSection>
 
@@ -113,69 +111,27 @@ async function ViertelDetail({ viertel, locale, ...props }: ViertelDetailProps) 
 			/>
 
 			{hasWege && (
-				<PageSection id={WEGE_ANCHOR} data-slot="wege-section">
-					<SectionTitle
-						tagline={t('viertel.wege.tagline')}
-						title={t('viertel.wege.title')}
-						description={t('viertel.wege.description')}
-						className="mb-10"
-					/>
-					<WegLeiste
-						viertel={graph.viertel}
-						zentrum={graph.zentrum}
-						aktuellId={viertel.id}
-						className="mb-6"
-					/>
-					<div className="flex flex-col gap-6 lg:flex-row">
-						{schauenGangart && schauenStationen && (
-							<GangartKarte
-								{...schauenGangart}
-								lesezeichen={<GangartKarteSchauenStatus stationen={schauenStationen} />}
-							/>
-						)}
-						{lesenGangart && (
-							<GangartKarte
-								{...lesenGangart}
-								lesezeichen={<GangartKarteLesenStatus kapitel={graph.kapitel} />}
-							/>
-						)}
-					</div>
-				</PageSection>
+				<WegeSection
+					anchor={WEGE_ANCHOR}
+					tagline={t('viertel.wege.tagline')}
+					viertel={graph.viertel}
+					zentrum={graph.zentrum}
+					aktuellId={viertel.id}
+					schauenGangart={schauenGangart}
+					schauenStationen={schauenStationen}
+					lesenGangart={lesenGangart}
+					kapitel={graph.kapitel}
+				/>
 			)}
 
-			<PageSection data-slot="weiter-im-stadtplan-section">
-				<div className="mb-10 flex flex-wrap items-center gap-6">
-					<MiniStadtplan viertel={graph.viertel} zentrum={graph.zentrum} aktuellId={viertel.id} />
-					<SectionTitle
-						tagline={t('viertel.weiterTagline')}
-						title={t('viertel.weiterTitle', { number: formatTwoDigits(viertel.number) })}
-					/>
-				</div>
-				<div className="flex flex-col gap-3 sm:flex-row">
-					{previous && (
-						<Item render={<Link href={previous.url} />} variant="outline" className="flex-1">
-							<ItemMedia className="size-11">
-								<Illustration id={previous.id} label={previous.title} />
-							</ItemMedia>
-							<ItemContent>
-								<ItemTitle>{previous.title}</ItemTitle>
-								<ItemDescription>{t('viertel.weiterVorheriges')}</ItemDescription>
-							</ItemContent>
-						</Item>
-					)}
-					{next && (
-						<Item render={<Link href={next.url} />} variant="outline" className="flex-1">
-							<ItemMedia className="size-11">
-								<Illustration id={next.id} label={next.title} />
-							</ItemMedia>
-							<ItemContent>
-								<ItemTitle>{next.title}</ItemTitle>
-								<ItemDescription>{t('viertel.weiterNaechstes')}</ItemDescription>
-							</ItemContent>
-						</Item>
-					)}
-				</div>
-			</PageSection>
+			<WeiterImStadtplan
+				viertel={graph.viertel}
+				zentrum={graph.zentrum}
+				aktuellId={viertel.id}
+				title={t('viertel.weiterTitle', { number: formatTwoDigits(viertel.number) })}
+				previous={previous}
+				next={next}
+			/>
 		</div>
 	)
 }

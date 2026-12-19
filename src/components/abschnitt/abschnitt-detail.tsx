@@ -6,7 +6,8 @@ import { KapitelEbenenLeiste } from '@/components/navigation/kapitel-ebenen-leis
 import { ReadingLayout } from '@/components/navigation/reading-layout'
 import { Tagline } from '@/components/pro-blocks/landing-page/tagline'
 import { VisitRecorder } from '@/components/reading-state/visit-recorder'
-import { Item, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item'
+import { NachbarItem } from '@/components/ui/item'
+import { pageTitleHeadingClass } from '@/components/ui/page-title-heading'
 import { RichText } from '@/components/ui/rich-text'
 import type { Abschnitt } from '@/lib/content'
 import { contentGraph, shortTitleOrTitle } from '@/lib/content'
@@ -19,23 +20,22 @@ interface AbschnittDetailProps extends React.ComponentProps<'div'> {
 }
 
 // A previous/next Abschnitt Item (Figma "Vor / Zurück (Item)", T04, issue
-// #101): plain outline Items, the arrow baked into the title string like
-// Ortsleiste's ("← {label}", "{label} →"), since Figma draws no separate
-// Item / Media or Item / Actions for them.
+// #101): a plain outline NachbarItem with no Media, the arrow baked into the
+// title string like Ortsleiste's ("← {label}", "{label} →"), since Figma
+// draws no separate Item / Media or Item / Actions for them.
 function nachbarItem(
 	nachbar: Abschnitt,
 	titleKey: 'abschnitt.previousTitle' | 'abschnitt.nextTitle',
 	label: string,
 ) {
 	return (
-		<Item render={<Link href={nachbar.url} />} variant="outline" size="xs" className="md:flex-1">
-			<ItemContent>
-				<ItemTitle>
-					{t(titleKey, { number: nachbar.number, title: shortTitleOrTitle(nachbar) })}
-				</ItemTitle>
-				<ItemDescription>{label}</ItemDescription>
-			</ItemContent>
-		</Item>
+		<NachbarItem
+			render={<Link href={nachbar.url} />}
+			size="xs"
+			className="md:flex-1"
+			title={t(titleKey, { number: nachbar.number, title: shortTitleOrTitle(nachbar) })}
+			description={label}
+		/>
 	)
 }
 
@@ -85,9 +85,7 @@ async function AbschnittDetail({ abschnitt, locale, ...props }: AbschnittDetailP
 				<div className="flex max-w-[608px] flex-col gap-8">
 					<Tagline>{tagline}</Tagline>
 					<div className="flex flex-col gap-5">
-						<h1 className="font-heading text-[48px] leading-none tracking-[-0.02em] text-foreground">
-							{abschnitt.title}
-						</h1>
+						<h1 className={pageTitleHeadingClass}>{abschnitt.title}</h1>
 						{abschnitt.leitsatz && (
 							<p className="font-serif text-xl text-foreground italic">{abschnitt.leitsatz}</p>
 						)}

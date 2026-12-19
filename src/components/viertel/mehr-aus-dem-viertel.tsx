@@ -72,8 +72,11 @@ function MehrAusDemViertel({
 			className={className}
 			{...props}
 		>
-			<SectionTitle tagline={t('viertel.mehrAusDemViertelHeading')} className="mb-10" />
-			<h2 className="sr-only">{t('viertel.mehrAusDemViertelHeading')}</h2>
+			<SectionTitle
+				tagline={t('viertel.mehrAusDemViertelHeading')}
+				srOnlyTitle={t('viertel.mehrAusDemViertelHeading')}
+				className="mb-10"
+			/>
 			<ul className="flex flex-col gap-3">
 				{eintraege.map((entry) => (
 					<li key={entry.document.id}>
