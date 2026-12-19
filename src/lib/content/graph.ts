@@ -73,6 +73,7 @@ import type {
 	MosaikBaustein,
 	NavigationLink,
 	NavigationNode,
+	Ort,
 	Person,
 	ResolvedDocument,
 	Rundgang,
@@ -178,6 +179,11 @@ export interface ContentGraph {
 	// The Zentrum (glossary): its own type, exactly one per site — undefined
 	// only in a production graph while it is a Draft.
 	readonly zentrum: Zentrum | undefined
+	// An Ort (glossary) by id, Viertel or Zentrum — the one lookup a Station's
+	// `ortId` or any other Ort reference resolves through, instead of a call
+	// site comparing the id against `zentrum?.id` by hand (issue #140).
+	// Undefined for an id naming neither.
+	getOrt(id: string): Ort | undefined
 	// Every Aufsatz (glossary), each resolved to its Viertel (issue #29).
 	readonly aufsaetze: readonly Aufsatz[]
 	getAufsatz(id: string, locale?: string): Aufsatz | undefined
@@ -553,6 +559,11 @@ export function buildContentGraph(
 	}
 	const entries = flattenSet(set)
 	const lookup = lookupSet(set)
+	// Every Ort (Viertel or Zentrum) by id, for graph.getOrt — built once from
+	// the exposed set.viertel/zentrum above instead of each caller comparing
+	// an id against `zentrum?.id` by hand (issue #140).
+	const orteById = new Map<string, Ort>(set.viertel.map((item): [string, Ort] => [item.id, item]))
+	if (zentrum) orteById.set(zentrum.id, zentrum)
 
 	// Translations (issue #36): loaded for every document, Draft included, so
 	// a translation file is validated whether or not its document is exposed.
@@ -659,6 +670,7 @@ export function buildContentGraph(
 		viertel: set.viertel,
 		getViertel: (id, locale) => find('viertel', id, locale),
 		zentrum,
+		getOrt: (id) => orteById.get(id),
 		aufsaetze,
 		getAufsatz: (id, locale) => find('aufsatz', id, locale),
 		getAufsaetzeByViertel: (viertelId) =>

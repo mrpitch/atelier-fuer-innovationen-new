@@ -83,8 +83,11 @@ export interface Hinweis {
 
 // A Viertel with its number assigned (viertel.ts). `hinweisId` is the raw
 // reference, `hinweis` its resolution (viertel.ts's resolveHinweise) —
-// undefined when the Viertel sets no Hinweis.
+// undefined when the Viertel sets no Hinweis. `kind` (issue #140) is the
+// discriminant that lets `Ort` (below) narrow by a plain `===` comparison,
+// since Zentrum's shape is otherwise a structural subset of Viertel's.
 export interface Viertel extends BaseDocument {
+	readonly kind: 'viertel'
 	readonly leitsatz: string
 	readonly steckbrief: ViertelSteckbrief
 	readonly untertitel?: string
@@ -97,11 +100,14 @@ export interface Viertel extends BaseDocument {
 // (issue #237) is optional for the same reason `zentrumFrontmatterSchema`
 // leaves it optional — only the one real Zentrum document sets it.
 export interface Zentrum extends BaseDocument {
+	readonly kind: 'zentrum'
 	readonly steckbrief?: ZentrumSteckbrief
 }
 
 // Wherever a Station can stand (glossary: Ort): a Viertel or the Zentrum.
-// Named once here instead of writing out the union at every call site.
+// Named once here instead of writing out the union at every call site. Its
+// `kind` discriminant narrows it the same way a same-named comparison would
+// (Viertel.kind, above); `graph.getOrt` resolves one by id (issue #140).
 export type Ort = Viertel | Zentrum
 
 // An Aufsatz (issue #29) with its Viertel reference checked, its reading
