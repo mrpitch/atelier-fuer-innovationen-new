@@ -16,7 +16,9 @@ import type * as React from 'react'
 // not imports"). Lead's own `text-muted-foreground` suits its other use, a
 // page subtitle outside the body; here it is original Xenia text (the
 // Source Text Rule), so the body overrides it to the reading text's own
-// colour, same as the blockquote it introduces.
+// colour, same as the blockquote it introduces. Figma T06 sets that lead in
+// Literata Regular 24px, not Lead's italic subtitle at 20px, so the body
+// overrides size and style too.
 function RichText({ className, ...props }: React.ComponentProps<'div'>) {
 	return (
 		<div
@@ -25,7 +27,7 @@ function RichText({ className, ...props }: React.ComponentProps<'div'>) {
 				'flex flex-col gap-5 font-serif text-lg text-foreground',
 				'[&_a]:text-primary [&_a]:underline',
 				'[&_blockquote]:font-serif [&_blockquote]:text-xl [&_blockquote]:italic',
-				'*:data-[slot=lead]:text-foreground',
+				'*:data-[slot=lead]:text-2xl *:data-[slot=lead]:text-foreground *:data-[slot=lead]:not-italic',
 				'[&_h2]:font-heading [&_h2]:text-3xl [&_h2]:text-foreground',
 				'[&_h3]:font-heading [&_h3]:text-2xl [&_h3]:text-foreground',
 				'[&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5',
