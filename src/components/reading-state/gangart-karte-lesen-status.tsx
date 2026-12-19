@@ -56,19 +56,19 @@ function GangartKarteLesenStatus({ kapitel }: GangartKarteLesenStatusProps) {
 			<Fortschritt
 				total={lesezeichen.total}
 				current={lesezeichen.gelesen}
-				label={t('viertel.wege.kapitelFortschrittLabel', {
+				label={t('wege.kapitelFortschrittLabel', {
 					n: lesezeichen.gelesen,
 					total: lesezeichen.total,
 				})}
 			/>
 			<p className="text-xs text-muted-foreground">
 				{lesezeichen.gelesen > 0
-					? t('viertel.wege.lesenLesezeichen', {
+					? t('wege.lesenLesezeichen', {
 							von: lesezeichen.von,
 							bis,
 							number: lesezeichen.kapitelNumber,
 						})
-					: t('viertel.wege.lesenLesezeichenOhneGesehen', { number: lesezeichen.kapitelNumber })}
+					: t('wege.lesenLesezeichenOhneGesehen', { number: lesezeichen.kapitelNumber })}
 			</p>
 		</div>
 	)

@@ -2,8 +2,8 @@
 
 import Link from 'next/link'
 
+import { PageSection } from '@/components/layout/page-section'
 import { Fortschritt } from '@/components/navigation/fortschritt'
-import { PageSection } from '@/components/stadt/page-section'
 import { buttonVariants } from '@/components/ui/button'
 import { Illustration } from '@/components/ui/illustration'
 import {

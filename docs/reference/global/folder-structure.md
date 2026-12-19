@@ -39,13 +39,13 @@ src/
 
 | Folder              | Contents                                                                                                                                | Written by                                                                       |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `ui/`               | shadcn primitives, `icons.tsx`, `illustration.tsx`                                                                                      | `shadcn add`, then adapted: Hugeicons imports swapped for `<Icon>`               |
+| `ui/`               | shadcn primitives, `icons.tsx`, `illustration.tsx`, and the project's own presentational primitives (`GangartKarte`, `ViertelKachel`)   | `shadcn add`, then adapted; the project's own primitives by hand                 |
 | `ui/illustrations/` | One generated module per illustration ID plus its test, `illustration-frame.tsx`, the shared test helper `expect-token-coloured-svg.ts` | `pnpm illustration:export`; by hand only `illustration-frame.tsx` and the helper |
 | `pro-blocks/`       | Pro Blocks (`shadcn.proBlocksDir` in `agents.yaml`)                                                                                     | `shadcn add @shadcndesign/<block>`, then adapted the same way                    |
 | `utils/`            | Client providers and wrappers                                                                                                           | the project                                                                      |
 | `<feature>/`        | Project components, named after the glossary term they show                                                                             | the project                                                                      |
 
-Feature folders use the domain language of [the glossary](../glossary.md): `viertel/`, `rundgang/`, `thema/`, `layout/` for header, footer and Menus.
+Feature folders use the domain language of [the glossary](../glossary.md): `viertel/`, `rundgang/`, `thema/`, `layout/` for header, footer and Menus, plus the page-level layout components (`PageSection`, `SectionTitle`) every other feature composes its own sections from — not `ui/`, since `SectionTitle` builds on a Pro Block (`Tagline`), and `ui-layer-imports` keeps a shadcn primitive from depending on one.
 
 ## src/lib: type-based or domain-based
 

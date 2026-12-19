@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
+import { PageSection } from '@/components/layout/page-section'
 import { SiteShell } from '@/components/layout/site-shell'
-import { PageSection } from '@/components/stadt/page-section'
 import { buttonVariants } from '@/components/ui/button'
 import { contentGraph } from '@/lib/content'
 import { t } from '@/lib/dictionary'

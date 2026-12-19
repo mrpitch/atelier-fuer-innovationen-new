@@ -1,10 +1,10 @@
 import { cn } from 'cn'
 import type * as React from 'react'
 
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import { Ortsleiste } from '@/components/navigation/ortsleiste'
 import { SitemapList } from '@/components/navigation/sitemap-list'
-import { PageSection } from '@/components/stadt/page-section'
-import { SectionTitle } from '@/components/stadt/section-title'
 import type { Seite } from '@/lib/content'
 import { contentGraph } from '@/lib/content'
 

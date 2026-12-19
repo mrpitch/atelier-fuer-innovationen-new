@@ -2,6 +2,8 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import type * as React from 'react'
 
+import { PageSection } from '@/components/layout/page-section'
+import { SectionTitle } from '@/components/layout/section-title'
 import { HeroSection7 } from '@/components/pro-blocks/landing-page/hero-sections/hero-section-7'
 import { TestimonialsSection1 } from '@/components/pro-blocks/landing-page/testimonials-sections/testimonials-section-1'
 import {
@@ -10,8 +12,6 @@ import {
 } from '@/components/reading-state/rundgaenge-mit-stationen'
 import { StartHeroFortsetzenStatus } from '@/components/reading-state/start-hero-fortsetzen-status'
 import { RundgangKarte } from '@/components/rundgang/rundgang-karte'
-import { PageSection } from '@/components/stadt/page-section'
-import { SectionTitle } from '@/components/stadt/section-title'
 import { Stadtplan } from '@/components/stadt/stadtplan'
 import { StartBibliothek } from '@/components/start/start-bibliothek'
 import { ThemaKarte } from '@/components/thema/thema-karte'
