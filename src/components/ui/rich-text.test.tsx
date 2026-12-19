@@ -14,5 +14,7 @@ describe('RichText', () => {
 
 		expect(html).toContain('data-slot="lead"')
 		expect(html).toContain('*:data-[slot=lead]:text-foreground')
+		expect(html).toContain('*:data-[slot=lead]:text-2xl')
+		expect(html).toContain('*:data-[slot=lead]:not-italic')
 	})
 })
