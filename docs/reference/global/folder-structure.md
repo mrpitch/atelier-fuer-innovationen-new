@@ -39,7 +39,7 @@ src/
 
 | Folder              | Contents                                                                                                                                | Written by                                                                       |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `ui/`               | shadcn primitives, `icons.tsx`, `illustration.tsx`                                                                                      | `shadcn add`, then adapted: Hugeicons imports swapped for `<Icon>`               |
+| `ui/`               | shadcn primitives, `icons.tsx`, `illustration.tsx`, and the project's own presentational primitives (`GangartKarte`, `ViertelKachel`)   | `shadcn add`, then adapted; the project's own primitives by hand                 |
 | `ui/illustrations/` | One generated module per illustration ID plus its test, `illustration-frame.tsx`, the shared test helper `expect-token-coloured-svg.ts` | `pnpm illustration:export`; by hand only `illustration-frame.tsx` and the helper |
 | `pro-blocks/`       | Pro Blocks (`shadcn.proBlocksDir` in `agents.yaml`)                                                                                     | `shadcn add @shadcndesign/<block>`, then adapted the same way                    |
 | `utils/`            | Client providers and wrappers                                                                                                           | the project                                                                      |

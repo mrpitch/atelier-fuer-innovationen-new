@@ -108,4 +108,4 @@ function buildLesenGangart(graph: ContentGraph, viertel: Viertel): GangartKarteP
 	}
 }
 
-export { buildLesenGangart, buildSchauenGangart }
+export { buildLesenGangart, buildSchauenGangart, numberedLabel }
